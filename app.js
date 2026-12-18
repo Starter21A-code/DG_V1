@@ -840,18 +840,28 @@ let frostState = {
     canvas: null,
     ctx: null,
     image: null,
-    revealZones: [],  // Array of { x, y, radius, startTime }
-    activeTouches: new Map(),  // Map of touch/mouse ID to { x, y, startTime }
+    layer: null,  // Offscreen canvas holding the frost, minus everything melted so far
+    coverage: null,  // Grid (Uint8Array) of melted cells, so overlapping strokes only count once
+    coverageCols: 0,
+    coverageRows: 0,
+    coverageCell: 4,  // px per grid cell
+    activeTouches: new Map(),  // Map of touch/mouse ID to { x, y, currentRadius }
     animationId: null,
     isInitialized: false,
-    blurAmount: 20,  // pixels of blur
     maxRevealRadius: 80,  // max radius in pixels
+    // The melt grows with time and thins with distance moved, so a fast drag
+    // leaves a thin line and a slow one a thick line.
+    minDragRadius: 10,  // thinnest trail, for very fast drags
+    dragThinning: 120,  // px of movement over which the melt thins out (higher = thicker trails)
+    dragStep: 3,  // px between trail stamps
     revealDuration: 5000,  // 5 seconds to full reveal
-    totalRevealedArea: 0,
-    canvasArea: 0,
+    totalRevealedArea: 0,  // px² melted, overlaps counted once
     totalRevealTime: 0,  // Total milliseconds spent actively revealing
     lastAnimationTime: 0,  // For tracking delta time
     gracePeriod: 4000,  // 4 seconds before multiplier starts dropping
+    // Grace also ends once this much is melted (about one 4-second hold), so a
+    // fast sweep can't clear the whole image for free.
+    graceArea: 19000,
     // Fixed reference area used to normalise the reveal percentage so that
     // the multiplier drop is the same regardless of the actual image/canvas size.
     // Chosen as a typical mid-size display canvas (~600×350 px).
@@ -887,7 +897,22 @@ function setupFrostCanvasSize() {
     const rect = container.getBoundingClientRect();
     canvas.width = rect.width;
     canvas.height = rect.height;
-    frostState.canvasArea = rect.width * rect.height;
+
+    // Render the frost once; melting erases from this layer
+    const layer = document.createElement('canvas');
+    layer.width = canvas.width;
+    layer.height = canvas.height;
+    const layerCtx = layer.getContext('2d');
+    layerCtx.fillStyle = 'rgba(220, 235, 250, 0.95)';
+    layerCtx.fillRect(0, 0, layer.width, layer.height);
+    drawFrostTexture(layerCtx, layer.width, layer.height);
+    layerCtx.globalCompositeOperation = 'destination-out';
+    frostState.layer = layer;
+
+    frostState.coverageCols = Math.ceil(canvas.width / frostState.coverageCell);
+    frostState.coverageRows = Math.ceil(canvas.height / frostState.coverageCell);
+    frostState.coverage = new Uint8Array(frostState.coverageCols * frostState.coverageRows);
+    frostState.totalRevealedArea = 0;
 
     frostState.isInitialized = true;
 
@@ -903,7 +928,6 @@ function showFrostOverlay() {
     if (multiplier) multiplier.classList.remove('hidden');
 
     // Reset frost state for new round
-    frostState.revealZones = [];
     frostState.activeTouches.clear();
     frostState.totalRevealedArea = 0;
     frostState.totalRevealTime = 0;
@@ -956,9 +980,9 @@ function setupFrostInteractions() {
 
     // Mouse events
     canvas.addEventListener('mousedown', onFrostPointerDown);
-    canvas.addEventListener('mousemove', onFrostPointerMove);
-    canvas.addEventListener('mouseup', onFrostPointerUp);
-    canvas.addEventListener('mouseleave', onFrostPointerUp);
+    // Tracked on window so a drag survives briefly leaving the image
+    window.addEventListener('mousemove', onFrostPointerMove);
+    window.addEventListener('mouseup', onFrostPointerUp);
 
     // Touch events
     canvas.addEventListener('touchstart', onFrostTouchStart, { passive: false });
@@ -972,9 +996,8 @@ function removeFrostInteractions() {
     if (!canvas) return;
 
     canvas.removeEventListener('mousedown', onFrostPointerDown);
-    canvas.removeEventListener('mousemove', onFrostPointerMove);
-    canvas.removeEventListener('mouseup', onFrostPointerUp);
-    canvas.removeEventListener('mouseleave', onFrostPointerUp);
+    window.removeEventListener('mousemove', onFrostPointerMove);
+    window.removeEventListener('mouseup', onFrostPointerUp);
 
     canvas.removeEventListener('touchstart', onFrostTouchStart);
     canvas.removeEventListener('touchmove', onFrostTouchMove);
@@ -983,88 +1006,132 @@ function removeFrostInteractions() {
 }
 
 function onFrostPointerDown(e) {
+    if (e.button !== 0) return;
     e.preventDefault();
-    const pos = getCanvasPosition(e);
-    frostState.activeTouches.set('mouse', {
-        x: pos.x,
-        y: pos.y,
-        startTime: Date.now(),
-        currentRadius: 0
-    });
+    beginMelt('mouse', getCanvasPosition(e));
 }
 
 function onFrostPointerMove(e) {
-    // Position is fixed at initial click - no movement tracking
-    // This prevents users from "sweeping" to reveal large areas
+    if (!frostState.activeTouches.has('mouse')) return;
+    // Button was released outside the window
+    if (!(e.buttons & 1)) {
+        endMelt('mouse');
+        return;
+    }
+    moveMelt('mouse', getCanvasPosition(e));
 }
 
 function onFrostPointerUp(e) {
-    if (frostState.activeTouches.has('mouse')) {
-        const touch = frostState.activeTouches.get('mouse');
-        // Lock in the reveal zone
-        if (touch.currentRadius > 5) {
-            frostState.revealZones.push({
-                x: touch.x,
-                y: touch.y,
-                radius: touch.currentRadius
-            });
-        }
-        frostState.activeTouches.delete('mouse');
-    }
+    if (e.button === 0) endMelt('mouse');
 }
 
 function onFrostTouchStart(e) {
     e.preventDefault();
+    // Two fingers means pinch-zoom: stop melting so the gesture doesn't cost score
+    if (e.touches.length > 1) {
+        for (const id of [...frostState.activeTouches.keys()]) endMelt(id);
+        return;
+    }
     for (const touch of e.changedTouches) {
-        const pos = getCanvasPositionFromTouch(touch);
-        frostState.activeTouches.set(touch.identifier, {
-            x: pos.x,
-            y: pos.y,
-            startTime: Date.now(),
-            currentRadius: 0
-        });
+        beginMelt(touch.identifier, getCanvasPosition(touch));
     }
 }
 
 function onFrostTouchMove(e) {
     e.preventDefault();
-    // Position is fixed at initial touch - no movement tracking
-    // This prevents users from "sweeping" to reveal large areas
+    for (const touch of e.changedTouches) {
+        moveMelt(touch.identifier, getCanvasPosition(touch));
+    }
 }
 
 function onFrostTouchEnd(e) {
     for (const touch of e.changedTouches) {
-        if (frostState.activeTouches.has(touch.identifier)) {
-            const activeTouch = frostState.activeTouches.get(touch.identifier);
-            // Lock in the reveal zone
-            if (activeTouch.currentRadius > 5) {
-                frostState.revealZones.push({
-                    x: activeTouch.x,
-                    y: activeTouch.y,
-                    radius: activeTouch.currentRadius
-                });
-            }
-            frostState.activeTouches.delete(touch.identifier);
-        }
+        endMelt(touch.identifier);
     }
 }
 
-function getCanvasPosition(e) {
+// Accepts a MouseEvent or a Touch
+function getCanvasPosition(point) {
     const canvas = frostState.canvas;
     const rect = canvas.getBoundingClientRect();
+    // Scale in case the canvas is displayed at a different size than it was created
     return {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top
+        x: (point.clientX - rect.left) * (canvas.width / rect.width),
+        y: (point.clientY - rect.top) * (canvas.height / rect.height)
     };
 }
 
-function getCanvasPositionFromTouch(touch) {
-    const canvas = frostState.canvas;
-    const rect = canvas.getBoundingClientRect();
-    return {
-        x: touch.clientX - rect.left,
-        y: touch.clientY - rect.top
-    };
+function beginMelt(id, pos) {
+    frostState.activeTouches.set(id, {
+        x: pos.x,
+        y: pos.y,
+        currentRadius: 0
+    });
+}
+
+// Melt a trail from the last position to the new one. The radius shrinks with distance
+// here and grows with time in updateFrostReveal, so the width follows the drag speed.
+function moveMelt(id, pos) {
+    const touch = frostState.activeTouches.get(id);
+    if (!touch) return;
+
+    const { minDragRadius, dragThinning, dragStep } = frostState;
+    const dx = pos.x - touch.x;
+    const dy = pos.y - touch.y;
+    const distance = Math.hypot(dx, dy);
+    if (distance < dragStep) return;
+
+    const startRadius = Math.max(touch.currentRadius, minDragRadius);
+    const radiusAfter = moved =>
+        minDragRadius + (startRadius - minDragRadius) * Math.exp(-moved / dragThinning);
+
+    const steps = Math.ceil(distance / dragStep);
+    for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        meltCircle(touch.x + dx * t, touch.y + dy * t, radiusAfter(distance * t));
+    }
+
+    touch.x = pos.x;
+    touch.y = pos.y;
+    touch.currentRadius = radiusAfter(distance);
+}
+
+function endMelt(id) {
+    const touch = frostState.activeTouches.get(id);
+    if (!touch) return;
+    meltCircle(touch.x, touch.y, touch.currentRadius);
+    frostState.activeTouches.delete(id);
+}
+
+// Permanently melt a circle of frost
+function meltCircle(x, y, radius) {
+    if (radius <= 0 || !frostState.layer) return;
+    drawRevealGradient(frostState.layer.getContext('2d'), x, y, radius);
+    markCoverage(x, y, radius);
+}
+
+// Record a circle as melted, adding only newly uncovered area to the total
+function markCoverage(x, y, radius) {
+    const { coverage, coverageCols, coverageRows, coverageCell: cell } = frostState;
+    if (!coverage) return;
+
+    const minCol = Math.max(0, Math.floor((x - radius) / cell));
+    const maxCol = Math.min(coverageCols - 1, Math.floor((x + radius) / cell));
+    const minRow = Math.max(0, Math.floor((y - radius) / cell));
+    const maxRow = Math.min(coverageRows - 1, Math.floor((y + radius) / cell));
+
+    for (let row = minRow; row <= maxRow; row++) {
+        for (let col = minCol; col <= maxCol; col++) {
+            const index = row * coverageCols + col;
+            if (coverage[index]) continue;
+            const dx = (col + 0.5) * cell - x;
+            const dy = (row + 0.5) * cell - y;
+            if (dx * dx + dy * dy <= radius * radius) {
+                coverage[index] = 1;
+                frostState.totalRevealedArea += cell * cell;
+            }
+        }
+    }
 }
 
 function startFrostAnimation() {
@@ -1082,64 +1149,41 @@ function startFrostAnimation() {
 function updateFrostReveal() {
     const now = Date.now();
 
-    // Track total reveal time when user is actively revealing
-    if (frostState.activeTouches.size > 0) {
-        if (frostState.lastAnimationTime > 0) {
-            const deltaTime = now - frostState.lastAnimationTime;
-            frostState.totalRevealTime += deltaTime;
-        }
-    }
+    const deltaTime = frostState.lastAnimationTime > 0 ? now - frostState.lastAnimationTime : 0;
     frostState.lastAnimationTime = now;
 
-    // Update active touch radii based on hold duration
-    for (const [id, touch] of frostState.activeTouches) {
-        const elapsed = now - touch.startTime;
-        const progress = Math.min(elapsed / frostState.revealDuration, 1);
-        // Ease-out for smooth reveal
-        const eased = 1 - Math.pow(1 - progress, 2);
-        touch.currentRadius = eased * frostState.maxRevealRadius;
+    // Track total reveal time when user is actively revealing
+    if (frostState.activeTouches.size > 0) {
+        frostState.totalRevealTime += deltaTime;
+    }
+
+    // Grow each active melt along an ease-out curve, continuing from its current radius
+    const maxRadius = frostState.maxRevealRadius;
+    for (const touch of frostState.activeTouches.values()) {
+        const remaining = Math.sqrt(1 - touch.currentRadius / maxRadius);
+        const next = Math.max(remaining - deltaTime / frostState.revealDuration, 0);
+        touch.currentRadius = maxRadius * (1 - next * next);
+        markCoverage(touch.x, touch.y, touch.currentRadius);
     }
 }
 
 function drawFrostOverlay() {
-    const ctx = frostState.ctx;
-    const canvas = frostState.canvas;
-    const image = frostState.image;
+    const { ctx, canvas, layer } = frostState;
 
-    if (!ctx || !canvas || !image) return;
+    if (!ctx || !canvas || !layer) return;
 
-    // Clear canvas
+    // Remaining frost, with everything melted so far already erased
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(layer, 0, 0);
 
-    // Create a slightly blurred background
-    // We'll simulate frost by drawing a semi-transparent white overlay
-    // The "revealed" areas will be clear
-
-    // Save context state
+    // Erase the still-growing circles under each active finger / cursor
     ctx.save();
-
-    // Draw full frosted overlay
-    ctx.fillStyle = 'rgba(220, 235, 250, 0.95)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Add noise/frost texture pattern
-    drawFrostTexture(ctx, canvas.width, canvas.height);
-
-    // Clear revealed zones using composite operation
     ctx.globalCompositeOperation = 'destination-out';
-
-    // Draw locked reveal zones
-    for (const zone of frostState.revealZones) {
-        drawRevealGradient(ctx, zone.x, zone.y, zone.radius);
-    }
-
-    // Draw active touch reveal zones
-    for (const [id, touch] of frostState.activeTouches) {
+    for (const touch of frostState.activeTouches.values()) {
         if (touch.currentRadius > 0) {
             drawRevealGradient(ctx, touch.x, touch.y, touch.currentRadius);
         }
     }
-
     ctx.restore();
 }
 
@@ -1197,33 +1241,21 @@ function drawRevealGradient(ctx, x, y, radius) {
 }
 
 function calculateRevealPercentage() {
-    let totalArea = 0;
-
-    // Sum the area of all locked reveal zones
-    for (const zone of frostState.revealZones) {
-        totalArea += Math.PI * zone.radius * zone.radius;
-    }
-
-    // Add currently-active (in-progress) touch areas
-    for (const [id, touch] of frostState.activeTouches) {
-        if (touch.currentRadius > 0) {
-            totalArea += Math.PI * touch.currentRadius * touch.currentRadius;
-        }
-    }
-
     // Normalise against a FIXED reference area rather than the actual canvas size.
     // This ensures the multiplier penalty is the same regardless of image dimensions:
-    // a small image won't be unfairly penalised just because each reveal circle
+    // a small image won't be unfairly penalised just because each melted patch
     // covers a larger fraction of its smaller canvas.
-    state.frostRevealPercentage = Math.min((totalArea / frostState.REFERENCE_AREA) * 100, 100);
+    state.frostRevealPercentage = Math.min((frostState.totalRevealedArea / frostState.REFERENCE_AREA) * 100, 100);
 }
 
 function getScoreMultiplier() {
-    // Grace period: first 4 seconds of revealing = 100% multiplier
+    // Grace period: first 4 seconds of revealing = 100% multiplier,
+    // unless a fast drag has already melted more than graceArea
     // After grace period: 3x faster penalty based on reveal percentage
     // Formula: 100% reveal after grace = 20% score multiplier (minimum)
 
-    if (frostState.totalRevealTime <= frostState.gracePeriod) {
+    if (frostState.totalRevealTime <= frostState.gracePeriod &&
+        frostState.totalRevealedArea <= frostState.graceArea) {
         // Within grace period - always 100%
         return 100;
     }
@@ -1397,6 +1429,11 @@ function initImageZoom() {
     });
 }
 
+// In Hard Mode a drag melts the frost, so it must not also pan the image underneath
+function isFrostActive() {
+    return !!frostState.canvas && !frostState.canvas.classList.contains('hidden');
+}
+
 function handleTouchStart(e) {
     const image = document.getElementById('equipment-image');
     if (!image) return;
@@ -1415,7 +1452,7 @@ function handleTouchStart(e) {
         imageZoomState.startCenterY = center.y;
         imageZoomState.startTranslateX = imageZoomState.translateX;
         imageZoomState.startTranslateY = imageZoomState.translateY;
-    } else if (e.touches.length === 1 && imageZoomState.scale > 1) {
+    } else if (e.touches.length === 1 && imageZoomState.scale > 1 && !isFrostActive()) {
         // Single touch pan (only when zoomed in)
         imageZoomState.isPanning = true;
         imageZoomState.isPinching = false;
@@ -1494,7 +1531,7 @@ function handleTouchEnd(e) {
     } else if (e.touches.length === 1) {
         // Transitioned from pinch to single finger - setup for pan
         imageZoomState.isPinching = false;
-        if (imageZoomState.scale > 1) {
+        if (imageZoomState.scale > 1 && !isFrostActive()) {
             imageZoomState.isPanning = true;
             imageZoomState.lastTouchX = e.touches[0].clientX;
             imageZoomState.lastTouchY = e.touches[0].clientY;
@@ -1508,7 +1545,7 @@ function handleTouchEnd(e) {
 }
 
 function handleMouseDown(e) {
-    if (imageZoomState.scale > 1) {
+    if (imageZoomState.scale > 1 && !isFrostActive()) {
         e.preventDefault();
         imageZoomState.isMouseDragging = true;
         imageZoomState.lastMouseX = e.clientX;

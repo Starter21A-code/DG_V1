@@ -90,7 +90,7 @@ window.equipmentData = [
         ],
         imageCredits: [
             "Photo: Graeme Main/MOD / Wikimedia Commons / OGL v1.0",
-            "Photo: KyÅMaruOtami / Wikimedia Commons / CC BY 4.0"
+            "Photo: KyūMaruOtami / Wikimedia Commons / CC BY 4.0"
         ],
         specs: { speed: "59 km/h", armament: "120mm L30A1", operationalRange: "450 km" },
         inService: 1998,
@@ -664,7 +664,7 @@ window.equipmentData = [
         ],
         imageCredits: [
             "Photo: Staff Sgt. Cherie A. Thurlby / U.S. Air Force / Public Domain",
-            "Photo: Åukasz GoÅ‚owanow / Konflikty.pl / Attribution"
+            "Photo: Łukasz Golowanow / Konflikty.pl / Attribution"
         ],
         specs: { speed: "Mach 2+", armament: "M61A1 Vulcan 20mm", combatRadius: "2,027 km" },
         inService: 1980,
@@ -692,7 +692,7 @@ window.equipmentData = [
             "Photo: Master Sgt. William Greer / U.S. Air Force / Public Domain",
             "Photo: Senior Airman Audree Campbell / U.S. Air Force / Public Domain"
         ],
-        specs: { speed: "680 km/h", armament: "GAU-8/A Avenger 30mm", combatRadius: "4,150 km" },
+        specs: { speed: "680 km/h", armament: "GAU-8/A Avenger 30mm", combatRadius: "460 km" },
         inService: 1977,
         users: ["United States"],
         status: "Active",
@@ -1173,7 +1173,7 @@ window.equipmentData = [
             fuselage: "Tandem 'double bubble' cockpit. Troop compartment behind cockpit.",
             tail: "Large vertical fin. Three-bladed tail rotor (usually on left)."
         },
-        imageCredit: "Photo: Åukasz Golowanow & Maciek HypÅ¡ / Konflikty.pl"
+        imageCredit: "Photo: Łukasz Golowanow & Maciek Hypś / Konflikty.pl"
     },
     {
         id: 34,
@@ -1233,7 +1233,7 @@ window.equipmentData = [
             fuselage: "Low profile, troop transport cabin. Sliding side doors.",
             tail: "Horizontal stabilizer on tail boom. Tail rotor on vertical fin."
         },
-        imageCredit: "Photo: Jakub HaÅ‚un / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Jakub Hałun / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
         id: 37,
@@ -2095,7 +2095,7 @@ window.equipmentData = [
         users: ["Russia", "Ukraine", "Afghanistan", "Angola", "Vietnam", "India", "Cuba", "Serbia"],
         status: "Active",
         fact: "The 9K35 Strela-10 (NATO: SA-13 Gopher) is a highly mobile short-range SAM system built on an amphibious MT-LB chassis. It carries 4 ready-to-fire missiles plus 8 reloads, with missiles reaching Mach 2 to engage low-altitude threats.",
-        imageCredit: "Photo: SrÄ‘an PopoviÄ‡ / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Srđan Popović / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
         id: 53,
@@ -3811,7 +3811,7 @@ window.equipmentData = [
         inService: 1951,
         users: ["Russia", "Ukraine", "Bulgaria", "China", "East Germany", "Vietnam", "North Korea", "Poland", "Czech Republic"],
         status: "Active",
-        fact: "The Makarov PM was the standard Soviet military sidearm for over 50 years. Its 9x18mm cartridge was specifically designed to be the most powerful round possible in a simple blowback pistol. Despite being officially replaced by the PYa in 2003, millions remain in service across former Soviet states. The design is so simple and reliable that it can function in extreme cold (-50Â°C) without lubricant."
+        fact: "The Makarov PM was the standard Soviet military sidearm for over 50 years. Its 9x18mm cartridge was specifically designed to be the most powerful round possible in a simple blowback pistol. Despite being officially replaced by the PYa in 2003, millions remain in service across former Soviet states. The design is so simple and reliable that it can function in extreme cold (-50°C) without lubricant."
     },
     {
         id: 128,
@@ -5776,6 +5776,216 @@ window.equipmentData = [
         imageCredits: [
             "Photo: Indian Ministry of Defence / Government Open Data License – India (GODL) — image modified (symbols removed)",
             "Photo: Rahuldevnath / Wikimedia Commons / CC BY 3.0 Unported — image modified (symbols removed)"
+        ]
+    },
+    {
+        id: 238,
+        name: "De Zeven Provinciën-class Frigate",
+        type: "Naval Vessel",
+        origin: "Netherlands",
+        coords: [52.9590, 4.7850], // Den Helder Naval Base
+        images: [
+            "assets/De_Zeven_Provincien.jpg",
+            "assets/De_Zeven_Provincien_Bravo.jpg"
+        ],
+        specs: { speed: "30 knots", armament: "127mm gun, 40-cell Mk 41 VLS (SM-2, ESSM), 8x Harpoon ASMs", operationalRange: "4,000 nautical miles" },
+        inService: 2002,
+        users: ["Netherlands"],
+        status: "Active",
+        recognitionFeatures: {
+            size: "Large frigate (144m length, 19m beam, around 6,000 tonnes), close to a destroyer in size.",
+            masts: "Tall, angular enclosed foremast with flat APAR radar panels near the top and rounded domes on either side. A large, flat, black SMART-L radar stands separately towards the stern.",
+            armament: "Single 127mm gun in a rounded turret on the foredeck, with vertical launch cells set into the deck behind it. Harpoon missiles sit in angled canisters amidships.",
+            superstructure: "Smooth, slab-sided blocks that slope inwards to reduce radar reflections, with a gap amidships between the bridge block and the hangar block.",
+            hull: "Long hull with a sharply raked bow and sides that run up flush into the superstructure. Helicopter hangar and flight deck at the stern."
+        },
+        fact: "The De Zeven Provinciën class is a group of four air-defence and command frigates built in the Netherlands. They pair two Dutch-made Thales radars: the long-range SMART-L, which watches for distant aircraft and missiles, and APAR, which tracks targets and guides the ship's own missiles towards them. In March 2025 one of the class, HNLMS De Ruyter, became the first Dutch warship to launch a Tomahawk cruise missile, in a test off the coast of Virginia.",
+        imageCredits: [
+            "Photo: Ein Dahmer / Wikimedia Commons / CC BY-SA 4.0",
+            "Photo: Commander, U.S. Naval Forces Europe-Africa/U.S. 6th Fleet / Wikimedia Commons / Public Domain — image modified (cropped)"
+        ]
+    },
+    {
+        id: 239,
+        name: "Iver Huitfeldt-class Frigate",
+        type: "Naval Vessel",
+        origin: "Denmark",
+        coords: [55.3299, 11.1386], // Korsør Naval Base
+        images: [
+            "assets/Iver_Huitfeldt.jpg",
+            "assets/Iver_Huitfeldt_Bravo.jpg"
+        ],
+        specs: { speed: "28 knots", armament: "2x 76mm guns, 32-cell Mk 41 VLS (SM-2), ESSM, Harpoon ASMs", operationalRange: "9,000 nautical miles" },
+        inService: 2011,
+        users: ["Denmark"],
+        status: "Active",
+        recognitionFeatures: {
+            size: "Large frigate (139m length, 20m beam, around 6,600 tonnes), close to a destroyer in size.",
+            masts: "Tall, angular enclosed foremast with flat APAR radar panels near the top and rounded domes at its base. A second, slimmer mast stands amidships, with a large, flat, black SMART-L radar behind it above the hangar.",
+            armament: "Two gun turrets stepped one above the other in front of the bridge. Missiles are carried amidships, hidden behind high hull sides, and a 35mm Millennium close-in gun sits aft on the hangar roof.",
+            superstructure: "Slab-sided blocks that slope inwards, level with the hull sides. A large boat bay opens in the side below the rear radar.",
+            hull: "Long hull with a raked bow and high, flush sides amidships, dropping to a long, low flight deck at the stern."
+        },
+        fact: "The Iver Huitfeldt class is a group of three Danish air-defence frigates, built cheaply by reusing the hull design of the earlier Absalon class and weapons from retired ships. Many of their weapons come in swappable StanFlex modules that slot into the deck. They carry the same SMART-L and APAR radars as the Dutch De Zeven Provinciën class, so the two are easy to confuse. In March 2024, Iver Huitfeldt shot down four Houthi drones in the Red Sea, but the deployment also exposed serious faults in her weapon systems.",
+        imageCredits: [
+            "Photo: Mark König / Wikimedia Commons / CC BY-SA 4.0",
+            "Photo: Cavernia / Wikimedia Commons / CC BY-SA 4.0"
+        ]
+    },
+    {
+        id: 240,
+        name: "TR-85M1 Bizonul",
+        type: "Main Battle Tank",
+        origin: "Romania",
+        coords: [44.4268, 26.1025],
+        images: [
+            "assets/TR-85M1.jpg",
+            "assets/TR-85M1_Bravo.jpg"
+        ],
+        specs: { speed: "60 km/h", armament: "100mm A308 rifled gun", operationalRange: "400 km" },
+        inService: 1997,
+        users: ["Romania"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "6 road wheels per side, where the similar-looking T-55 has 5. Metal side skirts may be fitted over the upper track.",
+            hull: "Low hull with a flat, sloped front plate, often carrying spare track links. Longer than the T-55 hull.",
+            armament: "Slim 100mm rifled gun with a box-shaped thermal sight mounted directly above its base. A 12.7mm machine gun sits on the roof.",
+            turret: "Rounded, T-55-style turret with wedge-shaped armour blocks on either side of the gun, and clusters of smoke grenade launchers along the sides."
+        },
+        fact: "Bizonul means 'The Bison'. The TR-85 grew out of Romania's effort to build its own tanks instead of relying on the Soviet Union. It looks like a T-55, but has a longer hull, an extra pair of road wheels and a Romanian engine based on the Leopard 1's. The M1 upgrade, carried out with mostly French partners between 1997 and 2009, brought 54 tanks closer to NATO standards with new sights, armour and electronics.",
+        imageCredits: [
+            "Photo: Sgt. William A. Tanner, U.S. Army / Wikimedia Commons / Public Domain",
+            "Photo: 7th Army Joint Multinational Training Command / Wikimedia Commons / CC BY 2.0"
+        ]
+    },
+    {
+        id: 241,
+        name: "2S22 Bohdana",
+        type: "Artillery",
+        origin: "Ukraine",
+        coords: [50.4501, 30.5234],
+        images: [
+            "assets/Bohdana.jpg",
+            "assets/Bohdana_Bravo.jpg"
+        ],
+        specs: { speed: "80 km/h", armament: "155mm L/52", maximumRange: "42 km" },
+        inService: 2022,
+        users: ["Ukraine"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Truck-mounted. Current versions have 8 large wheels on a Tatra chassis, with two axles at the front and two at the rear. Early ones have 6 wheels on a KrAZ or MAZ truck.",
+            hull: "Tall, angular armoured crew cab with small windows and two doors per side, followed by a low, flat deck with storage boxes.",
+            armament: "Very long 155mm barrel with a large, blocky muzzle brake. It rests over the cab when travelling.",
+            turret: "No turret. The gun sits on an open mount at the very back of the truck, with a spade that lowers to the ground for firing."
+        },
+        fact: "The Bohdana is Ukraine's first home-built howitzer to fire NATO-standard 155mm shells. When Russia invaded in February 2022 there was only one prototype, and its makers say they were ordered to destroy it to stop it being captured. It was saved, sent to the front, and that June helped drive Russian forces off Snake Island, about 35 km off the coast. By 2025, its manufacturer said it could build 30 a month.",
+        imageCredits: [
+            "Photo: Krzysztof Popławski / Wikimedia Commons / CC BY 4.0",
+            "Photo: Сергій Воронков (ArmyInform) / Wikimedia Commons / CC BY 4.0"
+        ]
+    },
+    {
+        id: 242,
+        name: "BTR-4 Bucephalus",
+        type: "APC",
+        origin: "Ukraine",
+        coords: [50.4501, 30.5234],
+        images: [
+            "assets/BTR-4.jpg",
+            "assets/BTR-4_Bravo.jpg"
+        ],
+        specs: { speed: "110 km/h", armament: "30mm autocannon, 7.62mm MG, anti-tank missiles", operationalRange: "690 km" },
+        inService: 2012,
+        users: ["Ukraine", "Iraq", "Myanmar", "Indonesia", "Nigeria"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "8 large wheels (8x8), 4 per side, fairly evenly spaced, with wedge-shaped panels between them.",
+            hull: "Long, angular hull with a sloping, flat-fronted nose. Two big windscreens with fold-up armoured covers and a side door at each front corner, like a truck cab. Grilles on the side show the engine is in the middle.",
+            armament: "Thin 30mm cannon, often with a missile launcher and smoke grenade launchers beside it.",
+            turret: "Small, angular remote-controlled turret set behind the middle of the roof, sometimes surrounded by a metal cage."
+        },
+        fact: "Named after Alexander the Great's horse, the BTR-4 broke with the layout of the Soviet BTR-60, 70 and 80. The engine moved from the back to the middle, so troops can leave through rear doors instead of climbing out of the sides. Iraq ordered 420 in 2009, but quality problems disrupted the deal, and some of the vehicles built for it went to Ukrainian forces instead.",
+        imageCredits: [
+            "Photo: Sgt. Alexander Rector, U.S. Army / Wikimedia Commons / Public Domain",
+            "Photo: Artemis Dread / Wikimedia Commons / CC BY-SA 4.0"
+        ]
+    },
+    {
+        id: 243,
+        name: "F-CK-1 Ching-kuo",
+        type: "Fighter Aircraft",
+        origin: "Taiwan",
+        coords: [23.6978, 120.9605],
+        images: [
+            "assets/F-CK-1.jpg",
+            "assets/F-CK-1_Bravo.jpg"
+        ],
+        specs: { speed: "Mach 1.2 (unconfirmed)", armament: "20mm M61A1, Sky Sword I/II missiles", operationalRange: "1,100 km" },
+        inService: 1992,
+        users: ["Taiwan"],
+        status: "Active",
+        recognitionFeatures: {
+            wings: "Mid-mounted, swept wings that blend smoothly into the body, with missile rails at the tips. Long extensions run forward alongside the cockpit, like the F-16's.",
+            engine: "Two small engines side by side. Oval air intakes sit on each side of the body, under the wing extensions, where the F-16 has one large intake under the nose.",
+            fuselage: "Small and slender, with a long pointed nose and a bubble canopy. Comes in single-seat and two-seat versions.",
+            tail: "Single tall, swept tail fin, with tailplanes that angle slightly downwards."
+        },
+        fact: "Taiwan built the Ching-kuo, also called the Indigenous Defense Fighter, after the United States refused to sell it the F-16 and F-20 under pressure from China. American companies still helped: General Dynamics, the maker of the F-16, worked on the airframe, which is why the two look alike. It is named after former president Chiang Ching-kuo. Around 130 were built, and Taiwan did get F-16s in the 1990s. Its top speed is not confirmed, and estimates range from Mach 1.2 to Mach 1.8.",
+        imageCredits: [
+            "Photo: RudolphChen / Wikimedia Commons / CC BY-SA 4.0",
+            "Photo: 王常松 Chang-Song Wang / Wikimedia Commons / CC BY-SA 2.5"
+        ]
+    },
+    {
+        id: 244,
+        name: "CM-32 Clouded Leopard",
+        type: "APC",
+        origin: "Taiwan",
+        coords: [23.6978, 120.9605],
+        images: [
+            "assets/CM-32.jpg",
+            "assets/CM-32_Bravo.jpg"
+        ],
+        specs: { speed: "120 km/h", armament: "40mm grenade launcher and 7.62mm MG, or 30mm cannon (CM-34)", operationalRange: "800 km" },
+        inService: 2007,
+        users: ["Taiwan"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "8 large wheels (8x8), 4 per side, in two pairs with a slightly wider gap in the middle.",
+            hull: "Tall, slab-sided hull covered in bolted-on armour panels, with a long sloping front that ends in a sharp, wedge-shaped nose. Often painted in blocky, pixel-style camouflage.",
+            armament: "Early versions carry a 40mm grenade launcher and machine gun. The later CM-34 has a 30mm cannon.",
+            turret: "Either a tall, black remote-controlled weapon mount, or on the CM-34 a low, angular crewed turret with smoke launchers on its sides."
+        },
+        fact: "Named after the Formosan clouded leopard, a wild cat from Taiwan that is now thought to be extinct, this vehicle grew out of an earlier six-wheeled design made with the Irish company Timoney. Its V-shaped hull is designed to survive a 12 kg mine blast under any wheel. The newer CM-34 swaps the grenade launcher for a 30mm cannon.",
+        imageCredits: [
+            "Photo: 玄史生 / Wikimedia Commons / CC0",
+            "Photo: Makoto Lin / Office of the President, Taiwan / Wikimedia Commons / CC BY 2.0"
+        ]
+    },
+    {
+        id: 245,
+        name: "IA 58 Pucará",
+        type: "Light Attack Aircraft",
+        origin: "Argentina",
+        coords: [-38.4161, -63.6167],
+        images: [
+            "assets/Pucara.jpg",
+            "assets/Pucara_Bravo.jpg"
+        ],
+        specs: { speed: "500 km/h", armament: "2x 20mm cannons, 4x 7.62mm MGs, bombs and rockets", combatRadius: "350 km" },
+        inService: 1975,
+        users: ["Argentina"],
+        status: "Active - Limited Use",
+        recognitionFeatures: {
+            wings: "Low-mounted, long and straight, with blunt tips.",
+            engine: "Two slim turboprop engines on the wings, each with a three-bladed propeller. The propellers spin just behind the cockpit.",
+            fuselage: "Slender body with a drooping, pointed nose and a large bubble canopy over two seats, one behind the other. Machine gun slots on the sides below the canopy. Stands on tall landing gear.",
+            tail: "T-shaped tail, with the tailplane on top of a tall fin."
+        },
+        fact: "Named after the stone hill forts of the Andes, the Pucará was built to fly from short, rough airstrips. Argentina based about two dozen on the Falkland Islands in 1982, where they shot down a British Scout helicopter, Argentina's only confirmed air-to-air victory of the war. It was retired from attack duties in 2019, and an upgraded version called the Pucará Fénix was developed for border surveillance.",
+        imageCredits: [
+            "Photo: Sergio Godoy / Wikimedia Commons / CC BY 3.0 — image modified (cropped)",
+            "Photo: Lux Valens / Wikimedia Commons / CC BY-SA 3.0"
         ]
     }
 ];

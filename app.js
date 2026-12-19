@@ -32,14 +32,19 @@ const COUNTRY_TO_ISO = {
     'Argentina':              'AR',
     'Australia':              'AU',
     'Austria':                'AT',
+    'Azerbaijan':             'AZ',
     'Belgium':                'BE',
     'Brazil':                 'BR',
     'Canada':                 'CA',
     'China':                  'CN',
+    'Croatia':                'HR',
     'Czech Republic':         'CZ',
+    'Denmark':                'DK',
+    'Egypt':                  'EG',
     'Finland':                'FI',
     'France':                 'FR',
     'Germany':                'DE',
+    'Hungary':                'HU',
     'India':                  'IN',
     'Indonesia':              'ID',
     'Iran':                   'IR',
@@ -48,12 +53,16 @@ const COUNTRY_TO_ISO = {
     'Japan':                  'JP',
     'Lithuania':              'LT',
     'Mexico':                 'MX',
+    'Netherlands':            'NL',
     'North Korea':            'KP',
     'Norway':                 'NO',
     'Pakistan':               'PK',
     'Poland':                 'PL',
+    'Romania':                'RO',
     'Russia':                 'RU',
+    'Serbia':                 'RS',
     'Singapore':              'SG',
+    'Slovakia':               'SK',
     'South Africa':           'ZA',
     'South Korea':            'KR',
     'Spain':                  'ES',
@@ -62,6 +71,7 @@ const COUNTRY_TO_ISO = {
     'Taiwan':                 'TW',
     'Turkey':                 'TR',
     'Ukraine':                'UA',
+    'United Arab Emirates':   'AE',
     'United Kingdom':         'GB',
     'United States':          'US'
 };
@@ -2346,6 +2356,8 @@ function submitGuess() {
             correct: isCorrectCountry,
             points,
             origin: equipment.origin,
+            type: equipment.type,
+            inService: equipment.inService,
             ts: 60 - state.speedrunTimeRemaining   // seconds elapsed at time of guess
         });
 
@@ -2553,24 +2565,15 @@ function generateBonusChoices() {
     const correctName = state.currentEquipment.name;
     const currentType = state.currentEquipment.type;
 
-    // Get equipment of the same type first (for better grouping)
-    const sameTypeEquipment = shuffleArray(equipmentData
-        .filter(eq => eq.name !== correctName && eq.type === currentType));
-
-    // If not enough same-type equipment, add from other types
-    const otherTypeEquipment = shuffleArray(equipmentData
-        .filter(eq => eq.name !== correctName && eq.type !== currentType));
-
-    // Prioritize same type, then fill with others if needed
-    let wrongAnswers = [];
-    if (sameTypeEquipment.length >= 3) {
-        wrongAnswers = sameTypeEquipment.slice(0, 3).map(eq => eq.name);
-    } else {
-        wrongAnswers = [
-            ...sameTypeEquipment.map(eq => eq.name),
-            ...otherTypeEquipment.slice(0, 3 - sameTypeEquipment.length).map(eq => eq.name)
-        ];
-    }
+    // Wrong answers: same type first, then the same broad category, then anything,
+    // so rare types aren't given away by unrelated choices
+    const category = categoryOfType(currentType);
+    const closeness = eq => eq.type === currentType ? 0
+        : category && equipmentMatchesCategory(eq, category) ? 1 : 2;
+    const wrongAnswers = shuffleArray(equipmentData.filter(eq => eq.name !== correctName))
+        .sort((a, b) => closeness(a) - closeness(b))
+        .slice(0, 3)
+        .map(eq => eq.name);
 
     // Combine and shuffle all 4 options
     const allChoices = shuffleArray([correctName, ...wrongAnswers]);
@@ -2720,6 +2723,8 @@ function generateTriviaQuestion(equipment) {
 
             // Skip if the speed value is non-informative (N/A, Static, TBD, etc.)
             if (/^(n\/a|static|tbd|unknown|-|n\.a\.)$/i.test(correctAnswer.trim())) return null;
+            // Sources disagree on "(unconfirmed)" speeds, so never quiz players on them
+            if (/unconfirmed/i.test(correctAnswer)) return null;
 
             // Classify the unit so we only compare like-for-like
             const isRateOfFire = /rounds|rpm|rds|cyclic|burst/i.test(correctAnswer);
@@ -2730,7 +2735,7 @@ function generateTriviaQuestion(equipment) {
             // Helper: true if speedStr belongs to the same measurement category
             //         AND is a meaningful value (not N/A / Static / etc.)
             function isUsableAlternative(speedStr) {
-                if (!speedStr) return false;
+                if (!speedStr || /unconfirmed/i.test(speedStr)) return false;
                 if (/^(n\/a|static|tbd|unknown|-|n\.a\.)$/i.test(speedStr.trim())) return false;
                 const rof  = /rounds|rpm|rds|cyclic|burst/i.test(speedStr);
                 const mach = /mach/i.test(speedStr);
@@ -6797,7 +6802,7 @@ function getDefaultProfile() {
     return {
         v: 1,
         standardGames: 0,        // standard missions completed
-        correctIds: 0,           // lifetime correct equipment IDs (bonus question)
+        correctIds: 0,           // lifetime correct IDs (bonus question, or country in the daily)
         correctLocations: 0,     // lifetime correct country placements (standard + daily)
         perfectGames: 0,         // standard games with every location AND every ID correct
         bestStandardScore: 0,
@@ -6805,7 +6810,7 @@ function getDefaultProfile() {
         hardModeGames: 0,
         bestHardScore: 0,
         sharpEyeIds: 0,          // correct IDs made at very low image reveal
-        // arsenal knowledge (standard-mode IDs only)
+        // arsenal knowledge (from the same IDs as correctIds)
         idCountries: {},         // { "Russia": true, ... } distinct countries correctly IDed
         idCategoryCounts: {},    // { "Main Battle Tank": 7, ... } per game-category
         idEraCounts: {},         // { "Cold War": n, "Modern": n }
@@ -6967,6 +6972,22 @@ function withUnlockDetection(mutateFn) {
     if (fresh.length) showMedalToast(fresh);
 }
 
+// Count one identified item toward Identifier and the Arsenal medals
+function recordIdentification(p, r) {
+    p.correctIds++;
+    // distinct countries (split dual-origin)
+    String(r.origin || '').split(/\s*\/\s*/).forEach(c => {
+        c = c.trim();
+        if (c) p.idCountries[c] = true;
+    });
+    // per game-category
+    const cat = categoryOfType(r.type);
+    if (cat) p.idCategoryCounts[cat] = (p.idCategoryCounts[cat] || 0) + 1;
+    // per era
+    const era = getEra(r.inService);
+    if (era) p.idEraCounts[era] = (p.idEraCounts[era] || 0) + 1;
+}
+
 // Record a completed STANDARD game (called from endGame)
 function recordStandardGameStats() {
     withUnlockDetection(() => {
@@ -6984,18 +7005,7 @@ function recordStandardGameStats() {
             if (r.locationCorrect) p.correctLocations++; else allLoc = false;
 
             if (r.bonusCorrect) {
-                p.correctIds++;
-                // distinct countries (split dual-origin)
-                String(r.origin || '').split(/\s*\/\s*/).forEach(c => {
-                    c = c.trim();
-                    if (c) p.idCountries[c] = true;
-                });
-                // per game-category
-                const cat = categoryOfType(r.type);
-                if (cat) p.idCategoryCounts[cat] = (p.idCategoryCounts[cat] || 0) + 1;
-                // per era
-                const era = getEra(r.inService);
-                if (era) p.idEraCounts[era] = (p.idEraCounts[era] || 0) + 1;
+                recordIdentification(p, r);
                 // sharp eye (hard mode, low reveal)
                 if (isHard && typeof r.revealPercent === 'number' && r.revealPercent < SHARP_EYE_THRESHOLD) {
                     p.sharpEyeIds++;
@@ -7030,7 +7040,12 @@ function recordDailyStats() {
             const targets = results.filter(r => r.correct).length;
             if (targets > p.bestDailyTargets) p.bestDailyTargets = targets;
 
-            results.forEach(r => { if (r.correct) p.correctLocations++; });
+            // The daily never asks for the name, so the right country counts as the ID
+            results.forEach(r => {
+                if (!r.correct) return;
+                p.correctLocations++;
+                recordIdentification(p, r);
+            });
 
             if (results.length > 0 && results.every(r => r.correct)) p.flawlessDailies++;
 
@@ -7157,7 +7172,10 @@ function openAwardDetail(medalId) {
 
     const st = getMedalProgress(m, getProfile());
     const tierClass = st.unlocked ? `tier-${st.tierLabel.toLowerCase()}` : 'locked';
-    const descText = typeof m.desc === 'function' ? m.desc(st) : m.desc;
+    let descText = typeof m.desc === 'function' ? m.desc(st) : m.desc;
+    if (m.id === 'campaign_ids' || m.bucket === 'Arsenal') {
+        descText += '. In the Daily Challenge, finding the right country counts.';
+    }
 
     // Medals can supply tierReqs (text goals like "Win a day") instead of numeric
     // thresholds — used where the metric is a rank rather than a count.
@@ -7251,9 +7269,9 @@ const XP_CONFIG = {
     // Daily challenge
     dailyCompletion: 50,          // flat XP for finishing the run
     dailyPerformance: 150,        // x (score / dailyTopScore), capped at 100%
-    dailyTopScore: 120000,
-    comboPerStep: 1,              // per step of the run's best combo...
-    comboCap: 15,                 // ...up to this many XP
+    dailyTopScore: 100000,        // 100%: about 15 correct in a row, which only the best runs reach
+    comboPerStep: 3,              // per step of the run's best combo...
+    comboCap: 45,                 // ...up to this many XP
     streakPerDay: 0.10,           // bonus per consecutive day after the first...
     streakCap: 0.50,              // ...up to this fraction
     // Bonuses

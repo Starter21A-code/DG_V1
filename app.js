@@ -748,9 +748,7 @@ function quitGame() {
     hideEquipmentPopup();
     dom.equipmentThumbnail.classList.add('hidden');
 
-    if (state.marker) { state.map.removeLayer(state.marker); state.marker = null; }
-    if (state.actualMarker) { state.map.removeLayer(state.actualMarker); state.actualMarker = null; }
-    if (state.line) { state.map.removeLayer(state.line); state.line = null; }
+    resetMapVisuals();
 
     switchScreen('start');
 }
@@ -1711,17 +1709,25 @@ function zoomImageByButton(multiplier) {
 }
 
 // Map Logic & Data
+const MAP_TILE_URL = 'https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=cb1_2vn7_1_bb32a5dc91ba1b88535e2f5d';
+const MAP_MIN_ZOOM = 2;
+const MAP_BOUNDS = [[-90, -180], [90, 180]];
+
 function initMap() {
     if (state.map) return;
 
     state.map = L.map('map', {
         center: [20, 0],
         zoom: 2,
-        minZoom: 2,
-        maxBounds: [[-90, -180], [90, 180]]
+        minZoom: MAP_MIN_ZOOM,
+        maxBounds: MAP_BOUNDS
     });
 
-    state.bgLayer = L.tileLayer('https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=cb1_2vn7_1_bb32a5dc91ba1b88535e2f5d', {
+    // Low-detail copy of the whole world that always stays loaded under the main
+    // tiles, so fast camera moves never show empty map
+    L.tileLayer(MAP_TILE_URL, { minNativeZoom: 2, maxNativeZoom: 2, maxZoom: 20, keepBuffer: 4, zIndex: 0 }).addTo(state.map);
+
+    state.bgLayer = L.tileLayer(MAP_TILE_URL, {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
         maxZoom: 20
     }).addTo(state.map);
@@ -1777,6 +1783,7 @@ function onEachFeature(feature, layer) {
 }
 
 function highlightFeature(e) {
+    if (state.guessSubmitted) return; // the reveal does its own highlighting
     const layer = e.target;
 
     layer.setStyle({
@@ -1802,9 +1809,19 @@ function resetHighlight(e) {
 
 function handleMapInteraction(e, countryName) {
     if (screens.game.classList.contains('hidden')) return;
+    if (state.guessSubmitted) {
+        // The guess is locked in; a tap just skips the rest of the reveal
+        if (state.reveal) state.reveal.finish();
+        return;
+    }
 
     const { lat, lng } = e.latlng;
     state.userGuess = { lat, lng };
+
+    // Starting up sound is slow the first time: do it now, not mid-animation
+    if (soundEnabled) {
+        try { initAudioContext(); } catch (e) { console.warn('Sound unavailable:', e); }
+    }
 
     // Prioritize specific polygon click
     state.selectedCountry = countryName;
@@ -1812,7 +1829,7 @@ function handleMapInteraction(e, countryName) {
     if (state.marker) {
         state.marker.setLatLng([lat, lng]);
     } else {
-        state.marker = L.marker([lat, lng]).addTo(state.map);
+        state.marker = L.marker([lat, lng], { icon: mapPin('guess') }).addTo(state.map);
     }
 
     console.log(`Selection: ${lat.toFixed(2)}, ${lng.toFixed(2)} | Country: ${state.selectedCountry || "None"}`);
@@ -2269,7 +2286,6 @@ function loadRound() {
         dom.image.classList.add('loaded');
     };
 
-    state.map.setView([20, 0], 2);
 }
 
 function submitGuess() {
@@ -2374,6 +2390,7 @@ function submitGuess() {
         }
 
         showSpeedrunFeedback(isCorrectCountry, points, penaltySecs);
+        playGuessReveal({ actual, isCorrect: isCorrectCountry, distanceKm, quick: true });
         preloadNextRoundImage();
 
         // Auto-advance after feedback animation
@@ -2447,46 +2464,6 @@ function showRoundResult(distance, points, actual, detectedName, isCorrect) {
     // so by the time the user clicks "Next Target" it is already cached.
     preloadNextRoundImage();
 
-    // Play sound based on whether location guess was correct
-    if (isCorrect) {
-        playCorrectSound();
-    } else {
-        playIncorrectSound();
-    }
-
-    if (state.actualMarker) state.map.removeLayer(state.actualMarker);
-
-    const greenIcon = new L.Icon({
-        iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
-        shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-        iconSize: [25, 41],
-        iconAnchor: [12, 41],
-        popupAnchor: [1, -34],
-        shadowSize: [41, 41]
-    });
-
-    state.actualMarker = L.marker([actual.lat, actual.lng], { icon: greenIcon })
-        .addTo(state.map)
-        .bindPopup(`<b>Origin: ${state.currentEquipment.origin}</b>`)
-        .openPopup();
-
-    if (!isCorrect) {
-        state.line = L.polyline([
-            [state.userGuess.lat, state.userGuess.lng],
-            [actual.lat, actual.lng]
-        ], {
-            color: '#ff0055',
-            weight: 3,
-            opacity: 0.7,
-            dashArray: '10, 10'
-        }).addTo(state.map);
-    }
-
-    state.map.fitBounds([
-        [state.userGuess.lat, state.userGuess.lng],
-        [actual.lat, actual.lng]
-    ], { padding: [50, 50] });
-
     // Prepend country flag img to the origin display
     const originFlag = getCountryFlagHTML(state.currentEquipment.origin);
     dom.resultDetails.origin.innerHTML = originFlag
@@ -2500,7 +2477,7 @@ function showRoundResult(distance, points, actual, detectedName, isCorrect) {
         resultTitle.textContent = "TARGET NEUTRALIZED";
         resultTitle.style.color = "#00ff88";
     } else {
-        dom.resultDetails.distance.textContent = `${Math.round(distance)} km off`;
+        dom.resultDetails.distance.textContent = `${Math.round(distance).toLocaleString()} km off`;
         resultTitle.textContent = "TARGET MISSED";
         resultTitle.style.color = "#ffaa00";
     }
@@ -2556,9 +2533,158 @@ function showRoundResult(distance, points, actual, detectedName, isCorrect) {
     // Generate multiple choice options
     generateBonusChoices();
 
-    state.roundTimeout = setTimeout(() => {
-        switchScreen('result');
-    }, 1500);
+    playGuessReveal({
+        actual,
+        isCorrect,
+        distanceKm: distance,
+        onLand: isCorrect ? playCorrectSound : playIncorrectSound,
+        onDone: () => switchScreen('result')
+    });
+}
+
+// ── Guess reveal ─────────────────────────────────────────────────────────────
+// The camera frames both places, a line runs from the guess to the answer while
+// the distance counts up, then the answer pin lands and its country lights up.
+
+// Where the result panel sits beside the map instead of below it (matches style.css)
+const RESULT_SIDE_PANEL = '(min-width: 900px), (orientation: landscape) and (min-width: 600px)';
+
+function mapPin(kind) {
+    return L.divIcon({
+        className: `map-pin map-pin-${kind}`,
+        html: '<svg viewBox="0 0 28 38" width="28" height="38" aria-hidden="true"><path d="M14 1C6.8 1 1 6.8 1 14c0 9.4 13 23 13 23s13-13.6 13-23C27 6.8 21.2 1 14 1z"/><circle cx="14" cy="14" r="5"/></svg>',
+        iconSize: [28, 38],
+        iconAnchor: [14, 37]
+    });
+}
+
+function playGuessReveal({ actual, isCorrect, distanceKm, quick = false, onLand, onDone }) {
+    const map = state.map;
+    const guess = L.latLng(state.userGuess.lat, state.userGuess.lng);
+
+    // Go the short way round the world (e.g. Japan to the USA across the Pacific)
+    const shift = Math.round((guess.lng - actual.lng) / 360) * 360;
+    const target = L.latLng(actual.lat, actual.lng + shift);
+
+    screens.game.classList.add('revealing');
+    if (state.geoJsonLayer) state.geoJsonLayer.resetStyle();
+
+    // Let the camera pull back as far as it needs to; resetMapVisuals() undoes this
+    map.stop();
+    map.setMaxBounds(null);
+    map.options.minZoom = 0;
+    map.options.zoomSnap = 0;
+
+    // Own pane, so drawing the line never repaints the country borders
+    if (!map.getPane('reveal')) map.createPane('reveal').style.zIndex = 450;
+    const layers = state.revealLayers = L.layerGroup().addTo(map);
+    const renderer = L.svg({ pane: 'reveal', padding: 0.5 });
+
+    const names = state.currentEquipment.origin.split(/\s*\/\s*/)
+        .flatMap(c => COUNTRY_ALIASES[c] || [c]).map(n => n.toLowerCase());
+    const originFeatures = [];
+    if (state.geoJsonLayer) {
+        state.geoJsonLayer.eachLayer(l => {
+            if (names.includes(l.feature.properties.name.toLowerCase())) originFeatures.push(l.feature);
+        });
+    }
+
+    // Keep both places clear of the top bar and of the result panel
+    const size = map.getSize();
+    const sidePanel = !quick && window.matchMedia(RESULT_SIDE_PANEL).matches;
+    const view = {
+        paddingTopLeft: [45, 105],
+        paddingBottomRight: [
+            sidePanel ? Math.min(440, size.x * 0.48) + 45 : 45,
+            sidePanel ? 45 : size.y * (quick ? 0.35 : 0.58) + 25
+        ],
+        maxZoom: isCorrect ? 4 : 6
+    };
+    const bounds = L.latLngBounds([guess, target]);
+
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const moveCamera = !(quick && isCorrect); // a quick hit is already in view
+    const cameraMs = still || !moveCamera ? 0 : quick ? 450 : 900;
+    const lineMs = still || isCorrect ? 0 : quick ? 450 : 900;
+    const holdMs = quick ? 0 : 750;
+
+    let line, label, landed = false;
+
+    const setLine = progress => {
+        if (!line) {
+            line = L.polyline([], { pane: 'reveal', renderer, className: 'reveal-line', color: '#ffb020', weight: 3, dashArray: '2 9', lineCap: 'round', interactive: false, smoothFactor: 0 }).addTo(layers);
+            label = L.marker(guess, { icon: L.divIcon({ className: 'reveal-distance', html: '<span></span>', iconSize: [0, 0] }), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(layers);
+        }
+        // Interpolate on the flat map, so the line stays straight as it grows
+        const merc = L.Projection.SphericalMercator;
+        const a = merc.project(guess), b = merc.project(target);
+        const at = t => merc.unproject(L.point(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t));
+        line.setLatLngs([guess, at(progress)]);
+        label.setLatLng(at(progress / 2));
+        label.getElement().firstChild.textContent = `${Math.round(distanceKm * progress).toLocaleString()} km`;
+    };
+
+    const land = () => {
+        if (landed) return;
+        landed = true;
+        if (originFeatures.length) {
+            L.geoJSON({ type: 'FeatureCollection', features: originFeatures }, {
+                pane: 'reveal',
+                renderer,
+                interactive: false,
+                coordsToLatLng: c => L.latLng(c[1], c[0] + shift),
+                style: { className: 'reveal-country', color: '#00ff88', weight: 2, fillColor: '#00ff88', fillOpacity: 0.3 }
+            }).addTo(layers).bringToBack();
+        }
+        if (isCorrect) {
+            state.marker.setIcon(mapPin('answer'));
+        } else {
+            setLine(1);
+            // On a short line the label would cover the pins, so move it underneath
+            const a = map.latLngToContainerPoint(guess), b = map.latLngToContainerPoint(target);
+            if (a.distanceTo(b) < 130) {
+                label.setLatLng(a.y > b.y ? guess : target);
+                label.getElement().classList.add('below');
+            }
+            state.actualMarker = L.marker(target, { icon: mapPin('answer'), interactive: false, zIndexOffset: 500 }).addTo(map);
+        }
+        if (onLand) onLand();
+    };
+
+    const reveal = state.reveal = {
+        frame: 0,
+        cancel() {
+            cancelAnimationFrame(reveal.frame);
+            if (state.reveal === reveal) state.reveal = null;
+        },
+        finish() {
+            reveal.cancel();
+            if (!landed) {
+                if (moveCamera) map.fitBounds(bounds, { ...view, animate: false });
+                land();
+            }
+            if (onDone) onDone();
+        }
+    };
+
+    if (moveCamera) {
+        if (cameraMs) map.flyToBounds(bounds, { ...view, duration: cameraMs / 1000 });
+        else map.fitBounds(bounds, { ...view, animate: false });
+    }
+
+    let start = null;
+    const step = now => {
+        if (start === null) start = now;
+        const t = now - start - cameraMs;
+        if (t >= lineMs) land();
+        else if (t > 0) {
+            const p = t / lineMs;
+            setLine(p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p)); // ease in and out
+        }
+        if (t >= lineMs + holdMs) reveal.finish();
+        else reveal.frame = requestAnimationFrame(step);
+    };
+    reveal.frame = requestAnimationFrame(step);
 }
 
 function generateBonusChoices() {
@@ -2974,6 +3100,15 @@ function showTriviaQuestion() {
     // Reveal the trivia section
     dom.trivia.section.classList.remove('hidden');
     dom.trivia.section.classList.remove('disabled');
+    scrollResultTo(dom.trivia.section);
+}
+
+// The result panel leaves room for the map, so bring each new section into view
+function scrollResultTo(section) {
+    const panel = screens.result.querySelector('.result-panel');
+    const top = section.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - 12;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    panel.scrollTo({ top, behavior: still ? 'auto' : 'smooth' });
 }
 
 function handleTriviaChoice(clickedBtn, selectedAnswer, correctAnswer) {
@@ -3086,6 +3221,15 @@ function showEquipmentSummary() {
         dom.summary.section.classList.remove('hidden');
         // Update container height AFTER section is visible (offsetHeight is 0 when hidden)
         setTimeout(() => updateResultHeight(0), 50);
+
+        // Leave time to read whether the answer was right, then move on to the
+        // profile, unless the player has already scrolled or gone to the next round
+        const panel = screens.result.querySelector('.result-panel');
+        const scrolled = panel.scrollTop;
+        setTimeout(() => {
+            if (state.currentEquipment === equipment && panel.scrollTop === scrolled
+                && !screens.result.classList.contains('hidden')) scrollResultTo(dom.summary.section);
+        }, 1200);
     }, 300);
 }
 
@@ -3579,18 +3723,23 @@ function switchScreen(screenName) {
 }
 
 function resetMapVisuals() {
-    if (state.marker) state.map.removeLayer(state.marker);
-    if (state.actualMarker) state.map.removeLayer(state.actualMarker);
-    if (state.line) state.map.removeLayer(state.line);
-    // Reset GeoJSON style
-    if (state.geoJsonLayer) state.geoJsonLayer.resetStyle();
+    if (state.reveal) state.reveal.cancel();
+    screens.game.classList.remove('revealing');
 
+    [state.marker, state.actualMarker, state.revealLayers].forEach(layer => {
+        if (layer) state.map.removeLayer(layer);
+    });
     state.marker = null;
     state.actualMarker = null;
-    if (state.line) {
-        state.map.removeLayer(state.line);
-        state.line = null;
-    }
+    state.revealLayers = null;
+    if (state.geoJsonLayer) state.geoJsonLayer.resetStyle();
+
+    // Back to the opening view, with the limits the reveal lifted
+    state.map.stop();
+    state.map.options.zoomSnap = 1;
+    state.map.options.minZoom = MAP_MIN_ZOOM;
+    state.map.setView([20, 0], MAP_MIN_ZOOM, { animate: false });
+    state.map.setMaxBounds(MAP_BOUNDS);
 }
 
 function calculateDistance(lat1, lon1, lat2, lon2) {

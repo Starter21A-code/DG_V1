@@ -39,6 +39,15 @@
     <meta name="apple-mobile-web-app-title" content="DefenceGuesser">
     <meta name="mobile-web-app-capable" content="yes">
 
+    <!-- Link preview in WhatsApp, X, Discord etc. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Defence Guesser">
+    <meta property="og:title" content="Defence Guesser">
+    <meta property="og:description" content="Can you tell where it was built? Identify military equipment from around the world and beat your friends.">
+    <meta property="og:url" content="https://defenceguesser.com/">
+    <meta property="og:image" content="https://defenceguesser.com/assets/DG_Logo.png">
+    <meta name="twitter:card" content="summary">
+
     <!-- PWA Manifest -->
     <link rel="manifest" href="manifest.json">
 
@@ -99,7 +108,7 @@
                     <button id="daily-btn" class="btn daily">DAILY CHALLENGE</button>
                 </div>
 
-                <button id="practice-btn" class="btn secondary">PRACTICE HUB</button>
+                <button id="practice-btn" class="btn secondary">PRACTICE HUB<span id="practice-btn-count" class="practice-btn-count"></span></button>
 
                 <!-- Service Record: career rank on the left, medals on the right -->
                 <button id="awards-btn" class="service-record-btn" title="Service Record">
@@ -110,7 +119,7 @@
                     </span>
                 </button>
             </div>
-            <div class="version-display">V2.6</div>
+            <div class="version-display">V2.7</div>
         </div>
 
         <!-- Awards / Service Record Screen -->
@@ -174,6 +183,21 @@
         </div>
 
         <!-- Game Options Modal -->
+        <!-- Opened from a friend's challenge link -->
+        <div id="challenge-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="challenge-title">
+            <div class="modal-content">
+                <h2 id="challenge-title">YOU'VE BEEN <span class="highlight">CHALLENGED</span></h2>
+                <p id="challenge-from"></p>
+                <div class="challenge-score highlight" id="challenge-score"></div>
+                <p id="challenge-info"></p>
+                <p id="challenge-replay-note" class="challenge-replay-note hidden">You've already played these targets, so this won't earn XP.</p>
+                <div class="modal-buttons">
+                    <button id="challenge-decline-btn" class="btn secondary">NOT NOW</button>
+                    <button id="challenge-accept-btn" class="btn primary">ACCEPT</button>
+                </div>
+            </div>
+        </div>
+
         <div id="game-options-modal" class="modal hidden">
             <div class="modal-content game-options-content">
                 <h2>GAME <span class="highlight">OPTIONS</span></h2>
@@ -604,7 +628,7 @@
                     <p>The game uses your browser's <strong>Local Storage</strong> to enhance your experience by saving:
                     </p>
                     <ul>
-                        <li>Game progress and high scores</li>
+                        <li>Game progress and high scores, including missed equipment saved for review</li>
                         <li>Daily Challenge history and completion status</li>
                         <li>User preferences and settings</li>
                         <li>Your chosen callsign for the Daily Challenge leaderboard</li>
@@ -887,6 +911,8 @@
                     <button id="practice-back-btn" class="back-btn">← BACK</button>
                     <h2>PRACTICE <span class="highlight">HUB</span></h2>
                     <p>Familiarise yourself with defence equipment</p>
+                    <!-- Only shown once the player has missed something -->
+                    <button id="mistakes-btn" class="mistakes-link hidden" type="button"></button>
                 </div>
 
                 <div class="category-selector">
@@ -1273,11 +1299,14 @@
         <div id="game-over-screen" class="screen hidden">
             <div class="debrief-container">
                 <div class="debrief-header">
-                    <h1>MISSION <span class="highlight">DEBRIEF</span></h1>
+                    <h1 id="debrief-title">MISSION <span class="highlight">DEBRIEF</span></h1>
                     <p class="debrief-subtitle">Intelligence Assessment Complete</p>
                 </div>
 
                 <div class="debrief-content">
+                    <!-- Friend's challenge: who won -->
+                    <p class="challenge-result hidden" id="challenge-result"></p>
+
                     <!-- Score Summary -->
                     <div class="score-summary">
                         <!-- Score + grade: stacked for standard, side by side for the daily -->
@@ -1340,6 +1369,12 @@
                         </div>
                     </div>
 
+                    <!-- Missed this game → review them -->
+                    <div class="debrief-mistakes hidden" id="debrief-mistakes">
+                        <span id="debrief-mistakes-text"></span>
+                        <button id="debrief-review-btn" class="mistakes-link" type="button">↻ Review them now</button>
+                    </div>
+
                     <!-- Career XP: breakdown for this mission + progress to the next rank -->
                     <div class="xp-panel" id="xp-panel">
                         <div class="xp-panel-header">
@@ -1384,8 +1419,13 @@
 
                 <!-- Share Score Bar -->
                 <div class="share-bar" id="share-bar">
-                    <span class="share-label">SHARE YOUR SCORE</span>
+                    <div class="share-heading">
+                        <span class="share-label" id="share-label">SHARE YOUR SCORE</span>
+                        <span class="share-hint hidden" id="share-hint">They'll get the same targets</span>
+                    </div>
                     <div class="share-buttons">
+                        <!-- Phones only: opens the system share sheet -->
+                        <button id="share-native-btn" class="share-btn share-copy hidden" title="Share">SHARE</button>
                         <button id="share-x-btn" class="share-btn share-x" title="Share on X / Twitter">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.631 5.905-5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                         </button>

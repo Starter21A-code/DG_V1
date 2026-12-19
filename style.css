@@ -44,7 +44,8 @@ body {
     height: 100dvh;
     /* Dynamic viewport for mobile */
     width: 100vw;
-    /* Safe area support for notched devices */
+    /* Safe area support for notched devices. Screens sit inside this padding, so they
+       must not add the insets again; only position: fixed elements need their own. */
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
@@ -862,8 +863,6 @@ body {
     max-width: 760px;
     margin: 0 auto;
     padding: 1.5rem;
-    padding-top: calc(1.5rem + env(safe-area-inset-top, 0px));
-    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
     height: 100%;
     overflow-y: auto;
     /* Green scrollbar to match the practice hub (Firefox) */
@@ -1811,7 +1810,9 @@ body {
 /* Game Layout */
 .top-bar {
     position: absolute;
-    top: 0;
+    /* Reach up behind the status bar so the shading has no hard edge; the
+       padding-top below puts the contents back underneath it */
+    top: calc(-1 * env(safe-area-inset-top, 0px));
     left: 0;
     right: 0;
     width: 100%;
@@ -2125,7 +2126,7 @@ body {
 /* Map Button */
 #guess-btn {
     position: absolute;
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
@@ -2177,8 +2178,6 @@ body {
     max-width: 600px;
     margin: 0 auto;
     padding: 0.5rem 1.5rem;
-    padding-top: calc(0.5rem + env(safe-area-inset-top, 0px));
-    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
@@ -2637,6 +2636,40 @@ body {
     white-space: nowrap;
 }
 
+.share-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.share-hint {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Friend's challenge */
+.challenge-result {
+    margin: 0;
+    text-align: center;
+    font-weight: 700;
+    color: #ffaa00;
+}
+
+.challenge-result.won {
+    color: var(--accent-color);
+}
+
+.challenge-score {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.modal-content > .challenge-replay-note {
+    font-size: 0.8rem;
+}
+
 .share-buttons {
     display: flex;
     gap: 0.5rem;
@@ -2728,8 +2761,6 @@ body {
 @media (max-width: 768px) {
     .debrief-container {
         padding: 0.75rem;
-        padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
-        padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
         gap: 0.5rem;
     }
 
@@ -3274,6 +3305,15 @@ body {
         height: 100%;
     }
 
+    /* The map is fixed to the whole screen here, so keep its controls clear of the system bars */
+    .map-container-fullscreen .leaflet-top {
+        top: env(safe-area-inset-top, 0px);
+    }
+
+    .map-container-fullscreen .leaflet-bottom {
+        bottom: env(safe-area-inset-bottom, 0px);
+    }
+
     #guess-btn {
         position: fixed;
         bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
@@ -3425,6 +3465,52 @@ body {
 .back-btn:hover {
     border-color: var(--accent-color);
     color: var(--accent-color);
+}
+
+/* Review my mistakes: deliberately a quiet text link, not another button */
+.mistakes-link {
+    background: none;
+    border: none;
+    padding: 0.4rem 0.75rem;
+    color: var(--text-secondary);
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.mistakes-link:hover,
+.mistakes-link:focus-visible {
+    color: var(--accent-color);
+}
+
+.practice-btn-count {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.debrief-mistakes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.debrief-mistakes .mistakes-link {
+    color: var(--accent-color);
+}
+
+/* A review has no score, grade, XP or sharing */
+.review-debrief .score-headline,
+.review-debrief .rating-quote,
+.review-debrief .summary-divider,
+.review-debrief .xp-panel,
+.review-debrief .share-bar {
+    display: none;
 }
 
 /* Category Selector */

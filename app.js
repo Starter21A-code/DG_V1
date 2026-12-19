@@ -111,6 +111,11 @@ let state = {
     isDailyMode: false,
     playerName: '',
     isHardMode: false,
+    isReviewMode: false,   // replaying past mistakes: no XP, medals or sharing
+    missedThisGame: [],    // equipment names missed in the current game
+    challenge: null,       // friend's challenge being played (see parseChallenge)
+    challengeReplay: false, // already played these targets: no stats or XP
+    imagesShown: [],       // photo index used each round, so a challenge link can repeat them
     frostRevealPercentage: 0,
     triviaSubmitted: false,
     currentTriviaQuestion: null,
@@ -575,10 +580,18 @@ function setupEventListeners() {
     document.getElementById('restart-btn').addEventListener('click', () => {
         if (state.isDailyMode) {
             switchScreen('start');
+        } else if (state.isReviewMode) {
+            startMistakeReview();
+        } else if (state.challenge) {
+            // A friend may be new here: let them choose their own game
+            switchScreen('start');
+            showGameOptionsModal();
         } else {
             startGame(false, gameFilters);
         }
     });
+    document.getElementById('mistakes-btn').addEventListener('click', () => startMistakeReview());
+    document.getElementById('debrief-review-btn').addEventListener('click', () => startMistakeReview(state.missedThisGame));
     document.getElementById('menu-btn').addEventListener('click', () => {
         switchScreen('start');
     });
@@ -612,6 +625,7 @@ function setupEventListeners() {
     }
 
     // Share buttons
+    setupChallenge();
     document.getElementById('share-x-btn').addEventListener('click', shareToX);
     document.getElementById('share-whatsapp-btn').addEventListener('click', shareToWhatsApp);
     document.getElementById('share-copy-btn').addEventListener('click', copyShareText);
@@ -2049,7 +2063,7 @@ function getFilteredEquipment(filters) {
     return filtered;
 }
 
-function startGame(isDailyMode = false, filters = null) {
+function startGame(isDailyMode = false, filters = null, reviewItems = null, challenge = null) {
     stopDailyTimer();
     stopSpeedrunTimer();
     state.dailyTimeMultiplier = 100;
@@ -2061,6 +2075,11 @@ function startGame(isDailyMode = false, filters = null) {
     state.roundResults = [];
     state.currentRoundResult = null;
     state.isDailyMode = isDailyMode;
+    state.isReviewMode = !!reviewItems;
+    state.missedThisGame = [];
+    state.challenge = challenge;
+    state.challengeReplay = !!challenge && hasPlayedTargets(challenge.items);
+    state.imagesShown = [];
     // Speedrun state reset
     state.speedrunResults = [];
     state.consecutiveCorrect = 0;
@@ -2069,7 +2088,17 @@ function startGame(isDailyMode = false, filters = null) {
     state.targetsCleared = 0;
     state.speedrunScoreProgression = [];
 
-    if (isDailyMode) {
+    if (reviewItems) {
+        state.isHardMode = false;
+        state.maxRounds = reviewItems.length;
+        state.gameData = shuffleArray(reviewItems);
+    } else if (challenge) {
+        // Same targets in the same order, so the two scores are comparable
+        state.isHardMode = challenge.hard;
+        state.maxRounds = challenge.items.length;
+        state.gameData = challenge.items;
+        markTargetsPlayed(challenge.items);
+    } else if (isDailyMode) {
         state.isHardMode = false;
         state.maxRounds = 50;
         state.gameData = getDailyEquipment();
@@ -2101,6 +2130,21 @@ function startGame(isDailyMode = false, filters = null) {
 }
 
 
+// Random photo, except in a review: there, avoid the one shown last time so the
+// player learns the equipment rather than the picture.
+function pickImageIndex(equipment) {
+    const count = equipment.images.length;
+    if (state.challenge) {
+        const shown = state.challenge.images[state.challenge.items.indexOf(equipment)];
+        if (shown < count) return shown;
+    }
+    const entry = state.isReviewMode ? getProfile().mistakes[equipment.name] : null;
+    if (entry && count > 1 && entry.img >= 0 && entry.img < count) {
+        return (entry.img + 1 + Math.floor(Math.random() * (count - 1))) % count;
+    }
+    return Math.floor(Math.random() * count);
+}
+
 function loadRound() {
     resetMapVisuals();
     resetImageZoom(); // Reset zoom state for new round
@@ -2123,22 +2167,23 @@ function loadRound() {
         if (roundLabel) roundLabel.textContent = 'CLEARED: ';
         dom.round.textContent = state.targetsCleared;
     } else {
-        if (roundLabel) roundLabel.textContent = 'ROUND: ';
+        if (roundLabel) roundLabel.textContent = state.isReviewMode ? 'REVIEW: ' : 'ROUND: ';
         dom.round.textContent = `${state.round}/${state.maxRounds}`;
     }
 
     // Get random image if equipment has multiple images (support both old 'image' and new 'images' format)
     let imageSrc;
     if (state.currentEquipment.images && state.currentEquipment.images.length > 0) {
-        // Randomly select one image from the array
-        const randomIndex = Math.floor(Math.random() * state.currentEquipment.images.length);
-        imageSrc = state.currentEquipment.images[randomIndex];
-        state.currentImageIndex = randomIndex;
+        const imageIndex = pickImageIndex(state.currentEquipment);
+        imageSrc = state.currentEquipment.images[imageIndex];
+        state.currentImageIndex = imageIndex;
     } else {
         // Fallback to single image property
         imageSrc = state.currentEquipment.image;
         state.currentImageIndex = 0;
     }
+
+    state.imagesShown[state.round - 1] = state.currentImageIndex;
 
     dom.image.src = imageSrc;
     dom.thumbnailImage.src = imageSrc;
@@ -2254,6 +2299,10 @@ function submitGuess() {
         console.log(`Mismatch. Selected: ${state.selectedCountry}, Target: ${equipment.origin}, Distance: ${Math.round(distanceKm)}km`);
     }
 
+    // The country alone decides whether this was a mistake; the name is a bonus.
+    // Saved straight away, so quitting part-way still counts
+    recordMistakeAnswer(equipment, isCorrectCountry);
+
     // ── SPEEDRUN PATH (Daily Mode) ───────────────────────────────────────────
     if (state.isDailyMode) {
         // Combo multiplier: 4+ consecutive correct = 1.5x (capped)
@@ -2351,8 +2400,7 @@ function preloadNextRoundImage() {
     // Resolve the image src the same way loadRound() does
     let src;
     if (nextEquipment.images && nextEquipment.images.length > 0) {
-        // Pick a random image — same logic as loadRound
-        src = nextEquipment.images[Math.floor(Math.random() * nextEquipment.images.length)];
+        src = nextEquipment.images[pickImageIndex(nextEquipment)];
     } else {
         src = nextEquipment.image;
     }
@@ -3223,6 +3271,12 @@ function updateResultPageIndicators() {
 
 
 function nextRound() {
+    // The ID question can be skipped: the round still counts, as a missed ID
+    if (state.currentRoundResult) {
+        state.roundResults.push({ ...state.currentRoundResult });
+        state.currentRoundResult = null;
+    }
+
     if (state.round >= state.maxRounds) {
         endGame();
     } else {
@@ -3334,13 +3388,31 @@ function getRandomQuote(rating) {
 function endGame() {
     playGameOverSound();
 
+    renderDebriefMistakes();
+    renderChallengeResult();
+    if (state.isReviewMode) {
+        // Practice only: nothing is recorded beyond the mistakes list itself
+        const ids = state.roundResults.filter(r => r.bonusCorrect).length;
+        const locs = state.roundResults.filter(r => r.locationCorrect).length;
+        document.getElementById('stat-correct-locations').textContent = `${locs}/${state.maxRounds}`;
+        document.getElementById('stat-correct-ids').textContent = `${ids}/${state.maxRounds}`;
+        document.getElementById('label-correct-ids').textContent = 'Correct IDs';
+        document.getElementById('stat-accuracy').textContent = `${Math.round((locs + ids) / (state.maxRounds * 2) * 100)}%`;
+        ['archetype-section', 'daily-summary-bar', 'inline-callsign-panel', 'view-daily-stats-btn', 'view-daily-leaderboard-btn']
+            .forEach(id => document.getElementById(id)?.classList.add('hidden'));
+        switchScreen('gameOver');
+        return;
+    }
+
     // Career XP is measured around the stat recording, so medal XP unlocked by
     // this mission shows up in the debrief breakdown.
     ensureXpBackfill();
     const profileBefore = getProfile();
 
     // Record results at the end of every run.
-    if (!state.isDailyMode) {
+    if (state.challengeReplay) {
+        // Knowing the answers already, so nothing is recorded
+    } else if (!state.isDailyMode) {
         try { recordStandardGameStats(); } catch (e) { console.error('Achievements:', e); }
     } else {
         // Lock today's daily score locally (works without a leaderboard callsign)
@@ -3348,7 +3420,9 @@ function endGame() {
     }
 
     let xpAward = null;
-    try { xpAward = awardMissionXp(profileBefore); } catch (e) { console.error('XP:', e); }
+    if (!state.challengeReplay) {
+        try { xpAward = awardMissionXp(profileBefore); } catch (e) { console.error('XP:', e); }
+    }
 
     document.getElementById('final-score').textContent = state.score.toLocaleString();
 
@@ -3482,7 +3556,11 @@ function switchScreen(screenName) {
         screens[screenName].classList.add('active');
     }
 
-    if (screenName === 'start') flushRankOverlay(); // rank notice held back during a mission
+    updateMistakeCounts();
+    if (screenName === 'start') {
+        flushRankOverlay(); // rank notice held back during a mission
+        showPendingChallenge(); // likewise a challenge link opened mid-game
+    }
 }
 
 function resetMapVisuals() {
@@ -4946,31 +5024,167 @@ function getShareLink() {
 }
 
 function generateShareText() {
-    // Mode line: Daily Challenge includes today's date; Standard Game does not.
-    let modeLine;
-    if (state.isDailyMode) {
-        const today = new Date();
-        const dateStr = today.toLocaleDateString('en-GB', {
-            day: 'numeric', month: 'long', year: 'numeric'
-        });
-        modeLine = `\uD83D\uDDD3\uFE0F Daily Challenge \u2014 ${dateStr}`;
-    } else {
-        modeLine = '\uD83C\uDFAE Standard Game';
-    }
-    const hardLine = state.isHardMode ? '\n\uD83D\uDD12 Hard Mode' : '';
-
     const divider = '\u2501'.repeat(15);
-    const header  = `\uD83C\uDF96\uFE0F DEFENCE GUESSER\n${modeLine}${hardLine}\n${divider}\nScore: ${state.score.toLocaleString()} pts`;
+    const score = `Score: ${state.score.toLocaleString()} pts`;
 
+    if (state.isDailyMode) {
+        // The shared game day, not the player's own calendar date
+        const dateStr = getGameDayDate().toLocaleDateString('en-GB', {
+            day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+        });
+        const results = state.speedrunResults;
+        const correct = results.filter(r => r.correct).length;
+        return `\uD83C\uDF96\uFE0F DEFENCE GUESSER\n\uD83D\uDDD3\uFE0F Daily Challenge \u2014 ${dateStr}\n${divider}\n${score}\n\n` +
+            `\uD83C\uDFAF ${correct}/${results.length} correct\n\uD83D\uDD25 ${state.bestCombo}x best combo\n\n` +
+            `Can you beat me? \uD83C\uDFAF\n\uD83D\uDD17 ${getShareLink()}`;
+    }
+
+    const modeLine = state.isHardMode ? '\uD83D\uDD12 Hard Mode' : '\uD83C\uDFAE Standard Game';
     const rounds = state.roundResults.map((r, i) => {
         const locEmoji = r.locationCorrect ? '\uD83C\uDFAF' : '\uD83D\uddFA\uFE0F';
         const idEmoji  = r.bonusCorrect    ? '\u2705'       : '\u274C';
-        const total    = ((r.locationPoints || 0) + (r.bonusPoints || 0)).toLocaleString();
-        return `R${i + 1}: ${locEmoji}${idEmoji}  ${total}`;
+        return `R${i + 1}: ${locEmoji}${idEmoji}  ${(r.totalPoints || 0).toLocaleString()}`;
     }).join('\n');
 
-    const link = getShareLink();
-    return `${header}\n\n${rounds}\n\nCan you beat me? \uD83C\uDFAF\n\uD83D\uDD17 ${link}`;
+    return `\uD83C\uDF96\uFE0F DEFENCE GUESSER\n${modeLine}\n${divider}\n${score}\n\n${rounds}\n\n` +
+        `Same targets. Can you beat me? \uD83C\uDFAF\n\uD83D\uDD17 ${getChallengeLink()}`;
+}
+
+// ── Challenge a friend ──────────────────────────────────────
+// The link holds the whole challenge, so there is nothing to store on a server:
+//   #c=1.<n|h>.<score>.<callsign or ->.<targets>
+// Each target is a 6-character code for the equipment name (ids are not unique in
+// data.js) plus the index of the photo shown. It sits in the hash so the service
+// worker still serves the cached page. Renaming equipment breaks older links to it.
+const CHALLENGE_ORIGIN = 'https://defenceguesser.com'; // always the site: a Play Store link would lose the challenge
+const CHALLENGE_PLAYED_KEY = 'dg_challenges_played';
+let pendingChallenge = null;
+
+function equipmentCode(name) {
+    let hash = 2166136261; // FNV-1a
+    for (const char of name) {
+        hash ^= char.codePointAt(0);
+        hash = Math.imul(hash, 16777619) >>> 0;
+    }
+    return (hash % 36 ** 6).toString(36).padStart(6, '0');
+}
+
+function getChallengeLink() {
+    const callsign = sanitiseCallsign(localStorage.getItem('dg_callsign')) || '-';
+    const targets = state.gameData.map((eq, i) => equipmentCode(eq.name) + (state.imagesShown[i] || 0)).join('');
+    return `${CHALLENGE_ORIGIN}/#c=1.${state.isHardMode ? 'h' : 'n'}.${state.score}.${callsign}.${targets}`;
+}
+
+// Returns { hard, score, callsign, items, images }, or null if the link is no good
+function parseChallenge(code) {
+    const match = /^1\.([nh])\.(\d{1,6})\.([A-Za-z0-9_-]{1,16})\.((?:[0-9a-z]{6}\d){1,5})$/.exec(code);
+    if (!match) return null;
+    const targets = match[4].match(/.{7}/g);
+    const items = targets.map(t => equipmentData.find(eq => equipmentCode(eq.name) === t.slice(0, 6)));
+    if (items.includes(undefined) || new Set(items).size !== items.length) return null;
+    return {
+        hard: match[1] === 'h',
+        score: Number(match[2]),
+        callsign: match[3] === '-' ? '' : sanitiseCallsign(match[3]),
+        items,
+        images: targets.map(t => Number(t[6]))
+    };
+}
+
+// Replaying known answers shouldn't earn XP or medals, so remember recent target sets
+function targetsKey(items) {
+    return items.map(eq => equipmentCode(eq.name)).sort().join('');
+}
+
+function getPlayedTargets() {
+    try {
+        const played = JSON.parse(localStorage.getItem(CHALLENGE_PLAYED_KEY));
+        return Array.isArray(played) ? played : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function hasPlayedTargets(items) {
+    return getPlayedTargets().includes(targetsKey(items));
+}
+
+function markTargetsPlayed(items) {
+    const key = targetsKey(items);
+    const played = [key, ...getPlayedTargets().filter(k => k !== key)].slice(0, 100);
+    try { localStorage.setItem(CHALLENGE_PLAYED_KEY, JSON.stringify(played)); } catch (e) { /* storage blocked */ }
+}
+
+function readChallengeFromUrl() {
+    if (!location.hash.startsWith('#c=')) return;
+    const challenge = parseChallenge(location.hash.slice(3));
+    // Clear it, so refreshing doesn't bring the challenge back
+    history.replaceState(null, '', location.pathname + location.search);
+    if (!challenge) {
+        showAuthToast("That challenge link isn't valid or is out of date.");
+        return;
+    }
+    pendingChallenge = challenge;
+    if (screens.start.classList.contains('active')) showPendingChallenge();
+}
+
+function showPendingChallenge() {
+    if (!pendingChallenge) return;
+    const { callsign, score, hard, items } = pendingChallenge;
+    document.getElementById('challenge-from').textContent = `${callsign || 'A friend'} scored`;
+    document.getElementById('challenge-score').textContent = score.toLocaleString();
+    document.getElementById('challenge-info').textContent =
+        `Beat it on the same ${items.length === 1 ? 'target' : `${items.length} targets`}${hard ? ', in Hard Mode' : ''}.`;
+    document.getElementById('challenge-replay-note').classList.toggle('hidden', !hasPlayedTargets(items));
+    document.getElementById('challenge-modal').classList.remove('hidden');
+}
+
+function setupChallenge() {
+    const close = () => document.getElementById('challenge-modal').classList.add('hidden');
+    document.getElementById('challenge-accept-btn').addEventListener('click', () => {
+        const challenge = pendingChallenge;
+        pendingChallenge = null;
+        close();
+        hideGameOptionsModal();
+        startGame(false, null, null, challenge);
+    });
+    document.getElementById('challenge-decline-btn').addEventListener('click', () => {
+        pendingChallenge = null;
+        close();
+    });
+
+    // Phones: the system share sheet reaches every messaging app
+    const nativeBtn = document.getElementById('share-native-btn');
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+        nativeBtn.classList.remove('hidden');
+        nativeBtn.addEventListener('click', () => {
+            navigator.share({ text: generateShareText() }).catch(() => { /* closed by the player */ });
+        });
+    }
+
+    window.addEventListener('hashchange', readChallengeFromUrl);
+}
+
+// Debrief: who won, and what the share bar is offering
+function renderChallengeResult() {
+    const el = document.getElementById('challenge-result');
+    el.classList.toggle('hidden', !state.challenge);
+    if (state.challenge) {
+        const rival = state.challenge.callsign || 'your friend';
+        const gap = state.score - state.challenge.score;
+        const verdict = gap > 0 ? `You beat ${rival} by ${gap.toLocaleString()}`
+            : gap < 0 ? `${state.challenge.callsign || 'Your friend'} wins by ${(-gap).toLocaleString()}`
+            : `A draw with ${rival}`;
+        el.textContent = verdict + (state.challengeReplay ? ' · Replay, so no XP' : '');
+        el.classList.toggle('won', gap > 0);
+    }
+
+    // Own games count as played too, so opening your own link can't earn XP twice
+    if (!state.isDailyMode && !state.isReviewMode) markTargetsPlayed(state.gameData);
+
+    document.getElementById('share-label').textContent = state.isDailyMode ? 'SHARE YOUR SCORE'
+        : state.challenge ? 'SEND YOUR SCORE BACK' : 'CHALLENGE A FRIEND';
+    document.getElementById('share-hint').classList.toggle('hidden', state.isDailyMode);
 }
 
 function shareToX() {
@@ -4987,6 +5201,7 @@ async function copyShareText() {
     const text      = generateShareText();
     const copyBtn   = document.getElementById('share-copy-btn');
     const copyLabel = document.getElementById('share-copy-label');
+    let copied = true;
     try {
         await navigator.clipboard.writeText(text);
     } catch (e) {
@@ -4997,11 +5212,11 @@ async function copyShareText() {
         document.body.appendChild(ta);
         ta.focus();
         ta.select();
-        document.execCommand('copy');
+        copied = document.execCommand('copy');
         document.body.removeChild(ta);
     }
-    copyBtn.classList.add('copied');
-    copyLabel.textContent = 'COPIED!';
+    copyBtn.classList.toggle('copied', copied);
+    copyLabel.textContent = copied ? 'COPIED!' : 'FAILED';
     setTimeout(() => {
         copyBtn.classList.remove('copied');
         copyLabel.textContent = 'COPY';
@@ -5732,6 +5947,13 @@ function mergeProfiles(local, cloud) {
         const a = l[k], b = c[k];
         m[k] = (a && b) ? (String(a) > String(b) ? a : b) : (a || b || null);
     });
+
+    // Mistakes: the most recent answer for each item wins, so something learned on
+    // one device isn't brought back by an older miss on another
+    m.mistakes = Object.assign({}, c.mistakes);
+    for (const [name, entry] of Object.entries(l.mistakes || {})) {
+        if (!m.mistakes[name] || entry.t >= m.mistakes[name].t) m.mistakes[name] = entry;
+    }
 
     m.firstPlayed = Math.min(l.firstPlayed || Date.now(), c.firstPlayed || Date.now());
     m.lastUpdated = Date.now();
@@ -6577,6 +6799,9 @@ function getDefaultProfile() {
         idCountries: {},         // { "Russia": true, ... } distinct countries correctly IDed
         idCategoryCounts: {},    // { "Main Battle Tank": 7, ... } per game-category
         idEraCounts: {},         // { "Cold War": n, "Modern": n }
+        // missed equipment, keyed by name (ids are not unique in data.js):
+        // { "M1 Abrams": { n: correct reviews so far, t: when, img: photo shown } }
+        mistakes: {},
         // daily-derived (synced from the daily store / run)
         bestDailyScore: 0,
         longestStreak: 0,
@@ -6614,10 +6839,100 @@ function saveProfile(p) {
         p.lastUpdated = Date.now();
         localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(p));
         updateRankDisplays();
+        updateMistakeCounts();
         scheduleProfileSync(); // mirror to cloud when signed in with Google
     } catch (e) {
         console.error('Failed to save profile:', e);
     }
+}
+
+// ── Review my mistakes ──────────────────────────────────────
+// A missed item (n: 0) is learned (n: 1 or more) once its location is answered correctly.
+// Learned entries are kept so cloud merges know they're done.
+const MISTAKE_REVIEW_SIZE = 5;
+
+function recordMistakeAnswer(equipment, correct) {
+    const p = getProfile();
+    const entry = p.mistakes[equipment.name];
+    const now = Date.now();
+
+    if (correct) {
+        if (!entry || !isMistakeDue(entry)) return;
+        p.mistakes[equipment.name] = { n: 1, t: now, img: state.currentImageIndex };
+    } else {
+        p.mistakes[equipment.name] = { n: 0, t: now, img: state.currentImageIndex };
+        if (!state.missedThisGame.includes(equipment.name)) state.missedThisGame.push(equipment.name);
+    }
+    saveProfile(p);
+}
+
+function isMistakeDue(entry) {
+    return entry.n === 0;
+}
+
+// Equipment to review, longest-waiting first
+function getDueMistakes() {
+    const mistakes = getProfile().mistakes;
+    return equipmentData
+        .filter(eq => mistakes[eq.name] && isMistakeDue(mistakes[eq.name]))
+        .sort((a, b) => mistakes[a.name].t - mistakes[b.name].t);
+}
+
+// Review everything due, or only the given equipment names
+function startMistakeReview(names = null) {
+    let due = getDueMistakes();
+    if (names) due = due.filter(eq => names.includes(eq.name));
+    if (due.length === 0) return;
+    startGame(false, null, due.slice(0, MISTAKE_REVIEW_SIZE));
+}
+
+// Practice Hub link and the small count on the landing page button
+function updateMistakeCounts() {
+    const due = getDueMistakes();
+
+    const homeCount = document.getElementById('practice-btn-count');
+    homeCount.textContent = due.length ? ` · ${due.length}` : '';
+    homeCount.title = due.length ? 'Mistakes to review' : '';
+
+    const btn = document.getElementById('mistakes-btn');
+    btn.classList.toggle('hidden', due.length === 0);
+    btn.textContent = `↻ Review my mistakes · ${due.length}`;
+}
+
+function renderDebriefMistakes() {
+    const review = state.isReviewMode;
+    const missed = state.missedThisGame.length;
+    const due = getDueMistakes();
+
+    // .review-debrief hides the score, grade, XP and share panels
+    screens.gameOver.classList.toggle('review-debrief', review);
+    document.getElementById('debrief-title').innerHTML = review
+        ? 'REVIEW <span class="highlight">COMPLETE</span>'
+        : 'MISSION <span class="highlight">DEBRIEF</span>';
+
+    let text = '';
+    if (review) {
+        const mistakes = getProfile().mistakes;
+        const entries = state.gameData.map(eq => mistakes[eq.name]);
+        const remaining = entries.filter(e => isMistakeDue(e)).length; // missed again, or skipped
+        const learned = entries.length - remaining;
+        text = [
+            learned ? `${learned} learned` : '',
+            remaining ? `${remaining} still to review` : ''
+        ].filter(Boolean).join(' · ');
+    } else if (missed) {
+        // No button on the daily: leaving would lose a score that hasn't been posted yet
+        text = state.isDailyMode
+            ? `${missed} missed · saved to review in the Practice Hub`
+            : `You missed ${missed} of ${state.maxRounds}`;
+    }
+    document.getElementById('debrief-mistakes-text').textContent = text;
+    document.getElementById('debrief-mistakes').classList.toggle('hidden', !text);
+    document.getElementById('debrief-review-btn').classList.toggle('hidden', review || state.isDailyMode || !missed);
+
+    const restartBtn = document.getElementById('restart-btn');
+    restartBtn.textContent = review ? 'REVIEW MORE' : state.challenge ? 'NEW GAME' : 'RE-DEPLOY';
+    if (review) restartBtn.classList.toggle('hidden', due.length === 0);
 }
 
 // Map an equipment in-service year to an era bucket
@@ -7220,6 +7535,8 @@ document.getElementById('rank-overlay-btn')?.addEventListener('click', () => {
 });
 
 updateRankDisplays();
+updateMistakeCounts();
+readChallengeFromUrl();
 // Fallback for when Firebase never reports an auth state (offline / blocked):
 // the auth listener normally triggers the back-fill once any cloud merge is done.
 setTimeout(ensureXpBackfill, 6000);

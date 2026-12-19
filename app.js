@@ -108,6 +108,8 @@ let state = {
     bonusSubmitted: false,
     roundResults: [],
     currentRoundResult: null,
+    roundTimeout: null,    // pending move to the next step of a round, cancelled on quit
+    nextImage: null,       // photo already preloaded for the next round: { equipment, index }
     isDailyMode: false,
     playerName: '',
     isHardMode: false,
@@ -124,6 +126,7 @@ let state = {
     dailyTimeMultiplier: 100,
     // ── Speedrun state ──
     speedrunTimeRemaining: 60,
+    speedrunEndsAt: 0,     // clock time (ms) the run ends; penalties bring it forward
     speedrunTimerInterval: null,
     speedrunResults: [],          // [{name, imageSrc, correct, points, origin}]
     consecutiveCorrect: 0,        // Current correct streak for combo
@@ -223,20 +226,29 @@ function playTickSound() { playTone(880, 0.06, 'square', 0.08); }
 // ── Speedrun Timer ──────────────────────────────────────────────
 function startSpeedrunTimer() {
     state.speedrunTimeRemaining = 60;
+    state.speedrunEndsAt = Date.now() + 60 * 1000;
     updateSpeedrunTimerDisplay();
     document.getElementById('speedrun-timer')?.classList.remove('hidden');
-    state.speedrunTimerInterval = setInterval(() => {
-        state.speedrunTimeRemaining--;
-        updateSpeedrunTimerDisplay();
-        if (state.speedrunTimeRemaining <= 10 && state.speedrunTimeRemaining > 0) playTickSound();
-        if (state.speedrunTimeRemaining <= 0) { stopSpeedrunTimer(); endSpeedrun(); }
-    }, 1000);
+    state.speedrunTimerInterval = setInterval(tickSpeedrunTimer, 200);
 }
+// Works from the real time, not a count of ticks: phones freeze timers while the
+// app is in the background, which would otherwise pause the run.
+function tickSpeedrunTimer() {
+    if (!state.speedrunTimerInterval) return;
+    const remaining = Math.max(0, Math.ceil((state.speedrunEndsAt - Date.now()) / 1000));
+    if (remaining >= state.speedrunTimeRemaining) return; // same second still showing
+    state.speedrunTimeRemaining = remaining;
+    updateSpeedrunTimerDisplay();
+    if (remaining <= 10 && remaining > 0) playTickSound();
+    if (remaining <= 0) endSpeedrun();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tickSpeedrunTimer(); });
 function stopSpeedrunTimer() {
     if (state.speedrunTimerInterval) { clearInterval(state.speedrunTimerInterval); state.speedrunTimerInterval = null; }
     document.getElementById('speedrun-timer')?.classList.add('hidden');
 }
 function addSpeedrunTimePenalty(secs) {
+    state.speedrunEndsAt -= secs * 1000;
     state.speedrunTimeRemaining = Math.max(0, state.speedrunTimeRemaining - secs);
     updateSpeedrunTimerDisplay();
     if (state.speedrunTimeRemaining <= 0) { stopSpeedrunTimer(); endSpeedrun(); }
@@ -328,7 +340,7 @@ const ARCHETYPES = [
         subtitle: 'Designated Marksman',
         card: 'A♦',
         cardLabel: 'Ace of Diamonds',
-        img: 'Archetypes/AceOfDiamonds.png',
+        img: 'Archetypes/AceOfDiamonds.jpg',
         caption: "One shot, one kill. You spent 45 seconds staring at a single piece of tank track, but hey — you got it right.",
         detect: (r, targets, accuracy) => accuracy >= 90 && targets <= 6 && targets > 0
     },
@@ -338,7 +350,7 @@ const ARCHETYPES = [
         subtitle: 'The Ace',
         card: 'A♠',
         cardLabel: 'Ace of Spades',
-        img: 'Archetypes/AceOfSpades.png',
+        img: 'Archetypes/AceOfSpades.jpg',
         caption: "Fast, lethal, and suspiciously accurate. The CIA would like to know your location.",
         detect: (r, targets, accuracy) => targets >= 9 && accuracy >= 90
     },
@@ -348,7 +360,7 @@ const ARCHETYPES = [
         subtitle: 'The Machine Gunner',
         card: 'J♣',
         cardLabel: 'Jack of Clubs',
-        img: 'Archetypes/JackOfClubs.png',
+        img: 'Archetypes/JackOfClubs.jpg',
         caption: "Accuracy by volume! You couldn't hit the broad side of a barn, but you definitely scared it.",
         detect: (r, targets, accuracy) => targets >= 9 && accuracy < 45
     },
@@ -358,7 +370,7 @@ const ARCHETYPES = [
         subtitle: 'Last Stand',
         card: 'K♥',
         cardLabel: 'King of Hearts',
-        img: 'Archetypes/KingOfHearts.png',
+        img: 'Archetypes/KingOfHearts.jpg',
         caption: "You spent the first 30 seconds getting your teeth kicked in, then woke up and chose violence. A legendary comeback.",
         detect: (r, targets) => {
             if (targets < 6) return false;
@@ -376,7 +388,7 @@ const ARCHETYPES = [
         subtitle: 'Point Man',
         card: 'J♠',
         cardLabel: 'Jack of Spades',
-        img: 'Archetypes/JackOfSpades.png',
+        img: 'Archetypes/JackOfSpades.jpg',
         caption: "You kicked the door down like a hero, then tripped over the rug and panicked for the last 15 seconds.",
         detect: (r, targets) => {
             if (targets < 6) return false;
@@ -394,7 +406,7 @@ const ARCHETYPES = [
         subtitle: 'FUBAR',
         card: '🃏',
         cardLabel: 'The Joker',
-        img: 'Archetypes/Joker.png',
+        img: 'Archetypes/Joker.jpg',
         caption: "You instantly identified a prototype drone, then missed a globally famous tank. Your strategy is a coin flip with extra steps.",
         detect: (r, targets, accuracy) => accuracy >= 40 && accuracy <= 65 && targets >= 5
     },
@@ -404,7 +416,7 @@ const ARCHETYPES = [
         subtitle: 'Shell Shocked',
         card: '2♣',
         cardLabel: 'Two of Clubs',
-        img: 'Archetypes/TwoOfClubs.png',
+        img: 'Archetypes/TwoOfClubs.jpg',
         caption: "The lads have been informed. They've agreed not to bring it up. Much.",
         detect: (r, targets) => targets <= 4
     },
@@ -414,7 +426,7 @@ const ARCHETYPES = [
         subtitle: 'The Artillery',
         card: 'K♦',
         cardLabel: 'King of Diamonds',
-        img: 'Archetypes/KingOfDiamonds.png',
+        img: 'Archetypes/KingOfDiamonds.jpg',
         caption: "No rushing, no hesitation. Just the cold, mechanical clicking of a sociopath. Are you a metronome?",
         detect: () => true  // Fallback — steady, methodical
     }
@@ -705,6 +717,7 @@ function hideQuitModal() {
 }
 
 function quitGame() {
+    clearTimeout(state.roundTimeout);
     stopDailyTimer();
     stopSpeedrunTimer();
     hideComboDisplay();
@@ -2064,8 +2077,10 @@ function getFilteredEquipment(filters) {
 }
 
 function startGame(isDailyMode = false, filters = null, reviewItems = null, challenge = null) {
+    clearTimeout(state.roundTimeout);
     stopDailyTimer();
     stopSpeedrunTimer();
+    state.nextImage = null;
     state.dailyTimeMultiplier = 100;
     state.score = 0;
     state.round = 1;
@@ -2174,7 +2189,10 @@ function loadRound() {
     // Get random image if equipment has multiple images (support both old 'image' and new 'images' format)
     let imageSrc;
     if (state.currentEquipment.images && state.currentEquipment.images.length > 0) {
-        const imageIndex = pickImageIndex(state.currentEquipment);
+        // Use the photo that was preloaded for this round, if there is one
+        const imageIndex = state.nextImage?.equipment === state.currentEquipment
+            ? state.nextImage.index
+            : pickImageIndex(state.currentEquipment);
         imageSrc = state.currentEquipment.images[imageIndex];
         state.currentImageIndex = imageIndex;
     } else {
@@ -2347,7 +2365,7 @@ function submitGuess() {
         preloadNextRoundImage();
 
         // Auto-advance after feedback animation
-        setTimeout(() => {
+        state.roundTimeout = setTimeout(() => {
             if (state.speedrunTimeRemaining > 0 && state.round < state.maxRounds) {
                 state.round++;
                 loadRound();
@@ -2397,10 +2415,12 @@ function preloadNextRoundImage() {
     const nextEquipment = state.gameData[nextIndex];
     if (!nextEquipment) return;
 
-    // Resolve the image src the same way loadRound() does
+    // Pick the photo now and remember it, so loadRound() shows the one fetched here
     let src;
     if (nextEquipment.images && nextEquipment.images.length > 0) {
-        src = nextEquipment.images[pickImageIndex(nextEquipment)];
+        const index = pickImageIndex(nextEquipment);
+        state.nextImage = { equipment: nextEquipment, index };
+        src = nextEquipment.images[index];
     } else {
         src = nextEquipment.image;
     }
@@ -2524,7 +2544,7 @@ function showRoundResult(distance, points, actual, detectedName, isCorrect) {
     // Generate multiple choice options
     generateBonusChoices();
 
-    setTimeout(() => {
+    state.roundTimeout = setTimeout(() => {
         switchScreen('result');
     }, 1500);
 }
@@ -2534,14 +2554,12 @@ function generateBonusChoices() {
     const currentType = state.currentEquipment.type;
 
     // Get equipment of the same type first (for better grouping)
-    const sameTypeEquipment = equipmentData
-        .filter(eq => eq.name !== correctName && eq.type === currentType)
-        .sort(() => 0.5 - Math.random());
+    const sameTypeEquipment = shuffleArray(equipmentData
+        .filter(eq => eq.name !== correctName && eq.type === currentType));
 
     // If not enough same-type equipment, add from other types
-    const otherTypeEquipment = equipmentData
-        .filter(eq => eq.name !== correctName && eq.type !== currentType)
-        .sort(() => 0.5 - Math.random());
+    const otherTypeEquipment = shuffleArray(equipmentData
+        .filter(eq => eq.name !== correctName && eq.type !== currentType));
 
     // Prioritize same type, then fill with others if needed
     let wrongAnswers = [];
@@ -2555,7 +2573,7 @@ function generateBonusChoices() {
     }
 
     // Combine and shuffle all 4 options
-    const allChoices = [correctName, ...wrongAnswers].sort(() => 0.5 - Math.random());
+    const allChoices = shuffleArray([correctName, ...wrongAnswers]);
 
     // Clear existing choices
     dom.bonus.choices.innerHTML = '';
@@ -2611,7 +2629,7 @@ function handleBonusChoice(clickedBtn, selectedName, correctName) {
     // In Hard Mode: show trivia question next. In Normal Mode: show equipment profile.
     if (state.isHardMode) {
         // Don't save round result yet — trivia may still add points
-        setTimeout(() => showTriviaQuestion(), 600);
+        state.roundTimeout = setTimeout(() => showTriviaQuestion(), 600);
     } else {
         // Save the round result now (Normal Mode — no trivia phase)
         if (state.currentRoundResult) {
@@ -2670,8 +2688,7 @@ function generateTriviaQuestion(equipment) {
                 return true;
             });
             if (namedUsers.length < 1) return null;
-            const wrongAnswers = [...namedUsers]
-                .sort(() => 0.5 - Math.random())
+            const wrongAnswers = shuffleArray([...namedUsers])
                 .slice(0, 3);
 
             // Correct answer = a genuine non-user country (compared on canonical names so a
@@ -2690,7 +2707,7 @@ function generateTriviaQuestion(equipment) {
             return {
                 questionText: 'Which of these countries does NOT operate this equipment?',
                 correctAnswer,
-                choices: shuffle([correctAnswer, ...wrongAnswers])
+                choices: shuffleArray([correctAnswer, ...wrongAnswers])
             };
         });
     }
@@ -2763,7 +2780,7 @@ function generateTriviaQuestion(equipment) {
             // Greedily collect unique speed *keys* to prevent duplicate/near-duplicate buttons.
             const seenSpeeds = new Set([speedKey(correctAnswer)]);
             const others = [];
-            const speedCandidates = equipmentData
+            const speedCandidates = shuffleArray(equipmentData
                 .filter(eq => {
                     if (eq.name === equipment.name) return false;
                     if (!eq.specs || !eq.specs.speed) return false;
@@ -2778,8 +2795,7 @@ function generateTriviaQuestion(equipment) {
                         if (correctFast !== altFast) return false;
                     }
                     return true;
-                })
-                .sort(() => 0.5 - Math.random());
+                }));
             for (const eq of speedCandidates) {
                 if (others.length >= 3) break;
                 const sKey = speedKey(eq.specs.speed);
@@ -2793,7 +2809,7 @@ function generateTriviaQuestion(equipment) {
             return {
                 questionText,
                 correctAnswer,
-                choices: shuffle([correctAnswer, ...others])
+                choices: shuffleArray([correctAnswer, ...others])
             };
         });
     }
@@ -2854,14 +2870,13 @@ function generateTriviaQuestion(equipment) {
 
             // Draw candidates from ALL equipment (not just same type) so there
             // is a wide pool of visually distinct options.
-            const candidates = equipmentData
+            const candidates = shuffleArray(equipmentData
                 .filter(eq =>
                     eq.name !== equipment.name &&
                     eq.specs && eq.specs.armament &&
                     normaliseArmament(eq.specs.armament) !== normaliseArmament(correctAnswer) &&
                     !/^(n\/a|none|unarmed|static|tbd|unknown|-)/i.test(eq.specs.armament.trim())
-                )
-                .sort(() => 0.5 - Math.random());
+                ));
 
             // Greedily pick 3 distractors, each with a key token different from
             // the correct answer AND from every already-chosen distractor.
@@ -2880,7 +2895,7 @@ function generateTriviaQuestion(equipment) {
             return {
                 questionText: 'What is the primary armament of this equipment?',
                 correctAnswer,
-                choices: shuffle([correctAnswer, ...others])
+                choices: shuffleArray([correctAnswer, ...others])
             };
         });
     }
@@ -2893,9 +2908,8 @@ function generateTriviaQuestion(equipment) {
             // (many equipment entries can share the same service-entry year).
             const seenYears = new Set([correctAnswer]);
             const others = [];
-            const yearCandidates = equipmentData
-                .filter(eq => eq.name !== equipment.name && eq.inService && eq.inService !== correctAnswer)
-                .sort(() => 0.5 - Math.random());
+            const yearCandidates = shuffleArray(equipmentData
+                .filter(eq => eq.name !== equipment.name && eq.inService && eq.inService !== correctAnswer));
             for (const eq of yearCandidates) {
                 if (others.length >= 3) break;
                 if (!seenYears.has(eq.inService)) {
@@ -2907,23 +2921,18 @@ function generateTriviaQuestion(equipment) {
             return {
                 questionText: 'When did this equipment enter service?',
                 correctAnswer,
-                choices: shuffle([correctAnswer, ...others])
+                choices: shuffleArray([correctAnswer, ...others])
             };
         });
     }
 
     // Shuffle the candidate pool and return the first one that succeeds
-    const shuffledPool = pool.sort(() => 0.5 - Math.random());
+    const shuffledPool = shuffleArray(pool);
     for (const builder of shuffledPool) {
         const result = builder();
         if (result) return result;
     }
     return null;
-}
-
-// Utility shuffle helper
-function shuffle(arr) {
-    return arr.sort(() => 0.5 - Math.random());
 }
 
 function showTriviaQuestion() {
@@ -3271,6 +3280,7 @@ function updateResultPageIndicators() {
 
 
 function nextRound() {
+    clearTimeout(state.roundTimeout);
     // The ID question can be skipped: the round still counts, as a missed ID
     if (state.currentRoundResult) {
         state.roundResults.push({ ...state.currentRoundResult });

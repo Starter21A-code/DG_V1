@@ -1,6 +1,6 @@
 // Defence Guesser Service Worker
 // Bump this on every release: it refreshes the app shell only.
-const CACHE_NAME = 'defence-guesser-v249';
+const CACHE_NAME = 'defence-guesser-v250';
 
 // Images live in their own cache, which is kept across releases so players don't
 // re-download them after every update. Don't bump this: replaced images are picked

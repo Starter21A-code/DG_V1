@@ -2607,8 +2607,14 @@ function playGuessReveal({ actual, isCorrect, distanceKm, quick = false, onLand,
     const cameraMs = still || !moveCamera ? 0 : quick ? 450 : 900;
     const lineMs = still || isCorrect ? 0 : quick ? 450 : 900;
     const holdMs = quick ? 0 : 750;
+    // A miss turns the pin red and shakes it (style.css: 150ms delay + 450ms shake)
+    // before the line sets off. Normal rounds hold the camera until the shake is
+    // over; daily rounds move it during the shake to keep the pace
+    const shakeMs = still || isCorrect ? 0 : 600;
+    const cameraDelay = quick ? 0 : shakeMs;
+    const lineStart = Math.max(cameraDelay + cameraMs, shakeMs);
 
-    let line, label, landed = false;
+    let line, label, landed = false, cameraTimer = 0;
 
     const setLine = progress => {
         if (!line) {
@@ -2655,6 +2661,7 @@ function playGuessReveal({ actual, isCorrect, distanceKm, quick = false, onLand,
         frame: 0,
         cancel() {
             cancelAnimationFrame(reveal.frame);
+            clearTimeout(cameraTimer);
             if (state.reveal === reveal) state.reveal = null;
         },
         finish() {
@@ -2667,15 +2674,21 @@ function playGuessReveal({ actual, isCorrect, distanceKm, quick = false, onLand,
         }
     };
 
+    if (!isCorrect) state.marker.setIcon(mapPin('wrong'));
+
     if (moveCamera) {
-        if (cameraMs) map.flyToBounds(bounds, { ...view, duration: cameraMs / 1000 });
-        else map.fitBounds(bounds, { ...view, animate: false });
+        const frame = () => {
+            if (cameraMs) map.flyToBounds(bounds, { ...view, duration: cameraMs / 1000 });
+            else map.fitBounds(bounds, { ...view, animate: false });
+        };
+        if (cameraDelay) cameraTimer = setTimeout(frame, cameraDelay);
+        else frame();
     }
 
     let start = null;
     const step = now => {
         if (start === null) start = now;
-        const t = now - start - cameraMs;
+        const t = now - start - lineStart;
         if (t >= lineMs) land();
         else if (t > 0) {
             const p = t / lineMs;

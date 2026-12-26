@@ -6702,6 +6702,23 @@ body {
     from { opacity: 0; transform: translateY(-28px); }
 }
 
+.map-pin-wrong path {
+    fill: #ff3b3b;
+}
+
+/* Wobble on the pin's tip, so it stays planted where the guess was */
+.map-pin-wrong svg {
+    transform-origin: 14px 37px;
+    animation: pinShake 0.45s ease-in-out 0.15s; /* a beat of red first */
+}
+
+@keyframes pinShake {
+    20% { transform: rotate(-9deg); }
+    40% { transform: rotate(7deg); }
+    60% { transform: rotate(-5deg); }
+    80% { transform: rotate(3deg); }
+}
+
 .reveal-country {
     animation: countryGlow 0.5s ease-out;
 }
@@ -6775,6 +6792,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
     .map-pin-answer svg,
+    .map-pin-wrong svg,
     .reveal-country,
     #result-screen .result-panel {
         animation: none;

@@ -1,0 +1,82 @@
+{
+  "_note": "PROPOSED recognitionFeatures for entries that currently have none. Keyed by 'id|name' because some ids are duplicated. Keys follow the app's format detection: WHAT (wheels/hull/armament/turret), WEFT (wings/engine/fuselage/tail), REFT (rotors/...), SMASH (size/masts/armament/superstructure/hull), missile (body/wings/seeker/propulsion), small arms (configuration/handguard/optics/magazine), launcher (design/tube/sight). Nothing here has been applied to data.js.",
+  "113|M109 Paladin": {
+    "wheels": "Tracked, with seven small road wheels per side, the drive sprocket at the front and no return rollers.",
+    "hull": "Low, flat-sided aluminium hull with the driver's hatch front left and the engine at the front right. The big turret sits well to the rear.",
+    "armament": "Long 155mm barrel with a fume extractor and a double-baffle muzzle brake. On the road it rests in a travel lock on the front glacis.",
+    "turret": "Very large, box-shaped rear turret with vertical sides and a big rear bustle door, and a cupola with a .50 cal machine gun on the right of the roof."
+  },
+  "124|2S35 Koalitsiya-SV": {
+    "wheels": "Tracked T-90-based chassis with six or seven large road wheels and side skirts.",
+    "hull": "Long tank-style hull, with the crew in an armoured capsule at the front of the hull rather than in the turret.",
+    "armament": "Very long 152mm 2A88 barrel with a multi-baffle muzzle brake.",
+    "turret": "Huge, slab-sided, uncrewed turret that is taller and longer than the Msta's, with a remote 12.7mm Kord weapon station on top."
+  },
+  "125|2S7 Pion": {
+    "wheels": "Tracked, with seven road wheels per side on a long, low chassis.",
+    "hull": "Very long, open-backed chassis with an armoured crew cab at the front and a large hydraulic recoil spade that lowers at the rear.",
+    "armament": "Enormous 203mm gun with no muzzle brake, mounted completely in the open at the rear of the vehicle.",
+    "turret": "No turret: the gun sits on an exposed mount, and the crew serve it from platforms beside the gun."
+  },
+  "115|BMPT Terminator": {
+    "wheels": "Tracked T-72/T-90 tank chassis, with six road wheels per side and side skirts.",
+    "hull": "Tank hull covered in Kontakt-5 or Relikt ERA blocks, with slat armour around the rear.",
+    "armament": "Twin 30mm 2A42 autocannons side by side, plus four Ataka ATGM tubes in armoured boxes on each side of the turret. Early versions also had two hull-mounted grenade launchers.",
+    "turret": "Low, uncrewed turret whose armoured missile pods stick out on either side, making the vehicle look wide and bristling."
+  },
+  "119|MT-LB": {
+    "wheels": "Tracked, with six small road wheels per side and no return rollers. The wide tracks give it low ground pressure for snow and swamp.",
+    "hull": "Very low, flat, boat-shaped hull with the crew cab at the front, the engine behind it and two large rear doors. It is amphibious.",
+    "armament": "Usually just a small 7.62mm PKT machine gun in a tiny cone-shaped turret at the front right.",
+    "turret": "Minimal: a small one-man machine-gun turret on the front right of the cab roof."
+  },
+  "38|USS Gerald R. Ford": {
+    "size": "Supercarrier about 333 m long, with a full-length flight deck and an angled landing area.",
+    "masts": "Single tall, enclosed mast on top of the island, carrying the flat-faced radar panels.",
+    "armament": "Point-defence only: RAM and ESSM launchers and Phalanx CIWS on sponsons around the deck edge.",
+    "superstructure": "The island is smaller and set much further aft than on the Nimitz class, freeing deck space near the bow.",
+    "hull": "Huge flared hull with four deck-edge lifts reduced to three, electromagnetic catapults and a flat, uncluttered flight deck."
+  },
+  "39|Type 055 Destroyer": {
+    "size": "Very large destroyer, about 180 m long and roughly cruiser-sized at around 12,000+ t.",
+    "masts": "Integrated, enclosed pyramid-style mast, with large flat AESA radar arrays on the main superstructure and the mast.",
+    "armament": "130mm gun on the bow, VLS cells forward and amidships (112 in total) set flush into the deck, a 30mm CIWS and an HHQ-10 launcher.",
+    "superstructure": "One long, smooth, stealthy superstructure block with sloping sides and almost no visible clutter.",
+    "hull": "Clean, sharply flared hull with a long forecastle and a helicopter deck and hangar aft."
+  },
+  "40|Kirov-class Battlecruiser": {
+    "size": "Very large warship of about 252 m and 28,000 t full load. Only aircraft carriers are bigger.",
+    "masts": "Large pyramid-shaped tower mast topped by the big Top Pair radar, plus a separate aft mast.",
+    "armament": "The foredeck is covered in hatches for 20 P-700 Granit anti-ship missiles and 12 S-300F launchers (no visible missile tubes). Guns and point-defence systems are mounted aft and amidships.",
+    "superstructure": "Long, tall superstructure stepped up from bow to stern.",
+    "hull": "Long, cruiser-style hull with a raised forecastle and a helicopter hangar under the quarterdeck."
+  },
+  "41|Queen Elizabeth-class Carrier": {
+    "size": "Aircraft carrier about 284 m long, with a flight deck that ends in a ski-jump ramp at the bow.",
+    "masts": "Radar mounted on the islands: the Artisan 3D radar on the forward island and a large rotating long-range radar on the aft island.",
+    "armament": "Minimal: Phalanx CIWS mounts and small guns only.",
+    "superstructure": "The class's signature feature: two separate islands on the starboard side, the forward one for navigating the ship and the aft one for controlling flying.",
+    "hull": "Large flared hull with two big deck-edge aircraft lifts on the starboard side and no catapults or arrester wires."
+  },
+  "42|Delta IV SSBN": {
+    "size": "Large ballistic-missile submarine about 167 m long.",
+    "masts": "Periscopes and masts retract into a conventional sail positioned forward.",
+    "armament": "16 Sineva/Layner SLBMs in tall tubes inside a raised 'hump' casing behind the sail, plus torpedo tubes in the bow.",
+    "superstructure": "The tall, flat-topped missile compartment hump behind the sail is the Delta class's most distinctive feature.",
+    "hull": "Long double hull with diving planes on the sail and a cruciform tail with a single propeller."
+  },
+  "125|USS Zumwalt": {
+    "size": "Very large destroyer of about 186 m and 15,000+ t, bigger than most cruisers.",
+    "masts": "No conventional mast. The sensors are built flush into the faceted deckhouse.",
+    "armament": "Peripheral VLS cells around the deck edges. The bow now carries hypersonic missile tubes in place of the original twin 155mm gun turrets.",
+    "superstructure": "One tall, pyramid-shaped, angular deckhouse with inward-sloping faceted sides, designed for stealth.",
+    "hull": "Wave-piercing tumblehome hull whose sides slope inwards above the waterline, with a sharp inverted-looking bow."
+  },
+  "140|Zubr-class LCAC": {
+    "size": "World's largest military hovercraft, about 57 m long and 25 m wide.",
+    "masts": "Short mast on the central superstructure, plus radar and sensor fits on the cabins.",
+    "armament": "Two retractable 22-tube 140mm rocket launchers on the bow and AK-630 30mm gatling turrets.",
+    "superstructure": "Three huge 'pylon' towers on the rear deck, each carrying a ducted four-bladed propeller, with large lift-fan intakes along the sides.",
+    "hull": "Raft-like hull riding on a thick black rubber skirt, with a central vehicle deck and bow and stern ramps."
+  }
+}

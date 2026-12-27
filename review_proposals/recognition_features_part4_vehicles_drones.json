@@ -1,0 +1,242 @@
+{
+  "85|Humvee (HMMWV)": {
+    "wheels": "4×4 with large off-road tyres set at the extreme corners and very wide track. Portal hubs give it high ground clearance.",
+    "hull": "Very wide, low, boxy body with a flat bonnet, a slatted front grille and four doors. Up-armoured versions have thick armoured doors and small windows.",
+    "armament": "Usually a roof ring mount carrying an M2 .50 cal, a Mk 19 grenade launcher or an M240, often behind a gunner's shield.",
+    "turret": "No turret. The weapon sits on a ring mount behind a gunner's shield or in a small armoured cupola."
+  },
+  "86|Foxhound": {
+    "wheels": "4×4 with its wheels pushed right out to the corners, well clear of the crew capsule.",
+    "hull": "Compact, pod-like V-shaped crew capsule. The engine and drivetrain are a separate front module that can be swapped in the field.",
+    "armament": "Lightly armed: an optional roof-mounted 7.62mm GPMG.",
+    "turret": "No turret."
+  },
+  "87|Jackal": {
+    "wheels": "4×4 with large exposed wheels and adjustable air suspension.",
+    "hull": "Open-topped with no roof or doors, just a roll cage and stowage bins strapped all over it.",
+    "armament": "Heavy weapon (HMG or GMG) on a ring mount over the rear, plus a GPMG at the front for the commander.",
+    "turret": "No turret: open weapon mounts."
+  },
+  "88|Oshkosh M-ATV": {
+    "wheels": "4×4 on large tyres with Oshkosh TAK-4 independent suspension, giving it a high, stance-forward look.",
+    "hull": "Tall V-shaped armoured cab with large thick armoured windows and four heavy doors, and a short open cargo bed at the rear.",
+    "armament": "Roof turret or remote weapon station carrying an M2, M240 or Mk 19.",
+    "turret": "O-GPK gunner's turret with transparent armour panels, or a CROWS remote station."
+  },
+  "89|Bushmaster PMV": {
+    "wheels": "4×4 on large single tyres.",
+    "hull": "Tall, box-like hull with a V-shaped underside, a wide sloped windscreen with two large panes, and a big rear door.",
+    "armament": "Roof-mounted weapon: a 7.62mm or 12.7mm machine gun, or a remote weapon station.",
+    "turret": "No turret. The weapon is on a roof ring or a remote weapon station."
+  },
+  "90|BAE ACV": {
+    "wheels": "8×8, amphibious, derived from the Iveco SuperAV.",
+    "hull": "Boat-shaped hull with a sharply angled bow for swimming, tall flat sides and a large rear ramp.",
+    "armament": "12.7mm or 40mm remote weapon station; the ACV-30 carries an unmanned 30mm turret.",
+    "turret": "Small remote weapon station on the roof, or a 30mm turret on the ACV-30."
+  },
+  "91|ZBD-04": {
+    "wheels": "Tracked, amphibious, with six road wheels per side.",
+    "hull": "Boxy, flat hull with a trim vane folded on the front glacis for swimming.",
+    "armament": "100mm low-pressure gun/missile launcher with a coaxial 30mm cannon, in the same layout as the Russian BMP-3.",
+    "turret": "Turret resembling the BMP-3's, mounted towards the front."
+  },
+  "92|ZBL-08": {
+    "wheels": "8×8 with even axle spacing.",
+    "hull": "Flat-sided hull with a steeply sloped front, the driver at the front left and the engine beside him.",
+    "armament": "30mm cannon, often with HJ-73C anti-tank missiles on the turret side.",
+    "turret": "Small, low, two-man turret mounted roughly in the centre."
+  },
+  "93|ZSD 89": {
+    "wheels": "Tracked, with five road wheels per side.",
+    "hull": "Low, flat, boxy amphibious hull with a sloped front, the engine at the front right and a rear troop door.",
+    "armament": "12.7mm heavy machine gun on a roof mount, usually behind a shield.",
+    "turret": "No turret: an open cupola mount."
+  },
+  "94|M2 Bradley": {
+    "wheels": "Tracked, with six road wheels per side and return rollers. Thick side skirts cover the upper suspension.",
+    "hull": "Tall, slab-sided, boxy hull, often covered in BUSK appliqué armour or ERA tiles, with a large rear ramp.",
+    "armament": "25mm M242 Bushmaster cannon plus a twin TOW missile launcher box on the left side of the turret.",
+    "turret": "Two-man turret offset to the right, with the folding TOW box on its left side."
+  },
+  "95|Stryker ICV": {
+    "wheels": "8×8 with even axle spacing.",
+    "hull": "Tall, flat, slab-sided hull, often fitted with slat cage armour, with a large rear ramp.",
+    "armament": "M2 .50 cal or Mk 19 on a remote weapon station. Later variants carry a 30mm cannon (XM1296 Dragoon).",
+    "turret": "Small remote weapon station; no crewed turret."
+  },
+  "96|Boxer": {
+    "wheels": "8×8, very large and heavy.",
+    "hull": "Very tall, boxy hull made of two parts: a drive module and an interchangeable mission module that slots on top.",
+    "armament": "Ranges from a remote weapon station to a 30mm turret (the Puma/RT-60 turret) depending on the module.",
+    "turret": "Remote weapon station or a large turret on the mission module."
+  },
+  "154|B1 Centauro": {
+    "wheels": "8×8 with the axles widely spaced.",
+    "hull": "Low, flat hull with a sloped front.",
+    "armament": "Long 105mm rifled gun with a fume extractor and a muzzle brake, often mistaken for a tank's gun.",
+    "turret": "Large, tank-like turret mounted towards the rear."
+  },
+  "97|Puma": {
+    "wheels": "Tracked, with six road wheels per side under thick armour skirts.",
+    "hull": "Very boxy, flat-sided hull with heavy modular armour panels and a high, flat roof.",
+    "armament": "30mm MK30-2 cannon, with a Spike-LR missile launcher box on the turret side.",
+    "turret": "Small, low, uncrewed remote turret with a box-shaped missile launcher beside it."
+  },
+  "143|CV90": {
+    "wheels": "Tracked, with seven road wheels per side.",
+    "hull": "Angular hull with a sharply wedge-shaped front, and a rear door for troops.",
+    "armament": "30mm, 35mm or 40mm cannon depending on the user.",
+    "turret": "Angular, faceted two-man turret mounted centrally, with a low silhouette."
+  },
+  "98|AJAX": {
+    "wheels": "Tracked, with seven road wheels per side; noticeably large and heavy.",
+    "hull": "Very tall, slab-sided ASCOD-derived hull, much bigger than the CVR(T) it replaces.",
+    "armament": "40mm CT40 cased telescoped cannon.",
+    "turret": "Large, angular two-man turret with sensor heads on top."
+  },
+  "99|Namer": {
+    "wheels": "Tracked Merkava IV chassis with six large road wheels per side and heavy side skirts.",
+    "hull": "Very heavily armoured, tall Merkava-style hull with the engine at the front and a large rear ramp.",
+    "armament": "12.7mm or 7.62mm machine gun on a remote weapon station. Later versions carry a 30mm turret.",
+    "turret": "Remote weapon station on the roof, often with the Trophy active-protection radar panels on the sides."
+  },
+  "100|BTR-82A": {
+    "wheels": "8×8, boat-shaped and amphibious.",
+    "hull": "Boat-shaped hull with sloped sides and side doors between the second and third axles.",
+    "armament": "30mm 2A72 cannon with a coaxial 7.62mm PKTM.",
+    "turret": "Small, cone-shaped turret at the front of the vehicle."
+  },
+  "101|BMP-2": {
+    "wheels": "Tracked, with six road wheels per side and return rollers.",
+    "hull": "Very low, flat hull with a steep, ribbed front glacis, and two rear doors.",
+    "armament": "Long, thin 30mm 2A42 cannon, with a Konkurs or Fagot ATGM launcher on the turret roof.",
+    "turret": "Low, cone-shaped, two-man turret."
+  },
+  "102|BMP-3": {
+    "wheels": "Tracked, with six road wheels per side.",
+    "hull": "Flat, boxy hull with the engine at the rear, and a trim vane on the front for swimming.",
+    "armament": "100mm low-pressure gun with a coaxial 30mm cannon and a 7.62mm machine gun. Two bow machine guns sit in the front corners of the hull.",
+    "turret": "Turret mounted near the front."
+  },
+  "103|BTR-90": {
+    "wheels": "8×8, larger and longer than the BTR-80.",
+    "hull": "Boat-shaped hull with a steep front and side doors.",
+    "armament": "30mm 2A42 cannon plus a Konkurs ATGM launcher (the BMP-2 turret).",
+    "turret": "BMP-2-style cone-shaped turret."
+  },
+  "104|Rakhsh": {
+    "wheels": "4×4 with large single tyres.",
+    "hull": "Boxy, angular armoured hull with a sharply sloped front and small vision blocks.",
+    "armament": "12.7mm or 7.62mm machine gun on a roof mount.",
+    "turret": "No turret: a roof hatch with a machine-gun mount."
+  },
+  "105|Boragh": {
+    "wheels": "Tracked, with six road wheels per side and return rollers.",
+    "hull": "BMP-1-style low hull with a long, sloped, ribbed front glacis and a raised rear troop compartment.",
+    "armament": "12.7mm machine gun on the roof in place of the BMP-1's 73mm turret.",
+    "turret": "No turret on the APC version: a roof weapon mount."
+  },
+  "106|Type 05": {
+    "wheels": "Tracked, with six road wheels per side that retract when it swims at high speed.",
+    "hull": "Flat-bottomed, boat-like planing hull with a large folding bow plane at the front and flaps at the rear.",
+    "armament": "30mm cannon with a coaxial 7.62mm machine gun on the ZBD-05. The ZTD-05 tank variant carries a 105mm gun.",
+    "turret": "Small, low turret towards the front."
+  },
+  "107|MTU-72": {
+    "wheels": "Tracked T-72 chassis with six road wheels per side.",
+    "hull": "T-72 tank hull with the turret replaced by a bridge-launching mechanism.",
+    "armament": "Unarmed.",
+    "turret": "No turret. A long two-section bridge lies folded on top of the hull and extends forward over the bow to span a gap."
+  },
+  "108|TMM-6": {
+    "wheels": "8×8 MZKT-7930 heavy truck, according to Wikipedia.",
+    "hull": "Large truck with an unarmoured cab at the front.",
+    "armament": "Unarmed.",
+    "turret": "No turret. A folded scissor-bridge section is carried on the back and unfolds into a 17 m span."
+  },
+  "109|BMR-3M": {
+    "wheels": "Tracked T-90 chassis with six road wheels per side.",
+    "hull": "Tank hull without a turret, with a raised armoured crew compartment and a plough or mine-roller frame at the front.",
+    "armament": "12.7mm heavy machine gun on the roof.",
+    "turret": "No turret. Large KMT-7 mine rollers or a plough are mounted on the front."
+  },
+  "110|GMZ-3": {
+    "wheels": "Tracked GM chassis (shared with the 2S3 Akatsiya), with six road wheels per side.",
+    "hull": "Long, flat hull with a mine plough and conveyor at the rear that buries the mines.",
+    "armament": "Small machine-gun mount on the roof.",
+    "turret": "No turret."
+  },
+  "111|Krasukha-2": {
+    "wheels": "8×8 BAZ-6910 heavy-duty truck chassis (some sources say BAZ-6909).",
+    "hull": "Large, high-sided truck with a long box-shaped equipment body behind the cab.",
+    "armament": "Unarmed: a radar jammer.",
+    "turret": "No turret. A large jamming antenna array sits on the back of the truck and folds down when travelling."
+  },
+  "112|R-145BM \"Chaika\"": {
+    "wheels": "8×8 BTR-60-based chassis.",
+    "hull": "BTR-60 boat-shaped hull with sloped sides and a pointed bow.",
+    "armament": "Unarmed.",
+    "turret": "No turret. Several whip antennas and a telescopic mast antenna are mounted on the roof."
+  },
+  "64|Bayraktar TB2": {
+    "wings": "Long, thin, straight high-aspect-ratio wings that blend into the fuselage.",
+    "engine": "Single piston engine driving a two-bladed rear pusher propeller.",
+    "fuselage": "Slim fuselage with a camera turret under the nose and a fixed tricycle undercarriage.",
+    "tail": "Inverted-V tail (the two fins point downwards) mounted at the rear of the fuselage."
+  },
+  "65|MQ-1C Gray Eagle": {
+    "wings": "Long, straight wings mounted in the middle of the fuselage.",
+    "engine": "Heavy-fuel piston engine driving a rear pusher propeller.",
+    "fuselage": "Long fuselage with a bulbous satellite-dish nose and a sensor ball underneath.",
+    "tail": "Inverted-V tail plus a downward vertical fin under the tail."
+  },
+  "66|MQ-9 Reaper": {
+    "wings": "Very long (20 m), straight, thin wings.",
+    "engine": "Turboprop engine driving a rear pusher propeller (four-bladed on the ER version).",
+    "fuselage": "Long fuselage with a bulbous satellite-dish nose and a sensor ball underneath.",
+    "tail": "V-tail (upward) plus a single downward vertical fin under the tail."
+  },
+  "67|Shahed-136": {
+    "wings": "Cropped delta wing forming a large triangle, with tall vertical winglet fins at the wingtips.",
+    "engine": "Small piston engine driving a rear pusher propeller; it sounds like a moped.",
+    "fuselage": "Short central fuselage blended into the wing, with the warhead in the nose.",
+    "tail": "No tailplane: steering is by the wingtip fins."
+  },
+  "68|Wing Loong II": {
+    "wings": "Long, straight wings with upturned winglets on export versions. The Chinese GJ-2 has none.",
+    "engine": "Turboprop engine driving a rear pusher propeller.",
+    "fuselage": "Long fuselage with a bulbous nose and a sensor ball underneath.",
+    "tail": "V-tail plus a downward vertical fin under the tail."
+  },
+  "69|Eleron-3SW": {
+    "wings": "Small blended wing body with no separate fuselage, about 1.5 m across.",
+    "engine": "Electric motor driving a rear pusher propeller.",
+    "fuselage": "No distinct fuselage: the body is blended into the wing.",
+    "tail": "No tailplane."
+  },
+  "70|Orlan-10": {
+    "wings": "High-mounted straight wings, about 3.1 m span.",
+    "engine": "Small piston engine with a two-bladed propeller in the nose.",
+    "fuselage": "Short, slim composite fuselage, catapult-launched and recovered by parachute, so it has no landing gear.",
+    "tail": "Conventional tail."
+  },
+  "71|Ghost Bat (MQ-28)": {
+    "wings": "Swept, stealthy wings.",
+    "engine": "Single turbofan engine buried inside the fuselage.",
+    "fuselage": "Sleek, fighter-like stealth fuselage with a sharp chined edge, and a modular nose that can be swapped for different sensors.",
+    "tail": "Canted twin tails (V-tail) angled outwards."
+  },
+  "160|ZALA Lancet-3": {
+    "wings": "Two sets of X-shaped wings, one at the front and one at the rear of the body.",
+    "engine": "Electric motor driving a rear pusher propeller.",
+    "fuselage": "Long, thin, tube-shaped body with a camera in the nose.",
+    "tail": "The rear X-wing set acts as the tail."
+  },
+  "230|Black Hornet": {
+    "rotors": "Tiny two-bladed main rotor and a small tail rotor.",
+    "engine": "Electric motor.",
+    "fuselage": "Tiny palm-sized fuselage with a camera pod under the nose.",
+    "tail": "Thin tail boom with a tail rotor at the end."
+  }
+}

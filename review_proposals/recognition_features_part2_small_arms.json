@@ -1,0 +1,322 @@
+{
+  "43|QBZ-95": {
+    "configuration": "Bullpup: the magazine sits behind the pistol grip, making the rifle very short.",
+    "handguard": "Smooth, one-piece polymer body with no rails on early models. The front is rounded, with a slender barrel and a three-prong flash hider.",
+    "optics": "Large integrated carry handle on top, holding the rear sight and an optics mount.",
+    "magazine": "Proprietary curved polymer 30-round magazine for the 5.8mm round."
+  },
+  "114|QBZ-191": {
+    "configuration": "Conventional (not bullpup) layout, unlike the QBZ-95 it replaces. It looks broadly AR-like.",
+    "handguard": "Long aluminium handguard with a full-length top Picatinny rail and side accessory slots.",
+    "optics": "Usually fitted with a 3× or 1–6× optic on the flat-top rail. No carry handle.",
+    "magazine": "Curved 30-round 5.8mm magazine just in front of the grip, with a six-position telescoping stock."
+  },
+  "120|ASMI": {
+    "configuration": "Compact machine pistol / SMG with the magazine inside the pistol grip, Uzi-style.",
+    "handguard": "Short aluminium upper receiver with a short top rail; the barrel barely protrudes.",
+    "optics": "Top Picatinny rail for a red dot. Basic flip-up iron sights.",
+    "magazine": "33-round magazine in the grip, with a side-folding skeleton stock."
+  },
+  "139|L7A2 GPMG": {
+    "configuration": "Belt-fed general-purpose machine gun with a bipod near the muzzle and a solid fixed butt.",
+    "handguard": "No handguard: exposed barrel with a carrying handle and a conical flash hider, and a gas regulator under the barrel.",
+    "optics": "Folding leaf rear sight on the top cover. Modern versions carry a rail for an optic.",
+    "magazine": "Belt fed from the left from a 50-round box or a loose belt. Empty cases eject downwards."
+  },
+  "141|M240": {
+    "configuration": "Belt-fed medium machine gun, the US version of the FN MAG, usually seen on a bipod or vehicle mount.",
+    "handguard": "Heat shield over the barrel, a carrying handle and a prominent gas tube under the barrel. The M240B has a long rail-equipped feed tray cover.",
+    "optics": "Top cover rail for optics, and a folding leaf rear sight.",
+    "magazine": "Belt fed from the left, often from a soft 100-round pouch hung on the side."
+  },
+  "145|PKM": {
+    "configuration": "Belt-fed Kalashnikov-pattern machine gun with a skeletonised wooden or polymer butt that has a hole in it.",
+    "handguard": "Long fluted barrel with a slotted conical flash hider and a carrying handle. The bipod is mounted on the gas block.",
+    "optics": "Simple iron sights and a side rail for Soviet optics.",
+    "magazine": "Feeds from the right from a 100- or 200-round box hung under the gun. Cases eject to the left."
+  },
+  "146|Uzi": {
+    "configuration": "Compact, boxy submachine gun with the magazine inside the pistol grip.",
+    "handguard": "Rectangular stamped-steel receiver with a ribbed top cover and a short barrel held by a front nut.",
+    "optics": "Basic iron sights protected by 'ears' at front and rear.",
+    "magazine": "Long straight 25- or 32-round stick magazine in the grip. Wooden fixed stock or a folding metal stock."
+  },
+  "147|QCW-05": {
+    "configuration": "Bullpup submachine gun with the magazine behind the grip, giving a very short body.",
+    "handguard": "Smooth polymer shell with an integral carry handle on top.",
+    "optics": "Sights built into the carry handle, often with a red dot.",
+    "magazine": "Distinctive 50-round four-row magazine. A large screw-on suppressor is often fitted."
+  },
+  "148|M2 Browning": {
+    "configuration": "Heavy, boxy, belt-fed machine gun, almost always on a tripod or vehicle mount. It has spade grips, not a stock.",
+    "handguard": "Thick perforated barrel jacket around the heavy barrel, with a carrying handle on the barrel.",
+    "optics": "Leaf rear sight on the receiver and a front sight post at the front of the receiver.",
+    "magazine": "Feeds from either side from a metal belt box. The rear has two wooden spade grips and a butterfly trigger."
+  },
+  "44|KS-1 (L403A1)": {
+    "configuration": "AR-15/M4-style carbine by Knight's Armament.",
+    "handguard": "Long free-floating Knight's URX 6 M-LOK handguard with a continuous top rail.",
+    "optics": "Flat-top rail carrying an optic, usually a variable-power LPVO, plus an infrared laser.",
+    "magazine": "30-round STANAG magazine. Often fitted with a KAC suppressor, which gives it a long, thick muzzle."
+  },
+  "126|T91": {
+    "configuration": "Conventional M16-style layout with a telescoping stock.",
+    "handguard": "Ribbed round handguard on early models, rails on later T91s, and a distinctive short-stroke piston gas block.",
+    "optics": "Flat-top upper receiver with a rail and a removable carry handle or optic.",
+    "magazine": "Standard 30-round STANAG magazine."
+  },
+  "127|FARA 83": {
+    "configuration": "Conventional rifle with a side-folding tubular stock.",
+    "handguard": "Black polymer handguard. The receiver shows Galil and Beretta AR70 influences.",
+    "optics": "Simple iron sights.",
+    "magazine": "Curved 30-round box magazine."
+  },
+  "128|Pindad SS1": {
+    "configuration": "Conventional rifle based on the FN FNC, with a side-folding skeleton stock.",
+    "handguard": "Ribbed polymer handguard and an FNC-style gas block and front sight.",
+    "optics": "Iron sights. Some later variants have rails.",
+    "magazine": "Curved 30-round STANAG magazine."
+  },
+  "129|EF88 Austeyr": {
+    "configuration": "Bullpup derived from the Steyr AUG, with the magazine behind the grip.",
+    "handguard": "Integrated full-length top rail and a folding forward grip. Its fluted heavy barrel distinguishes it from the older F88.",
+    "optics": "Rail-mounted optic, usually an Elcan or a 1.5× scope with a red dot.",
+    "magazine": "Clear or smoked translucent polymer 30-round magazine; you can see how many rounds are left through it."
+  },
+  "130|Howa Type 89": {
+    "configuration": "Conventional rifle with a fixed or side-folding stock (the Type 89-F).",
+    "handguard": "Ribbed polymer handguard, with a light integral bipod often folded under it.",
+    "optics": "Iron sights and an aperture rear sight on a squared-off receiver.",
+    "magazine": "30-round STANAG-type magazine. The selector includes a three-round burst setting."
+  },
+  "131|Howa Type 20": {
+    "configuration": "Modern conventional rifle with a five-position telescoping stock and ambidextrous controls.",
+    "handguard": "Long M-LOK handguard with a full-length top rail.",
+    "optics": "Flat-top rail for an optic, with folding backup sights.",
+    "magazine": "30-round STANAG magazine."
+  },
+  "45|M27 IAR": {
+    "configuration": "HK416-based automatic rifle, similar to an M4 but with a heavier barrel.",
+    "handguard": "Free-floating quad-rail handguard, usually fitted with a folding bipod or grip-pod.",
+    "optics": "Typically a Squad Day Optic or ACOG on the flat-top rail.",
+    "magazine": "30-round STANAG magazine, not belt fed, unlike the M249 it replaced."
+  },
+  "72|M4A1 Carbine": {
+    "configuration": "Short AR-15-type carbine with a collapsible stock, and the magazine forward of the grip.",
+    "handguard": "Short handguard, either the round ribbed original or a rail system (RIS/RAS), and an 'M4 cut' notch in the barrel just ahead of the handguard.",
+    "optics": "Flat-top upper receiver, usually carrying an ACOG, an EOTech or an Aimpoint red dot.",
+    "magazine": "Slightly curved 30-round STANAG magazine."
+  },
+  "73|AK-74M": {
+    "configuration": "Kalashnikov layout with a side-folding solid polymer stock, which sets the M apart from earlier models.",
+    "handguard": "Black polymer furniture and a large two-chamber muzzle brake with a flat front face.",
+    "optics": "Side rail on the left of the receiver for a scope.",
+    "magazine": "Curved 30-round 5.45mm magazine, less sharply curved than an AK-47 magazine, usually black or plum polymer."
+  },
+  "74|AK-203": {
+    "configuration": "Modern Kalashnikov with a folding, telescoping stock.",
+    "handguard": "Black polymer handguard with lower Picatinny rails, and a slanted muzzle device.",
+    "optics": "Full-length Picatinny rail on a hinged top cover.",
+    "magazine": "Steeply curved 30-round 7.62×39mm magazine."
+  },
+  "75|AK-47": {
+    "configuration": "Classic Kalashnikov silhouette with a wooden fixed stock and a gas tube above the barrel.",
+    "handguard": "Wooden handguard and upper gas-tube cover. The muzzle is plain with no slant compensator, and the receiver is milled with a long rectangular lightening cut.",
+    "optics": "Simple iron sights: a front post inside a hooded ring and a tangent rear sight.",
+    "magazine": "Steeply curved 30-round 'banana' magazine with a ribbed steel body."
+  },
+  "76|Steyr AUG": {
+    "configuration": "Bullpup with the magazine behind the grip and a large, sweeping, enclosed trigger guard.",
+    "handguard": "Smooth green or black polymer body with a vertical folding forward grip.",
+    "optics": "Integral 1.5× optical sight built into the carry handle.",
+    "magazine": "Translucent polymer 30-round magazine."
+  },
+  "77|Type 88 (North Korea)": {
+    "configuration": "AK-74-style rifle, often with a top-folding stock.",
+    "handguard": "Wooden or polymer furniture and an AK-74-style muzzle brake.",
+    "optics": "Basic iron sights.",
+    "magazine": "Often seen with a distinctive helical magazine of 100–150 rounds mounted on top of the receiver, a uniquely North Korean feature. It also takes standard curved AK-74-type magazines."
+  },
+  "78|KH-2002 Khaybar": {
+    "configuration": "Bullpup conversion of the Iranian-built M16 (S-5.56), with the magazine behind the grip.",
+    "handguard": "Bulky angular polymer body. The trigger guard extends into a full-length hand guard.",
+    "optics": "Integral carry handle with sights. Rail-equipped versions also exist.",
+    "magazine": "30-round STANAG magazine."
+  },
+  "79|FN SCAR": {
+    "configuration": "Modular rifle with a side-folding, telescoping polymer stock.",
+    "handguard": "Squared-off aluminium upper receiver with a full-length top rail, and polymer lower and side rails.",
+    "optics": "Folding iron sights with an optic on the monolithic top rail.",
+    "magazine": "STANAG magazine on the SCAR-L; shorter 20-round 7.62mm magazine on the SCAR-H. Often finished in tan."
+  },
+  "80|FAMAS": {
+    "configuration": "Bullpup with the magazine behind the grip.",
+    "handguard": "Very distinctive full-length carry handle running along the top, which earned it the nickname 'Le Clairon' (the bugle).",
+    "optics": "Sights are built into the carry handle. No top rail on the F1.",
+    "magazine": "Straight 25-round magazine on the F1; 30-round STANAG on the G2. There is a folding bipod at the front."
+  },
+  "81|IWI Tavor": {
+    "configuration": "Bullpup. The X95 version has a compact, enclosed polymer body.",
+    "handguard": "Smooth polymer body, often with a trigger guard that wraps round the whole hand.",
+    "optics": "Top rail, usually carrying a Meprolight red dot.",
+    "magazine": "30-round STANAG magazine behind the grip."
+  },
+  "82|SA80 (L85)": {
+    "configuration": "Bullpup. The A3 version is finished in Flat Dark Earth.",
+    "handguard": "Rail handguard: a Daniel Defense rail on the A2/A3. The A3 is finished in Flat Dark Earth.",
+    "optics": "SUSAT scope on older models, or ACOG/ELCAN on later ones, on a top rail.",
+    "magazine": "30-round STANAG magazine behind the grip. The cocking handle is on the right."
+  },
+  "83|HK G36": {
+    "configuration": "Conventional layout with a side-folding skeleton stock.",
+    "handguard": "Smooth, rounded black polymer handguard.",
+    "optics": "Tall integral carry handle on top, containing a dual 3.5× scope and red-dot optic.",
+    "magazine": "Translucent 30-round magazines with studs on the side, which let several be clipped together."
+  },
+  "116|HK416": {
+    "configuration": "AR-15 layout with a gas-piston system and a telescoping stock.",
+    "handguard": "Free-floating rail handguard, either quad rail or M-LOK, with a slightly thicker barrel profile than the M4.",
+    "optics": "Flat-top rail with flip-up sights and an optic.",
+    "magazine": "30-round STANAG magazine; HK steel magazines are common."
+  },
+  "84|FX-05 Xiuhcoatl": {
+    "configuration": "Conventional rifle with a side-folding, adjustable stock, resembling the G36.",
+    "handguard": "Black polymer handguard and receiver with lower and side accessory rails.",
+    "optics": "Integral carry handle with optic and red dot, like the G36.",
+    "magazine": "Translucent 30-round magazine."
+  },
+  "117|Vektor LM5 (R5)": {
+    "configuration": "Galil-derived carbine with a side-folding stock.",
+    "handguard": "Longer, ribbed polymer handguard than the Galil's.",
+    "optics": "Galil-style flip-up rear sight with night-sight posts.",
+    "magazine": "Curved 35-round magazine."
+  },
+  "113|CZ Bren 2": {
+    "configuration": "Conventional modular rifle with an adjustable side-folding stock.",
+    "handguard": "Slim aluminium handguard with a top rail and M-LOK slots, and a non-reciprocating side charging handle.",
+    "optics": "Monolithic top rail with folding iron sights.",
+    "magazine": "Translucent 30-round magazine (5.56mm) or a 7.62×39mm magazine."
+  },
+  "114|Daewoo K2": {
+    "configuration": "Hybrid layout combining an M16-like receiver with an AK-like gas piston, and a side-folding polymer stock.",
+    "handguard": "Ribbed polymer handguard and an M16-style front sight post.",
+    "optics": "Iron sights. The K2C1 adds rails.",
+    "magazine": "30-round STANAG magazine."
+  },
+  "115|Sako TRG M10": {
+    "configuration": "Bolt-action sniper rifle with a folding, fully adjustable stock.",
+    "handguard": "Aluminium chassis with a long rail and side M-LOK attachment points.",
+    "optics": "Large variable-power scope on a full-length rail, often with a clip-on thermal imager.",
+    "magazine": "Detachable box magazine. Caliber can be changed by swapping the barrel."
+  },
+  "116|SVD Dragunov": {
+    "configuration": "Long, slim semi-automatic rifle with a skeletonised wooden or polymer stock that has a large thumbhole.",
+    "handguard": "Ribbed wooden or polymer handguard and a long slotted flash hider.",
+    "optics": "PSO-1 4× scope mounted on the left of the receiver.",
+    "magazine": "10-round box magazine."
+  },
+  "117|McMillan TAC-50": {
+    "configuration": "Long bolt-action .50 cal sniper rifle with a fibreglass stock.",
+    "handguard": "Free-floating fluted heavy barrel with a large double-port muzzle brake.",
+    "optics": "Large variable-power scope on a rail.",
+    "magazine": "5-round detachable magazine. A bipod and a monopod under the butt are standard."
+  },
+  "118|L115A3 (AWM)": {
+    "configuration": "Bolt-action sniper rifle with a folding stock and a 'thumbhole' Accuracy International chassis.",
+    "handguard": "Olive-green or black aluminium chassis with a muzzle brake and an optional suppressor.",
+    "optics": "Schmidt & Bender 5–25× scope, often with a night-sight mount.",
+    "magazine": "5-round magazine. A bipod is standard."
+  },
+  "126|Glock 17": {
+    "configuration": "Full-size polymer-frame, striker-fired pistol with a boxy, square slide.",
+    "handguard": "Squared slide with serrations, and a flat 'Safe Action' trigger with a central blade.",
+    "optics": "Fixed U-notch rear sight and dot front sight.",
+    "magazine": "17-round double-stack magazine in a thick, square grip."
+  },
+  "127|Makarov PM": {
+    "configuration": "Small, slim, double-action pistol with an all-metal frame and rounded edges.",
+    "handguard": "Smooth, rounded slide with fine rear serrations, and an exposed hammer.",
+    "optics": "Simple fixed iron sights.",
+    "magazine": "8-round single-stack magazine with a heel release, and plastic grips with a star."
+  },
+  "128|SIG Sauer P320": {
+    "configuration": "Modular striker-fired pistol, issued in coyote tan as the M17/M18.",
+    "handguard": "Squared slide with front and rear serrations, and a rail on the frame.",
+    "optics": "The slide is cut for an optic, and military versions carry a red dot.",
+    "magazine": "17-round magazine or an extended 21-round one."
+  },
+  "129|QSZ-92": {
+    "configuration": "Polymer-frame, hammer-fired pistol.",
+    "handguard": "Slim, angular slide on a polymer frame with an accessory rail.",
+    "optics": "Fixed three-dot sights.",
+    "magazine": "15-round (9mm) or 20-round (5.8mm) double-stack magazine."
+  },
+  "131|Beretta 92": {
+    "configuration": "All-metal, double-action pistol.",
+    "handguard": "Open-top slide that exposes much of the barrel, a distinctive Beretta feature.",
+    "optics": "Fixed three-dot sights.",
+    "magazine": "15-round magazine. The hammer is exposed."
+  },
+  "159|SR-25": {
+    "configuration": "AR-10-style semi-automatic sniper rifle, similar to a scaled-up M16.",
+    "handguard": "Free-floating rail handguard over a heavy barrel.",
+    "optics": "Variable-power scope on the flat-top rail. A bipod is often fitted.",
+    "magazine": "20-round 7.62mm magazine."
+  },
+  "133|MP5": {
+    "configuration": "Compact submachine gun with a steeply curved magazine and a fixed or retractable stock.",
+    "handguard": "Slim polymer handguard or tactical light handguard, and a cocking handle in a tube above the handguard.",
+    "optics": "Drum-style rotary rear sight and a hooded front sight.",
+    "magazine": "Distinctive curved 30-round 9mm magazine."
+  },
+  "136|AKM": {
+    "configuration": "Kalashnikov layout with a wooden fixed stock or underfolding metal stock.",
+    "handguard": "Laminated wood, and a slanted muzzle compensator that is the easiest way to tell it from an AK-47.",
+    "optics": "Simple iron sights, with a stamped receiver and a dimple above the magazine well.",
+    "magazine": "Curved 30-round steel or polymer magazine."
+  },
+  "137|M16": {
+    "configuration": "Long AR-15 rifle with a fixed full-length stock.",
+    "handguard": "Round ribbed handguard and a triangular front sight post on the barrel.",
+    "optics": "Carry handle on the A1/A2. The A4 has a flat-top rail.",
+    "magazine": "20- or 30-round STANAG magazine."
+  },
+  "138|Benelli M4": {
+    "configuration": "Semi-automatic 12-gauge shotgun with a collapsible stock.",
+    "handguard": "Thick polymer fore-end around a tubular magazine under the barrel.",
+    "optics": "Ghost-ring rear sight and a Picatinny rail for a red dot.",
+    "magazine": "Tubular magazine for 7+1 shells."
+  },
+  "162|L129A1 Sharpshooter": {
+    "configuration": "AR-10-type semi-automatic sharpshooter rifle with a 16-inch barrel.",
+    "handguard": "Free-floating rail handguard with a bipod.",
+    "optics": "ACOG 6×48 sight with a red dot on top.",
+    "magazine": "20-round 7.62mm magazine."
+  },
+  "226|Walther PDP Compact": {
+    "configuration": "Compact polymer striker-fired pistol, cut for an optic.",
+    "handguard": "Squared slide with deep 'SuperTerrain' serrations.",
+    "optics": "Comes ready for a red dot, mounted on top of the slide.",
+    "magazine": "15-round magazine."
+  },
+  "122|NLAW": {
+    "design": "Single-use, shoulder-fired, short anti-tank weapon in a sealed launch tube, typically olive green.",
+    "tube": "Short, fat tube with a flared rear end and a large front cap, and a forward grip underneath.",
+    "sight": "Simple optical sight on the left side."
+  },
+  "119|FGM-148 Javelin": {
+    "design": "Two parts: a reusable Command Launch Unit (CLU) sight with large binocular eyepieces, attached to a disposable launch tube.",
+    "tube": "Long olive or tan tube with large end caps.",
+    "sight": "Bulky CLU thermal sight, mounted on the left of the tube, with a thick hood."
+  },
+  "301|RPG-7": {
+    "design": "Reusable shoulder-fired rocket launcher with a long, thin tube and a large, pointed warhead sticking out of the front.",
+    "tube": "Steel tube with a wooden heat guard in the middle, and a conical venturi at the rear.",
+    "sight": "PGO-7 optical sight on the left, or simple iron sights."
+  },
+  "118|9M133 Kornet-EM": {
+    "design": "Tripod-mounted anti-tank missile system with a long launch tube.",
+    "tube": "Long, thick, sealed missile tube mounted on top of the guidance unit.",
+    "sight": "Large box-shaped thermal and optical guidance unit mounted beside the tube, with a laser beam-riding device."
+  }
+}

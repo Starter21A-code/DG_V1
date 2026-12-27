@@ -1,0 +1,223 @@
+{
+  "123|Taurus KEPD-350": {
+    "body": "Large, flat-bottomed, wedge-shaped stealthy body with a broad, chisel-shaped nose.",
+    "wings": "Long, thin wings that unfold from under the body after launch, and four small tail fins.",
+    "seeker": "Infrared imaging seeker behind a window in the nose.",
+    "propulsion": "Turbofan engine fed by a ventral air intake that opens after launch."
+  },
+  "124|Storm Shadow / SCALP": {
+    "body": "Long, angular stealth body with a flat underside and a pointed, faceted nose.",
+    "wings": "Shoulder-mounted pop-out wings with a moderate sweep, and cruciform tail fins.",
+    "seeker": "Imaging infrared seeker under a nose cap that is jettisoned during the terminal phase.",
+    "propulsion": "Turbojet engine fed by a ventral intake under the rear fuselage."
+  },
+  "126|Tomahawk": {
+    "body": "Long, cylindrical, slender missile body with a rounded nose.",
+    "wings": "Thin, straight wings that pop out from the mid-body, and four small cruciform tail fins.",
+    "seeker": "GPS/terrain-matching guidance; the DSMAC sensor window is visible under the nose.",
+    "propulsion": "Turbofan with a ventral air scoop that pops out after launch, and a booster rocket for the launch."
+  },
+  "127|Brimstone": {
+    "body": "Slim missile body with a rounded nose dome, similar to a Hellfire but longer.",
+    "wings": "Four small cruciform control fins at the tail and short strakes along the body.",
+    "seeker": "Millimetre-wave radar plus semi-active laser seeker inside the rounded nose.",
+    "propulsion": "Solid rocket motor. It is usually carried in triple-rail launchers."
+  },
+  "125|RS-24 Yars": {
+    "body": "Huge three-stage ICBM, carried inside a long launch canister on a 16-wheeled MZKT-79221 truck.",
+    "wings": "No wings or fins: a smooth cylindrical canister.",
+    "seeker": "Inertial and GLONASS navigation. It carries MIRV warheads under a nose shroud.",
+    "propulsion": "Solid-fuel rocket motors, cold-launched out of the canister after it is raised vertically."
+  },
+  "63|OTR-21 Tochka (SS-21)": {
+    "body": "Short ballistic missile carried on a six-wheeled, amphibious BAZ-5921 boat-like truck, with the missile hidden under hinged covers.",
+    "wings": "Distinctive lattice ('grid') fins at the tail.",
+    "seeker": "Inertial guidance under a conical nose.",
+    "propulsion": "Single-stage solid-fuel motor, launched from a vertical rail."
+  },
+  "46|S-400 Triumf": {
+    "wheels": "Launchers are towed by BAZ-6402 or mounted on 8×8 MAZ-543M trucks.",
+    "hull": "Long, flat semi-trailer carrying the launch tubes, with a cab at the front. The radars are on separate trucks.",
+    "armament": "Four large cylindrical launch tubes that are raised vertically to fire.",
+    "turret": "No turret: the tubes rise from a hinged frame. The 92N6E 'Grave Stone' radar is a large tilted flat panel on a mast."
+  },
+  "117|2S6M1 Tunguska": {
+    "wheels": "Tracked GM-352 chassis with six road wheels per side.",
+    "hull": "Boxy, flat-sided hull with the engine at the rear.",
+    "armament": "Two twin-barrel 30mm cannons on either side of the turret, plus four missile tubes on each side.",
+    "turret": "Large, square turret with a rotating search radar on the back and a tracking radar dish on the front."
+  },
+  "47|Patriot PAC-3": {
+    "wheels": "Launchers on M901/M903 semi-trailers towed by HEMTT trucks.",
+    "hull": "Flat semi-trailer with a large launcher box on a hydraulic frame.",
+    "armament": "Box-shaped launch canisters: four large PAC-2 canisters, or packs of four PAC-3 missiles each.",
+    "turret": "No turret. The AN/MPQ-65 radar is a separate truck-mounted flat panel."
+  },
+  "48|Iron Dome": {
+    "wheels": "Towed launcher on a trailer.",
+    "hull": "Flat trailer with stabilising legs.",
+    "armament": "Rectangular box holding 20 Tamir interceptors, raised to a steep angle.",
+    "turret": "No turret. The ELM-2084 radar is a separate flat panel."
+  },
+  "49|Bavar-373": {
+    "wheels": "Launchers on 6×6 or 8×8 trucks.",
+    "hull": "Truck with a flat bed and a cab at the front.",
+    "armament": "Four box-shaped square launch canisters, raised vertically.",
+    "turret": "No turret. The Meraj-4 radar sits on a separate truck."
+  },
+  "50|HQ-9": {
+    "wheels": "Launchers on 8×8 Taian TA5380 trucks.",
+    "hull": "Long truck with an armoured cab.",
+    "armament": "Four large cylindrical tubes, raised vertically.",
+    "turret": "No turret. The HT-233 radar is a separate truck-mounted phased array."
+  },
+  "51|Pantsir-S1 (SA-22)": {
+    "wheels": "8×8 KAMAZ-6560 truck chassis (some on tracks).",
+    "hull": "Truck with an armoured cab and a combat module mounted on the rear.",
+    "armament": "Two 30mm 2A38M cannons and twelve missile tubes mounted in pairs on either side of the turret.",
+    "turret": "Square, boxy turret with a rotating search radar on top and a tracking radar on the front."
+  },
+  "52|Strela-10 (SA-13)": {
+    "wheels": "Tracked MT-LB chassis with six road wheels per side and no return rollers.",
+    "hull": "Low, flat-sided amphibious hull.",
+    "armament": "Four box-shaped missile tubes, two on each side of the turret.",
+    "turret": "Small rotating mount with two missile boxes on each side and the operator's glazed sight in the middle. There is no large radar dish, unlike the Tor or Buk."
+  },
+  "53|Tor (SA-15)": {
+    "wheels": "Tracked GM-355 chassis with six road wheels per side.",
+    "hull": "High, flat-sided hull with the engine at the rear.",
+    "armament": "Eight vertically launched missiles stored inside the turret.",
+    "turret": "Large, boxy turret with a rotating search radar on top and a large flat tracking radar on the front."
+  },
+  "54|Buk (SA-17)": {
+    "wheels": "Tracked GM-569 chassis with six road wheels per side.",
+    "hull": "Large hull with the cab at the front.",
+    "armament": "Four large missiles on a rotating launcher rail, angled upwards.",
+    "turret": "Rotating launcher platform with a large radar dish at the front."
+  },
+  "153|THAAD": {
+    "wheels": "Launchers on Oshkosh M1120 HEMTT trucks with eight large wheels.",
+    "hull": "Long truck with a flat bed and an armoured cab.",
+    "armament": "Large box holding eight interceptors, raised to a steep angle.",
+    "turret": "No turret. The AN/TPY-2 radar is a very large separate flat panel."
+  },
+  "55|CAESAR": {
+    "wheels": "6×6 Renault Sherpa truck (8×8 on export and later versions).",
+    "hull": "Truck with an armoured cab at the front.",
+    "armament": "Long 155mm gun mounted on the rear, with a large spade that drops at the back to brace it for firing.",
+    "turret": "No turret: the gun is exposed on the back of the truck."
+  },
+  "149|RCH-155": {
+    "wheels": "8×8 Boxer chassis, with the drive module and the gun module combined.",
+    "hull": "Boxer driver module with an angled front.",
+    "armament": "Long 155mm L/52 gun.",
+    "turret": "Uncrewed turret based on the PzH 2000 armament."
+  },
+  "56|M270 MLRS": {
+    "wheels": "Tracked Bradley chassis with six road wheels per side.",
+    "hull": "Armoured crew cab at the front.",
+    "armament": "Two large rocket launch pods (six rockets each) on a rotating launcher at the rear.",
+    "turret": "Launcher box that rotates and elevates."
+  },
+  "300|K239 Chunmoo": {
+    "wheels": "8×8 Hanwha (formerly Doosan DST) K239L truck chassis.",
+    "hull": "Armoured cab at the front.",
+    "armament": "Two large rocket pods on a rotating launcher.",
+    "turret": "Launcher box that rotates and elevates."
+  },
+  "57|M142 HIMARS": {
+    "wheels": "6×6 FMTV truck chassis.",
+    "hull": "Armoured cab at the front.",
+    "armament": "One rocket pod (six GMLRS) on a rotating launcher.",
+    "turret": "Launcher box that rotates and elevates."
+  },
+  "156|BM-30 Smerch": {
+    "wheels": "8×8 MAZ-543M truck chassis.",
+    "hull": "Cab at the front.",
+    "armament": "Twelve 300mm launch tubes in a large box on the rear.",
+    "turret": "Rotating launcher with hydraulic stabilising jacks."
+  },
+  "58|2S19 Msta": {
+    "wheels": "Tracked T-80 chassis with six road wheels per side.",
+    "hull": "Large hull with the engine at the rear.",
+    "armament": "Long 152mm gun with a muzzle brake and a fume extractor.",
+    "turret": "Very large, box-shaped turret with a machine-gun station on the roof."
+  },
+  "59|Tornado-S": {
+    "wheels": "8×8 MAZ-543M truck chassis.",
+    "hull": "Cab at the front.",
+    "armament": "Twelve 300mm launch tubes in a large launch box.",
+    "turret": "Rotating launcher with hydraulic stabilising jacks."
+  },
+  "60|TOS-1A Solntsepek": {
+    "wheels": "Tracked T-72 chassis with six road wheels per side.",
+    "hull": "Tank hull with the turret replaced by a launcher.",
+    "armament": "Large box of 24 launch tubes for 220mm thermobaric rockets.",
+    "turret": "Rotating launcher box that rotates and elevates."
+  },
+  "61|K9 Thunder": {
+    "wheels": "Tracked chassis with six road wheels per side.",
+    "hull": "Hull with the engine at the front.",
+    "armament": "Long 155mm L/52 gun with a muzzle brake.",
+    "turret": "Large, box-shaped turret with an angular front."
+  },
+  "62|Koksan (M-1989)": {
+    "wheels": "Tracked chassis. The M-1989 uses a lengthened artillery-tractor chassis; the original M-1978 used a Type 59 tank chassis.",
+    "hull": "Long, low hull with no room for the gun crew, who travel in a separate vehicle.",
+    "armament": "Extremely long 170mm gun, one of the longest artillery barrels in service.",
+    "turret": "No turret: the gun sits on an open mount with very limited traverse."
+  },
+  "109|L118 Light Gun": {
+    "wheels": "Two wheels; it is towed.",
+    "hull": "Distinctive curved, bow-shaped trail used to brace the gun.",
+    "armament": "105mm gun with a double-baffle muzzle brake.",
+    "turret": "No turret: towed gun."
+  },
+  "110|M777 Howitzer": {
+    "wheels": "Two wheels; it is towed.",
+    "hull": "Very low, angular titanium frame with two long trail legs and two front stabiliser legs.",
+    "armament": "Long 155mm gun with a two-chamber muzzle brake.",
+    "turret": "No turret: towed gun."
+  },
+  "111|2A18 D-30 Howitzer": {
+    "wheels": "Two wheels; it is towed muzzle-first.",
+    "hull": "Distinctive three-leg trail that lets the gun traverse 360°.",
+    "armament": "122mm gun with a large muzzle brake.",
+    "turret": "No turret: towed gun."
+  },
+  "112|PCL-09 Self-Propelled Howitzer": {
+    "wheels": "6×6 Shaanxi truck chassis.",
+    "hull": "Armoured cab at the front.",
+    "armament": "122mm gun on the back of the truck.",
+    "turret": "No turret: the gun is on an open mount."
+  },
+  "114|PLZ-05": {
+    "wheels": "Tracked chassis with six road wheels per side, the drive sprocket at the front and return rollers.",
+    "hull": "Hull with the engine at the front.",
+    "armament": "Long 155mm gun with a muzzle brake.",
+    "turret": "Large, angular turret."
+  },
+  "115|Raad-2": {
+    "wheels": "Tracked chassis; Wikipedia describes T-72-derived running gear with a hull resembling the BMP-1, recognisable by the cooling-fan cover on the hull.",
+    "hull": "Low tracked hull carrying a large rear turret.",
+    "armament": "155mm/39-calibre gun that closely resembles the M109A1 gun, with a double-baffle muzzle brake and a fume extractor.",
+    "turret": "Large, box-shaped turret laid out like an M109A1 turret."
+  },
+  "119|Archer Artillery System": {
+    "wheels": "6×6 Volvo A30 articulated dump-truck chassis (RMMV HX2 on later versions).",
+    "hull": "Armoured cab at the front.",
+    "armament": "155mm L/52 gun, which lowers to lie flat along the back of the vehicle when travelling.",
+    "turret": "Uncrewed gun module with an automatic loader."
+  },
+  "142|Sigma 155 (Ro'em)": {
+    "wheels": "10×10 Oshkosh truck chassis.",
+    "hull": "Armoured crew cab at the front.",
+    "armament": "155mm L/52 gun with a muzzle brake.",
+    "turret": "Uncrewed, fully automated turret on the back of the truck."
+  },
+  "118|9M133 Kornet-EM": {
+    "design": "Tripod-mounted anti-tank missile system, often seen in pairs on vehicle mounts (Kornet-EM).",
+    "tube": "Long, thick, sealed missile tube carried on top of the launcher.",
+    "sight": "Box-shaped thermal and optical guidance unit for laser beam-riding guidance, mounted under or beside the tube."
+  }
+}

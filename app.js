@@ -16,8 +16,36 @@ const COUNTRY_ALIASES = {
     "Italy": ["Italy", "Italian Republic"],
     "Spain": ["Spain", "Kingdom of Spain"],
     "Pakistan": ["Pakistan", "Islamic Republic of Pakistan"],
-    "Serbia": ["Serbia", "Republic of Serbia"]
+    "Serbia": ["Serbia", "Republic of Serbia"],
+    // Historical origins: Soviet-era designs accept (and highlight) every one of the
+    // 15 successor states, since the design bureaux and factories were spread across them.
+    "Soviet Union": ["Russia", "Russian Federation", "Ukraine", "Belarus", "Moldova", "Estonia",
+        "Latvia", "Lithuania", "Georgia", "Armenia", "Azerbaijan", "Kazakhstan",
+        "Uzbekistan", "Turkmenistan", "Kyrgyzstan", "Tajikistan"],
+    "West Germany": ["Germany", "Federal Republic of Germany"]
 };
+
+// Historical origins that count as part of a modern country in the origin filters
+// (e.g. choosing Russia also shows Soviet-era designs).
+const HISTORICAL_ORIGINS = {
+    "Russia": ["Soviet Union"],
+    "Germany": ["West Germany"]
+};
+
+// Years each historical state existed, shown after its name on the round result
+// (USSR: founded 30 Dec 1922, dissolved 26 Dec 1991; West Germany: 23 May 1949 to
+// reunification on 3 Oct 1990).
+const HISTORICAL_ORIGIN_YEARS = {
+    "Soviet Union": "1922–1991",
+    "West Germany": "1949–1990"
+};
+
+// Origin text for display, e.g. "Soviet Union (1922–1991)". Handles "A / B" origins.
+function originWithYears(origin) {
+    return String(origin || "").split(/\s*\/\s*/)
+        .map(c => HISTORICAL_ORIGIN_YEARS[c] ? `${c} (${HISTORICAL_ORIGIN_YEARS[c]})` : c)
+        .join(" / ");
+}
 
 // Micro-states that have no clickable polygon in the map GeoJSON. For these, a
 // click within `radiusKm` of the country's location is treated as a correct
@@ -25,6 +53,58 @@ const COUNTRY_ALIASES = {
 const POINT_COUNTRIES = {
     "Singapore": { lat: 1.3521, lng: 103.8198, radiusKm: 150 }
 };
+
+// ── Operator bonus ──────────────────────────────────────────────────────────
+// Picking a country that operates the equipment (but didn't build it) earns a
+// share of the points still missing after proximity scoring:
+//     bonus = OPERATOR_BONUS_SHARE × (5000 − proximity points)
+// Proximity is always under 5000 for a wrong country, so an operator guess can
+// never equal or beat the correct origin, even right next door. It is still a
+// miss everywhere else (streaks, daily combo and penalty, mistakes list).
+const OPERATOR_BONUS_SHARE = 0.25;
+
+// Users-list spellings that the map's GeoJSON spells differently
+const MAP_NAME_ALIASES = {
+    "North Macedonia": ["Macedonia"],
+    "Côte d'Ivoire": ["Ivory Coast"],
+    "Guinea-Bissau": ["Guinea Bissau"],
+    "Tanzania": ["United Republic of Tanzania"],
+    "Eswatini": ["Swaziland"],
+    "Timor-Leste": ["East Timor"]
+};
+
+// Map polygon names (lower case) for one country name. Historical states are
+// left alone here: they only ever appear as origins, never as operators.
+function mapNamesFor(country) {
+    const names = HISTORICAL_ORIGIN_YEARS[country] ? [] : (COUNTRY_ALIASES[country] || []);
+    return [country, ...names, ...(MAP_NAME_ALIASES[country] || [])].map(n => n.toLowerCase());
+}
+
+function originMapNames(equipment) {
+    return new Set(String(equipment.origin || '').split(/\s*\/\s*/)
+        .flatMap(c => (COUNTRY_ALIASES[c] || [c]).concat(MAP_NAME_ALIASES[c] || []))
+        .map(n => n.toLowerCase()));
+}
+
+// Named operators that are not also the origin. Vague entries such as
+// "90+ countries" are ignored: only countries the list actually names count.
+function operatorCountries(equipment) {
+    const origin = originMapNames(equipment);
+    return (equipment.users || []).filter(u =>
+        !/\d|\+|countries|nations|worldwide|allies|former\b/i.test(u) &&
+        !mapNamesFor(u).some(n => origin.has(n)));
+}
+
+// The operator the player picked, or null
+function findOperatorHit(equipment, selectedCountry, guess) {
+    const picked = (selectedCountry || '').toLowerCase();
+    for (const u of operatorCountries(equipment)) {
+        if (picked && mapNamesFor(u).includes(picked)) return u;
+        const pt = POINT_COUNTRIES[u];
+        if (pt && guess && calculateDistance(guess.lat, guess.lng, pt.lat, pt.lng) <= pt.radiusKm) return u;
+    }
+    return null;
+}
 
 // ── Country flag emoji helper ────────────────────────────────────────────────
 // Maps every equipment origin name to its ISO 3166-1 alpha-2 code.
@@ -73,7 +153,14 @@ const COUNTRY_TO_ISO = {
     'Ukraine':                'UA',
     'United Arab Emirates':   'AE',
     'United Kingdom':         'GB',
-    'United States':          'US'
+    'United States':          'US',
+    'West Germany':           'DE', // same black-red-gold flag
+    'Soviet Union':           'SU'  // no flagcdn image: served locally (see LOCAL_FLAGS)
+};
+
+// Flags flagcdn.com does not have, served from the app's own assets instead.
+const LOCAL_FLAGS = {
+    'SU': 'assets/flags/su.svg'
 };
 
 // Converts an ISO 3166-1 alpha-2 code to a small flag <img> tag using flagcdn.com.
@@ -81,7 +168,8 @@ const COUNTRY_TO_ISO = {
 // the Leaflet map tiles is sufficient.
 function isoToFlagImg(iso) {
     const code = iso.toLowerCase();
-    return `<img src="https://flagcdn.com/20x15/${code}.png"
+    const src = LOCAL_FLAGS[iso] || `https://flagcdn.com/20x15/${code}.png`;
+    return `<img src="${src}"
                  alt="${iso}"
                  style="height:14px;vertical-align:middle;margin-right:3px;border-radius:1px;display:inline-block;"
                  onerror="this.style.display='none'">`;
@@ -288,10 +376,10 @@ function updateComboDisplay() {
 function hideComboDisplay() { document.getElementById('combo-indicator')?.classList.add('hidden'); }
 
 // ── Speedrun Feedback Overlay ─────────────────────────────────
-function showSpeedrunFeedback(isCorrect, points, penaltySecs) {
+function showSpeedrunFeedback(isCorrect, points, penaltySecs, operatorHit) {
     const fb = document.getElementById('speedrun-feedback'); if (!fb) return;
     const badge = document.getElementById('sf-result-badge');
-    badge.textContent = isCorrect ? '✓ ON TARGET' : '✗ MISSED';
+    badge.textContent = isCorrect ? '✓ ON TARGET' : operatorHit ? '✗ MISSED · OPERATOR' : '✗ MISSED';
     badge.className = 'sf-result-badge ' + (isCorrect ? 'correct' : 'incorrect');
     const ptsEl = document.getElementById('sf-points');
     ptsEl.textContent = '+' + points.toLocaleString();
@@ -622,13 +710,9 @@ function setupEventListeners() {
     const viewDailyStatsBtn = document.getElementById('view-daily-stats-btn');
     if (viewDailyStatsBtn) {
         viewDailyStatsBtn.addEventListener('click', () => {
-            // Open the daily leaderboard modal to view personal stats
-            const leaderboardModal = document.getElementById('daily-leaderboard-modal');
-            if (leaderboardModal) {
-                updateLeaderboardModal();
-                lbSwitchToTab('stats');
-                leaderboardModal.classList.remove('hidden');
-            }
+            viewDailyStatsBtn.classList.remove('btn-pulse-cta');
+            // Stats live in the Service Record now; BACK returns to this debrief
+            openServiceRecord('stats', 'gameOver');
         });
     }
 
@@ -1869,7 +1953,7 @@ function equipmentMatchesCategory(eq, category) {
         case 'Main Battle Tank':
             return eq.type === 'Main Battle Tank' || eq.type === 'Light Tank';
         case 'APC/IFV':
-            return eq.type === 'APC' || eq.type === 'IFV';
+            return eq.type === 'APC' || eq.type === 'IFV' || eq.type === 'Reconnaissance Vehicle';
         case 'Light Vehicles':
             return eq.type === 'Light Utility Vehicle' ||
                 eq.type === 'MRAP Vehicle' ||
@@ -2066,13 +2150,13 @@ function getFilteredEquipment(filters) {
     function originIsUSOrEurope(origin) {
         if (!origin) return false;
         const origins = origin.split(' / ').map(o => o.trim());
-        return origins.some(o => o === 'United States' || EUROPEAN_COUNTRIES.includes(o));
+        return origins.some(o => o === 'United States' || o === 'West Germany' || EUROPEAN_COUNTRIES.includes(o));
     }
 
     function originIsRussiaChinaIran(origin) {
         if (!origin) return false;
         const origins = origin.split(' / ').map(o => o.trim());
-        return origins.some(o => o === 'Russia' || o === 'China' || o === 'Iran');
+        return origins.some(o => o === 'Russia' || o === 'Soviet Union' || o === 'China' || o === 'Iran');
     }
 
     // Filter by origin
@@ -2328,6 +2412,7 @@ function submitGuess() {
     }
 
     let points = 0;
+    let operatorHit = null, operatorBonus = 0;
     const distanceKm = calculateDistance(
         state.userGuess.lat, state.userGuess.lng,
         actual.lat, actual.lng
@@ -2340,6 +2425,11 @@ function submitGuess() {
     } else {
         // Use distance-based scoring for all other clicks
         points = calculateScore(distanceKm);
+        operatorHit = findOperatorHit(equipment, state.selectedCountry, state.userGuess);
+        if (operatorHit) {
+            operatorBonus = Math.round(OPERATOR_BONUS_SHARE * (5000 - points));
+            points += operatorBonus;
+        }
         console.log(`Mismatch. Selected: ${state.selectedCountry}, Target: ${equipment.origin}, Distance: ${Math.round(distanceKm)}km`);
     }
 
@@ -2370,6 +2460,7 @@ function submitGuess() {
             name: equipment.name,
             imageSrc: dom.image.src,
             correct: isCorrectCountry,
+            operator: operatorHit,
             points,
             origin: equipment.origin,
             type: equipment.type,
@@ -2389,7 +2480,7 @@ function submitGuess() {
             playCorrectSound();
         }
 
-        showSpeedrunFeedback(isCorrectCountry, points, penaltySecs);
+        showSpeedrunFeedback(isCorrectCountry, points, penaltySecs, operatorHit);
         playGuessReveal({ actual, isCorrect: isCorrectCountry, distanceKm, quick: true });
         preloadNextRoundImage();
 
@@ -2413,6 +2504,7 @@ function submitGuess() {
     if (state.isHardMode) {
         const multiplier = getScoreMultiplier() / 100;
         points = Math.round(points * multiplier);
+        operatorBonus = Math.round(operatorBonus * multiplier);
         hideFrostOverlay();
     }
 
@@ -2428,6 +2520,8 @@ function submitGuess() {
         revealPercent: state.isHardMode ? state.frostRevealPercentage : null,
         locationCorrect: isCorrectCountry,
         locationPoints: points,
+        operatorHit,
+        operatorBonus,
         bonusCorrect: false,
         bonusPoints: 0,
         totalPoints: points
@@ -2466,9 +2560,10 @@ function showRoundResult(distance, points, actual, detectedName, isCorrect) {
 
     // Prepend country flag img to the origin display
     const originFlag = getCountryFlagHTML(state.currentEquipment.origin);
+    const originText = originWithYears(state.currentEquipment.origin);
     dom.resultDetails.origin.innerHTML = originFlag
-        ? `${originFlag} ${state.currentEquipment.origin}`
-        : state.currentEquipment.origin;
+        ? `${originFlag} ${originText}`
+        : originText;
 
     const resultTitle = document.getElementById('result-title');
 
@@ -2484,6 +2579,19 @@ function showRoundResult(distance, points, actual, detectedName, isCorrect) {
 
     dom.resultDetails.points.textContent = points;
     dom.score.textContent = state.score;
+
+    // Operator bonus line: only shown when the pick operates the equipment
+    const opLine = document.getElementById('operator-bonus-line');
+    if (opLine) {
+        const r = state.currentRoundResult;
+        if (!isCorrect && r && r.operatorHit) {
+            document.getElementById('operator-bonus-text').textContent =
+                `${r.operatorHit} operates it +${r.operatorBonus.toLocaleString()}`;
+            opLine.classList.remove('hidden');
+        } else {
+            opLine.classList.add('hidden');
+        }
+    }
 
     // Show or hide the speed modifier on the result screen
     const dailyPenaltyEl = document.getElementById('daily-time-penalty');
@@ -2558,6 +2666,37 @@ function mapPin(kind) {
     });
 }
 
+// One shared SVG pattern for the operator hatching (map fills reference it by id)
+function ensureOperatorHatch() {
+    if (document.getElementById('operator-hatch')) return;
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('width', '0');
+    svg.setAttribute('height', '0');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.style.position = 'absolute';
+    svg.innerHTML = '<defs><pattern id="operator-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+        '<rect width="7" height="7" fill="#00ff88" fill-opacity="0.07"/>' +
+        '<line x1="0" y1="0" x2="0" y2="7" stroke="#00ff88" stroke-width="2.2" stroke-opacity="0.6"/></pattern></defs>';
+    document.body.appendChild(svg);
+}
+
+// Key in the map corner so the hatching explains itself
+function showRevealLegend(operatorCount) {
+    hideRevealLegend();
+    const el = document.createElement('div');
+    el.className = 'reveal-legend';
+    el.id = 'reveal-legend';
+    el.innerHTML = '<span class="legend-item"><span class="legend-swatch origin"></span>Built here</span>' +
+        `<span class="legend-item"><span class="legend-swatch operator"></span>Operators (${operatorCount})</span>`;
+    state.map.getContainer().appendChild(el);
+}
+
+function hideRevealLegend() {
+    const el = document.getElementById('reveal-legend');
+    if (el) el.remove();
+}
+
 function playGuessReveal({ actual, isCorrect, distanceKm, quick = false, onLand, onDone }) {
     const map = state.map;
     const guess = L.latLng(state.userGuess.lat, state.userGuess.lng);
@@ -2583,9 +2722,13 @@ function playGuessReveal({ actual, isCorrect, distanceKm, quick = false, onLand,
     const names = state.currentEquipment.origin.split(/\s*\/\s*/)
         .flatMap(c => COUNTRY_ALIASES[c] || [c]).map(n => n.toLowerCase());
     const originFeatures = [];
+    const operatorFeatures = [];
+    const operatorNames = new Set(operatorCountries(state.currentEquipment).flatMap(mapNamesFor));
     if (state.geoJsonLayer) {
         state.geoJsonLayer.eachLayer(l => {
-            if (names.includes(l.feature.properties.name.toLowerCase())) originFeatures.push(l.feature);
+            const n = l.feature.properties.name.toLowerCase();
+            if (names.includes(n)) originFeatures.push(l.feature);
+            else if (operatorNames.has(n)) operatorFeatures.push(l.feature);
         });
     }
 
@@ -2633,6 +2776,17 @@ function playGuessReveal({ actual, isCorrect, distanceKm, quick = false, onLand,
     const land = () => {
         if (landed) return;
         landed = true;
+        if (operatorFeatures.length) {
+            ensureOperatorHatch();
+            L.geoJSON({ type: 'FeatureCollection', features: operatorFeatures }, {
+                pane: 'reveal',
+                renderer,
+                interactive: false,
+                coordsToLatLng: c => L.latLng(c[1], c[0] + shift),
+                style: { className: 'reveal-country reveal-operator', color: '#00ff88', weight: 1, opacity: 0.7, fillColor: 'url(#operator-hatch)', fillOpacity: 1 }
+            }).addTo(layers).bringToBack();
+            showRevealLegend(new Set(operatorFeatures.map(f => f.properties.name)).size);
+        }
         if (originFeatures.length) {
             L.geoJSON({ type: 'FeatureCollection', features: originFeatures }, {
                 pane: 'reveal',
@@ -2735,6 +2889,7 @@ function handleBonusChoice(clickedBtn, selectedName, correctName) {
 
     state.bonusSubmitted = true;
     dom.bonus.section.classList.add('disabled');
+    if (state.currentRoundResult) state.currentRoundResult.bonusAnswered = true;
 
     const isCorrect = selectedName === correctName;
 
@@ -2862,8 +3017,8 @@ function generateTriviaQuestion(equipment) {
 
             // Skip if the speed value is non-informative (N/A, Static, TBD, etc.)
             if (/^(n\/a|static|tbd|unknown|-|n\.a\.)$/i.test(correctAnswer.trim())) return null;
-            // Sources disagree on "(unconfirmed)" speeds, so never quiz players on them
-            if (/unconfirmed/i.test(correctAnswer)) return null;
+            // Sources disagree on unconfirmed, estimated or claimed speeds, so never quiz players on them
+            if (/unconfirmed|estimated|claimed/i.test(correctAnswer)) return null;
 
             // Classify the unit so we only compare like-for-like
             const isRateOfFire = /rounds|rpm|rds|cyclic|burst/i.test(correctAnswer);
@@ -2874,7 +3029,7 @@ function generateTriviaQuestion(equipment) {
             // Helper: true if speedStr belongs to the same measurement category
             //         AND is a meaningful value (not N/A / Static / etc.)
             function isUsableAlternative(speedStr) {
-                if (!speedStr || /unconfirmed/i.test(speedStr)) return false;
+                if (!speedStr || /unconfirmed|estimated|claimed/i.test(speedStr)) return false;
                 if (/^(n\/a|static|tbd|unknown|-|n\.a\.)$/i.test(speedStr.trim())) return false;
                 const rof  = /rounds|rpm|rds|cyclic|burst/i.test(speedStr);
                 const mach = /mach/i.test(speedStr);
@@ -3045,7 +3200,8 @@ function generateTriviaQuestion(equipment) {
     }
 
     // 4. "When did this equipment enter service?"
-    if (equipment.inService) {
+    // Estimated service dates are not firm enough to quiz on
+    if (equipment.inService && !equipment.inServiceEstimated) {
         pool.push(() => {
             const correctAnswer = equipment.inService;
             // Greedily collect unique inService years to prevent duplicate answer buttons
@@ -3189,7 +3345,7 @@ function showEquipmentSummary() {
     const summaryUsers = document.getElementById('summary-users');
     if (summaryYear) summaryYear.textContent = equipment.inService + (equipment.inServiceEstimated ? ' (estimated)' : '');
     if (summaryStatus) summaryStatus.textContent = equipment.status;
-    if (summaryUsers) summaryUsers.textContent = equipment.users.join(', ');
+    renderOperators(summaryUsers, equipment.users);
 
     // Populate detailed specs
     document.getElementById('summary-speed').textContent = equipment.specs.speed || '-';
@@ -3745,6 +3901,7 @@ function resetMapVisuals() {
     state.marker = null;
     state.actualMarker = null;
     state.revealLayers = null;
+    hideRevealLegend();
     if (state.geoJsonLayer) state.geoJsonLayer.resetStyle();
 
     // Back to the opening view, with the limits the reveal lifted
@@ -3777,6 +3934,51 @@ function calculateScore(distance) {
 function deg2rad(deg) {
     return deg * (Math.PI / 180);
 }
+
+// Operators line: long lists (some weapons have 100+ users) show the first few
+// names with a toggle, so the panel doesn't fill up with country names.
+// The toggle uses one delegated click handler because the result screen clones
+// its panels (setupResultPageNavigation), which drops per-element listeners.
+const OPERATORS_PREVIEW_COUNT = 8;
+function renderOperators(el, users) {
+    if (!el) return;
+    el.textContent = '';
+    const list = Array.isArray(users) ? users : [];
+    if (list.length <= OPERATORS_PREVIEW_COUNT + 2) {
+        el.textContent = list.join(', ');
+        return;
+    }
+    const text = document.createElement('span');
+    text.className = 'operators-text';
+    text.dataset.full = list.join(', ') + ' ';
+    text.dataset.short = list.slice(0, OPERATORS_PREVIEW_COUNT).join(', ') + '… ';
+    text.textContent = text.dataset.short;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'operators-toggle';
+    btn.dataset.more = '+' + (list.length - OPERATORS_PREVIEW_COUNT) + ' more';
+    btn.textContent = btn.dataset.more;
+    btn.setAttribute('aria-expanded', 'false');
+    el.append(text, btn);
+}
+document.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest('.operators-toggle');
+    if (!btn) return;
+    e.stopPropagation();
+    const text = btn.previousElementSibling;
+    const expanded = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(expanded));
+    btn.textContent = expanded ? 'Show less' : btn.dataset.more;
+    if (text) text.textContent = expanded ? text.dataset.full : text.dataset.short;
+    // The paged panels have a fixed height measured on open; re-measure so the
+    // longer list isn't clipped (or the panel left too tall after collapsing).
+    if (btn.closest('#modal-pages-container') && typeof updateModalHeight === 'function') {
+        updateModalHeight(currentModalPage);
+    } else if (btn.closest('#result-pages-container') && typeof updateResultHeight === 'function') {
+        updateResultHeight(currentResultPage);
+    }
+    btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}, true);
 
 // Helper function to get appropriate range field and label based on equipment specs
 function getRangeInfo(specs) {
@@ -3830,8 +4032,86 @@ const practiceState = {
     currentCategory: 'all',
     selectedEquipment: null,
     originCountry: 'all',
-    operatorCountry: 'all'
+    operatorCountry: 'all',
+    search: ''
 };
+
+// Lower case with accents stripped, so plain typing matches accented names
+function normaliseSearch(text) {
+    return String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+// Every word typed must appear in the name, type or origin (any order)
+function equipmentMatchesSearch(eq, query) {
+    const words = normaliseSearch(query).split(/\s+/).filter(Boolean);
+    if (!words.length) return true;
+    // Soviet-era kit also answers to the modern name ("russia") and "USSR"
+    const modern = Object.keys(HISTORICAL_ORIGINS).filter(k => HISTORICAL_ORIGINS[k].some(h => String(eq.origin).includes(h)));
+    if (String(eq.origin).includes('Soviet Union')) modern.push('USSR');
+    const hay = normaliseSearch([eq.name, eq.type, eq.origin, ...modern].join(' '));
+    // Ignore dashes, dots and spaces too, so "t72" finds T-72 and "f 35" finds F-35
+    const compact = t => t.replace(/[^a-z0-9]/g, '');
+    const hayCompact = compact(hay);
+    return words.every(w => hay.includes(w) || (compact(w) && hayCompact.includes(compact(w))));
+}
+
+function setupPracticeSearch() {
+    const wrap = document.getElementById('practice-search');
+    const toggle = document.getElementById('practice-search-toggle');
+    const input = document.getElementById('practice-search-input');
+    const clear = document.getElementById('practice-search-clear');
+    if (!wrap || !toggle || !input || !clear) return;
+
+    const setOpen = open => {
+        wrap.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        input.tabIndex = open ? 0 : -1;
+        clear.tabIndex = open ? 0 : -1;
+        if (open) input.focus();
+    };
+    const apply = () => {
+        practiceState.search = input.value;
+        wrap.classList.toggle('has-text', input.value.length > 0);
+        renderEquipmentGrid();
+    };
+
+    toggle.addEventListener('click', () => {
+        // Icon opens the box; on an open, empty box it closes it again
+        if (!wrap.classList.contains('open')) setOpen(true);
+        else if (!input.value) setOpen(false);
+        else input.focus();
+    });
+    input.addEventListener('input', apply);
+    input.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            e.stopPropagation();
+            input.value = '';
+            apply();
+            setOpen(false);
+            toggle.focus();
+        } else if (e.key === 'Enter') {
+            input.blur(); // hides the phone keyboard so the results show
+        }
+    });
+    clear.addEventListener('click', () => {
+        input.value = '';
+        apply();
+        input.focus();
+    });
+    // Tapping away from an empty box folds it back to the icon
+    input.addEventListener('blur', () => {
+        setTimeout(() => {
+            if (!input.value && !wrap.contains(document.activeElement)) setOpen(false);
+        }, 150);
+    });
+
+    practiceState.resetSearch = () => {
+        input.value = '';
+        practiceState.search = '';
+        wrap.classList.remove('has-text');
+        setOpen(false);
+    };
+}
 
 function setupPracticeHub() {
     // Move detail modal out of #practice-screen so it can be opened from any context
@@ -3848,14 +4128,14 @@ function setupPracticeHub() {
 
     // Awards (Service Record) screen navigation
     const awardsBtn = document.getElementById('awards-btn');
-    if (awardsBtn) awardsBtn.addEventListener('click', () => {
-        const sheet = document.getElementById('award-detail-sheet');
-        if (sheet) { sheet.classList.add('hidden'); sheet.classList.remove('open'); } // start closed
-        renderAwards();
-        switchScreen('awards');
-    });
+    if (awardsBtn) awardsBtn.addEventListener('click', () => openServiceRecord('medals', 'start'));
     const awardsBackBtn = document.getElementById('awards-back-btn');
-    if (awardsBackBtn) awardsBackBtn.addEventListener('click', () => { closeAwardDetail(); switchScreen('start'); });
+    if (awardsBackBtn) awardsBackBtn.addEventListener('click', () => {
+        closeAwardDetail();
+        switchScreen(serviceRecordState.returnTo || 'start');
+    });
+    setupServiceRecordTabs();
+    setupSquad();
 
     // Tap a medal tile → open its detail bottom-sheet (delegated; survives re-render)
     const awardsGrid = document.getElementById('awards-grid');
@@ -3916,6 +4196,8 @@ function setupPracticeHub() {
 
     // Setup modal page navigation for recognition features
     setupModalPageNavigation();
+
+    setupPracticeSearch();
 }
 
 function openPracticeHub() {
@@ -3928,6 +4210,7 @@ function openPracticeHub() {
     practiceState.currentCategory = 'all';
     practiceState.originCountry = 'all';
     practiceState.operatorCountry = 'all';
+    if (practiceState.resetSearch) practiceState.resetSearch();
 
     // Reset UI
     practiceDom.categoryBtns.forEach(btn => {
@@ -4023,13 +4306,15 @@ function renderEquipmentGrid() {
 
     // Filter by origin country (handle dual-origin equipment)
     if (practiceState.originCountry !== 'all') {
+        // A modern country also covers its historical names (Russia includes Soviet Union)
+        const wanted = [practiceState.originCountry, ...(HISTORICAL_ORIGINS[practiceState.originCountry] || [])];
         filteredEquipment = filteredEquipment.filter(eq => {
             // Check if equipment origin matches exactly or is part of a dual-origin string
-            if (eq.origin === practiceState.originCountry) return true;
+            if (wanted.includes(eq.origin)) return true;
             // Check if selected country is in a dual-origin entry (e.g., "United Kingdom" matches "United Kingdom / France")
             if (eq.origin.includes(' / ')) {
                 const countries = eq.origin.split(' / ').map(c => c.trim());
-                return countries.includes(practiceState.originCountry);
+                return countries.some(c => wanted.includes(c));
             }
             return false;
         });
@@ -4040,13 +4325,21 @@ function renderEquipmentGrid() {
         filteredEquipment = filteredEquipment.filter(eq => eq.users.includes(practiceState.operatorCountry));
     }
 
-    // Sort alphabetically by name
+    // Filter by search text (combines with the filters above)
+    if (practiceState.search.trim()) {
+        filteredEquipment = filteredEquipment.filter(eq => equipmentMatchesSearch(eq, practiceState.search));
+    }
+
+    // Sort alphabetically by name (on a copy, never the shared data list)
+    filteredEquipment = filteredEquipment.slice();
     filteredEquipment.sort((a, b) => a.name.localeCompare(b.name));
 
     practiceDom.equipmentGrid.innerHTML = '';
 
     if (filteredEquipment.length === 0) {
-        practiceDom.equipmentGrid.innerHTML = '<p style="text-align: center; color: var(--text-secondary); padding: 2rem;">No equipment found with selected filters.</p>';
+        practiceDom.equipmentGrid.innerHTML = practiceState.search.trim()
+            ? '<p style="text-align: center; color: var(--text-secondary); padding: 2rem;">No equipment matches your search' + (practiceState.currentCategory !== 'all' || practiceState.originCountry !== 'all' || practiceState.operatorCountry !== 'all' ? ' with the selected filters' : '') + '.</p>'
+            : '<p style="text-align: center; color: var(--text-secondary); padding: 2rem;">No equipment found with selected filters.</p>';
         return;
     }
 
@@ -4064,7 +4357,6 @@ function createEquipmentCard(equipment) {
     const imageSrc = equipment.images ? equipment.images[0] : equipment.image;
 
     card.innerHTML = `
-        <div class="equipment-card-hover-name">${equipment.name}</div>
         <img class="equipment-card-image" src="${imageSrc}" alt="${equipment.name}" loading="lazy" onerror="this.src='https://placehold.co/200x220/1a1a1a/00ff88?text=${encodeURIComponent(equipment.name)}'">
         <div class="equipment-card-info">
             <div class="equipment-card-name">${equipment.name}</div>
@@ -4147,7 +4439,7 @@ function openPracticeModal(equipment) {
     document.getElementById('practice-modal-range-label').textContent = rangeInfo.label + ':';
     practiceDom.modalService.textContent = equipment.inService + (equipment.inServiceEstimated ? ' (estimated)' : '');
     practiceDom.modalStatus.textContent = equipment.status;
-    practiceDom.modalUsers.textContent = equipment.users.join(', ');
+    renderOperators(practiceDom.modalUsers, equipment.users);
 
     // Set initial image credit
     updateImageCredit(equipment, 0);
@@ -4519,7 +4811,6 @@ function setupDailyChallenge() {
     const startBtn = document.getElementById('daily-start-btn');
     const cancelBtn = document.getElementById('daily-cancel-btn');
     const playBtn = document.getElementById('daily-play-btn');
-    const viewLeaderboardBtn = document.getElementById('daily-leaderboard-btn');
     const optionsCancelBtn = document.getElementById('daily-options-cancel-btn');
     const leaderboardCloseBtn = document.getElementById('leaderboard-close-btn');
 
@@ -4552,21 +4843,12 @@ function setupDailyChallenge() {
     if (viewGlobalLeaderboardBtn) {
         viewGlobalLeaderboardBtn.addEventListener('click', () => {
             optionsModal.classList.add('hidden');
-            updateLeaderboardModal();
             lbSwitchToTab('global');
             const period = document.querySelector('.lb-period-tab.active')?.dataset.period || 'daily';
             loadGlobalLeaderboard(period);
             leaderboardModal.classList.remove('hidden');
         });
     }
-
-    // Options modal - View Stats button
-    viewLeaderboardBtn.addEventListener('click', () => {
-        optionsModal.classList.add('hidden');
-        updateLeaderboardModal();
-        lbSwitchToTab('stats');
-        leaderboardModal.classList.remove('hidden');
-    });
 
     // Leaderboard modal - Close button (top X)
     leaderboardCloseBtn.addEventListener('click', () => {
@@ -4591,139 +4873,6 @@ function setupDailyChallenge() {
             maybeShowReviewPrompt();
         });
     }
-}
-
-// Update leaderboard modal with current scores
-function updateLeaderboardModal() {
-    const data = getDailyData();
-
-    updateStatsDisplay(data.stats);
-    updateProgressChart(data.history);
-}
-
-function updateStatsDisplay(stats) {
-    if (!stats || stats.totalDays === 0) {
-        document.getElementById('stat-best').textContent = '-';
-        document.getElementById('stat-best-date').textContent = '';
-        document.getElementById('stat-average').textContent = '-';
-        document.getElementById('stat-streak').textContent = '0';
-        document.getElementById('stat-total').textContent = '0';
-        return;
-    }
-
-    // Best score
-    document.getElementById('stat-best').textContent = stats.bestScore.toLocaleString();
-    if (stats.bestDate) {
-        const date = formatDateKey(stats.bestDate);
-        document.getElementById('stat-best-date').textContent = date;
-    }
-
-    // Average
-    document.getElementById('stat-average').textContent = stats.averageScore.toLocaleString();
-
-    // Streak
-    document.getElementById('stat-streak').textContent = stats.currentStreak;
-
-    // Total days
-    document.getElementById('stat-total').textContent = stats.totalDays;
-}
-
-function updateProgressChart(history) {
-    const canvas = document.getElementById('progress-chart');
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    const width = canvas.width;
-    const height = canvas.height;
-
-    // Clear canvas
-    ctx.clearRect(0, 0, width, height);
-
-    // Dynamic Y-axis scale: max of 50,000 or highest recorded score (speedrun can exceed 50k)
-    const maxScore = Math.max(50000, ...Object.values(history).map(e => e.score || 0));
-    const padding = { left: 30, right: 15, top: 20, bottom: 25 };
-    const chartWidth = width - padding.left - padding.right;
-    const chartHeight = height - padding.top - padding.bottom;
-
-    // Get last 7 days with data points (fill missing days with 0)
-    // Step back through real dates — subtracting from a YYYYMMDD seed produces
-    // nonexistent keys (e.g. 20261100) in the first week of every month.
-    const last7Days = [];
-    let dayKey = getTodaysSeed();
-
-    for (let i = 0; i < 7; i++) {
-        const dateKey = dayKey.toString();
-        const entry = history[dateKey];
-
-        last7Days.unshift({
-            dateKey: dateKey,
-            score: entry ? entry.score : 0,
-            hasData: !!entry
-        });
-        dayKey = prevDayKey(dayKey);
-    }
-
-    // Draw grid lines
-    ctx.strokeStyle = 'rgba(0, 255, 136, 0.1)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 4; i++) {
-        const y = padding.top + (chartHeight / 4) * i;
-        ctx.beginPath();
-        ctx.moveTo(padding.left, y);
-        ctx.lineTo(width - padding.right, y);
-        ctx.stroke();
-    }
-
-    // Draw Y-axis labels (0, 11k, 23k, 34k, 45k)
-    ctx.fillStyle = '#9ca3af';
-    ctx.font = '10px "Rajdhani", sans-serif';
-    ctx.textAlign = 'right';
-    for (let i = 0; i <= 4; i++) {
-        const value = Math.round((maxScore / 4) * (4 - i));
-        const y = padding.top + (chartHeight / 4) * i;
-        const label = value >= 1000 ? (value / 1000).toFixed(0) + 'k' : value;
-        ctx.fillText(label, padding.left - 5, y + 4);
-    }
-
-    // Draw line chart
-    ctx.strokeStyle = '#00ff88';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-
-    last7Days.forEach((day, index) => {
-        const x = padding.left + (chartWidth / 6) * index;
-        const y = padding.top + chartHeight - (day.score / maxScore) * chartHeight;
-
-        if (index === 0) {
-            ctx.moveTo(x, y);
-        } else {
-            ctx.lineTo(x, y);
-        }
-    });
-
-    ctx.stroke();
-
-    // Draw data points
-    last7Days.forEach((day, index) => {
-        const x = padding.left + (chartWidth / 6) * index;
-        const y = padding.top + chartHeight - (day.score / maxScore) * chartHeight;
-
-        // Draw circle
-        ctx.beginPath();
-        ctx.arc(x, y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = day.hasData ? '#00ff88' : 'rgba(0, 255, 136, 0.3)';
-        ctx.fill();
-        ctx.strokeStyle = '#001a0d';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        // Draw date label
-        ctx.fillStyle = '#9ca3af';
-        ctx.font = '9px "Rajdhani", sans-serif';
-        ctx.textAlign = 'center';
-        const dateLabel = formatDateKeyShort(day.dateKey);
-        ctx.fillText(dateLabel, x, height - 5);
-    });
 }
 
 function formatDateKey(dateKey) {
@@ -5469,6 +5618,7 @@ function initAuth() {
     // Arriving from an emailed sign-in link: finish that sign-in instead of
     // starting a throwaway anonymous session first.
     const arrivedViaEmailLink = auth.isSignInWithEmailLink(window.location.href);
+    readSquadInviteFromUrl(); // #squad=CODE waits here until the auth state is known
 
     auth.onAuthStateChanged(user => {
         if (!user) {
@@ -5479,6 +5629,7 @@ function initAuth() {
         }
         console.log('[Auth]', user.isAnonymous ? 'Anonymous session' : `Signed in: ${user.displayName || user.email}`, user.uid);
         updateAuthUI(user);
+        onSquadAuthChange();
         // Signed-in load (incl. returning from redirect sign-in, or switching to an
         // existing Google account): reconcile cloud and local progress.
         // The XP back-fill waits for that merge so a second device doesn't
@@ -5989,7 +6140,15 @@ async function openPlayerProfile({ uid, deviceId, name }) {
         data = Object.assign({}, data, { xp: Math.max(data.xp || 0, getCareerXp(getProfile())) });
     }
 
-    body.innerHTML = playerProfileHTML(data, verified);
+    // Squad control for other signed-in players (needs the squad list loaded)
+    let squadHTML = '';
+    if (verified && uid && squadUid()) {
+        await loadSquad();
+        if (request !== playerProfileRequest) return;
+    }
+    if (verified && uid) squadHTML = playerCardSquadHTML(uid, data.callsign || name);
+
+    body.innerHTML = squadHTML + playerProfileHTML(data, verified);
 }
 
 function playerProfileHTML(d, verified) {
@@ -6039,6 +6198,556 @@ function closePlayerProfile() {
     playerProfileRequest++;
     document.getElementById('player-profile-modal')?.classList.add('hidden');
 }
+
+// ── Squad (friends) ──────────────────────────────────────────
+// Signed-in players can add each other to their squad and see each other's
+// medals, rank and streak. Two collections, both guarded by security rules:
+//   squadCodes/{CODE}  { uid, createdAt }  a player's share code; read by any
+//                      signed-in player, written once by its owner
+//   squadLinks/{a_b}   one doc per pair (uids sorted, joined by "_"):
+//                      { members:[a,b], from, to, status:'pending'|'accepted',
+//                        names:{uid:callsign}, createdAt, acceptedAt }
+//                      read by its two members only; created by `from`,
+//                      accepted by `to`, deleted by either (decline / remove)
+// Everything shown about a squadmate comes from their public profile, which
+// anyone can already open from the leaderboard; nothing private is shared.
+
+const SQUAD_MAX = 50;
+const SQUAD_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O, 1/I/L
+const SQUAD_CODE_LENGTH = 6;
+
+const squadState = {
+    loaded: false,
+    loading: null,       // in-flight load promise
+    error: null,         // 'rules' (not switched on yet) | 'network' | null
+    code: null,
+    links: [],           // squadLinks docs: { id, ...data }
+    profiles: {},        // uid → public profile (or null when they have none)
+    today: {},           // uid → today's daily score, when posted
+    pendingInvite: null  // code from a #squad= link, waiting for sign-in
+};
+
+function squadUid() {
+    return (typeof auth !== 'undefined' && auth.currentUser && !auth.currentUser.isAnonymous)
+        ? auth.currentUser.uid : null;
+}
+
+function squadPairId(a, b) {
+    return a < b ? `${a}_${b}` : `${b}_${a}`;
+}
+
+function normaliseSquadCode(raw) {
+    return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, SQUAD_CODE_LENGTH);
+}
+
+function squadCallsign() {
+    return sanitiseCallsign(localStorage.getItem('dg_callsign')) || 'PLAYER';
+}
+
+function squadErrorKind(e) {
+    return e && e.code === 'permission-denied' ? 'rules' : 'network';
+}
+
+// This player's code: the one already on file, or a new one
+async function ensureSquadCode() {
+    const uid = squadUid();
+    if (!uid) return null;
+    const cacheKey = 'dg_squad_code_' + uid;
+    const cached = localStorage.getItem(cacheKey);
+    if (cached) return cached;
+
+    const mine = await db.collection('squadCodes').where('uid', '==', uid).limit(1).get();
+    if (!mine.empty) {
+        localStorage.setItem(cacheKey, mine.docs[0].id);
+        return mine.docs[0].id;
+    }
+    for (let attempt = 0; attempt < 5; attempt++) {
+        const bytes = new Uint32Array(SQUAD_CODE_LENGTH);
+        crypto.getRandomValues(bytes);
+        const code = Array.from(bytes, n => SQUAD_CODE_ALPHABET[n % SQUAD_CODE_ALPHABET.length]).join('');
+        const ref = db.collection('squadCodes').doc(code);
+        const taken = await db.runTransaction(async t => {
+            const snap = await t.get(ref);
+            if (snap.exists) return true;
+            t.set(ref, { uid, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+            return false;
+        });
+        if (!taken) {
+            localStorage.setItem(cacheKey, code);
+            return code;
+        }
+    }
+    throw new Error('Could not create a squad code');
+}
+
+// Load code, links, squadmates' public profiles and today's daily scores
+function loadSquad(force = false) {
+    if (!squadUid()) {
+        Object.assign(squadState, { loaded: false, code: null, links: [], profiles: {}, today: {}, error: null });
+        updateSquadBadges();
+        return Promise.resolve();
+    }
+    if (squadState.loading) return squadState.loading;
+    if (squadState.loaded && !force) return Promise.resolve();
+
+    squadState.loading = (async () => {
+        const uid = squadUid();
+        try {
+            const [code, snap] = await Promise.all([
+                ensureSquadCode(),
+                db.collection('squadLinks').where('members', 'array-contains', uid).get()
+            ]);
+            squadState.code = code;
+            squadState.links = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+
+            const others = squadState.links.map(l => squadOther(l));
+            const dateKey = getTodaysSeed().toString();
+            const profiles = {}, today = {};
+            await Promise.all(others.map(async other => {
+                const [pub, lb] = await Promise.all([
+                    db.collection('publicProfiles').doc(other).get().catch(() => null),
+                    db.collection('leaderboards').doc(`${dateKey}_${other}`).get().catch(() => null)
+                ]);
+                profiles[other] = pub && pub.exists ? pub.data() : null;
+                if (lb && lb.exists && typeof lb.data().score === 'number') today[other] = lb.data().score;
+            }));
+            Object.assign(squadState, { profiles, today, loaded: true, error: null });
+        } catch (e) {
+            console.warn('[Squad] Load failed:', e);
+            squadState.error = squadErrorKind(e);
+        } finally {
+            squadState.loading = null;
+        }
+        updateSquadBadges();
+        renderSquadPage();
+    })();
+    return squadState.loading;
+}
+
+function squadOther(link) {
+    const uid = squadUid();
+    return link.members[0] === uid ? link.members[1] : link.members[0];
+}
+
+function squadLinkWith(otherUid) {
+    const uid = squadUid();
+    if (!uid || !otherUid) return null;
+    const id = squadPairId(uid, otherUid);
+    return squadState.links.find(l => l.id === id) || null;
+}
+
+function squadmates() {
+    return squadState.links.filter(l => l.status === 'accepted');
+}
+
+function squadIncoming() {
+    const uid = squadUid();
+    return squadState.links.filter(l => l.status === 'pending' && l.to === uid);
+}
+
+// Send a request to a player by uid. Returns a message for the player.
+async function sendSquadRequest(otherUid, otherName) {
+    const uid = squadUid();
+    if (!uid) return 'Sign in to build your squad.';
+    if (otherUid === uid) return "That's your own code.";
+    await loadSquad();
+    const existing = squadLinkWith(otherUid);
+    if (existing) {
+        if (existing.status === 'accepted') return `${otherName || 'They'} are already in your squad.`;
+        if (existing.to === uid) return acceptSquadRequest(existing.id);
+        return 'Request already sent.';
+    }
+    if (squadState.links.length >= SQUAD_MAX) return `Your squad is full (${SQUAD_MAX}).`;
+
+    const id = squadPairId(uid, otherUid);
+    const members = uid < otherUid ? [uid, otherUid] : [otherUid, uid];
+    const doc = {
+        members, from: uid, to: otherUid, status: 'pending',
+        names: { [uid]: squadCallsign() },
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    try {
+        await db.collection('squadLinks').doc(id).set(doc);
+    } catch (e) {
+        console.warn('[Squad] Request failed:', e);
+        return e.code === 'permission-denied'
+            ? "Couldn't send the request. They may have already sent you one: check your requests."
+            : "Couldn't send the request. Check your connection and try again.";
+    }
+    squadState.links.push(Object.assign({ id }, doc));
+    renderSquadPage();
+    return `Request sent to ${otherName || 'that player'}.`;
+}
+
+async function sendSquadRequestByCode(rawCode) {
+    const code = normaliseSquadCode(rawCode);
+    if (code.length !== SQUAD_CODE_LENGTH) return `Squad codes are ${SQUAD_CODE_LENGTH} letters and numbers.`;
+    if (code === squadState.code) return "That's your own code.";
+    let snap;
+    try {
+        snap = await db.collection('squadCodes').doc(code).get();
+    } catch (e) {
+        return squadErrorKind(e) === 'rules' ? 'Squads are not switched on yet.' : "Couldn't check that code. Check your connection.";
+    }
+    if (!snap.exists) return `No player has the code ${code}.`;
+    const otherUid = snap.data().uid;
+    let name = null;
+    try {
+        const pub = await db.collection('publicProfiles').doc(otherUid).get();
+        if (pub.exists) name = pub.data().callsign;
+    } catch (e) { /* name is optional */ }
+    return sendSquadRequest(otherUid, name);
+}
+
+async function acceptSquadRequest(linkId) {
+    const link = squadState.links.find(l => l.id === linkId);
+    if (!link) return 'That request is no longer there.';
+    const names = Object.assign({}, link.names, { [squadUid()]: squadCallsign() });
+    try {
+        await db.collection('squadLinks').doc(linkId).update({
+            status: 'accepted', names,
+            acceptedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+    } catch (e) {
+        console.warn('[Squad] Accept failed:', e);
+        return "Couldn't accept. Check your connection and try again.";
+    }
+    Object.assign(link, { status: 'accepted', names });
+    await loadSquad(true); // pull their profile and today's score
+    return `${squadName(link)} joined your squad.`;
+}
+
+// Decline, cancel or remove: all delete the pair's doc
+async function removeSquadLink(linkId) {
+    try {
+        await db.collection('squadLinks').doc(linkId).delete();
+    } catch (e) {
+        console.warn('[Squad] Remove failed:', e);
+        return "Couldn't update your squad. Check your connection and try again.";
+    }
+    squadState.links = squadState.links.filter(l => l.id !== linkId);
+    renderSquadPage();
+    updateSquadBadges();
+    return null;
+}
+
+function squadName(link) {
+    const other = squadOther(link);
+    const pub = squadState.profiles[other];
+    return (pub && pub.callsign) || (link.names && link.names[other]) || 'PLAYER';
+}
+
+// Count of incoming requests on the SQUAD tab and the Service Record button
+function updateSquadBadges() {
+    const n = squadUid() ? squadIncoming().length : 0;
+    document.querySelectorAll('[data-squad-badge]').forEach(el => {
+        el.textContent = n ? String(n) : '';
+        el.hidden = !n;
+        el.setAttribute('aria-label', n ? `${n} squad request${n === 1 ? '' : 's'}` : '');
+    });
+}
+
+function squadInviteLink() {
+    return `${location.origin}${location.pathname}#squad=${squadState.code}`;
+}
+
+async function shareSquadCode() {
+    const url = squadInviteLink();
+    const text = `Join my squad on Defence Guesser. My squad code is ${squadState.code}.`;
+    if (navigator.share) {
+        try { await navigator.share({ title: 'Defence Guesser squad', text, url }); return; }
+        catch (e) { if (e.name === 'AbortError') return; }
+    }
+    try {
+        await navigator.clipboard.writeText(`${text} ${url}`);
+        showAuthToast('Invite link copied.');
+    } catch (e) {
+        showAuthToast(`Your squad code is ${squadState.code}`);
+    }
+}
+
+// ── SQUAD page ───────────────────────────────────────────────
+
+function renderSquadPage() {
+    const root = document.getElementById('sr-squad');
+    if (!root) return;
+
+    if (!squadUid()) {
+        root.innerHTML = `
+            <div class="sq-intro">
+                <h3 class="sr-file-heading">Squad</h3>
+                <p>Add other players to your squad to see each other's rank, medals and streaks, and compare daily scores.</p>
+                <p class="sq-muted">Squads need an account, so your squadmates stay linked on every device.</p>
+                <button type="button" class="btn primary sq-signin" data-sq-action="signin">SIGN IN TO BUILD YOUR SQUAD</button>
+            </div>`;
+        return;
+    }
+    if (squadState.error === 'rules') {
+        root.innerHTML = `<p class="sr-empty">Squads aren't switched on yet. Check back soon.</p>`;
+        return;
+    }
+    if (!squadState.loaded) {
+        root.innerHTML = squadState.error
+            ? `<p class="sr-empty">Couldn't load your squad. Check your connection.
+                   <button type="button" class="sr-link" data-sq-action="retry">Try again ›</button></p>`
+            : `<p class="sr-empty">Loading your squad…</p>`;
+        return;
+    }
+
+    const uid = squadUid();
+    const incoming = squadIncoming();
+    const outgoing = squadState.links.filter(l => l.status === 'pending' && l.from === uid);
+    const mates = squadmates().map(l => {
+        const other = squadOther(l);
+        const pub = squadState.profiles[other] || {};
+        return {
+            link: l, uid: other, name: squadName(l), pub,
+            medals: pub.medals ? Object.keys(pub.medals).length : null,
+            streak: liveStreak(pub.currentStreak, pub.lastPlayedKey),
+            today: squadState.today[other]
+        };
+    });
+    // Played today first (highest score), then by rank
+    mates.sort((a, b) => ((b.today ?? -1) - (a.today ?? -1)) || ((b.pub.xp || 0) - (a.pub.xp || 0)));
+
+    const requestRow = (l, actions) => `
+        <div class="sq-request">
+            <span class="sq-name">${escapeHtml(squadName(l))}</span>
+            <span class="sq-actions">${actions}</span>
+        </div>`;
+
+    const requests = incoming.length ? `
+        <section class="sr-file-section">
+            <h3 class="sr-file-heading"><span class="sr-file-code">!!</span>Requests</h3>
+            ${incoming.map(l => requestRow(l, `
+                <button type="button" class="sq-btn primary" data-sq-action="accept" data-link="${escapeHtml(l.id)}">ACCEPT</button>
+                <button type="button" class="sq-btn" data-sq-action="decline" data-link="${escapeHtml(l.id)}">DECLINE</button>`)).join('')}
+        </section>` : '';
+
+    const mateRows = mates.map(m => `
+        <div class="sq-mate" role="button" tabindex="0" data-sq-action="profile" data-uid="${escapeHtml(m.uid)}" data-name="${escapeHtml(m.name)}">
+            <span class="sq-mate-name">${rankAbbrHTML(m.pub.xp)}${escapeHtml(m.name)}</span>
+            <span class="sq-mate-meta">
+                ${m.medals !== null ? `<span title="Medals">${m.medals}/${MEDALS.length} medals</span>` : ''}
+                <span title="Current streak">${m.streak ? `🔥 ${m.streak}` : 'No streak'}</span>
+            </span>
+            <span class="sq-mate-today${m.today !== undefined ? ' done' : ''}">${m.today !== undefined ? `✓ ${fmtNum(m.today)}` : 'Not played'}</span>
+        </div>`).join('');
+
+    const pendingOut = outgoing.length ? `
+        <div class="sq-sent">
+            <span class="sr-strip-head"><span>Waiting for reply</span><span>${outgoing.length}</span></span>
+            ${outgoing.map(l => requestRow(l, `<button type="button" class="sq-btn" data-sq-action="cancel" data-link="${escapeHtml(l.id)}">CANCEL</button>`)).join('')}
+        </div>` : '';
+
+    root.innerHTML = `
+        ${requests}
+        <section class="sr-file-section">
+            <h3 class="sr-file-heading"><span class="sr-file-code">01</span>Your squad code</h3>
+            <div class="sq-code-row">
+                <span class="sq-code" aria-label="Your squad code ${escapeHtml((squadState.code || '').split('').join(' '))}">${escapeHtml(squadState.code || '------')}</span>
+                <button type="button" class="sq-btn primary" data-sq-action="share">${navigator.share ? 'SHARE' : 'COPY LINK'}</button>
+            </div>
+            <p class="sq-muted">Share it with a friend. They'll send you a request when they enter it.</p>
+            <form class="sq-add" data-sq-form="add" autocomplete="off">
+                <label class="sr-headline-label" for="sq-add-input">Add a squadmate</label>
+                <div class="sq-add-row">
+                    <input id="sq-add-input" class="sq-input" maxlength="${SQUAD_CODE_LENGTH + 2}" placeholder="THEIR CODE" spellcheck="false" autocapitalize="characters" inputmode="text">
+                    <button type="submit" class="sq-btn primary">ADD</button>
+                </div>
+                <p class="sq-status" id="sq-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+        <section class="sr-file-section">
+            <h3 class="sr-file-heading"><span class="sr-file-code">02</span>Squad <span class="sq-count">${mates.length}/${SQUAD_MAX}</span></h3>
+            ${mates.length
+                ? `<div class="sq-strip-head"><span>Squadmate</span><span>Today's daily</span></div><div class="sq-list">${mateRows}</div>`
+                : `<p class="sr-empty">No squadmates yet. Share your code, or tap a player on the daily leaderboard and choose ADD TO SQUAD.</p>`}
+            ${pendingOut}
+        </section>
+        <p class="sr-footnote">Squadmates see your callsign, rank, medals and daily scores. Never your email or name.</p>`;
+}
+
+function setupSquad() {
+    const root = document.getElementById('sr-squad');
+    if (root) {
+        root.addEventListener('click', async e => {
+            const btn = e.target.closest('[data-sq-action]');
+            if (!btn) return;
+            const action = btn.dataset.sqAction;
+            if (action === 'signin') return openSignInModal();
+            if (action === 'retry') return loadSquad(true);
+            if (action === 'share') return shareSquadCode();
+            if (action === 'profile') return openPlayerProfile({ uid: btn.dataset.uid, name: btn.dataset.name });
+            btn.disabled = true;
+            let msg = null;
+            if (action === 'accept') msg = await acceptSquadRequest(btn.dataset.link);
+            if (action === 'decline' || action === 'cancel') msg = await removeSquadLink(btn.dataset.link);
+            if (msg) showAuthToast(msg);
+            btn.disabled = false;
+        });
+        root.addEventListener('keydown', e => {
+            const row = e.target.closest('.sq-mate');
+            if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); row.click(); }
+        });
+        root.addEventListener('submit', async e => {
+            if (!e.target.matches('[data-sq-form="add"]')) return;
+            e.preventDefault();
+            const input = document.getElementById('sq-add-input');
+            const status = document.getElementById('sq-status');
+            const submit = e.target.querySelector('button[type="submit"]');
+            submit.disabled = true;
+            if (status) status.textContent = 'Checking…';
+            const msg = await sendSquadRequestByCode(input.value);
+            submit.disabled = false;
+            // A re-render (request sent) replaces the form, so look the status up again
+            const s = document.getElementById('sq-status');
+            if (s) s.textContent = msg;
+            if (/^Request sent|joined/.test(msg)) {
+                const i = document.getElementById('sq-add-input');
+                if (i) i.value = '';
+            }
+        });
+    }
+
+    // Player card: ADD TO SQUAD / ACCEPT / REMOVE (card body is re-rendered)
+    const card = document.getElementById('player-profile-body');
+    if (card) card.addEventListener('click', async e => {
+        const btn = e.target.closest('[data-pp-squad]');
+        if (!btn) return;
+        const { ppSquad: action, uid, name } = btn.dataset;
+        btn.disabled = true;
+        let msg = null;
+        if (action === 'add') msg = await sendSquadRequest(uid, name);
+        if (action === 'accept') msg = await acceptSquadRequest(squadLinkWith(uid)?.id);
+        if (action === 'remove' || action === 'cancel') {
+            if (action === 'remove' && !confirm(`Remove ${name} from your squad?`)) { btn.disabled = false; return; }
+            msg = await removeSquadLink(squadLinkWith(uid)?.id) || (action === 'remove' ? `${name} left your squad.` : 'Request cancelled.');
+        }
+        if (msg) showAuthToast(msg);
+        const slot = document.getElementById('pp-squad-slot');
+        if (slot) slot.outerHTML = playerCardSquadHTML(uid, name);
+    });
+}
+
+// The squad control on another signed-in player's card
+function playerCardSquadHTML(otherUid, name) {
+    const me = squadUid();
+    if (!otherUid || otherUid === me) return '';
+    const attrs = `data-uid="${escapeHtml(otherUid)}" data-name="${escapeHtml(name || 'this player')}"`;
+    let inner;
+    if (!me) {
+        inner = `<span class="sq-muted">Sign in to add players to your squad.</span>`;
+    } else {
+        const link = squadLinkWith(otherUid);
+        if (!link) inner = `<button type="button" class="sq-btn primary" data-pp-squad="add" ${attrs}>＋ ADD TO SQUAD</button>`;
+        else if (link.status === 'accepted') inner = `<span class="sq-tag">✓ IN YOUR SQUAD</span><button type="button" class="sr-link sq-remove" data-pp-squad="remove" ${attrs}>Remove</button>`;
+        else if (link.to === me) inner = `<button type="button" class="sq-btn primary" data-pp-squad="accept" ${attrs}>ACCEPT SQUAD REQUEST</button>`;
+        else inner = `<span class="sq-tag muted">REQUEST SENT</span><button type="button" class="sr-link sq-remove" data-pp-squad="cancel" ${attrs}>Cancel</button>`;
+    }
+    return `<div class="pp-squad" id="pp-squad-slot">${inner}</div>`;
+}
+
+// #squad=CODE invite links: hold the code until the player is signed in.
+// Kept in sessionStorage too, because Google sign-in on phones reloads the page.
+const SQUAD_INVITE_KEY = 'dg_squad_invite';
+function readSquadInviteFromUrl() {
+    const m = location.hash.match(/^#squad=([A-Za-z0-9]+)/);
+    if (m) {
+        history.replaceState(null, '', location.pathname + location.search);
+        try { sessionStorage.setItem(SQUAD_INVITE_KEY, normaliseSquadCode(m[1])); } catch (e) { /* storage blocked */ }
+        squadState.pendingInvite = normaliseSquadCode(m[1]);
+        return;
+    }
+    try { squadState.pendingInvite = sessionStorage.getItem(SQUAD_INVITE_KEY) || squadState.pendingInvite; } catch (e) { /* storage blocked */ }
+}
+
+// An invite link opened while the game is already open
+window.addEventListener('hashchange', () => {
+    if (!location.hash.startsWith('#squad=')) return;
+    readSquadInviteFromUrl();
+    if (typeof auth !== 'undefined' && auth.currentUser) onSquadAuthChange();
+});
+
+// Called on every auth change
+async function onSquadAuthChange() {
+    squadState.loaded = false;
+    await loadSquad(true);
+    const code = squadState.pendingInvite;
+    if (!code) return;
+    if (!squadUid()) {
+        showAuthToast('Sign in to join that squad.');
+        openSignInModal();
+        return; // kept until they sign in
+    }
+    squadState.pendingInvite = null;
+    try { sessionStorage.removeItem(SQUAD_INVITE_KEY); } catch (e) { /* storage blocked */ }
+    if (code === squadState.code) return;
+    openServiceRecord('squad', 'start');
+    const msg = await sendSquadRequestByCode(code);
+    showAuthToast(msg);
+}
+
+// Squad view of today's daily leaderboard: you and your squadmates
+async function fetchSquadLeaderboard() {
+    const uid = squadUid();
+    if (!uid) return { signedOut: true };
+    await loadSquad(true);
+    if (squadState.error) return null;
+    const entries = squadmates().map(l => {
+        const other = squadOther(l);
+        return { uid: other, name: squadName(l), score: squadState.today[other], xp: (squadState.profiles[other] || {}).xp };
+    });
+    let ownScore;
+    try {
+        const own = await db.collection('leaderboards').doc(`${getTodaysSeed()}_${uid}`).get();
+        if (own.exists) ownScore = own.data().score;
+    } catch (e) { /* shown as not played */ }
+    entries.push({ uid, name: sanitiseCallsign(localStorage.getItem('dg_callsign')) || '', score: ownScore, xp: getCareerXp(getProfile()), isUser: true });
+    return entries;
+}
+
+function renderSquadLeaderboard(entries) {
+    const list = document.getElementById('lb-list');
+    if (!list) return;
+    if (entries === null) {
+        list.innerHTML = `<div class="lb-error">⚠️ Couldn't load your squad.<br>Check your connection and try again.</div>`;
+        return;
+    }
+    if (entries.signedOut) {
+        list.innerHTML = `<div class="lb-empty"><span class="lb-empty-icon">🪖</span>
+            Sign in and add squadmates to compare today's scores.<br>
+            <button type="button" class="sr-link" data-sq-lb="signin">Sign in ›</button></div>`;
+        return;
+    }
+    if (entries.length === 1) {
+        list.innerHTML = `<div class="lb-empty"><span class="lb-empty-icon">🪖</span>
+            No squadmates yet.<br>
+            <button type="button" class="sr-link" data-sq-lb="squad">Build your squad ›</button></div>`;
+        return;
+    }
+    const played = entries.filter(e => typeof e.score === 'number').sort((a, b) => b.score - a.score);
+    const waiting = entries.filter(e => typeof e.score !== 'number');
+    let html = played.map((e, i) => {
+        const rank = i + 1;
+        const rankLabel = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+        return `<div class="lb-entry${e.isUser ? ' lb-user-entry' : ''}" role="button" tabindex="0" data-profile="1" data-uid="${escapeHtml(e.uid)}" data-device="" data-name="${escapeHtml(e.name)}">
+            <span class="lb-rank ${rank <= 3 ? 'rank-' + rank : ''}">${rankLabel}</span>
+            <span class="lb-callsign">${rankAbbrHTML(e.xp)}${escapeHtml(e.name)}${e.isUser ? '<span class="you-tag">YOU</span>' : ''}</span>
+            <span class="lb-score">${Number(e.score).toLocaleString()}</span>
+        </div>`;
+    }).join('');
+    if (waiting.length) {
+        html += `<div class="lb-separator">NOT PLAYED YET</div>` + waiting.map(e => `
+            <div class="lb-entry lb-waiting${e.isUser ? ' lb-user-entry' : ''}" role="button" tabindex="0" data-profile="1" data-uid="${escapeHtml(e.uid)}" data-device="" data-name="${escapeHtml(e.name)}">
+                <span class="lb-rank">–</span>
+                <span class="lb-callsign">${rankAbbrHTML(e.xp)}${escapeHtml(e.name)}${e.isUser ? '<span class="you-tag">YOU</span>' : ''}</span>
+                <span class="lb-score">–</span>
+            </div>`).join('');
+    }
+    list.innerHTML = html;
+}
+
 
 // Pull the cloud profile, merge with local, save locally, push merged back.
 // Runs on every page load while signed in (picks up other-device progress)
@@ -6108,6 +6817,15 @@ function mergeProfiles(local, cloud) {
     // Podium flags and the XP back-fill flag: true anywhere = true
     ['firstPlaceDaily', 'firstPlaceWeekly', 'firstPlaceMonthly', 'xpBackfilled']
         .forEach(k => { m[k] = !!(l[k] || c[k]); });
+
+    // Category answer record: larger side per category (seen and correct kept as a pair)
+    m.idCategoryRecord = {};
+    const recKeys = new Set([...Object.keys(l.idCategoryRecord || {}), ...Object.keys(c.idCategoryRecord || {})]);
+    recKeys.forEach(k => {
+        const a = (l.idCategoryRecord || {})[k], b = (c.idCategoryRecord || {})[k];
+        const best = !a ? b : !b ? a : (a.seen >= b.seen ? a : b);
+        m.idCategoryRecord[k] = { seen: best.seen || 0, correct: best.correct || 0 };
+    });
 
     // Distinct-country set: union
     m.idCountries = Object.assign({}, c.idCountries, l.idCountries);
@@ -6516,6 +7234,7 @@ function formatCountdown(ms) {
 }
 
 let lbCountdownInterval = null;
+let leaderboardRequest = 0;
 // The reset instant we're currently counting down to, so we can detect the exact
 // tick the period rolls over and refresh the (now reset) leaderboard.
 let lbCountdownTarget = null; // { period, time }
@@ -6560,6 +7279,7 @@ async function loadGlobalLeaderboard(period) {
     checkPeriodWinners(); // award Top of the Board for any just-closed period (fire-and-forget)
     const list = document.getElementById('lb-list');
     if (!list) return;
+    const request = ++leaderboardRequest; // a slow load for a tab since left is ignored
 
     list.innerHTML = `<div class="lb-loading">
         <div class="lb-skeleton"></div>
@@ -6574,6 +7294,12 @@ async function loadGlobalLeaderboard(period) {
     const userUid      = (typeof auth !== 'undefined' && auth.currentUser) ? auth.currentUser.uid : '';
     const userScore    = (state && state.isDailyMode) ? (state.score || 0) : 0;
 
+    if (period === 'squad') {
+        const squad = await fetchSquadLeaderboard();
+        if (request === leaderboardRequest) renderSquadLeaderboard(squad);
+        return;
+    }
+
     const [entries, userRank] = await Promise.all([
         fetchLeaderboard(period),
         (userCallsign && userScore > 0)
@@ -6581,44 +7307,22 @@ async function loadGlobalLeaderboard(period) {
             : Promise.resolve(null)
     ]);
 
+    if (request !== leaderboardRequest) return;
     renderLeaderboard(entries, userScore, userRank, userCallsign, userDeviceId, userUid);
 }
 
 // ── Tab helpers ──────────────────────────────────────────────
 
-/** Switch the main stats / leaderboard tab programmatically */
-function lbSwitchToTab(tabName) {
-    document.querySelectorAll('.lb-main-tab').forEach(t => {
-        t.classList.toggle('active', t.dataset.tab === tabName);
-    });
-    const showStats = (tabName === 'stats');
-    document.getElementById('lb-panel-stats')?.classList.toggle('hidden', !showStats);
-    document.getElementById('lb-panel-global')?.classList.toggle('hidden', showStats);
-    // Update modal title to match the active view (tabs are hidden — each button opens its own view)
+/** The modal only shows the leaderboard now (personal stats moved to the
+ *  Service Record), so this just sets its title. */
+function lbSwitchToTab() {
     const title = document.getElementById('lb-modal-title');
-    if (title) {
-        title.innerHTML = showStats
-            ? 'YOUR <span class="highlight">STATS</span>'
-            : 'DAILY <span class="highlight">LEADERBOARD</span>';
-    }
+    if (title) title.innerHTML = 'DAILY <span class="highlight">LEADERBOARD</span>';
 }
 
 // ── Setup: tab event listeners ───────────────────────────────
 
 function setupLeaderboardModal() {
-    // Main tabs: MY STATS ↔ LEADERBOARD
-    document.querySelectorAll('.lb-main-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-            const target = tab.dataset.tab;
-            lbSwitchToTab(target);
-            if (target === 'global') {
-                const period =
-                    document.querySelector('.lb-period-tab.active')?.dataset.period || 'daily';
-                loadGlobalLeaderboard(period);
-            }
-        });
-    });
-
     // Period sub-tabs: DAILY | WEEKLY | MONTHLY
     document.querySelectorAll('.lb-period-tab').forEach(tab => {
         tab.addEventListener('click', () => {
@@ -6637,7 +7341,16 @@ function setupLeaderboardModal() {
             openPlayerProfile({ uid: row.dataset.uid, deviceId: row.dataset.device, name: row.dataset.name });
             return true;
         };
-        list.addEventListener('click', e => { openFromRow(e.target); });
+        list.addEventListener('click', e => {
+            const sq = e.target.closest('[data-sq-lb]');
+            if (sq) {
+                document.getElementById('daily-leaderboard-modal')?.classList.add('hidden');
+                if (sq.dataset.sqLb === 'signin') openSignInModal();
+                else openServiceRecord('squad', 'start');
+                return;
+            }
+            openFromRow(e.target);
+        });
         list.addEventListener('keydown', e => {
             if ((e.key === 'Enter' || e.key === ' ') && openFromRow(e.target)) e.preventDefault();
         });
@@ -6763,7 +7476,6 @@ function hasSubmittedDailyScoreToday() {
 function openDailyLeaderboardOnGlobal() {
     const leaderboardModal = document.getElementById('daily-leaderboard-modal');
     if (!leaderboardModal) return;
-    updateLeaderboardModal();
     lbSwitchToTab('global');
     const period = document.querySelector('.lb-period-tab.active')?.dataset.period || 'daily';
     loadGlobalLeaderboard(period);
@@ -6976,6 +7688,10 @@ function getDefaultProfile() {
         idCountries: {},         // { "Russia": true, ... } distinct countries correctly IDed
         idCategoryCounts: {},    // { "Main Battle Tank": 7, ... } per game-category
         idEraCounts: {},         // { "Cold War": n, "Modern": n }
+        // per-category answer record, for strongest / weakest skill ratings:
+        // { "Main Battle Tank": { seen: answers given, correct: right ones } }.
+        // Counted from v2.9 on (older games only kept the correct count above).
+        idCategoryRecord: {},
         // missed equipment, keyed by name (ids are not unique in data.js):
         // { "M1 Abrams": { n: correct reviews so far, t: when, img: photo shown } }
         mistakes: {},
@@ -7134,6 +7850,16 @@ function withUnlockDetection(mutateFn) {
     if (fresh.length) showMedalToast(fresh);
 }
 
+// One answered identification (right or wrong) toward the category skill ratings
+function recordCategoryAnswer(p, type, correct) {
+    const cat = categoryOfType(type);
+    if (!cat) return;
+    if (!p.idCategoryRecord) p.idCategoryRecord = {};
+    const rec = p.idCategoryRecord[cat] || (p.idCategoryRecord[cat] = { seen: 0, correct: 0 });
+    rec.seen++;
+    if (correct) rec.correct++;
+}
+
 // Count one identified item toward Identifier and the Arsenal medals
 function recordIdentification(p, r) {
     p.correctIds++;
@@ -7165,6 +7891,8 @@ function recordStandardGameStats() {
 
         rounds.forEach(r => {
             if (r.locationCorrect) p.correctLocations++; else allLoc = false;
+            // Only rounds where the name question was answered count for the ratings
+            if (r.bonusAnswered) recordCategoryAnswer(p, r.type, r.bonusCorrect);
 
             if (r.bonusCorrect) {
                 recordIdentification(p, r);
@@ -7204,6 +7932,7 @@ function recordDailyStats() {
 
             // The daily never asks for the name, so the right country counts as the ID
             results.forEach(r => {
+                recordCategoryAnswer(p, r.type, r.correct);
                 if (!r.correct) return;
                 p.correctLocations++;
                 recordIdentification(p, r);
@@ -7250,7 +7979,7 @@ const MEDALS = [
     { id: 'hard_sharpeye', name: 'Sharp Eye',    iconBase: 'Speed',      bucket: 'Hard Mode', desc: 'IDs made with the image 5% revealed', tiers: [1, 10, 30], metric: p => p.sharpEyeIds },
 
     // 5. Arsenal knowledge
-    { id: 'arsenal_countries', name: 'Globetrotter', iconBase: 'Global',        bucket: 'Arsenal', desc: 'Distinct countries identified', tiers: [15, 25, 35], metric: p => Object.keys(p.idCountries || {}).length },
+    { id: 'arsenal_countries', name: 'Global', iconBase: 'Global',        bucket: 'Arsenal', desc: 'Distinct countries identified', tiers: [15, 25, 35], metric: p => Object.keys(p.idCountries || {}).length },
     { id: 'arsenal_tanks',     name: 'Armour',       iconBase: 'Tank',          bucket: 'Arsenal', desc: 'Tanks correctly identified', tiers: [8, 16, 24], metric: p => (p.idCategoryCounts || {})['Main Battle Tank'] || 0 },
     { id: 'arsenal_aircraft',  name: 'Aviator',      iconBase: 'Aircraft',      bucket: 'Arsenal', desc: 'Aircraft correctly identified', tiers: [16, 33, 50], metric: p => (p.idCategoryCounts || {})['Fighter Aircraft'] || 0 },
     { id: 'arsenal_naval',     name: 'Mariner',      iconBase: 'Naval',         bucket: 'Arsenal', desc: 'Naval vessels correctly identified', tiers: [5, 11, 16], metric: p => (p.idCategoryCounts || {})['Naval Vessel'] || 0 },
@@ -7325,6 +8054,346 @@ function renderAwards() {
     }).join('');
 }
 
+// ── Service Record: MEDALS | STATS pages ───────────────────────────────────
+const serviceRecordState = { page: 'medals', returnTo: 'start' };
+
+// Open the Service Record on a page; BACK goes to `returnTo` (a screens key)
+function openServiceRecord(page = 'medals', returnTo = 'start') {
+    const sheet = document.getElementById('award-detail-sheet');
+    if (sheet) { sheet.classList.add('hidden'); sheet.classList.remove('open'); } // start closed
+    serviceRecordState.returnTo = returnTo;
+    renderAwards();
+    renderServiceStats();
+    renderSquadPage();
+    if (page === 'squad') loadSquad(true);
+    showServiceRecordPage(page, false);
+    switchScreen('awards');
+    const scroller = document.querySelector('.awards-container');
+    if (scroller) scroller.scrollTop = 0;
+}
+
+const SR_PAGES = ['medals', 'stats', 'squad'];
+
+// The page before / after the current one (null at either end)
+function srNeighbourPage(step) {
+    return SR_PAGES[SR_PAGES.indexOf(serviceRecordState.page) + step] || null;
+}
+
+function showServiceRecordPage(page, animate = true) {
+    const prev = serviceRecordState.page;
+    serviceRecordState.page = page;
+    document.querySelectorAll('.sr-tab').forEach(t => {
+        const on = t.dataset.page === page;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+    });
+    const tabs = document.querySelector('.sr-tabs');
+    if (tabs) tabs.dataset.page = page;
+    if (page === 'squad' && prev !== 'squad') loadSquad(true);
+    const forward = SR_PAGES.indexOf(page) > SR_PAGES.indexOf(prev);
+    SR_PAGES.forEach(p => {
+        const el = document.getElementById('sr-page-' + p);
+        if (!el) return;
+        el.hidden = p !== page;
+        el.classList.remove('sr-enter-left', 'sr-enter-right');
+        if (p === page && animate && prev !== page) {
+            void el.offsetWidth; // restart the slide-in
+            el.classList.add(forward ? 'sr-enter-right' : 'sr-enter-left');
+        }
+    });
+}
+
+function setupServiceRecordTabs() {
+    document.querySelectorAll('.sr-tab').forEach(t => {
+        t.addEventListener('click', () => showServiceRecordPage(t.dataset.page));
+        t.addEventListener('keydown', e => {
+            if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+            e.preventDefault();
+            const next = srNeighbourPage(e.key === 'ArrowRight' ? 1 : -1);
+            if (!next) return;
+            showServiceRecordPage(next);
+            document.getElementById('sr-tab-' + next)?.focus();
+        });
+    });
+
+    // Swipe between pages (a clear sideways flick, so vertical scrolling is untouched)
+    const pages = document.getElementById('sr-pages');
+    if (pages) {
+        let x0 = null, y0 = 0;
+        pages.addEventListener('touchstart', e => {
+            if (e.touches.length !== 1) { x0 = null; return; }
+            x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+        }, { passive: true });
+        pages.addEventListener('touchend', e => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            const dy = e.changedTouches[0].clientY - y0;
+            x0 = null;
+            if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            const next = srNeighbourPage(dx < 0 ? 1 : -1);
+            if (next) showServiceRecordPage(next);
+        }, { passive: true });
+    }
+
+    // Stats page buttons (rendered later, so delegated)
+    const stats = document.getElementById('sr-stats');
+    if (stats) stats.addEventListener('click', e => {
+        const btn = e.target.closest('[data-sr-action]');
+        if (!btn) return;
+        if (btn.dataset.srAction === 'review') startMistakeReview();
+        if (btn.dataset.srAction === 'practise') {
+            // Practice Hub, filtered to the weakest category
+            openPracticeHub();
+            const catBtn = document.querySelector(`.category-btn[data-category="${btn.dataset.category}"]`);
+            if (catBtn) setActiveCategory(catBtn, btn.dataset.category);
+        }
+        if (btn.dataset.srAction === 'daily') {
+            switchScreen('start');
+            document.getElementById('daily-btn')?.click();
+        }
+    });
+}
+
+// Distinct origin countries in the game ("A / B" counts both), for "x of N"
+function totalOriginCountries() {
+    const set = new Set();
+    equipmentData.forEach(eq => String(eq.origin || '').split(/\s*\/\s*/).forEach(c => c && set.add(c.trim())));
+    return set.size;
+}
+
+// Skill ratings need this many answers in a category before it is rated
+const SKILL_MIN_ANSWERS = 5;
+
+// Strongest / weakest categories by share of correct answers
+function categorySkillRatings(p) {
+    const rec = p.idCategoryRecord || {};
+    const rated = GAME_CATEGORIES
+        .map(c => ({ key: c.key, label: c.label, seen: (rec[c.key] || {}).seen || 0, correct: (rec[c.key] || {}).correct || 0 }))
+        .filter(c => c.seen >= SKILL_MIN_ANSWERS)
+        .map(c => ({ ...c, ratio: c.correct / c.seen }));
+    const answered = Object.values(rec).reduce((n, r) => n + (r.seen || 0), 0);
+    if (rated.length < 2) return { ready: false, rated: rated.length, answered };
+    // Ties go to the category with more answers (the steadier figure)
+    const byRatio = [...rated].sort((a, b) => b.ratio - a.ratio || b.seen - a.seen);
+    const strongest = byRatio[0];
+    const weakest = [...rated].sort((a, b) => a.ratio - b.ratio || b.seen - a.seen).find(c => c.key !== strongest.key);
+    return { ready: true, strongest, weakest, even: strongest.ratio === weakest.ratio };
+}
+
+// The medal closest to its next tier (numeric tiers only)
+function nextMedalTarget(p) {
+    let best = null;
+    MEDALS.forEach(m => {
+        if (Array.isArray(m.tierReqs)) return;
+        const st = getMedalProgress(m, p);
+        if (st.maxed || !st.nextThreshold) return;
+        const prevT = st.tierIndex >= 0 ? m.tiers[st.tierIndex] : 0;
+        const frac = (st.value - prevT) / (st.nextThreshold - prevT);
+        if (!best || frac > best.frac) best = { m, st, frac };
+    });
+    return best;
+}
+
+// File number from the device id, so it stays the same between visits
+function personnelFileNumber() {
+    const id = localStorage.getItem('dg_device_id') || 'guest';
+    let h = 0;
+    for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    return 'DG-' + String(1000 + (h % 9000));
+}
+
+const fmtNum = n => (Number(n) || 0).toLocaleString();
+const pct = r => Math.round(r * 100) + '%';
+
+// "27 Dec" from a YYYYMMDD game-day key
+function srDate(dateKey) {
+    const k = String(dateKey);
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `${parseInt(k.slice(6, 8), 10)} ${months[parseInt(k.slice(4, 6), 10) - 1]}`;
+}
+
+// One dotted-leader row: label ····· value
+function srRow(label, value, note = '') {
+    return `<div class="sr-row"><span class="sr-row-label">${escapeHtml(label)}${note ? `<span class="sr-row-note">${escapeHtml(note)}</span>` : ''}</span><span class="sr-row-dots" aria-hidden="true"></span><span class="sr-row-value">${value}</span></div>`;
+}
+
+function srSection(code, title, body) {
+    return `<section class="sr-file-section">
+            <h3 class="sr-file-heading"><span class="sr-file-code">${code}</span>${title}</h3>
+            ${body}
+        </section>`;
+}
+
+function renderServiceStats() {
+    const root = document.getElementById('sr-stats');
+    if (!root) return;
+    const p = getProfile();
+    const daily = getDailyData();
+    const history = daily.history || {};
+    const ds = calculateDailyStats(history);
+
+    // Medal count on the MEDALS tab
+    const earned = MEDALS.filter(m => getMedalProgress(m, p).unlocked).length;
+    const countEl = document.getElementById('sr-medal-count');
+    if (countEl) countEl.textContent = `${earned}/${MEDALS.length}`;
+
+    const games = p.standardGames || 0;
+    const callsign = sanitiseCallsign(localStorage.getItem('dg_callsign')) || 'Unassigned';
+    const enlisted = p.firstPlayed ? new Date(p.firstPlayed).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '–';
+
+    // ── File header
+    const header = `
+        <div class="sr-file-top">
+            <span>PERSONNEL FILE</span><span>${personnelFileNumber()}</span>
+        </div>
+        <div class="sr-file-rule" aria-hidden="true"></div>
+        <div class="sr-file-meta">
+            <span><em>Callsign</em> ${escapeHtml(callsign)}</span>
+            <span><em>Enlisted</em> ${escapeHtml(enlisted)}</span>
+        </div>`;
+
+    // ── 01 Operational record: one headline figure, the rest beside it
+    const headline = `
+        <div class="sr-headline">
+            <div>
+                <span class="sr-headline-label">Best mission</span>
+                <span class="sr-headline-value${games ? '' : ' muted'}">${games ? fmtNum(p.bestStandardScore) : '–'}</span>
+            </div>
+            <div class="sr-headline-side">
+                <span><strong>${fmtNum(games)}</strong> mission${games === 1 ? '' : 's'}</span>
+                <span><strong>${fmtNum(p.perfectGames)}</strong> perfect · <strong>${fmtNum(p.hardModeGames)}</strong> Hard Mode</span>
+            </div>
+        </div>`;
+
+    // ── Intel assessment: strongest / weakest skill + next medal
+    const skills = categorySkillRatings(p);
+    let skillLines;
+    if (skills.ready && !skills.even) {
+        skillLines = `
+            <div class="sr-intel-line"><span class="sr-intel-key">Strongest</span><span><strong>${escapeHtml(skills.strongest.label)}</strong> · ${skills.strongest.correct} of ${skills.strongest.seen} right (${pct(skills.strongest.ratio)})</span></div>
+            <div class="sr-intel-line"><span class="sr-intel-key">Weakest</span><span><strong>${escapeHtml(skills.weakest.label)}</strong> · ${skills.weakest.correct} of ${skills.weakest.seen} right (${pct(skills.weakest.ratio)})</span>
+                <button type="button" class="sr-link" data-sr-action="practise" data-category="${escapeHtml(skills.weakest.key)}">Practise ›</button></div>`;
+    } else if (skills.ready) {
+        skillLines = `<div class="sr-intel-line"><span class="sr-intel-key">Skills</span><span>Even across your rated categories (${pct(skills.strongest.ratio)} right)</span></div>`;
+    } else {
+        skillLines = `<div class="sr-intel-line"><span class="sr-intel-key">Skills</span><span class="sr-intel-pending">Assessment pending: answer at least ${SKILL_MIN_ANSWERS} identifications in two categories to rate your strongest and weakest.</span></div>`;
+    }
+    const next = nextMedalTarget(p);
+    const nextLine = next
+        ? `<div class="sr-intel-line"><span class="sr-intel-key">Next medal</span><span><strong>${escapeHtml(next.m.name)} ${MEDAL_TIER_LABELS[next.st.tierIndex + 1]}</strong> · ${fmtNum(next.st.value)} / ${fmtNum(next.st.nextThreshold)}</span></div>`
+        : '';
+    const intel = `
+        <div class="sr-intel">
+            <span class="sr-intel-title">INTEL ASSESSMENT</span>
+            ${skillLines}
+            ${nextLine}
+        </div>`;
+
+    // ── Countries identified: every origin flag, lit once identified
+    const origins = [];
+    equipmentData.forEach(eq => String(eq.origin || '').split(/\s*\/\s*/).forEach(c => { c = c.trim(); if (c && !origins.includes(c)) origins.push(c); }));
+    origins.sort((a, b) => a.localeCompare(b));
+    const idSet = p.idCountries || {};
+    const lit = origins.filter(c => idSet[c]).length;
+    const flags = origins.map(c => {
+        const iso = COUNTRY_TO_ISO[c];
+        const on = !!idSet[c];
+        const src = iso ? (LOCAL_FLAGS[iso] || `https://flagcdn.com/40x30/${iso.toLowerCase()}.png`) : '';
+        const label = `${c}: ${on ? 'identified' : 'not yet identified'}`;
+        return `<span class="sr-flag${on ? ' on' : ''}" role="img" aria-label="${escapeHtml(label)}" title="${escapeHtml(c)}">${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>`;
+    }).join('');
+
+    const history_ = `
+        ${srRow('Correct countries', fmtNum(p.correctLocations))}
+        ${srRow('Correct IDs', fmtNum(p.correctIds))}
+        ${srRow('Cold War / Modern IDs', `${fmtNum((p.idEraCounts || {})['Cold War'])} / ${fmtNum((p.idEraCounts || {}).Modern)}`)}
+        ${srRow('Best Hard Mode score', p.hardModeGames ? fmtNum(p.bestHardScore) : '–')}
+        ${srRow('Sharp Eye IDs', fmtNum(p.sharpEyeIds), `under ${SHARP_EYE_THRESHOLD}% revealed`)}`;
+
+    // Identified by category (kept from before): one-hue bars scaled to the top category
+    const cats = GAME_CATEGORIES.map(c => ({ label: c.label, n: (p.idCategoryCounts || {})[c.key] || 0 }));
+    const maxCat = Math.max(1, ...cats.map(c => c.n));
+    const catRows = cats.map(c => `
+            <div class="sr-bar-row">
+                <span class="sr-bar-label">${escapeHtml(c.label)}</span>
+                <span class="sr-bar-track"><span class="sr-bar-fill" style="width:${c.n ? Math.max(3, c.n / maxCat * 100) : 0}%"></span></span>
+                <span class="sr-bar-value${c.n ? '' : ' muted'}">${fmtNum(c.n)}</span>
+            </div>`).join('');
+
+    const dueMistakes = getDueMistakes().length;
+    const review = dueMistakes
+        ? `<div class="sr-callout">
+                <span><strong>${dueMistakes}</strong> missed item${dueMistakes === 1 ? '' : 's'} waiting for review</span>
+                <button type="button" class="sr-link" data-sr-action="review">Review now ›</button>
+            </div>`
+        : '';
+
+    // ── 02 Daily challenge
+    let dailyBody;
+    if (!ds.totalDays) {
+        dailyBody = `<p class="sr-empty">No Daily Challenge on file yet. Scores, streaks and the last 14 days show here once you play.
+                <button type="button" class="sr-link" data-sr-action="daily">Play today's challenge ›</button></p>`;
+    } else {
+        const longest = Math.max(ds.longestStreak, p.longestStreak || 0);
+        dailyBody = `
+            <div class="sr-headline">
+                <div>
+                    <span class="sr-headline-label">Current streak</span>
+                    <span class="sr-headline-value">${fmtNum(ds.currentStreak)}<small> day${ds.currentStreak === 1 ? '' : 's'}</small></span>
+                </div>
+                <div class="sr-headline-side">
+                    <span>Best streak <strong>${fmtNum(longest)}</strong></span>
+                    <span><strong>${fmtNum(ds.totalDays)}</strong> day${ds.totalDays === 1 ? '' : 's'} played</span>
+                </div>
+            </div>
+            ${dailyStripHTML(history)}
+            ${srRow('Best score', fmtNum(ds.bestScore), ds.bestDate ? srDate(ds.bestDate) : '')}
+            ${srRow('Average score', fmtNum(ds.averageScore))}
+            ${srRow('Best run', `${fmtNum(p.bestDailyTargets)} targets`)}
+            ${srRow('Flawless runs', fmtNum(p.flawlessDailies))}`;
+    }
+
+    root.innerHTML = `
+        <div class="sr-file">
+            ${header}
+            ${srSection('01', 'Operational record', headline + intel)}
+            ${srSection('02', 'Countries identified', `
+                <div class="sr-sub"><span>${lit} of ${origins.length} countries of origin</span></div>
+                <div class="sr-flags">${flags}</div>`)}
+            ${srSection('03', 'Service history', history_ + review)}
+            ${srSection('04', 'Identified by category', `<div class="sr-bars">${catRows}</div>`)}
+            ${srSection('05', 'Daily Challenge', dailyBody)}
+            <p class="sr-footnote">Kept on this device${typeof auth !== 'undefined' && auth.currentUser && !auth.currentUser.isAnonymous ? ' and synced to your account' : ''}.</p>
+        </div>`;
+}
+
+// Last 14 game days as a strip: lit = played (brighter = higher score), outline
+// = not played (never shown as a zero). Each day has a tooltip with its score.
+function dailyStripHTML(history) {
+    const days = [];
+    let key = getTodaysSeed();
+    for (let i = 0; i < 14; i++) {
+        const e = history[key.toString()];
+        days.unshift({ key: key.toString(), score: e ? e.score : null, targets: e ? e.targetsCleared : null });
+        key = prevDayKey(key);
+    }
+    const played = days.filter(d => d.score !== null);
+    const max = Math.max(1, ...played.map(d => d.score));
+    const todayKey = getTodaysSeed().toString();
+    const cells = days.map(d => {
+        const label = d.score === null
+            ? `${srDate(d.key)}: not played`
+            : `${srDate(d.key)}: ${fmtNum(d.score)} pts${typeof d.targets === 'number' ? `, ${d.targets} targets` : ''}`;
+        const style = d.score === null ? '' : ` style="--lvl:${(0.35 + 0.65 * d.score / max).toFixed(2)}"`;
+        return `<span class="sr-day${d.score === null ? '' : ' played'}${d.key === todayKey ? ' today' : ''}"${style} tabindex="0" role="img" aria-label="${escapeHtml(label)}" data-tip="${escapeHtml(label)}"></span>`;
+    }).join('');
+    return `
+        <div class="sr-strip-head"><span>Last 14 days</span><span>${played.length} played</span></div>
+        <div class="sr-strip">${cells}</div>
+        <div class="sr-strip-axis"><span>${srDate(days[0].key)}</span><span>Today</span></div>`;
+}
+
 // Open the detail bottom-sheet for a medal
 function openAwardDetail(medalId) {
     const m = MEDALS.find(x => x.id === medalId);
@@ -7334,10 +8403,7 @@ function openAwardDetail(medalId) {
 
     const st = getMedalProgress(m, getProfile());
     const tierClass = st.unlocked ? `tier-${st.tierLabel.toLowerCase()}` : 'locked';
-    let descText = typeof m.desc === 'function' ? m.desc(st) : m.desc;
-    if (m.id === 'campaign_ids' || m.bucket === 'Arsenal') {
-        descText += '. In the Daily Challenge, finding the right country counts.';
-    }
+    const descText = typeof m.desc === 'function' ? m.desc(st) : m.desc;
 
     // Medals can supply tierReqs (text goals like "Win a day") instead of numeric
     // thresholds — used where the metric is a rank rather than a count.
@@ -7672,7 +8738,7 @@ function rankAbbrHTML(xp) {
 
 function updateRankDisplays() {
     const html = rankSummaryHTML(getCareerXp(getProfile()));
-    ['rank-chip', 'awards-rank', 'stats-rank'].forEach(id => {
+    ['rank-chip', 'awards-rank'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = html;
     });

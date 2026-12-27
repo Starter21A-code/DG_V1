@@ -16,7 +16,7 @@ window.equipmentData = [
         ],
         specs: { speed: "67 km/h", armament: "120mm M256", operationalRange: "426 km" },
         inService: 1980,
-        users: ["United States", "Australia", "Egypt", "Iraq", "Kuwait", "Saudi Arabia"],
+        users: ["United States", "Australia", "Egypt", "Iraq", "Kuwait", "Saudi Arabia", "Morocco", "Poland", "Taiwan", "Ukraine"],
         status: "Active",
         fact: "The M1 Abrams is powered by a 1,500 hp gas turbine engine, giving it exceptional acceleration and allowing it to run on multiple fuel types including jet fuel, diesel, and gasoline.",
         recognitionFeatures: {
@@ -40,7 +40,7 @@ window.equipmentData = [
             "Photo: Fric.matej / Wikimedia Commons / CC BY-SA 4.0",
             "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 4.0 — image modified (symbols removed)"
         ],
-        specs: { speed: "72 km/h", armament: "120mm L/55", operationalRange: "500 km" },
+        specs: { speed: "70 km/h", armament: "120mm L/55", operationalRange: "450 km" },
         inService: 2014,
         users: ["Germany", "Hungary", "Qatar"],
         status: "Active",
@@ -56,7 +56,7 @@ window.equipmentData = [
         id: 3,
         name: "Al-Khalid (VT-1A)",
         type: "Main Battle Tank",
-        origin: "Pakistan",
+        origin: "Pakistan / China",
         coords: [30.3753, 69.3451],
         images: [
             "assets/VT_1A.jpg",
@@ -68,7 +68,7 @@ window.equipmentData = [
         ],
         specs: { speed: "72 km/h", armament: "125mm Smoothbore", operationalRange: "500 km" },
         inService: 2001,
-        users: ["Pakistan", "Bangladesh", "Morocco", "Myanmar", "Sri Lanka"],
+        users: ["Pakistan", "Bangladesh", "Morocco", "Myanmar"],
         status: "Active",
         recognitionFeatures: {
             wheels: "6 rubber-tired road wheels. Wavy-shaped side skirts often covering upper tracks. Drive sprocket at rear.",
@@ -92,15 +92,15 @@ window.equipmentData = [
             "Photo: Graeme Main/MOD / Wikimedia Commons / OGL v1.0",
             "Photo: KyūMaruOtami / Wikimedia Commons / CC BY 4.0"
         ],
-        specs: { speed: "59 km/h", armament: "120mm L30A1", operationalRange: "450 km" },
+        specs: { speed: "59 km/h", armament: "120mm L30A1", operationalRange: "550 km" },
         inService: 1998,
-        users: ["United Kingdom", "Oman"],
+        users: ["United Kingdom", "Oman", "Ukraine"],
         status: "Active",
         fact: "Ukrainian crews have praised the Challenger 2's accuracy, likening its rifled 120mm gun to a 'sniper rifle among tanks' due to its exceptional precision compared to smoothbore-equipped tanks.",
         recognitionFeatures: {
-            wheels: "6 road wheels per side, evenly spaced with prominent rubber rims. No return rollers visible - track runs directly over wheels.",
-            hull: "Flat glacis plate with Dorchester composite armor blocks. Driver's hatch offset to right side. Distinctive angular appliqué armor panels.",
-            armament: "Unique L30A1 120mm rifled gun - the only modern MBT still using a rifled barrel. Prominent thermal sleeve. Coaxial 7.62mm chain gun.",
+            wheels: "6 road wheels per side, evenly spaced with prominent rubber rims. Track-return rollers are largely hidden behind the side skirts.",
+            hull: "Flat glacis plate with Dorchester composite armor blocks. Driver's hatch on the hull centreline. Distinctive angular appliqué armor panels.",
+            armament: "Unique L30A1 120mm rifled gun - one of the few modern MBTs (with India\'s Arjun) still using a rifled barrel. Prominent thermal sleeve. Coaxial 7.62mm chain gun.",
             turret: "Angular wedge-shaped Dorchester armor with distinctive 'arrowhead' profile. Large stowage bins at rear."
         }
     },
@@ -119,10 +119,11 @@ window.equipmentData = [
             "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
             "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 4.0"
         ],
-        specs: { speed: "90 km/h", armament: "125mm 2A82-1M", operationalRange: "500 km" },
+        specs: { speed: "75–80 km/h (claimed)", armament: "125mm 2A82-1M", operationalRange: "500 km" },
         inService: 2024,
+        inServiceEstimated: true,
         users: ["Russia"],
-        status: "Active",
+        status: "Limited / Pre-series",
         recognitionFeatures: {
             wheels: "7 road wheels per side (unlike 6 on T-72/T-90). Drive sprocket at rear. Idler at front.",
             hull: "Crew capsule at front (3 hatches in line). Unmanned turret. Malachit ERA blocks on sides.",
@@ -173,7 +174,7 @@ window.equipmentData = [
             "Photo: Tyg728 / Wikimedia Commons / CC BY-SA 4.0",
             "Photo: Max Smith / Wikimedia Commons / Public Domain"
         ],
-        specs: { speed: "80 km/h", armament: "125mm ZPT-98", operationalRange: "600 km" },
+        specs: { speed: "76 km/h (estimated)", armament: "125mm ZPT-98", operationalRange: "600 km (estimated)" },
         inService: 2011,
         users: ["China"],
         status: "Active",
@@ -183,7 +184,7 @@ window.equipmentData = [
             armament: "125mm ZPT-98 smoothbore gun (50 caliber). 12.7mm QJC-88 heavy MG on roof.",
             turret: "Large, angular welded turret with heavy ERA coverage (arrow-shaped). Large bustle rack. Laser dazzler system (JD-3) on roof."
         },
-        fact: "The Type 99A can fire laser-guided anti-tank missiles directly through its 125mm barrel, hitting targets at over 5km — well beyond the range of conventional tank ammunition. It can even use this to engage low-flying helicopters, something most tanks simply cannot do."
+        fact: "The Type 99A can fire laser-guided anti-tank missiles directly through its 125mm barrel, reportedly hitting targets at over 5 km — well beyond the range of conventional tank ammunition. It can even use this to engage low-flying helicopters, something most tanks simply cannot do."
 
     },
     {
@@ -206,7 +207,7 @@ window.equipmentData = [
         status: "Active",
         recognitionFeatures: {
             wheels: "6 road wheels per side with rubber tires. Advanced In-arm Suspension Unit (ISU) allows distinctive 'kneeling' capability.",
-            hull: "Driver positioned front-center. Heavy composite armor with Explosive Reactive Armor (ERA) blocks often visible on skirts.",
+            hull: "Driver positioned front-center. Heavy composite armor.",
             armament: "Long 120mm L/55 smoothbore gun with thermal sleeve. Bustle-mounted autoloader eliminates need for loader's hatch.",
             turret: "Flat, angular turret with MAWS radar plates on frontal cheeks. Large bustle rack at rear."
         },
@@ -227,11 +228,12 @@ window.equipmentData = [
             "Photo: Арт123ПК / Wikimedia Commons / CC BY-SA 4.0 — image modified (background removed)",
             "Photo: Арт123ПК / Wikimedia Commons / CC BY-SA 4.0 — image modified (background removed)"
         ],
-        specs: { speed: "65 km/h", armament: "125mm smoothbore", operationalRange: "500 km" },
+        specs: { speed: "65 km/h (estimated)", armament: "125mm smoothbore", operationalRange: "500 km (estimated)" },
         inService: 2020,
+        inServiceEstimated: true,
         users: ["North Korea"],
         status: "Active",
-        fact: "Officially named 'Cheonma-2', this tank represents a significant leap in North Korean armor design, featuring composite armor, active protection systems (APS), and external similarities to modern tanks like the M1A2 Abrams and T-14 Armata.",
+        fact: "Officially named 'Cheonma-2', this tank represents a significant leap in North Korean armor design, reportedly featuring composite armor, active protection systems (APS), and external similarities to modern tanks like the M1A2 Abrams and T-14 Armata.",
         recognitionFeatures: {
             wheels: "7 road wheels per side (distinct from older 6-wheel designs).",
             hull: "Modern composite armor with ERA blocks. Driver likely centrally positioned.",
@@ -255,9 +257,15 @@ window.equipmentData = [
         ],
         specs: { speed: "56 km/h", armament: "155mm M284", maximumRange: "30 km" },
         inService: 1963,
-        users: ["United States", "Austria", "Bahrain", "Belgium", "Brazil", "Canada", "Chile", "Denmark", "Egypt", "Germany", "Greece", "Israel", "Italy", "Japan", "Jordan", "Kuwait", "Morocco", "Netherlands", "Norway", "Oman", "Pakistan", "Portugal", "Saudi Arabia", "South Korea", "Spain", "Switzerland", "Taiwan", "Thailand", "Tunisia", "Turkey", "Ukraine", "United Kingdom", "30+ countries"],
+        users: ["United States", "Austria", "Bahrain", "Brazil", "Chile", "Egypt", "Greece", "Indonesia", "Iran", "Iraq", "Israel", "Jordan", "Kuwait", "Latvia", "Lebanon", "Morocco", "Pakistan", "Peru", "Portugal", "Saudi Arabia", "South Korea", "Spain", "Switzerland", "Taiwan", "Thailand", "United Arab Emirates", "Ukraine"],
         status: "Active",
-        fact: "The M109 is one of the most widely produced self-propelled artillery systems in the world, with over 10,000 units built. First introduced in 1963 for the Vietnam War, it has been continuously upgraded through variants (A1-A7), with the latest M109A7 featuring enhanced armor and automation. Its 155mm howitzer can fire GPS-guided Excalibur rounds up to 40km away."
+        fact: "The M109 is one of the most widely produced self-propelled artillery systems in the world, with over 10,000 units built. First introduced in 1963 for the Vietnam War, it has been continuously upgraded through variants (A1-A7), with the latest M109A7 featuring enhanced armor and automation. Its 155mm howitzer can fire GPS-guided Excalibur rounds up to 40km away.",
+        recognitionFeatures: {
+            wheels: "Tracked, with seven small road wheels per side, the drive sprocket at the front and no return rollers.",
+            hull: "Low, flat-sided aluminium hull with the driver's hatch front left and the engine at the front right. The big turret sits well to the rear.",
+            armament: "Long 155mm barrel with a fume extractor and a double-baffle muzzle brake. On the road it rests in a travel lock on the front glacis.",
+            turret: "Very large, box-shaped rear turret with vertical sides and a big rear bustle door, and a cupola with a .50 cal machine gun on the right of the roof."
+        }
     },
     {
         id: 124,
@@ -273,17 +281,23 @@ window.equipmentData = [
             "Photo: Vitaly V. Kuzmin / vitalykuzmin.net / CC BY-SA 3.0",
             "Photo: Vitaly V. Kuzmin / vitalykuzmin.net / CC BY-SA 4.0"
         ],
-        specs: { speed: "60 km/h", armament: "152mm 2A88", maximumRange: "70 km" },
-        inService: 2020,
+        specs: { speed: "60 km/h", armament: "152mm 2A88", maximumRange: "70 km (claimed)" },
+        inService: 2023,
         users: ["Russia"],
         status: "Active",
-        fact: "The 2S35 Koalitsiya-SV features a revolutionary unmanned turret with the crew housed in an armored capsule. Its 152mm gun can fire up to 16 rounds per minute and hit targets at 70km - nearly double the range of most Western howitzers. An early design considered twin barrels but this was abandoned."
+        fact: "The 2S35 Koalitsiya-SV features a revolutionary unmanned turret with the crew housed in an armored capsule. Its 152mm gun is claimed to fire up to 16 rounds per minute and reach targets at 70 km, well beyond the standard range of most Western howitzers. An early design considered twin barrels but this was abandoned.",
+        recognitionFeatures: {
+            wheels: "Tracked T-90-based chassis with six or seven large road wheels and side skirts.",
+            hull: "Long tank-style hull, with the crew in an armoured capsule at the front of the hull rather than in the turret.",
+            armament: "Very long 152mm 2A88 barrel with a multi-baffle muzzle brake.",
+            turret: "Huge, slab-sided, uncrewed turret that is taller and longer than the Msta's, with a remote 12.7mm Kord weapon station on top."
+        }
     },
     {
         id: 125,
         name: "2S7 Pion",
         type: "Artillery",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         images: [
             "assets/2s7.jpg",
@@ -294,10 +308,16 @@ window.equipmentData = [
             "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 4.0"
         ],
         specs: { speed: "50 km/h", armament: "203mm 2A44", maximumRange: "47.5 km" },
-        inService: 1975,
-        users: ["Russia", "Ukraine", "Belarus", "Poland"],
+        inService: 1976,
+        users: ["Russia", "Ukraine", "Azerbaijan", "Georgia", "North Korea", "Angola"],
         status: "Active",
-        fact: "The 2S7 Pion is the world's most powerful self-propelled gun, firing 110kg shells from its massive 203mm cannon. It can deliver tactical nuclear strikes and has an audible alarm that sounds for 5 seconds before firing to warn nearby personnel of the immense concussive blast."
+        fact: "The 2S7 Pion is the world's most powerful self-propelled gun, firing 110kg shells from its massive 203mm cannon. It can deliver tactical nuclear strikes and has an audible alarm that sounds for 5 seconds before firing to warn nearby personnel of the immense concussive blast.",
+        recognitionFeatures: {
+            wheels: "Tracked, with seven road wheels per side on a long, low chassis.",
+            hull: "Very long, open-backed chassis with an armoured crew cab at the front and a large hydraulic recoil spade that lowers at the rear.",
+            armament: "Enormous 203mm gun with no muzzle brake, mounted completely in the open at the rear of the vehicle.",
+            turret: "No turret: the gun sits on an exposed mount, and the crew serve it from platforms beside the gun."
+        }
     },
     {
         id: 11,
@@ -313,8 +333,9 @@ window.equipmentData = [
             "Photo: M-ATF / military.ir / CC BY-SA 3.0 Unported — image modified (symbols removed)",
             "Photo: M-ATF / military.ir / CC BY-SA 3.0 Unported — image modified (symbols removed)"
         ],
-        specs: { speed: "70 km/h", armament: "125mm smoothbore", operationalRange: "450 km" },
+        specs: { speed: "70 km/h (claimed)", armament: "125mm smoothbore", operationalRange: "450 km (claimed)" },
         inService: 2016,
+        inServiceEstimated: true,
         users: ["Iran"],
         status: "Active",
         recognitionFeatures: {
@@ -328,7 +349,7 @@ window.equipmentData = [
     },
     {
         id: 12,
-        name: "Arjun Mk.2",
+        name: "Arjun Mk 1A",
         type: "Main Battle Tank",
         origin: "India",
         coords: [20.5937, 78.9629],
@@ -341,9 +362,10 @@ window.equipmentData = [
             "Photo: Anirvan Shukla / Wikimedia Commons / CC BY-SA 3.0"
         ],
         specs: { speed: "58 km/h", armament: "120mm rifled gun", operationalRange: "450 km" },
-        inService: 2014,
+        inService: 2028,
+        inServiceEstimated: true,
         users: ["India"],
-        status: "Active",
+        status: "Ordered - Deliveries Delayed",
         recognitionFeatures: {
             wheels: "7 road wheels per side (distinctive count). Hydropneumatic suspension. Large side skirts covering upper tracks.",
             hull: "Heavy Kanchan composite armor with wedge-shaped reactive armor blocks on glacis. Driver's hatch on right.",
@@ -366,7 +388,7 @@ window.equipmentData = [
             "Photo: VoidWanderer / Wikimedia Commons / CC BY-SA 4.0",
             "Photo: VoidWanderer / Wikimedia Commons / CC BY-SA 4.0"
         ],
-        specs: { speed: "70 km/h", armament: "125mm KBA-3", operationalRange: "500 km" },
+        specs: { speed: "70 km/h", armament: "125mm KBA-3", operationalRange: "540 km" },
         inService: 1999,
         users: ["Ukraine", "Thailand"],
         status: "Active",
@@ -392,9 +414,9 @@ window.equipmentData = [
             "Photo: Daniel Steger / OpenPhoto.net / CC BY-SA 2.5",
             "Photo: David Monniaux / Wikimedia Commons / CC BY-SA 2.0 France"
         ],
-        specs: { speed: "72 km/h", armament: "120mm CN120-26", operationalRange: "550 km" },
+        specs: { speed: "71 km/h", armament: "120mm CN120-26", operationalRange: "550 km" },
         inService: 1992,
-        users: ["France", "UAE", "Jordan"],
+        users: ["France", "United Arab Emirates", "Jordan"],
         status: "Active",
         recognitionFeatures: {
             wheels: "6 road wheels per side. Hydropneumatic suspension system. Drive sprocket at rear, idler at front. Side skirts often cover upper track.",
@@ -402,7 +424,7 @@ window.equipmentData = [
             armament: "120mm CN 120-26 smoothbore gun (52 caliber) - notably longer than typical L/44 guns. Thermal sleeve and compressed air fume extractor.",
             turret: "Distinctive low-profile turret with modular armor. Autoloader bustle at rear separates crew from ammo."
         },
-        fact: "The Leclerc was the first Western main battle tank to feature an automatic loading system, reducing crew to just three members and enabling a fire rate of 12 rounds per minute. It was also among the first tanks with integrated battlefield management, providing real-time positions of allied and hostile forces."
+        fact: "The Leclerc was one of the first Western main battle tanks with an automatic loader (Sweden's turretless Strv 103 had one in 1967), which cut its crew to three and lets it fire up to 12 rounds a minute. It was also among the first tanks with an integrated battlefield management system, showing crews the real-time positions of friendly and enemy forces."
     },
     {
         id: 155,
@@ -418,11 +440,11 @@ window.equipmentData = [
             "Photo: Italian Army / esercito.difesa.it / CC BY 2.5",
             "Photo: Kaminski / Wikimedia Commons / CC BY-SA 3.0"
         ],
-        specs: { speed: "65 km/h", armament: "120mm OTO Melara L/44", operationalRange: "550 km" },
+        specs: { speed: "65 km/h", armament: "120mm OTO Melara L/44", operationalRange: "600 km" },
         inService: 1995,
         users: ["Italy"],
         status: "Active",
-        fact: "The C1 Ariete is Italy's only domestically designed and produced main battle tank, with 200 units built by OTO Melara and IVECO. It shares the TURMS fire control system with the B1 Centauro tank destroyer and was designed specifically for the Italian Army's needs in the European theater.",
+        fact: "The C1 Ariete is the first main battle tank designed in Italy for the Italian Army (the earlier OTO Melara OF-40 was built only for export), with 200 built by OTO Melara and IVECO. It shares the TURMS fire control system with the B1 Centauro tank destroyer and was designed specifically for the Italian Army's needs in the European theatre.",
         recognitionFeatures: {
             wheels: "7 road wheels per side with pronounced gaps. Torsion bar suspension. Drive sprocket at rear, idler at front. Rubber side skirts.",
             hull: "Welded steel hull with composite armor on front. Driver's hatch on front-left. Sloped glacis plate. Exhaust on rear left side.",
@@ -444,7 +466,7 @@ window.equipmentData = [
             "Photo: TGoto / Wikimedia Commons / Public Domain",
             "Photo: Los688 / Wikimedia Commons / CC0 1.0"
         ],
-        specs: { speed: "70 km/h", armament: "120mm L/44", operationalRange: "440 km" },
+        specs: { speed: "70 km/h", armament: "120mm L/44", operationalRange: "500 km" },
         inService: 2012,
         users: ["Japan"],
         users: ["Japan"],
@@ -455,7 +477,7 @@ window.equipmentData = [
             armament: "120mm L/44 smoothbore gun with thermal sleeve. 12.7mm M2 MG on roof.",
             turret: "Wedge-shaped modular armor on front/sides. Boxy bustle with autoloader. Smoke dischargers embedded under armor."
         },
-        fact: "Japan's Type 10 was engineered to fit the country's civilian road network and bridge weight limits, making it one of the lightest modern MBTs at around 44 tonnes. Its digital C4I system also lets an entire armoured unit share real-time targeting data — a capability NATO only began standardising years later."
+        fact: "Japan's Type 10 was engineered to fit the country's civilian road network and bridge weight limits, making it one of the lightest modern MBTs at around 44 tonnes. Its digital C4I system also lets an entire armoured unit share real-time targeting data."
 
     },
     {
@@ -489,7 +511,7 @@ window.equipmentData = [
         id: 16,
         name: "T-72",
         type: "Main Battle Tank",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [56.3269, 44.0059],
         images: [
             "assets/T72.jpg",
@@ -499,9 +521,9 @@ window.equipmentData = [
             "Photo: Turkmen / Wikimedia Commons / CC BY 4.0 — image modified (symbols removed)",
             "Photo: Vitaly V. Kuzmin / vitalykuzmin.net / CC BY-SA 4.0"
         ],
-        specs: { speed: "60 km/h", armament: "125mm 2A46M", operationalRange: "460 km" },
+        specs: { speed: "60 km/h", armament: "125mm 2A46M", operationalRange: "500 km" },
         inService: 1973,
-        users: ["Russia", "India", "Iraq", "Poland", "Syria"],
+        users: ["Russia", "India", "Iraq", "Poland", "Ukraine", "Belarus", "Algeria", "Angola", "Armenia", "Azerbaijan", "Bulgaria", "Croatia", "Ethiopia", "Georgia", "Hungary", "Iran", "Kazakhstan", "Kyrgyzstan", "Laos", "Malaysia", "Mongolia", "Morocco", "Myanmar", "Nicaragua", "Nigeria", "Serbia", "Slovakia", "South Sudan", "Sudan", "Tajikistan", "Turkmenistan", "Uganda", "Uzbekistan", "Venezuela", "Yemen"],
         status: "Active",
         recognitionFeatures: {
             wheels: "6 large die-cast road wheels (starfish pattern). Distinctly larger than T-64/T-80 wheels.",
@@ -530,7 +552,13 @@ window.equipmentData = [
         inService: 2018,
         users: ["Russia", "Kazakhstan", "Algeria"],
         status: "Active",
-        fact: "The BMPT 'Terminator' was developed from combat experiences in Afghanistan and Chechnya, where tanks proved vulnerable in urban environments. Built on the T-72 chassis, it features dual 30mm autocannons, four Ataka missile launchers, and a crew of 5 to provide dedicated protection to tanks against infantry threats."
+        fact: "The BMPT 'Terminator' was developed from combat experiences in Afghanistan and Chechnya, where tanks proved vulnerable in urban environments. Built on the T-72 chassis, it features dual 30mm autocannons, four Ataka missile launchers, and a crew of 5 to provide dedicated protection to tanks against infantry threats.",
+        recognitionFeatures: {
+            wheels: "Tracked T-72/T-90 tank chassis, with six road wheels per side and side skirts.",
+            hull: "Tank hull covered in Kontakt-5 or Relikt ERA blocks, with slat armour around the rear.",
+            armament: "Twin 30mm 2A42 autocannons side by side, plus four Ataka ATGM tubes in armoured boxes on each side of the turret. Early versions also had two hull-mounted grenade launchers.",
+            turret: "Low, uncrewed turret whose armoured missile pods stick out on either side, making the vehicle look wide and bristling."
+        }
     },
     {
         id: 118,
@@ -546,13 +574,13 @@ window.equipmentData = [
             "Photo: Emir GEÇIR / Wikimedia Commons / CC0 1.0",
             "Photo: CeeGee / Wikimedia Commons / CC BY-SA 4.0"
         ],
-        specs: { speed: "65 km/h", armament: "120mm L/55", operationalRange: "500 km" },
+        specs: { speed: "65 km/h", armament: "120mm L/55", operationalRange: "450 km" },
         inService: 2025,
         users: ["Turkey"],
         status: "Active",
         status: "Active",
         recognitionFeatures: {
-            wheels: "7 rubber-tired road wheels. Hydropneumatic suspension. Drive sprocket at rear with idler at front.",
+            wheels: "7 rubber-tired road wheels. Passive in-arm suspension units (not the K2's active hydropneumatic system). Drive sprocket at rear with idler at front.",
             hull: "Heavy modular composite armor with noticeable Roketsan ERA packages on glacis. Driver on right.",
             armament: "120mm L/55 smoothbore gun (MKE production) with thermal sleeve. 7.62mm coaxial MG.",
             turret: "Distinctive angular turret with AKKOR Active Protection System radars on corners. Remote weapon station options on roof."
@@ -563,15 +591,21 @@ window.equipmentData = [
         id: 119,
         name: "MT-LB",
         type: "Multi-Purpose Tracked Vehicle",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         image: "assets/MTLB.jpg",
         specs: { speed: "61 km/h", armament: "7.62mm PKT MG", operationalRange: "500 km" },
         inService: 1970,
-        users: ["Russia", "Ukraine", "Poland", "Bulgaria", "Finland", "40+ countries"],
+        users: ["Russia", "Ukraine", "Bulgaria", "Finland", "Belarus", "Kazakhstan", "Angola", "Armenia", "Azerbaijan", "Bangladesh", "Democratic Republic of the Congo", "Eritrea", "Georgia", "Iraq", "Moldova", "Myanmar", "Nigeria", "North Korea", "North Macedonia", "Syria", "Uruguay", "Vietnam"],
         status: "Active",
         fact: "The MT-LB (Multi-purpose Towing Vehicle Light Armoured) is a highly versatile Soviet-era tracked vehicle that entered service in 1970. Fully amphibious and capable of carrying 11 passengers plus a 2-person crew, it has served as an artillery tractor, armored personnel carrier, command vehicle, and platform for numerous weapon systems. Its combination of reliability, low silhouette, and adaptability has made it one of the most widely used tracked vehicles globally.",
-        imageCredit: "Photo: DON S. Montgomery / U.S. Navy / Public Domain"
+        imageCredit: "Photo: DON S. Montgomery / U.S. Navy / Public Domain",
+        recognitionFeatures: {
+            wheels: "Tracked, with six small road wheels per side and no return rollers. The wide tracks give it low ground pressure for snow and swamp.",
+            hull: "Very low, flat, boat-shaped hull with the crew cab at the front, the engine behind it and two large rear doors. It is amphibious.",
+            armament: "Usually just a small 7.62mm PKT machine gun in a tiny cone-shaped turret at the front right.",
+            turret: "Minimal: a small one-man machine-gun turret on the front right of the cab roof."
+        }
     },
 
     // === FIGHTER AIRCRAFT ===
@@ -591,14 +625,15 @@ window.equipmentData = [
         ],
         specs: { speed: "Mach 1.6", armament: "AIM-120, GBU-31", combatRadius: "1,240 km" },
         inService: 2015,
-        users: ["United States", "UK", "Italy", "Netherlands", "Australia", "Norway", "Japan", "Israel", "South Korea"],
+        users: ["United States", "United Kingdom", "Italy", "Netherlands", "Australia", "Norway", "Japan", "Israel", "South Korea", "Denmark", "Belgium", "Poland"],
         status: "Active",
         recognitionFeatures: {
             wings: "Mid-mounted, trapezoidal wings. Smaller span than F-22.",
             engine: "Single turbofan engine. Conventional round exhaust nozzle.",
             fuselage: "Blended wing-body stealth design. Thicker/heavier appearance than F-22.",
             tail: "Twin outward-canted vertical stabilizers. Horizontal stabilators."
-        }
+        },
+        fact: "The F-35 comes in three versions: the conventional-runway F-35A, the F-35B and the carrier-based F-35C. The F-35B is the one the UK flies from its carriers; a shaft-driven lift fan behind its cockpit and a swivelling exhaust nozzle let it make short take-offs and vertical landings. Israel was the first country to use the F-35 in combat, in 2018."
     },
     {
         id: 122,
@@ -614,7 +649,7 @@ window.equipmentData = [
             "Photo: Marine Cpl. Ashleigh Bryant / U.S. Air Force / Public Domain",
             "Photo: Jerry Gunner / Wikimedia Commons / CC BY-SA 2.0"
         ],
-        specs: { speed: "Mach 2.0", armament: "20mm JM61A1, ASM-2", combatRadius: "833 km" },
+        specs: { speed: "Mach 2.0", armament: "20mm JM61A2, ASM-2", combatRadius: "833 km" },
         inService: 2000,
         users: ["Japan"],
         status: "Active",
@@ -640,11 +675,11 @@ window.equipmentData = [
             "Photo: Balon Greyjoy / Wikimedia Commons / CC0 1.0",
             "Photo: Balon Greyjoy / Wikimedia Commons / CC0 1.0"
         ],
-        specs: { speed: "Mach 2.5", armament: "20mm M61 Vulcan, AAM-4", range: "4,600 km" },
+        specs: { speed: "Mach 2.5", armament: "20mm M61 Vulcan, AAM-4", ferryRange: "4,600 km" },
         inService: 1981,
         users: ["Japan"],
         status: "Active",
-        fact: "Japan is the largest operator of the F-15 Eagle outside the United States, with over 200 F-15J/DJs built under license by Mitsubishi. They scramble over 1,000 times annually to intercept Chinese and Russian aircraft approaching Japanese airspace.",
+        fact: "Japan was long the largest export operator of the F-15 Eagle, with over 200 F-15J/DJs built under license by Mitsubishi. JASDF fighters have scrambled more than 1,000 times in a single year to intercept Chinese and Russian aircraft approaching Japanese airspace.",
         recognitionFeatures: {
             wings: "High-mounted, swept wings with distinctive large area. Twin vertical stabilizers.",
             engine: "Twin F100 turbofans with large rectangular intakes on fuselage sides.",
@@ -667,8 +702,8 @@ window.equipmentData = [
             "Photo: Łukasz Golowanow / Konflikty.pl / Attribution"
         ],
         specs: { speed: "Mach 2+", armament: "M61A1 Vulcan 20mm", combatRadius: "550 km" },
-        inService: 1980,
-        users: ["United States", "Israel", "Turkey", "South Korea", "Netherlands", "Belgium", "Poland", "Taiwan", "Ukraine"],
+        inService: 1978,
+        users: ["United States", "Israel", "Turkey", "South Korea", "Belgium", "Poland", "Taiwan", "Ukraine", "Egypt", "Greece", "Pakistan", "United Arab Emirates", "Jordan", "Chile", "Singapore", "Thailand", "Romania", "Indonesia", "Portugal"],
         status: "Active",
         fact: "The F-16 Fighting Falcon is the world's most common fixed-wing military aircraft, with over 4,600 built and operated by 25+ nations. Its frameless bubble canopy provides exceptional visibility.",
         recognitionFeatures: {
@@ -692,11 +727,11 @@ window.equipmentData = [
             "Photo: Master Sgt. William Greer / U.S. Air Force / Public Domain",
             "Photo: Senior Airman Audree Campbell / U.S. Air Force / Public Domain"
         ],
-        specs: { speed: "680 km/h", armament: "GAU-8/A Avenger 30mm", combatRadius: "460 km" },
+        specs: { speed: "706 km/h", armament: "GAU-8/A Avenger 30mm", combatRadius: "460 km" },
         inService: 1977,
         users: ["United States"],
         status: "Active",
-        fact: "The A-10 'Warthog' is built around its devastating 30mm GAU-8/A Avenger rotary cannon, which fires 3,900 rounds per minute and can destroy tanks from miles away. The aircraft is famously durable and can fly with one engine, half a tail, and one elevator destroyed.",
+        fact: "The A-10 'Warthog' is built around its devastating 30mm GAU-8/A Avenger rotary cannon, which fires 3,900 rounds per minute and can destroy tanks from miles away. The aircraft is famously durable and can fly with one engine, one tail, one elevator and half of a wing missing.",
         recognitionFeatures: {
             wings: "Low-mounted, straight leading/trailing edges. Hoerner tips. Large surface area.",
             engine: "Two TF34 turbofans mounted high on rear fuselage nacelles. Shielded by twin tails.",
@@ -738,11 +773,11 @@ window.equipmentData = [
             "Photo: Airwolfhound / Wikimedia Commons / CC BY-SA 2.0",
             "Photo: Master Sgt. Andy Dunaway / U.S. Air Force / Public Domain — image modified (symbol removed)"
         ],
-        specs: { speed: "Mach 2.25", armament: "AIM-120, AIM-9, GBU-32", combatRadius: "1,090 km" },
+        specs: { speed: "Mach 2.25 (estimated)", armament: "AIM-120, AIM-9, GBU-32", combatRadius: "1,090 km (estimated)" },
         inService: 2005,
         users: ["United States"],
         status: "Active",
-        fact: "The F-22 Raptor is the world's first fifth-generation fighter aircraft, combining stealth, supercruise, maneuverability, and advanced avionics. It can cruise at supersonic speeds without afterburners and is the most advanced air superiority fighter ever built.",
+        fact: "The F-22 Raptor is the world's first fifth-generation fighter aircraft, combining stealth, supercruise, maneuverability, and advanced avionics. It can cruise at supersonic speeds without afterburners and is widely regarded as the most capable air superiority fighter ever built.",
         recognitionFeatures: {
             wings: "High-mounted, diamond-shaped (clipped delta) wings.",
             engine: "Twin turbofans. Distinctive 2D rectangular thrust-vectoring nozzles.",
@@ -767,7 +802,8 @@ window.equipmentData = [
             fuselage: "Flattened, blended wing-body stealth design. Side storage bays.",
             tail: "Twin all-moving canted vertical stabilizers. 'Stinger' tail cone for countermeasures."
         },
-        imageCredit: "Photo: Anna Zvereva / Flickr / CC BY-SA 2.0"
+        imageCredit: "Photo: Anna Zvereva / Flickr / CC BY-SA 2.0",
+        fact: "The Su-57 is Russia's first stealth fighter. It first flew on 29 January 2010 and carries its main weapons inside internal bays to keep its radar signature low. 'Felon' is its NATO reporting name, not a Russian name. The first production aircraft crashed before delivery in December 2019, so deliveries to the Russian Air Force did not begin until 2020."
     },
     {
         id: 303,
@@ -781,7 +817,7 @@ window.equipmentData = [
         ],
         specs: { speed: "Mach 2.25", armament: "30mm GSh-30-1 cannon, 8,000 kg payload", operationalRange: "3,600 km" },
         inService: 2014,
-        users: ["Russia", "China", "Iran"],
+        users: ["Russia", "China", "Algeria", "Ethiopia"],
         status: "Active",
         fact: "The Su-35 (NATO reporting name 'Flanker-E') is an advanced 4.5-generation Russian multirole fighter. As a deep modernization of the Su-27, it features highly advanced avionics and potent thrust-vectoring engines for super-maneuverability.",
         recognitionFeatures: {
@@ -831,8 +867,8 @@ window.equipmentData = [
         specs: { speed: "Mach 2.34", armament: "AIM-54 Phoenix", combatRadius: "930 km (estimated)" },
         inService: 1976,
         users: ["Iran"],
-        status: "Active",
-        fact: "Iran is the only nation outside the United States to have operated the F-14 Tomcat. The Shah purchased 80 aircraft in 1974 for $2 billion - the largest single U.S. arms sale at the time. After the 1979 Islamic Revolution, despite decades of US embargoes, Iran has kept them flying through reverse-engineering and black-market parts, making their F-14s over 45 years old yet still operational.",
+        status: "Active - Very Limited",
+        fact: "Iran is the only nation outside the United States to have operated the F-14 Tomcat. The Shah ordered 80 aircraft in 1974 (79 were delivered before the revolution) for $2 billion - the largest single U.S. arms sale at the time. After the 1979 Islamic Revolution, despite decades of US embargoes, Iran has kept them flying through reverse-engineering and black-market parts, making their F-14s over 45 years old yet still operational.",
         recognitionFeatures: {
             wings: "Variable-sweep wings. High-mounted on the fuselage. Automatically sweep back in flight.",
             engine: "Twin engines in widely spaced nacelles. Rectangular air intakes with ramps.",
@@ -845,12 +881,12 @@ window.equipmentData = [
         id: 24,
         name: "MiG-29 Fulcrum",
         type: "Fighter Aircraft",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         image: "assets/MiG_29.jpg",
         specs: { speed: "Mach 2.25", armament: "R-73, R-27", combatRadius: "700-900 km" },
         inService: 1983,
-        users: ["Russia", "India", "North Korea", "Iran", "Poland"],
+        users: ["Russia", "India", "North Korea", "Iran", "Poland", "Ukraine", "Algeria", "Egypt", "Serbia", "Bangladesh", "Belarus", "Azerbaijan", "Peru", "Myanmar"],
         status: "Active",
         recognitionFeatures: {
             wings: "Mid-mounted swept wings with large leading-edge root extensions (LERX).",
@@ -858,20 +894,21 @@ window.equipmentData = [
             fuselage: "Blended wing-body design. Distinctive high-mounted bubble cockpit.",
             tail: "Twin outward-canted vertical stabilizers. Deeply notched tailpipes."
         },
-        imageCredit: "Photo: Julian Herzog / Wikimedia Commons / CC BY 4.0"
+        imageCredit: "Photo: Julian Herzog / Wikimedia Commons / CC BY 4.0",
+        fact: "When the MiG-29 is on the ground, doors close its main engine intakes and the engines breathe through louvres on top of the wing roots instead. This stops the engines swallowing stones and debris, so it can fly from rough, poorly maintained airfields. It entered Soviet service in 1983 and was widely exported, flying with more than 25 air forces."
     },
     {
         id: 25,
         name: "Su-25 Frogfoot",
         type: "Attack Aircraft",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [44.6861, 37.6496],
         image: "assets/SU_25.jpg",
         specs: { speed: "975 km/h", armament: "30mm GSh-30-2, Rockets", combatRadius: "750 km" },
         inService: 1981,
         users: ["Russia", "Ukraine", "North Korea", "Iraq", "Bulgaria"],
         status: "Active",
-        fact: "The Su-25 'Frogfoot' is a heavily armored ground-attack aircraft, often compared to the US A-10 Thunderbolt II for its durability and role.",
+        fact: "The Su-25 'Frogfoot' is a heavily armored ground-attack aircraft, often compared to the US A-10 Thunderbolt II for its durability and role. Russian crews nicknamed it 'Grach' (Rook).",
         recognitionFeatures: {
             wings: "High-mounted, back-tapered with straight trailing edges and square tips. Pods often mounted at wingtips.",
             engine: "Two turbojets mounted in long nacelles alongside the lower fuselage. Semicircular air intakes.",
@@ -887,7 +924,7 @@ window.equipmentData = [
         origin: "China",
         coords: [30.5728, 104.0668],
         image: "assets/J_20_Mighty_Dragon.jpg",
-        specs: { speed: "Mach 2.0", armament: "PL-15, PL-21", combatRadius: "2,000 km (estimated)" },
+        specs: { speed: "Mach 2.0 (estimated)", armament: "PL-15, PL-10", combatRadius: "2,000 km (estimated)" },
         inService: 2017,
         users: ["China"],
         status: "Active",
@@ -897,7 +934,8 @@ window.equipmentData = [
             engine: "Twin engines side-by-side. Serrated nozzles for stealth (operational variants).",
             fuselage: "Long, blended fuselage with chined nose. DSI (Bump) air intakes on sides.",
             tail: "Twin outward-canted all-moving vertical stabilizers. Ventral fins under engines."
-        }
+        },
+        fact: "The J-20 made its first flight on 11 January 2011, while US Defence Secretary Robert Gates was visiting Beijing; the timing was widely seen as a deliberate signal. China's first stealth fighter, it is unusual for a stealth design in having canard foreplanes ahead of its main delta wings. It entered PLA Air Force service in 2017."
     },
     {
         id: 313,
@@ -909,11 +947,11 @@ window.equipmentData = [
             "assets/Chengdu_J10.jpg",
             "assets/Chengdu_J10_Bravo.jpg"
         ],
-        specs: { speed: "Mach 1.8", armament: "23mm twin-barrel cannon, PL-10, PL-15", combatRadius: "1,240 km" },
-        inService: 2005,
-        users: ["China", "Pakistan"],
+        specs: { speed: "Mach 1.8", armament: "23mm twin-barrel cannon, PL-10, PL-15", combatRadius: "1,240 km (estimated)" },
+        inService: 2004,
+        users: ["China", "Pakistan", "Uzbekistan"],
         status: "Active",
-        fact: "The Chengdu J-10 'Vigorous Dragon' is China's first indigenously designed 4th-generation multirole fighter, pairing a canard-delta layout similar to the Eurofighter Typhoon and Rafale with fly-by-wire controls for high agility. Over 500 have been built across several variants, with the radar- and engine-upgraded J-10C now the PLAAF's primary single-engine fighter. Pakistan became its first export customer in 2022, and PAF J-10Cs saw combat during the May 2025 India-Pakistan clashes.",
+        fact: "The Chengdu J-10 'Vigorous Dragon' is China's first indigenously designed 4th-generation multirole fighter, pairing a canard-delta layout similar to the Eurofighter Typhoon and Rafale with fly-by-wire controls for high agility. More than 600 have been built across several variants, with the radar- and engine-upgraded J-10C now the PLAAF's primary single-engine fighter. Pakistan became its first export customer in 2022, and PAF J-10Cs saw combat during the May 2025 India-Pakistan clashes.",
         recognitionFeatures: {
             wings: "Cropped-delta wings with large all-moving canards mounted high on the intake sides — a canard-delta layout shared with the Eurofighter Typhoon and Rafale, but on a single-engine airframe.",
             engine: "Single engine fed by a distinctive rectangular ventral intake under the fuselage — unlike the twin side-by-side intakes of the stealthy J-20.",
@@ -958,9 +996,9 @@ window.equipmentData = [
         origin: "France",
         coords: [48.8566, 2.3522],
         image: "assets/Rafale.jpg",
-        specs: { speed: "Mach 1.8", armament: "MICA, Meteor, SCALP", combatRadius: "1,850 km (estimated)" },
+        specs: { speed: "Mach 1.8", armament: "MICA, Meteor, SCALP", combatRadius: "1,050–1,850 km (mission dependent)" },
         inService: 2001,
-        users: ["France", "Egypt", "Qatar", "India", "Greece"],
+        users: ["France", "Egypt", "Qatar", "India", "Greece", "Croatia", "Indonesia"],
         status: "Active",
         recognitionFeatures: {
             wings: "Delta wing design with close-coupled canards. Large degree of wing-body blending.",
@@ -968,7 +1006,8 @@ window.equipmentData = [
             fuselage: "Pointed nose with a refueling probe (prominent on many variants). Blended body design.",
             tail: "Single large vertical stabilizer. No horizontal tail surfaces (delta configuration)."
         },
-        imageCredit: "Photo: Tim Felce (Airwolfhound) / Wikimedia Commons / CC BY-SA 2.0"
+        imageCredit: "Photo: Tim Felce (Airwolfhound) / Wikimedia Commons / CC BY-SA 2.0",
+        fact: "'Rafale' is French for 'gust of wind', and in a military sense 'burst of fire'. France built it alone after leaving the multinational programme that became the Eurofighter Typhoon in 1985. Dassault calls it 'omnirole': one Rafale can fly air-defence, ground-attack, reconnaissance and nuclear-strike missions, including from the carrier Charles de Gaulle."
     },
     {
         id: 28,
@@ -1012,7 +1051,7 @@ window.equipmentData = [
         ],
         specs: { speed: "Mach 1.8", armament: "AIM-9, AIM-120, AGM-84", combatRadius: "740 km" },
         inService: 1983,
-        users: ["United States", "Australia", "Canada", "Finland", "Kuwait", "Malaysia", "Spain", "Switzerland"],
+        users: ["United States", "Canada", "Finland", "Kuwait", "Malaysia", "Spain", "Switzerland"],
         status: "Active",
         fact: "The F/A-18 Hornet's 'F/A' designation stands for Fighter/Attack, making it one of the first true multi-role combat aircraft. Its digital fly-by-wire system is so advanced that the aircraft can automatically prevent pilots from exceeding structural limits, and its twin engines provide such reliability that it became the first fighter trusted for single-engine-out carrier landings.",
         recognitionFeatures: {
@@ -1041,7 +1080,7 @@ window.equipmentData = [
         inService: 1997,
         users: ["United States"],
         status: "Active",
-        fact: "The B-2 Spirit is the only acknowledged aircraft that can carry large air-to-surface standoff weapons in a stealth configuration.",
+        fact: "The B-2 Spirit is the only operational aircraft that can carry large air-to-surface standoff weapons in a stealth configuration.",
         recognitionFeatures: {
             wings: "Flying wing design. Swept leading edge (33°). Distinctive W-shaped 'saw-tooth' trailing edge.",
             engine: "Four turbofans buried deep within the wing structure. S-duct air intakes on upper surface.",
@@ -1077,7 +1116,7 @@ window.equipmentData = [
         imageCredit: "Photo: U.S. Air Force photo/Senior Airman Carlin Leslie / Public Domain"
     },
     {
-        id: 31.5,
+        id: 320,
         name: "B-1 Lancer",
         type: "Strategic Bomber",
         origin: "United States",
@@ -1116,11 +1155,11 @@ window.equipmentData = [
             "Photo: U.S. Air Force / Public Domain",
             "Photo: U.S. Air Force / Public Domain"
         ],
-        specs: { speed: "Mach 0.95", armament: "Nuclear/Conventional", range: "Intercontinental (exact figure undisclosed)" },
+        specs: { speed: "Subsonic (unconfirmed)", armament: "Nuclear/Conventional", range: "Intercontinental (exact figure undisclosed)" },
         inService: 2027,
         users: ["United States"],
         status: "In Development",
-        fact: "The B-21 Raider is America's sixth-generation stealth bomber, first flown in November 2023 and expected to enter service in 2027. Named after the Doolittle Raiders of WWII, it features next-generation stealth technology, AI-capable autonomous flight, and an open systems architecture for easy upgrades. With an estimated 100 aircraft planned, it will eventually replace both the B-1 Lancer and B-2 Spirit, forming the backbone of America's strategic bomber force.",
+        fact: "The B-21 Raider is America's sixth-generation stealth bomber, first flown in November 2023 and expected to enter service in 2027. Named after the Doolittle Raiders of WWII, it features next-generation stealth technology, an optionally crewed design, and an open systems architecture for easy upgrades. With an estimated 100 aircraft planned, it will eventually replace both the B-1 Lancer and B-2 Spirit, forming the backbone of America's strategic bomber force.",
         recognitionFeatures: {
             wings: "Flying wing design. Swept leading edge. Simpler V-shaped trailing edge (no saw-tooth).",
             engine: "Buried engines with flush, scalloped inlets that sit lower than on the B-2.",
@@ -1142,9 +1181,9 @@ window.equipmentData = [
             "Photo: PigiusMax / Wikimedia Commons / CC BY-SA 4.0",
             "Photo: Tech. Sgt. Andy Dunaway / U.S. Army / Public Domain"
         ],
-        specs: { speed: "300 km/h", armament: "30mm M230, Hellfire", range: "480 km" },
-        inService: 1984,
-        users: ["United States", "Egypt", "Greece", "India", "Indonesia", "Israel", "Japan", "Kuwait", "Netherlands", "Qatar", "Saudi Arabia", "Singapore", "South Korea", "UAE", "United Kingdom"],
+        specs: { speed: "293 km/h", armament: "30mm M230, Hellfire", range: "480 km" },
+        inService: 1986,
+        users: ["United States", "Egypt", "Greece", "India", "Indonesia", "Israel", "Japan", "Kuwait", "Netherlands", "Qatar", "Saudi Arabia", "Singapore", "South Korea", "United Arab Emirates", "United Kingdom", "Australia", "Morocco", "Poland", "Taiwan"],
         status: "Active",
         fact: "The AH-64 Apache's 30mm M230 chain gun is linked to the crew member's helmet, meaning the gun aims wherever the operator looks.",
         recognitionFeatures: {
@@ -1159,14 +1198,14 @@ window.equipmentData = [
         id: 33,
         name: "Mi-24 Hind",
         type: "Attack Helicopter",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         image: "assets/MI_24.jpg",
-        specs: { speed: "350 km/h", armament: "12.7mm Gatling, ATGMs", range: "450 km" },
+        specs: { speed: "335 km/h", armament: "12.7mm Gatling, ATGMs", range: "450 km" },
         inService: 1972,
-        users: ["Russia", "Algeria", "Angola", "Armenia", "Azerbaijan", "Belarus", "Bulgaria", "Chad", "Cuba", "Czech Republic", "DR Congo", "Eritrea", "Ethiopia", "Hungary", "India", "Iraq", "Kazakhstan", "Kyrgyzstan", "Libya", "Mali", "Mozambique", "Nicaragua", "Nigeria", "Peru", "Poland", "Slovakia", "South Sudan", "Sudan", "Syria", "Turkmenistan", "Uganda", "Ukraine", "Venezuela", "Vietnam", "Yemen", "Zambia"],
+        users: ["Russia", "Afghanistan", "Algeria", "Angola", "Armenia", "Azerbaijan", "Belarus", "Bulgaria", "Chad", "Cuba", "Egypt", "Eritrea", "Ethiopia", "Georgia", "India", "Indonesia", "Iraq", "Kazakhstan", "Kyrgyzstan", "Libya", "Mali", "Mozambique", "Myanmar", "Nigeria", "North Korea", "Pakistan", "Peru", "Poland", "Serbia", "Sri Lanka", "Sudan", "Tajikistan", "Turkmenistan", "Uganda", "Ukraine", "Uzbekistan", "Venezuela"],
         status: "Active",
-        fact: "The Mi-24 'Hind' is a unique hybrid gunship that combines attack helicopter firepower with troop transport capability. Over 3,500 have been produced and it's used by 52+ countries, making it one of the most widely used attack helicopters in history.",
+        fact: "The Mi-24 'Hind' is a unique hybrid gunship that combines attack helicopter firepower with a cabin for up to eight troops. More than 2,600 have been built, and it has served with over 50 countries, making it one of the most widely used attack helicopters in history.",
         recognitionFeatures: {
             rotors: "5-blade main rotor. 3-blade tail rotor.",
             engine: "Two turboshaft engines mounted high above the fuselage. Two large round intakes.",
@@ -1179,12 +1218,12 @@ window.equipmentData = [
         id: 34,
         name: "MiG-31 Foxhound",
         type: "Fighter Aircraft",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         image: "assets/MiG_31.jpg",
         specs: { speed: "Mach 2.8", armament: "R-33/R-37M AAMs", combatRadius: "1,450 km" },
         inService: 1981,
-        users: ["Russia", "Kazakhstan"],
+        users: ["Russia"],
         status: "Active",
         fact: "The MiG-31 Foxhound is a supersonic interceptor designed to defend Russia's vast airspace. Capable of Mach 2.8 at altitude and equipped with the powerful Zaslon radar, four MiG-31s can patrol an 800x900 km area using datalink coordination. It now launches the Kinzhal hypersonic missile.",
         recognitionFeatures: {
@@ -1222,11 +1261,11 @@ window.equipmentData = [
         origin: "United States",
         coords: [41.2524, -73.1184],
         image: "assets/Black_Hawk.jpg",
-        specs: { speed: "294 km/h", armament: "M240/M134 MGs", ferryRange: "590 km" },
+        specs: { speed: "294 km/h", armament: "M240/M134 MGs", range: "590 km (combat range)" },
         inService: 1979,
-        users: ["United States", "South Korea", "Colombia", "Turkey"],
+        users: ["United States", "South Korea", "Colombia", "Turkey", "Australia", "Austria", "Brazil", "Chile", "China", "Croatia", "Egypt", "Israel", "Japan", "Jordan", "Mexico", "Morocco", "Poland", "Saudi Arabia", "Sweden", "Taiwan", "Thailand", "United Arab Emirates", "Ukraine"],
         status: "Active",
-        fact: "The UH-60 Black Hawk gained fame from the movie 'Black Hawk Down', but it gives its name to the Black Hawk War of 1832, not the other way around.",
+        fact: "The UH-60 is named after Black Hawk, a Sauk war leader, in keeping with the US Army's tradition of naming helicopters after Native American nations and leaders. More than 5,000 have been built since 1979, and it became famous through the 1993 Battle of Mogadishu, retold in 'Black Hawk Down'.",
         recognitionFeatures: {
             rotors: "4-blade main rotor. 4-blade tail rotor (canted).",
             engine: "Twin turboshafts. Exhausts typically angled upwards/outwards.",
@@ -1242,9 +1281,9 @@ window.equipmentData = [
         origin: "United States",
         coords: [39.8653, -75.2936],
         image: "assets/Chinook.jpg",
-        specs: { speed: "315 km/h", armament: "7.62mm MGs", ferryRange: "741 km" },
+        specs: { speed: "315 km/h", armament: "7.62mm MGs", range: "741 km" },
         inService: 1962,
-        users: ["United States", "United Kingdom", "Japan", "India"],
+        users: ["United States", "United Kingdom", "Japan", "India", "Australia", "Canada", "Netherlands", "Spain", "Italy", "Greece", "Egypt", "Saudi Arabia", "Singapore", "South Korea", "Turkey", "United Arab Emirates", "Morocco", "Iran", "Taiwan"],
         status: "Active",
         fact: "The Chinook is capable of floating on water for short periods and can even perform water landings to deploy special forces boats.",
         recognitionFeatures: {
@@ -1256,7 +1295,7 @@ window.equipmentData = [
         imageCredit: "Photo: Cpl Lee Goddard RAF/MOD / OGL v1.0"
     },
     {
-        id: 151,
+        id: 321,
         name: "V-22 Osprey",
         type: "Transport Tiltrotor",
         origin: "United States",
@@ -1285,7 +1324,7 @@ window.equipmentData = [
         id: 144,
         name: "SA 330 Puma",
         type: "Transport Helicopter",
-        origin: "United Kingdom / France",
+        origin: "France",
         coords: [48.8566, 2.3522],
         images: [
             "assets/Puma_Heli.jpg",
@@ -1295,11 +1334,11 @@ window.equipmentData = [
             "Photo: Sgt Jack Pritchard / Royal Air Force / OGL v1.0",
             "Photo: Aldo Bidini / Wikimedia Commons / GFDL 1.2"
         ],
-        specs: { speed: "257 km/h", armament: "7.62mm MGs (optional)", ferryRange: "580 km" },
-        inService: 1969,
-        users: ["France", "United Kingdom", "Romania", "South Africa", "Portugal", "Algeria", "Chile", "Indonesia", "Morocco", "Pakistan", "40+ countries"],
+        specs: { speed: "257 km/h", armament: "7.62mm MGs (optional)", range: "580 km" },
+        inService: 1968,
+        users: ["France", "Romania", "Brazil", "Chile", "Ecuador", "Gabon", "Kenya", "Kuwait", "Lebanon", "Malawi", "Morocco", "Pakistan", "Ukraine"],
         status: "Active",
-        fact: "The SA 330 Puma was jointly developed by France and the UK, becoming one of the first major European helicopter collaborations. It has been operated by over 40 air forces worldwide and spawned numerous variants including the Romanian IAR 330 and South Africa's Atlas Oryx. The RAF's upgraded Puma HC Mk 2 features glass cockpit displays and can operate in temperatures from -40°C to +50°C.",
+        fact: "The SA 330 Puma was designed in France by Sud Aviation and built jointly with the UK's Westland, becoming one of the first major European helicopter collaborations. It has been operated by over 40 air forces worldwide and spawned numerous variants including the Romanian IAR 330 and South Africa's Atlas Oryx. The RAF's upgraded Puma HC Mk 2, retired in 2025, had glass cockpit displays and could operate in temperatures from -40°C to +50°C.",
         recognitionFeatures: {
             rotors: "4-blade main rotor with distinctive square-tipped blades. 5-blade tail rotor.",
             engine: "Twin Turbomeca Turmo turboshafts mounted above cabin. Large air intakes on either side.",
@@ -1311,15 +1350,15 @@ window.equipmentData = [
         id: 302,
         name: "Mi-17",
         type: "Transport Helicopter",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         images: [
             "assets/Mi_17.jpg",
             "assets/Mi_17_Bravo.jpg"
         ],
-        specs: { speed: "250 km/h", armament: "S-8 Rockets, PKT MGs", ferryRange: "580 km" },
+        specs: { speed: "280 km/h", armament: "S-8 Rockets, PKT MGs", range: "800 km" },
         inService: 1981,
-        users: ["Russia", "India", "China", "Iran", "Over 80 countries"],
+        users: ["Russia", "India", "China", "Iran", "Afghanistan", "Algeria", "Bangladesh", "Colombia", "Egypt", "Indonesia", "Iraq", "Kazakhstan", "Mexico", "Pakistan", "Peru", "Ukraine", "Venezuela", "Vietnam"],
         status: "Active",
         fact: "The Mi-17 (NATO reporting name 'Hip') is one of the most prolific helicopters in the world, serving in over 80 countries. It is an improved derivative of the ubiquitous Mi-8, featuring more powerful engines designed to ensure performance at high altitudes and in hot weather.",
         recognitionFeatures: {
@@ -1347,9 +1386,9 @@ window.equipmentData = [
             "Photo: Tech. Sgt. Howard Blair / U.S. Air Force / Public Domain — image modified (symbols removed)",
             "Photo: MarcelX42 / Wikimedia Commons / CC BY-SA 4.0"
         ],
-        specs: { speed: "592 km/h", armament: "Cargo/Troops", ferryRange: "3,800 km" },
+        specs: { speed: "592 km/h", armament: "Cargo/Troops", range: "3,800 km" },
         inService: 1956,
-        users: ["United States", "Australia", "Canada", "60+ nations"],
+        users: ["United States", "Australia", "Canada", "Algeria", "Argentina", "Brazil", "Denmark", "Egypt", "France", "Germany", "Greece", "India", "Indonesia", "Israel", "Italy", "Japan", "Norway", "Pakistan", "Saudi Arabia", "South Korea", "Sweden", "Turkey"],
         status: "Active",
         fact: "The C-130 Hercules is one of the longest continuously produced military aircraft in history, serving since 1956. Designed for tactical airlift operations, it can operate from unprepared runways and is used by over 60 nations worldwide. The versatile airframe has spawned more than 40 variants, including gunships (AC-130), aerial refuelers (KC-130), and search and rescue configurations.",
         recognitionFeatures: {
@@ -1369,9 +1408,9 @@ window.equipmentData = [
             "assets/C17.jpg",
             "assets/C17_Bravo.jpg"
         ],
-        specs: { speed: "830 km/h", armament: "Cargo/Troops", ferryRange: "4,480 km" },
+        specs: { speed: "830 km/h", armament: "Cargo/Troops", range: "4,480 km (with 72 t payload)" },
         inService: 1995,
-        users: ["United States", "UK", "Australia", "Canada", "India", "Qatar", "UAE", "NATO"],
+        users: ["United States", "United Kingdom", "Australia", "Canada", "India", "Qatar", "United Arab Emirates", "Kuwait"],
         status: "Active",
         fact: "The C-17 Globemaster III is capable of rapid strategic delivery of troops and all types of cargo to main operating bases or directly to forward bases in the deployment area. It can perform tactical airlift and airdrop missions and can transport litters and ambulatory patients during aeromedical evacuations.",
         recognitionFeatures: {
@@ -1396,9 +1435,17 @@ window.equipmentData = [
         image: "assets/uss_ford_carrier.jpg",
         specs: { speed: "30+ knots", armament: "75+ Aircraft", endurance: "Unlimited (Nuclear)" },
         inService: 2017,
-        users: ["United States Navy"],
+        users: ["United States"],
         status: "Active",
-        imageCredit: "Photo: Mass Communication Specialist 2nd Class Ridge Leoni / U.S. Navy / Public Domain"
+        imageCredit: "Photo: Mass Communication Specialist 2nd Class Ridge Leoni / U.S. Navy / Public Domain",
+        fact: "USS Gerald R. Ford is the first new US carrier design in about 40 years. It replaced the steam catapults and hydraulic arresting wires of the Nimitz class with electromagnetic catapults (EMALS) and an Advanced Arresting Gear. It is named after the 38th US President, who served on the aircraft carrier USS Monterey in the Second World War, and was commissioned in 2017.",
+        recognitionFeatures: {
+            size: "Supercarrier about 333 m long, with a full-length flight deck and an angled landing area.",
+            masts: "Single tall, enclosed mast on top of the island, carrying the flat-faced radar panels.",
+            armament: "Point-defence only: RAM and ESSM launchers and Phalanx CIWS on sponsons around the deck edge.",
+            superstructure: "The island is smaller and set much further aft than on the Nimitz class, freeing deck space near the bow.",
+            hull: "Huge flared hull with four deck-edge lifts reduced to three, electromagnetic catapults and a flat, uncluttered flight deck."
+        }
     },
     {
         id: 39,
@@ -1407,24 +1454,40 @@ window.equipmentData = [
         origin: "China",
         coords: [31.2304, 121.4737],
         image: "assets/Type_055_Destroyer.jpg",
-        specs: { speed: "30+ knots", armament: "112 VLS cells", endurance: "9,300 km" },
+        specs: { speed: "30+ knots", armament: "112 VLS cells", endurance: "9,300 km (estimated)" },
         inService: 2020,
         users: ["China"],
         status: "Active",
-        imageCredit: "Photo: Japan Ministry of Defense / Wikimedia Commons / CC BY 4.0"
+        imageCredit: "Photo: Japan Ministry of Defense / Wikimedia Commons / CC BY 4.0",
+        fact: "China calls the Type 055 a destroyer, but NATO and the US Department of Defense classify it as a cruiser (the 'Renhai class'). At over 12,000 tonnes and with 112 vertical missile launch cells, it is bigger and more heavily armed than most cruisers in service. The first ship, Nanchang, was commissioned in January 2020.",
+        recognitionFeatures: {
+            size: "Very large destroyer, about 180 m long and roughly cruiser-sized at around 12,000+ t.",
+            masts: "Integrated, enclosed pyramid-style mast, with large flat AESA radar arrays on the main superstructure and the mast.",
+            armament: "130mm gun on the bow, VLS cells forward and amidships (112 in total) set flush into the deck, a 30mm CIWS and an HHQ-10 launcher.",
+            superstructure: "One long, smooth, stealthy superstructure block with sloping sides and almost no visible clutter.",
+            hull: "Clean, sharply flared hull with a long forecastle and a helicopter deck and hangar aft."
+        }
     },
     {
         id: 40,
         name: "Kirov-class Battlecruiser",
         type: "Naval Vessel",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [69.0833, 33.4167],
         image: "assets/Kirov_Class_Battlecruiser.jpg",
         specs: { speed: "32 knots", armament: "P-700 Granit missiles", endurance: "Unlimited (Nuclear)" },
         inService: 1980,
         users: ["Russia"],
         status: "Active",
-        imageCredit: "Photo: PHC (NAC) John Kristoffersen / U.S. Navy / Public Domain"
+        imageCredit: "Photo: PHC (NAC) John Kristoffersen / U.S. Navy / Public Domain",
+        fact: "The nuclear-powered Kirov class are the largest surface warships built since the Second World War, other than aircraft carriers, which is why the West calls them 'battlecruisers'. Four were built. Pyotr Velikiy has been the only one active for years, while Admiral Nakhimov went back to sea for trials in 2026 after a refit that began in 1999.",
+        recognitionFeatures: {
+            size: "Very large warship of about 252 m and 28,000 t full load. Only aircraft carriers are bigger.",
+            masts: "Large pyramid-shaped tower mast topped by the big Top Pair radar, plus a separate aft mast.",
+            armament: "The foredeck is covered in hatches for 20 P-700 Granit anti-ship missiles and 12 S-300F launchers (no visible missile tubes). Guns and point-defence systems are mounted aft and amidships.",
+            superstructure: "Long, tall superstructure stepped up from bow to stern.",
+            hull: "Long, cruiser-style hull with a raised forecastle and a helicopter hangar under the quarterdeck."
+        }
     },
     {
         id: 41,
@@ -1433,11 +1496,19 @@ window.equipmentData = [
         origin: "United Kingdom",
         coords: [50.8036, -1.0644],
         image: "assets/QE.jpg",
-        specs: { speed: "25 knots", armament: "40+ F-35B Aircraft", endurance: "18,500 km" },
+        specs: { speed: "25 knots", armament: "Up to 40 aircraft (F-35B + helicopters)", endurance: "18,500 km" },
         inService: 2017,
         users: ["United Kingdom"],
         status: "Active",
-        imageCredit: "Photo: Aircrew/MOD / Wikimedia Commons / OGL v1.0"
+        imageCredit: "Photo: Aircrew/MOD / Wikimedia Commons / OGL v1.0",
+        fact: "At about 65,000 tonnes, HMS Queen Elizabeth and HMS Prince of Wales are the largest warships ever built for the Royal Navy. Their twin islands split the work: the forward island steers the ship, while the aft island controls flying. There are no catapults: F-35B jets launch from the bow ski-jump and land vertically.",
+        recognitionFeatures: {
+            size: "Aircraft carrier about 284 m long, with a flight deck that ends in a ski-jump ramp at the bow.",
+            masts: "Radar mounted on the islands: the Artisan 3D radar on the forward island and a large rotating long-range radar on the aft island.",
+            armament: "Minimal: Phalanx CIWS mounts and small guns only.",
+            superstructure: "The class's signature feature: two separate islands on the starboard side, the forward one for navigating the ship and the aft one for controlling flying.",
+            hull: "Large flared hull with two big deck-edge aircraft lifts on the starboard side and no catapults or arrester wires."
+        }
     },
     {
         id: 304,
@@ -1453,7 +1524,7 @@ window.equipmentData = [
         inService: 1975,
         users: ["United States"],
         status: "Active",
-        fact: "The Nimitz-class comprises 10 massive nuclear-powered aircraft carriers. Acting as sovereign, floating air bases, they can each embark around 90 fixed-wing planes and helicopters. Powered by two nuclear reactors, a Nimitz-class carrier can theoretically steam for over 20 years without needing to refuel.",
+        fact: "Ten massive nuclear-powered Nimitz-class carriers were built; the lead ship, USS Nimitz, is due to retire in 2027. Acting as sovereign, floating air bases, they can each embark up to about 90 aircraft, although a typical air wing is around 60–65. Powered by two nuclear reactors, a Nimitz-class carrier can theoretically steam for over 20 years without needing to refuel.",
         recognitionFeatures: {
             size: "Massive, flat continuous flight deck angled off-axis. Approx 332 meters (1,092 ft) long.",
             masts: "Large, tall communications and sensor mast rising prominently above the island superstructure.",
@@ -1470,14 +1541,14 @@ window.equipmentData = [
         id: 305,
         name: "Type 212 Submarine",
         type: "Naval Vessel",
-        origin: "Germany/Italy",
+        origin: "Germany / Italy",
         coords: [54.3233, 10.1228],
         image: "assets/Type_212.jpg",
         specs: { speed: "20 knots (submerged)", armament: "6x 533mm torpedo tubes", endurance: "Up to 3 weeks submerged" },
         inService: 2005,
         users: ["Germany", "Italy"],
         status: "Active",
-        fact: "The Type 212 is a highly advanced non-nuclear submarine utilizing an air-independent propulsion (AIP) system powered by hydrogen fuel cells. This allows it to stay submerged for up to three weeks with almost zero acoustic or thermal signature.",
+        fact: "The Type 212 is a highly advanced non-nuclear submarine utilizing an air-independent propulsion (AIP) system powered by hydrogen fuel cells. This allows it to stay submerged for up to three weeks with an extremely low acoustic and thermal signature.",
         recognitionFeatures: {
             size: "Relatively compact diesel-electric attack submarine. Roughly 56 meters (184 ft) in length.",
             masts: "Retractable telescopic masts housing periscopes, radar, and communications equipment inside the sail.",
@@ -1491,15 +1562,22 @@ window.equipmentData = [
         id: 42,
         name: "Delta IV SSBN",
         type: "Naval Vessel",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [69.0833, 33.4167],
         image: "assets/Delta_IV.jpg",
         specs: { speed: "24 knots", armament: "16 R-29RMU Sineva SLBMs", endurance: "Unlimited (Nuclear)" },
-        inService: 1985,
+        inService: 1984,
         users: ["Russia"],
         status: "Active",
-        fact: "The Delta IV (Project 667BDRM Delfin) is a strategic nuclear deterrent submarine built between 1981-1992, featuring a double-hulled design and capable of ice-breaking operations.",
-        imageCredit: "Photo: Tyson Bumgarner / Director of National Intelligence / Public Domain"
+        fact: "The Delta IV (Project 667BDRM Delfin) is a strategic nuclear deterrent submarine built between 1981-1992, featuring a double-hulled design and able to surface through Arctic ice to launch its missiles.",
+        imageCredit: "Photo: Tyson Bumgarner / Director of National Intelligence / Public Domain",
+        recognitionFeatures: {
+            size: "Large ballistic-missile submarine about 167 m long.",
+            masts: "Periscopes and masts retract into a conventional sail positioned forward.",
+            armament: "16 Sineva/Layner SLBMs in tall tubes inside a raised 'hump' casing behind the sail, plus torpedo tubes in the bow.",
+            superstructure: "The tall, flat-topped missile compartment hump behind the sail is the Delta class's most distinctive feature.",
+            hull: "Long double hull with diving planes on the sail and a cruciform tail with a single propeller."
+        }
     },
     {
         id: 43,
@@ -1515,11 +1593,17 @@ window.equipmentData = [
             "Photo: Wikimedia Commons / CC BY-SA 3.0",
             "Photo: Tyg728 / Wikimedia Commons / CC BY-SA 4.0"
         ],
-        specs: { speed: "N/A", armament: "5.8x42mm", effectiveRange: "400 m" },
+        specs: { speed: "650 rounds/min", armament: "5.8x42mm", effectiveRange: "400 m" },
         inService: 1997,
         users: ["China"],
         status: "Active",
-        fact: "The QBZ-95 is a bullpup assault rifle that entered service with China's armed forces in 1997, chambered in the unique 5.8x42mm cartridge."
+        fact: "The QBZ-95 is a bullpup assault rifle that entered service with China's armed forces in 1997, chambered in the unique 5.8x42mm cartridge.",
+        recognitionFeatures: {
+            configuration: "Bullpup: the magazine sits behind the pistol grip, making the rifle very short.",
+            handguard: "Smooth, one-piece polymer body with no rails on early models. The front is rounded, with a slender barrel and a three-prong flash hider.",
+            optics: "Large integrated carry handle on top, holding the rear sight and an optics mount.",
+            magazine: "Proprietary curved polymer 30-round magazine for the 5.8mm round."
+        }
     },
     {
         id: 114,
@@ -1528,26 +1612,38 @@ window.equipmentData = [
         origin: "China",
         coords: [29.4316, 106.9123],
         image: "assets/QBZ191.jpg",
-        specs: { speed: "N/A", armament: "5.8x42mm DBP191", effectiveRange: "400 m" },
+        specs: { speed: "750 rounds/min", armament: "5.8x42mm DBP191", effectiveRange: "400 m" },
         inService: 2019,
         users: ["China"],
         status: "Active",
         fact: "The QBZ-191 is China's newest service rifle, formally unveiled at the 70th Anniversary National Day parade in 2019. It features a gas-operated short-stroke piston system, full-length Picatinny rail, and aluminum alloy receivers. With a rate of fire of 750 rounds per minute, it's intended to replace the QBZ-95 in the People's Liberation Army.",
-        imageCredit: "Photo: Dan3031949 / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Dan3031949 / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            configuration: "Conventional (not bullpup) layout, unlike the QBZ-95 it replaces. It looks broadly AR-like.",
+            handguard: "Long aluminium handguard with a full-length top Picatinny rail and side accessory slots.",
+            optics: "Usually fitted with a 3× or 1–6× optic on the flat-top rail. No carry handle.",
+            magazine: "Curved 30-round 5.8mm magazine just in front of the grip, with a six-position telescoping stock."
+        }
     },
     {
-        id: 120,
+        id: 322,
         name: "ASMI",
         type: "Submachine Gun",
         origin: "India",
         coords: [28.6139, 77.2090],
         image: "assets/ASMI.jpg",
-        specs: { speed: "N/A", armament: "9x19mm", effectiveRange: "100 m" },
+        specs: { speed: "600 rounds/min", armament: "9x19mm", effectiveRange: "100 m" },
         inService: 2024,
         users: ["India"],
         status: "Active",
         fact: "The ASMI is India's first domestically designed modern submachine gun, developed by DRDO and Lt. Colonel Prasad Bansod in 2020 and inducted into the Indian Army in October 2024. Weighing under 2 kg with aircraft-grade aluminum and carbon fiber construction, it features a 33-round Glock magazine, 600 rpm rate of fire, and a side-folding stock. At approximately $600 per unit, it offers an affordable alternative to imported weapons like the MP5.",
-        imageCredit: "Photo: DRDO / Government of India / GODL-India"
+        imageCredit: "Photo: DRDO / Government of India / GODL-India",
+        recognitionFeatures: {
+            configuration: "Compact machine pistol / SMG with the magazine inside the pistol grip, Uzi-style.",
+            handguard: "Short aluminium upper receiver with a short top rail; the barrel barely protrudes.",
+            optics: "Top Picatinny rail for a red dot. Basic flip-up iron sights.",
+            magazine: "33-round magazine in the grip, with a side-folding skeleton stock."
+        }
     },
     {
         id: 139,
@@ -1563,11 +1659,17 @@ window.equipmentData = [
             "Photo: Graeme Main/UK Ministry of Defence / OGL v3.0",
             "Photo: Cpl Si Longworth RLC (Phot)/MOD / OGL v2.0"
         ],
-        specs: { speed: "N/A", armament: "7.62x51mm NATO", effectiveRange: "1,800 m" },
+        specs: { speed: "650–1,000 rounds/min", armament: "7.62x51mm NATO", effectiveRange: "1,800 m" },
         inService: 1963,
-        users: ["United Kingdom", "Australia", "Canada", "New Zealand", "80+ countries (FN MAG variant)"],
+        users: ["United Kingdom"],
         status: "Active",
-        fact: "The L7A2 GPMG is the British designation for the Belgian FN MAG (Mitrailleuse d'Appui Général). Serving with the British Armed Forces since the 1960s, it can fire 750 rounds per minute and has an effective range of 800m in light role or 1,800m in sustained fire role when mounted on a tripod. The FN MAG family is used by over 80 countries worldwide, making it one of the most widely used machine guns in the world."
+        fact: "The L7A2 GPMG is the British designation for the Belgian FN MAG (Mitrailleuse d'Appui Général). Serving with the British Armed Forces since the 1960s, it can fire 750 rounds per minute and has an effective range of 800m in light role or 1,800m in sustained fire role when mounted on a tripod. The FN MAG family is used by over 80 countries worldwide, making it one of the most widely used machine guns in the world.",
+        recognitionFeatures: {
+            configuration: "Belt-fed general-purpose machine gun with a bipod near the muzzle and a solid fixed butt.",
+            handguard: "No handguard: exposed barrel with a carrying handle and a conical flash hider, and a gas regulator under the barrel.",
+            optics: "Folding leaf rear sight on the top cover. Modern versions carry a rail for an optic.",
+            magazine: "Belt fed from the left from a 50-round box or a loose belt. Empty cases eject downwards."
+        }
     },
     {
         id: 141,
@@ -1576,18 +1678,24 @@ window.equipmentData = [
         origin: "United States",
         coords: [39.8283, -98.5795],
         image: "assets/M240.jpg",
-        specs: { speed: "N/A", armament: "7.62x51mm NATO", effectiveRange: "1,800 m" },
+        specs: { speed: "650–950 rounds/min", armament: "7.62x51mm NATO", effectiveRange: "1,800 m" },
         inService: 1977,
-        users: ["United States", "Indonesia", "Poland", "Spain", "Georgia", "Philippines", "Ukraine", "Iraq", "Syria", "30+ countries"],
+        users: ["United States", "Indonesia", "Poland", "Spain", "Georgia", "Philippines", "Ukraine", "Iraq"],
         status: "Active",
         fact: "The M240 is the U.S. military designation for the FN MAG (the same platform as the British L7A2 GPMG). Adopted by the U.S. Army in 1977, it fires 650-950 rounds per minute depending on gas regulator setting. All U.S. military branches use variants of the M240, mounted on vehicles, aircraft, and used by infantry. Its effective range is 800m with a bipod or 1,800m when tripod-mounted.",
-        imageCredit: "Photo: PEO Soldier / U.S. Army / Public Domain"
+        imageCredit: "Photo: PEO Soldier / U.S. Army / Public Domain",
+        recognitionFeatures: {
+            configuration: "Belt-fed medium machine gun, the US version of the FN MAG, usually seen on a bipod or vehicle mount.",
+            handguard: "Heat shield over the barrel, a carrying handle and a prominent gas tube under the barrel. The M240B has a long rail-equipped feed tray cover.",
+            optics: "Top cover rail for optics, and a folding leaf rear sight.",
+            magazine: "Belt fed from the left, often from a soft 100-round pouch hung on the side."
+        }
     },
     {
         id: 145,
         name: "PKM",
         type: "Small Arms",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         images: [
             "assets/PKM.jpg",
@@ -1597,11 +1705,17 @@ window.equipmentData = [
             "Photo: MoserB / Wikimedia Commons / Public Domain",
             "Photo: U.S. Air Force photo by Staff Sgt. Vanessa Valentine / Public Domain"
         ],
-        specs: { speed: "N/A", armament: "7.62x54mmR", effectiveRange: "1,000 m" },
+        specs: { speed: "650 rounds/min", armament: "7.62x54mmR", effectiveRange: "1,000 m" },
         inService: 1969,
-        users: ["Russia", "Ukraine", "Poland", "Hungary", "Vietnam", "Afghanistan", "Iraq", "Syria", "80+ countries"],
+        users: ["Russia", "Ukraine", "Poland", "Hungary", "Vietnam", "Afghanistan", "Iraq", "Syria", "Algeria", "Armenia", "Azerbaijan", "Bangladesh", "Belarus", "Bosnia and Herzegovina", "Bulgaria", "Cambodia", "Cape Verde", "Central African Republic", "Chad", "China", "Côte d'Ivoire", "Croatia", "Cuba", "Czech Republic", "Democratic Republic of the Congo", "Egypt", "Eritrea", "Ethiopia", "Fiji", "Finland", "Georgia", "Guinea", "Guinea-Bissau", "India", "Indonesia", "Iran", "Israel", "Kazakhstan", "Kyrgyzstan", "Laos", "Latvia", "Libya", "Mali", "Moldova", "Mongolia", "Montenegro", "Mozambique", "North Korea", "North Macedonia", "Philippines", "Romania", "Rwanda", "São Tomé and Príncipe", "Serbia", "Sierra Leone", "Slovenia", "Sri Lanka", "Sudan", "Tajikistan", "Turkey", "Turkmenistan", "Uganda", "Uzbekistan", "Zambia", "Zimbabwe"],
         status: "Active",
-        fact: "The PKM is widely considered one of the best general-purpose machine guns ever made due to its extreme reliability, light weight (7.5kg vs M240's 12.5kg), and powerful rimmed cartridge. Designed by Mikhail Kalashnikov, it uses a non-disintegrating belt and ejects cases to the left."
+        fact: "The PKM is widely considered one of the best general-purpose machine guns ever made due to its extreme reliability, light weight (7.5kg vs M240's 12.5kg), and powerful rimmed cartridge. Designed by Mikhail Kalashnikov, it uses a non-disintegrating belt and ejects cases to the left.",
+        recognitionFeatures: {
+            configuration: "Belt-fed Kalashnikov-pattern machine gun with a skeletonised wooden or polymer butt that has a hole in it.",
+            handguard: "Long fluted barrel with a slotted conical flash hider and a carrying handle. The bipod is mounted on the gas block.",
+            optics: "Simple iron sights and a side rail for Soviet optics.",
+            magazine: "Feeds from the right from a 100- or 200-round box hung under the gun. Cases eject to the left."
+        }
     },
     {
         id: 146,
@@ -1613,9 +1727,15 @@ window.equipmentData = [
         imageCredit: "Photo: Uziel Galishto / Wikimedia Commons / CC BY-SA 3.0",
         specs: { speed: "600 rounds/min", armament: "9x19mm Parabellum", effectiveRange: "200 m" },
         inService: 1954,
-        users: ["Israel", "Germany", "Belgium", "Iran", "Thailand", "90+ countries"],
+        users: ["Israel", "Germany", "Belgium", "Iran", "Thailand", "India", "Indonesia", "Philippines", "South Korea", "Brazil", "Croatia"],
         status: "Active",
-        fact: "Designed by Major Uziel Gal, the Uzi was one of the first weapons to use a telescoping bolt design, allowing the magazine to be housed in the pistol grip for a shorter, more compact weapon. Its legendary reliability and simplicity made it the most widely used submachine gun in the world from the 1960s to the 1980s."
+        fact: "Designed by Major Uziel Gal, the Uzi was one of the first weapons to use a telescoping bolt design, allowing the magazine to be housed in the pistol grip for a shorter, more compact weapon. Its legendary reliability and simplicity made it the most widely used submachine gun in the world from the 1960s to the 1980s.",
+        recognitionFeatures: {
+            configuration: "Compact, boxy submachine gun with the magazine inside the pistol grip.",
+            handguard: "Rectangular stamped-steel receiver with a ribbed top cover and a short barrel held by a front nut.",
+            optics: "Basic iron sights protected by 'ears' at front and rear.",
+            magazine: "Long straight 25- or 32-round stick magazine in the grip. Wooden fixed stock or a folding metal stock."
+        }
     },
     {
         id: 147,
@@ -1625,11 +1745,17 @@ window.equipmentData = [
         coords: [29.4316, 106.9123],
         image: "assets/QCW05.jpg",
         imageCredit: "Photo: Tyg728 / Wikimedia Commons / CC BY-SA 4.0",
-        specs: { speed: "900 rounds/min", armament: "5.8x21mm DCV05", effectiveRange: "150 m" },
+        specs: { speed: "900 rounds/min", armament: "5.8x21mm DCV05", effectiveRange: "200 m" },
         inService: 2005,
         users: ["China"],
         status: "Active",
-        fact: "The QCW-05 (Type 05) is a bullpup submachine gun developed for the PLA, designed specifically to use the DCV05 5.8mm subsonic cartridge for suppressed operation. Its unique bullpup layout and large screw-on suppressor make it extremely compact yet quiet, earning it the nickname 'Small Gun' among Chinese special forces."
+        fact: "The QCW-05 (Type 05) is a bullpup submachine gun developed for the PLA, designed specifically to use the DCV05 5.8mm subsonic cartridge for suppressed operation. Its unique bullpup layout and large screw-on suppressor make it extremely compact yet quiet.",
+        recognitionFeatures: {
+            configuration: "Bullpup submachine gun with the magazine behind the grip, giving a very short body.",
+            handguard: "Smooth polymer shell with an integral carry handle on top.",
+            optics: "Sights built into the carry handle, often with a red dot.",
+            magazine: "Distinctive 50-round four-row magazine. A large screw-on suppressor is often fitted."
+        }
     },
     {
         id: 148,
@@ -1647,12 +1773,18 @@ window.equipmentData = [
         ],
         specs: { speed: "450-600 rounds/min", armament: ".50 BMG (12.7x99mm)", effectiveRange: "1,830 m" },
         inService: 1933,
-        users: ["United States", "United Kingdom", "France", "Australia", "Canada", "100+ countries"],
+        users: ["United States", "United Kingdom", "France", "Australia", "Canada", "Afghanistan", "Argentina", "Austria", "Azerbaijan", "Bahrain", "Bangladesh", "Belgium", "Benin", "Bolivia", "Bosnia and Herzegovina", "Brazil", "Bulgaria", "Burkina Faso", "Burundi", "Cameroon", "Central African Republic", "Chad", "Chile", "Colombia", "Côte d'Ivoire", "Croatia", "Cyprus", "Czech Republic", "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Estonia", "Ethiopia", "Finland", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Guatemala", "Honduras", "India", "Indonesia", "Iran", "Ireland", "Israel", "Italy", "Jamaica", "Japan", "Jordan", "Kuwait", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Lithuania", "Luxembourg", "Madagascar", "Malaysia", "Mauritania", "Mauritius", "Mexico", "Morocco", "Myanmar", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "Norway", "Oman", "Pakistan", "Palau", "Panama", "Paraguay", "Peru", "Philippines", "Poland", "Portugal", "Qatar", "Romania", "Rwanda", "Saudi Arabia", "Senegal", "Serbia", "Singapore", "Slovenia", "Somalia", "South Africa", "South Korea", "Spain", "Sri Lanka", "Sweden", "Switzerland", "Syria", "Taiwan", "Thailand", "Togo", "Tonga", "Tunisia", "Turkey", "Ukraine", "United Arab Emirates", "Uruguay", "Venezuela", "Vietnam", "Yemen", "Zimbabwe"],
         status: "Active",
-        fact: "The 'Ma Deuce' is one of the longest-serving weapons in history, having been in continuous service since 1933. Designed by John Browning, its .50 BMG round was developed to penetrate armored vehicles and aircraft. It is so effective and reliable that it remains the standard heavy machine gun for NATO and over 100 countries nearly a century after its design."
+        fact: "The 'Ma Deuce' is one of the longest-serving weapons in history, having been in continuous service since 1933. Designed by John Browning, its .50 BMG round was developed to penetrate armored vehicles and aircraft. It is so effective and reliable that it remains the standard heavy machine gun for NATO and over 100 countries nearly a century after its design.",
+        recognitionFeatures: {
+            configuration: "Heavy, boxy, belt-fed machine gun, almost always on a tripod or vehicle mount. It has spade grips, not a stock.",
+            handguard: "Thick perforated barrel jacket around the heavy barrel, with a carrying handle on the barrel.",
+            optics: "Leaf rear sight on the receiver and a front sight post at the front of the receiver.",
+            magazine: "Feeds from either side from a metal belt box. The rear has two wooden spade grips and a butterfly trigger."
+        }
     },
     {
-        id: 122,
+        id: 323,
         name: "NLAW",
         type: "Anti-Tank Missile",
         origin: "United Kingdom / Sweden",
@@ -1665,17 +1797,22 @@ window.equipmentData = [
             "Photo: MKF1 / Wikimedia Commons / Public Domain",
             "Photo: Cpl Danny Houghton / UK Ministry of Defence / OGL v3.0"
         ],
-        specs: { speed: "200 m/s", armament: "150mm HEAT", maximumRange: "800 m" },
+        specs: { speed: "200 m/s", armament: "150mm HEAT", maximumRange: "1,000 m" },
         inService: 2009,
-        users: ["United Kingdom", "Sweden", "Finland", "Ukraine", "Luxembourg", "Malaysia", "Indonesia"],
+        users: ["United Kingdom", "Sweden", "Finland", "Ukraine", "Malaysia", "Indonesia", "Switzerland"],
         status: "Active",
-        fact: "The NLAW (Next generation Light Anti-tank Weapon) is a shoulder-fired, fire-and-forget anti-tank missile jointly developed by the UK and Sweden. Weighing just 12.5 kg, it features an innovative overfly top-attack mode that flies 1 meter above the target and strikes the vulnerable top armor. With soft-launch capability allowing firing from confined spaces, it can be operated by a single soldier and gained fame for its effectiveness against Russian armor in Ukraine."
+        fact: "The NLAW (Next generation Light Anti-tank Weapon) is a shoulder-fired, fire-and-forget anti-tank missile jointly developed by the UK and Sweden. Weighing just 12.5 kg, it features an innovative overfly top-attack mode that flies 1 meter above the target and strikes the vulnerable top armor. With soft-launch capability allowing firing from confined spaces, it can be operated by a single soldier and gained fame for its effectiveness against Russian armor in Ukraine.",
+        recognitionFeatures: {
+            design: "Single-use, shoulder-fired, short anti-tank weapon in a sealed launch tube, typically olive green.",
+            tube: "Short, fat tube with a flared rear end and a large front cap, and a forward grip underneath.",
+            sight: "Simple optical sight on the left side."
+        }
     },
     {
-        id: 123,
+        id: 324,
         name: "Taurus KEPD-350",
         type: "Cruise Missile",
-        origin: "Germany",
+        origin: "Germany / Sweden",
         coords: [48.7758, 9.1829],
         images: [
             "assets/Taurus.jpg",
@@ -1685,25 +1822,37 @@ window.equipmentData = [
             "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 3.0 Unported",
             "Photo: Alf van Beem / Wikimedia Commons / CC0 1.0"
         ],
-        specs: { speed: "Mach 0.9", armament: "481 kg MEPHISTO", maximumRange: "500+ km" },
-        inService: 2005,
-        users: ["Germany", "Sweden", "Spain", "South Korea"],
+        specs: { speed: "Mach 0.95", armament: "481 kg MEPHISTO", maximumRange: "500+ km" },
+        inService: 2006,
+        users: ["Germany", "Spain", "South Korea"],
         status: "Active",
-        fact: "The Taurus KEPD-350 is a sophisticated air-launched cruise missile jointly developed by Germany and Sweden for deep strike missions against heavily fortified targets. Its 481 kg MEPHISTO warhead features a two-stage tandem penetrator with intelligent fusing technology capable of counting layers and detecting voids to maximize effectiveness against bunkers and hardened facilities. With a range exceeding 500 km and advanced navigation combining GPS, terrain reference, and image-based systems, it can operate independently without GPS support."
+        fact: "The Taurus KEPD-350 is a sophisticated air-launched cruise missile jointly developed by Germany and Sweden for deep strike missions against heavily fortified targets. Its 481 kg MEPHISTO warhead features a two-stage tandem penetrator with intelligent fusing technology capable of counting layers and detecting voids to maximize effectiveness against bunkers and hardened facilities. With a range exceeding 500 km and advanced navigation combining GPS, terrain reference, and image-based systems, it can operate independently without GPS support.",
+        recognitionFeatures: {
+            body: "Large, flat-bottomed, wedge-shaped stealthy body with a broad, chisel-shaped nose.",
+            wings: "Long, thin wings that unfold from under the body after launch, and four small tail fins.",
+            seeker: "Infrared imaging seeker behind a window in the nose.",
+            propulsion: "Turbofan engine fed by a ventral air intake that opens after launch."
+        }
     },
     {
-        id: 124,
+        id: 325,
         name: "Storm Shadow / SCALP",
         type: "Cruise Missile",
         origin: "United Kingdom / France",
         coords: [51.5074, -0.1278],
         image: "assets/Storm_Shadow.jpg",
-        specs: { speed: "Mach 0.8-0.95", armament: "450 kg BROACH", maximumRange: "550 km" },
-        inService: 2002,
-        users: ["United Kingdom", "France", "Italy", "Greece", "Saudi Arabia", "UAE", "Egypt", "India", "Qatar", "Ukraine"],
+        specs: { speed: "Mach 0.8-0.95", armament: "450 kg BROACH", maximumRange: "550 km (estimated)" },
+        inService: 2003,
+        users: ["United Kingdom", "France", "Italy", "Greece", "Saudi Arabia", "United Arab Emirates", "Egypt", "India", "Qatar", "Ukraine", "Croatia"],
         status: "Active",
-        fact: "The Storm Shadow (UK) / SCALP (France) is a long-range air-launched cruise missile jointly developed by France and the United Kingdom. Its 450 kg BROACH (Bomb Royal Ordnance Augmented Charge) warhead is specifically designed to penetrate hardened bunkers and underground facilities. With a range of 550 km and advanced guidance combining GPS, INS, terrain-following radar, and infrared terminal seeker, it can strike high-value targets with precision while remaining undetected. The missile has been combat-proven in Libya, Syria, and Ukraine.",
-        imageCredit: "Photo: Rept0n1x / Wikimedia Commons / CC BY-SA 3.0"
+        fact: "The Storm Shadow (UK) / SCALP (France) is a long-range air-launched cruise missile jointly developed by France and the United Kingdom. Its 450 kg BROACH (Bomb Royal Ordnance Augmented Charge) warhead is specifically designed to penetrate hardened bunkers and underground facilities. With a range reported at around 550 km (officially \"over 250 km\") and advanced guidance combining GPS, INS, TERPROM terrain-reference navigation, and infrared terminal seeker, it can strike high-value targets with precision with low observability. The missile has been combat-proven in Libya, Syria, and Ukraine.",
+        imageCredit: "Photo: Rept0n1x / Wikimedia Commons / CC BY-SA 3.0",
+        recognitionFeatures: {
+            body: "Long, angular stealth body with a flat underside and a pointed, faceted nose.",
+            wings: "Shoulder-mounted pop-out wings with a moderate sweep, and cruciform tail fins.",
+            seeker: "Imaging infrared seeker under a nose cap that is jettisoned during the terminal phase.",
+            propulsion: "Turbojet engine fed by a ventral intake under the rear fuselage."
+        }
     },
     {
         id: 126,
@@ -1723,7 +1872,13 @@ window.equipmentData = [
         inService: 1983,
         users: ["United States", "United Kingdom", "Australia", "Japan", "Netherlands"],
         status: "Active",
-        fact: "The BGM-109 Tomahawk is the most combat-proven cruise missile in history with over 2,000 fired in conflicts from the Gulf War to Syria. It flies at low altitude using terrain-following guidance to evade radar, and the Block IV variant can loiter over targets and be retargeted in flight via satellite datalink. Its wings fold inside the body for storage and deploy after launch, which is why it appears wingless in some images."
+        fact: "The BGM-109 Tomahawk is the most combat-proven cruise missile in history with over 2,000 fired in conflicts from the Gulf War to Syria. It flies at low altitude using terrain-following guidance to evade radar, and the Block IV variant can loiter over targets and be retargeted in flight via satellite datalink. Its wings fold inside the body for storage and deploy after launch, which is why it appears wingless in some images.",
+        recognitionFeatures: {
+            body: "Long, cylindrical, slender missile body with a rounded nose.",
+            wings: "Thin, straight wings that pop out from the mid-body, and four small cruciform tail fins.",
+            seeker: "GPS/terrain-matching guidance; the DSMAC sensor window is visible under the nose.",
+            propulsion: "Turbofan with a ventral air scoop that pops out after launch, and a booster rocket for the launch."
+        }
     },
     {
         id: 127,
@@ -1741,23 +1896,35 @@ window.equipmentData = [
         ],
         specs: { speed: "Mach 1.3", armament: "6.3 kg HEAT", maximumRange: "60 km" },
         inService: 2005,
-        users: ["United Kingdom", "Saudi Arabia", "Poland", "Ukraine"],
+        users: ["United Kingdom", "Saudi Arabia", "Germany", "Ukraine"],
         status: "Active",
-        fact: "The Brimstone uses advanced millimetric wave radar that can distinguish a tank from a tree, and when fired in salvos, its smart targeting ensures missiles hit different targets in sequence. Its dual-mode laser/radar guidance allows 'fire and forget' or precise human-controlled strikes with minimal collateral damage."
+        fact: "The Brimstone uses advanced millimetric wave radar that can distinguish a tank from a tree, and when fired in salvos, its smart targeting ensures missiles hit different targets in sequence. Its dual-mode laser/radar guidance allows 'fire and forget' or precise human-controlled strikes with minimal collateral damage.",
+        recognitionFeatures: {
+            body: "Slim missile body with a rounded nose dome, similar to a Hellfire but longer.",
+            wings: "Four small cruciform control fins at the tail and short strakes along the body.",
+            seeker: "Millimetre-wave radar plus semi-active laser seeker inside the rounded nose.",
+            propulsion: "Solid rocket motor. It is usually carried in triple-rail launchers."
+        }
     },
     {
-        id: 125,
+        id: 326,
         name: "RS-24 Yars",
         type: "Intercontinental Ballistic Missile",
         origin: "Russia",
         coords: [55.7558, 37.6173],
         image: "assets/RS_24.jpg",
-        specs: { speed: "Mach 20+", armament: "3-4 MIRV warheads (200 kt)", maximumRange: "11,000 km" },
+        specs: { speed: "Mach 20+ (estimated)", armament: "3-4 MIRV warheads (150–250 kt)", maximumRange: "11,000 km (estimated)" },
         inService: 2010,
         users: ["Russia"],
         status: "Active",
-        fact: "The RS-24 Yars (NATO: SS-29) is Russia's primary road-mobile intercontinental ballistic missile and the backbone of its strategic nuclear forces. Entering service in 2010, it can carry 3-4 independently targetable thermonuclear warheads (MIRV) with yields of 150-300 kilotons each. The three-stage solid-fuel missile reaches speeds exceeding Mach 20 and features advanced countermeasures including decoys and maneuverable warheads designed to penetrate missile defense systems. Deployable from both mobile TEL launchers and hardened silos, the Yars provides Russia with a survivable second-strike capability, with over 150 systems currently operational.",
-        imageCredit: "Photo: Dmitry Fomin / Wikimedia Commons / CC BY 2.0"
+        fact: "The RS-24 Yars (NATO: SS-29) is Russia's primary road-mobile intercontinental ballistic missile and the backbone of its strategic nuclear forces. Entering service in 2010, it can carry 3-4 independently targetable thermonuclear warheads (MIRV) with yields of about 150-250 kilotons each. The three-stage solid-fuel missile is estimated to reach speeds above Mach 20 and features advanced countermeasures including decoys and maneuverable warheads designed to penetrate missile defense systems. Deployable from both mobile TEL launchers and hardened silos, the Yars provides Russia with a survivable second-strike capability, with an estimated 150 or more systems operational.",
+        imageCredit: "Photo: Dmitry Fomin / Wikimedia Commons / CC BY 2.0",
+        recognitionFeatures: {
+            body: "Huge three-stage ICBM, carried inside a long launch canister on a 16-wheeled MZKT-79221 truck.",
+            wings: "No wings or fins: a smooth cylindrical canister.",
+            seeker: "Inertial and GLONASS navigation. It carries MIRV warheads under a nose shroud.",
+            propulsion: "Solid-fuel rocket motors, cold-launched out of the canister after it is raised vertically."
+        }
     },
     {
         id: 44,
@@ -1768,13 +1935,19 @@ window.equipmentData = [
         image: "assets/KS_1.jpg",
         specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "600 m" },
         inService: 2023,
-        users: ["United Kingdom"],
+        users: ["United Kingdom", "South Korea"],
         status: "Active",
         fact: "The KS-1, designated L403A1 by the UK, was selected in 2023 under Project Hunter. Manufactured by Knight's Armament Company, it features a 13.7-inch barrel, ambidextrous controls, and comes with a Vortex 1-10x LPVO, Aimpoint red dot, and KAC suppressor as standard.",
-        imageCredit: "Photo: Corporal Rebecca Brown / UK Ministry of Defence / OGL v3.0"
+        imageCredit: "Photo: Corporal Rebecca Brown / UK Ministry of Defence / OGL v3.0",
+        recognitionFeatures: {
+            configuration: "AR-15/M4-style carbine by Knight's Armament.",
+            handguard: "Long free-floating Knight's URX 6 M-LOK handguard with a continuous top rail.",
+            optics: "Flat-top rail carrying an optic, usually a variable-power LPVO, plus an infrared laser.",
+            magazine: "30-round STANAG magazine. Often fitted with a KAC suppressor, which gives it a long, thick muzzle."
+        }
     },
     {
-        id: 126,
+        id: 327,
         name: "T91",
         type: "Assault Rifle",
         origin: "Taiwan",
@@ -1787,25 +1960,37 @@ window.equipmentData = [
             "Photo: Zcdrrn / Wikimedia Commons / CC BY-SA 3.0 Unported",
             "Photo: SP Lee / Wikimedia Commons / CC BY-SA 4.0 International"
         ],
-        specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "600 m" },
+        specs: { speed: "800–850 rounds/min", armament: "5.56x45mm NATO", effectiveRange: "600 m" },
         inService: 2003,
-        users: ["Taiwan", "Bosnia and Herzegovina", "Jordan", "Kuwait", "UAE", "India", "Indonesia", "Haiti", "Gambia"],
+        users: ["Taiwan", "Bosnia and Herzegovina", "Jordan", "Kuwait", "United Arab Emirates", "India", "Haiti", "Gambia"],
         status: "Active",
-        fact: "The T91 is Taiwan's indigenous assault rifle, developed by the 205th Armory and entering service in 2003 to replace the older T65 series. Chambered in 5.56×45mm NATO, it features a short-stroke gas piston system, folding stock, and a 4-position fire selector (safe, semi-auto, 3-round burst, full-auto). With a cyclic rate of 800-850 rpm and effective range of 600 meters, it uses standard STANAG magazines and M16A2-style sights with Picatinny rail compatibility. Taiwan ordered over 100,000 units and has successfully exported the T91 to multiple nations including Jordan (20,000), Kuwait (18,000), and the UAE (10,000)."
+        fact: "The T91 is Taiwan's indigenous assault rifle, developed by the 205th Armory and entering service in 2003 to replace the older T65 series. Chambered in 5.56×45mm NATO, it features a short-stroke gas piston system, folding stock, and a 4-position fire selector (safe, semi-auto, 3-round burst, full-auto). With a cyclic rate of 800-850 rpm and effective range of 600 meters, it uses standard STANAG magazines and M16A2-style sights with Picatinny rail compatibility. Taiwan ordered over 100,000 units and has successfully exported the T91 to multiple nations including Jordan (20,000), Kuwait (18,000), and the UAE (10,000).",
+        recognitionFeatures: {
+            configuration: "Conventional M16-style layout with a telescoping stock.",
+            handguard: "Ribbed round handguard on early models, rails on later T91s, and a distinctive short-stroke piston gas block.",
+            optics: "Flat-top upper receiver with a rail and a removable carry handle or optic.",
+            magazine: "Standard 30-round STANAG magazine."
+        }
     },
     {
-        id: 127,
+        id: 328,
         name: "FARA 83",
         type: "Assault Rifle",
         origin: "Argentina",
         coords: [-38.4161, -63.6167],
         image: "assets/Fara83.jpg",
-        specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "600 m" },
+        specs: { speed: "700–800 rounds/min", armament: "5.56x45mm NATO", effectiveRange: "500 m" },
         inService: 1984,
         users: ["Argentina"],
         status: "Active - Limited Use",
         fact: "The FARA 83 (Fusil Automático República Argentina 1983) is an Argentine assault rifle designed by Enrique Chichizola in 1981 and manufactured by FMAP-DM from 1984 to 1990. Chambered in 5.56×45mm NATO, it features a gas-operated rotating bolt system, folding buttstock, integral muzzle brake, and tritium night sights. With a cyclic rate of 750 rpm and effective range of 600 meters, it uses proprietary 30-round Beretta AR70 magazines. Originally intended to replace the FN FAL as Argentina's standard rifle, economic difficulties limited production to only approximately 1,193 units by 1990, relegating it to secondary status while the FN FAL remained the primary service rifle.",
-        imageCredit: "Photo: Gelpgim22 (Sergio Moises Panto Pitrau) / Wikimedia Commons / CC BY-SA 4.0 International"
+        imageCredit: "Photo: Gelpgim22 (Sergio Moises Panto Pitrau) / Wikimedia Commons / CC BY-SA 4.0 International",
+        recognitionFeatures: {
+            configuration: "Conventional rifle with a side-folding tubular stock.",
+            handguard: "Black polymer handguard. The receiver shows Galil and Beretta AR70 influences.",
+            optics: "Simple iron sights.",
+            magazine: "Curved 30-round box magazine."
+        }
     },
     {
         id: 128,
@@ -1821,14 +2006,20 @@ window.equipmentData = [
             "Photo: Pindad / Public Domain (Indonesia)",
             "Photo: Cpl. Danny Gonzalez / U.S. Marine Corps / Public Domain"
         ],
-        specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "450 m" },
+        specs: { speed: "600–650 rounds/min", armament: "5.56x45mm NATO", effectiveRange: "450 m" },
         inService: 1991,
-        users: ["Indonesia", "Cambodia", "Laos", "Mali"],
+        users: ["Indonesia", "Cambodia", "Laos", "Mali", "Nigeria", "United Arab Emirates"],
         status: "Active",
-        fact: "The Pindad SS1 (Senapan Serbu 1 - 'Assault Rifle 1') is Indonesia's standard service rifle, manufactured by state-owned PT Pindad and adopted in 1991. Based on a licensed and modified version of the Belgian FN FNC, it is chambered in 5.56×45mm NATO with a gas-operated rotating bolt action. Featuring a folding stock, 449mm barrel, and cyclic rate of 700-760 rpm, it uses STANAG-compatible 20 or 30-round magazines with an effective range of 450 meters. The SS1 serves all branches of the Indonesian Armed Forces (TNI) including elite units like Kopassus and Kopaska, as well as the Indonesian National Police. Multiple variants exist including compact carbines (SS1-V5), optical sight versions (SS1-V4), and a specialized 7.62×45mm variant for law enforcement."
+        fact: "The Pindad SS1 (Senapan Serbu 1 - 'Assault Rifle 1') is Indonesia's standard service rifle, manufactured by state-owned PT Pindad and adopted in 1991. Based on a licensed and modified version of the Belgian FN FNC, it is chambered in 5.56×45mm NATO with a gas-operated rotating bolt action. Featuring a folding stock, 449mm barrel, and cyclic rate of 700-760 rpm, it uses STANAG-compatible 20 or 30-round magazines with an effective range of 450 meters. The SS1 serves all branches of the Indonesian Armed Forces (TNI) including elite units like Kopassus and Kopaska, as well as the Indonesian National Police. Multiple variants exist including compact carbines (SS1-V5), optical sight versions (SS1-V4), and a specialized 7.62×45mm variant for law enforcement.",
+        recognitionFeatures: {
+            configuration: "Conventional rifle based on the FN FNC, with a side-folding skeleton stock.",
+            handguard: "Ribbed polymer handguard and an FNC-style gas block and front sight.",
+            optics: "Iron sights. Some later variants have rails.",
+            magazine: "Curved 30-round STANAG magazine."
+        }
     },
     {
-        id: 129,
+        id: 329,
         name: "EF88 Austeyr",
         type: "Assault Rifle",
         origin: "Australia",
@@ -1841,11 +2032,17 @@ window.equipmentData = [
             "Photo: Mass Communication Specialist 3rd Class Dylan Lavin / U.S. Navy / Public Domain",
             "Photo: KarmaKangaroo / Wikimedia Commons / CC0 1.0 Universal Public Domain"
         ],
-        specs: { speed: "N/A", armament: "5.56×45mm NATO", effectiveRange: "600 m" },
+        specs: { speed: "680–750 rounds/min", armament: "5.56×45mm NATO", effectiveRange: "600 m" },
         inService: 2016,
         users: ["Australia"],
         status: "Active",
-        fact: "The EF88 Austeyr is Australia's current standard service rifle, manufactured by Thales Australia at the Lithgow Arms factory and entering service in 2016 to replace the F88 Austeyr. An enhanced bullpup assault rifle chambered in 5.56×45mm NATO, it features a gas-operated short-stroke piston system with a 20-inch barrel and cyclic rate of 680-850 rpm. Using standard 30-round STANAG magazines, it delivers accurate fire out to 600 meters with advanced optics. The EF88 incorporates significant improvements over its predecessor including enhanced ergonomics, STANAG 4694 NATO rails for mounting accessories, a fixed barrel, modified gas system, and compatibility with various sights (ACOG, thermal imaging, enhanced day sights) and attachments like the ML40AUS grenade launcher. Over 30,000 rifles were delivered to the Australian Defence Force between 2016-2021."
+        fact: "The EF88 Austeyr is Australia's current standard service rifle, manufactured by Thales Australia at the Lithgow Arms factory and entering service in 2016 to replace the F88 Austeyr. An enhanced bullpup assault rifle chambered in 5.56×45mm NATO, it features a gas-operated short-stroke piston system with a 20-inch barrel and cyclic rate of 680-850 rpm. Using standard 30-round STANAG magazines, it delivers accurate fire out to 600 meters with advanced optics. The EF88 incorporates significant improvements over its predecessor including enhanced ergonomics, STANAG 4694 NATO rails for mounting accessories, a fixed barrel, modified gas system, and compatibility with various sights (ACOG, thermal imaging, enhanced day sights) and attachments like the ML40AUS grenade launcher. Over 30,000 rifles were delivered to the Australian Defence Force between 2016-2021.",
+        recognitionFeatures: {
+            configuration: "Bullpup derived from the Steyr AUG, with the magazine behind the grip.",
+            handguard: "Integrated full-length top rail and a folding forward grip. Its fluted heavy barrel distinguishes it from the older F88.",
+            optics: "Rail-mounted optic, usually an Elcan or a 1.5× scope with a red dot.",
+            magazine: "Clear or smoked translucent polymer 30-round magazine; you can see how many rounds are left through it."
+        }
     },
     {
         id: 130,
@@ -1861,11 +2058,17 @@ window.equipmentData = [
             "Photo: Crescent moon / Japanese Wikipedia / CC BY 3.0 Unported",
             "Photo: 36th Infantry Regiment, 3rd Division, JGSDF / CC BY 4.0 International"
         ],
-        specs: { speed: "N/A", armament: "5.56×45mm NATO", effectiveRange: "500 m" },
+        specs: { speed: "750 rounds/min", armament: "5.56×45mm NATO", effectiveRange: "500 m" },
         inService: 1989,
         users: ["Japan"],
         status: "Active",
-        fact: "The Howa Type 89 is Japan's standard service rifle, developed by Howa Machinery Co. and adopted by the Japan Self-Defense Forces in 1989 to replace the Type 64 battle rifle. Chambered in 5.56×45mm NATO, it's based on the Armalite AR-18 design with a gas-operated rotating bolt system. Featuring a 420mm barrel and cyclic rate of 750 rpm, it uses STANAG-compatible 20 or 30-round magazines with an effective range of 500 meters. The Type 89 offers three fire modes: semi-automatic, full-automatic, and a distinctive three-round burst. It includes an integrated removable bipod and can fire Type 06 rifle grenades. The primary variant, Type 89-F, features a folding stock for paratroopers and vehicle crews. Due to Japan's strict arms export ban, the Type 89 has never been sold internationally and is exclusively used by Japanese forces including JGSDF, Coast Guard Special Security Team, and Special Assault Team."
+        fact: "The Howa Type 89 is Japan's standard service rifle, developed by Howa Machinery Co. and adopted by the Japan Self-Defense Forces in 1989 to replace the Type 64 battle rifle. Chambered in 5.56×45mm NATO, it's based on the Armalite AR-18 design with a gas-operated rotating bolt system. Featuring a 420mm barrel and cyclic rate of 750 rpm, it uses STANAG-compatible 20 or 30-round magazines with an effective range of 500 meters. The Type 89 offers three fire modes: semi-automatic, full-automatic, and a distinctive three-round burst. It includes an integrated removable bipod and can fire Type 06 rifle grenades. The primary variant, Type 89-F, features a folding stock for paratroopers and vehicle crews. Due to Japan's strict arms export ban, the Type 89 has never been sold internationally and is exclusively used by Japanese forces including JGSDF, Coast Guard Special Security Team, and Special Assault Team.",
+        recognitionFeatures: {
+            configuration: "Conventional rifle with a fixed or side-folding stock (the Type 89-F).",
+            handguard: "Ribbed polymer handguard, with a light integral bipod often folded under it.",
+            optics: "Iron sights and an aperture rear sight on a squared-off receiver.",
+            magazine: "30-round STANAG-type magazine. The selector includes a three-round burst setting."
+        }
     },
     {
         id: 131,
@@ -1874,12 +2077,18 @@ window.equipmentData = [
         origin: "Japan",
         coords: [36.2048, 138.2529],
         image: "assets/Type20.jpg",
-        specs: { speed: "N/A", armament: "5.56×45mm NATO", effectiveRange: "500 m" },
+        specs: { speed: "650–850 rounds/min", armament: "5.56×45mm NATO", effectiveRange: "500 m" },
         inService: 2020,
         users: ["Japan"],
         status: "Active",
         fact: "The Howa Type 20 is Japan's newest service rifle. The Type 20 incorporates cutting-edge features including fully ambidextrous controls (safety, magazine release, swappable charging handle), a five-position adjustable telescopic stock, full-length Picatinny rail, and M-LOK compatible handguard for accessories. Designed with enhanced water resistance for amphibious operations and built from corrosion-resistant materials, it's compatible with the Beretta GLX-160 grenade launcher. Initial deliveries went to the Amphibious Rapid Deployment Brigade in 2021, with continued deployment across JGSDF, JASDF security units, and JMSDF.",
-        imageCredit: "Photo: Hunini / Wikimedia Commons / CC BY-SA 4.0 International"
+        imageCredit: "Photo: Hunini / Wikimedia Commons / CC BY-SA 4.0 International",
+        recognitionFeatures: {
+            configuration: "Modern conventional rifle with a five-position telescoping stock and ambidextrous controls.",
+            handguard: "Long M-LOK handguard with a full-length top rail.",
+            optics: "Flat-top rail for an optic, with folding backup sights.",
+            magazine: "30-round STANAG magazine."
+        }
     },
 
     // === AIR DEFENSE SYSTEMS ===
@@ -1887,15 +2096,21 @@ window.equipmentData = [
         id: 45,
         name: "M27 IAR",
         type: "Assault Rifle",
-        origin: "United States",
+        origin: "Germany / United States",
         coords: [39.8283, -98.5795],
         image: "assets/M27.jpg",
-        specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "800 m" },
+        specs: { speed: "700–900 rounds/min", armament: "5.56x45mm NATO", effectiveRange: "550 m" },
         inService: 2010,
         users: ["United States"],
         status: "Active",
         fact: "The M27 IAR replaced the M249 SAW in U.S. Marine Corps infantry squads. Based on the HK416, it offers superior accuracy and reliability while weighing 3kg less than the M249, though it uses standard 30-round magazines instead of belt-fed ammunition.",
-        imageCredit: "Photo: Sgt. Patrick Katz / U.S. Marine Corps / Public Domain"
+        imageCredit: "Photo: Sgt. Patrick Katz / U.S. Marine Corps / Public Domain",
+        recognitionFeatures: {
+            configuration: "HK416-based automatic rifle, similar to an M4 but with a heavier barrel.",
+            handguard: "Free-floating quad-rail handguard, usually fitted with a folding bipod or grip-pod.",
+            optics: "Typically a Squad Day Optic or ACOG on the flat-top rail.",
+            magazine: "30-round STANAG magazine, not belt fed, unlike the M249 it replaced."
+        }
     },
 
     // === AIR DEFENSE SYSTEMS ===
@@ -1906,11 +2121,18 @@ window.equipmentData = [
         origin: "Russia",
         coords: [55.7558, 37.6173],
         image: "assets/s400_1765118527696.jpg",
-        specs: { speed: "Static", armament: "40N6 Missiles", engagementRange: "400 km" },
+        specs: { speed: "Static", armament: "40N6 Missiles", engagementRange: "400 km (claimed)" },
         inService: 2007,
-        users: ["Russia", "China", "Turkey", "India", "Belarus"],
+        users: ["Russia", "China", "Turkey", "India", "Belarus", "Algeria"],
         status: "Active",
-        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
+        fact: "The S-400 (NATO name SA-21 Growler) can fire several missile types from the same launchers, from shorter-range missiles up to the very long-range 40N6, giving one battery layered coverage. Turkey's purchase of the system led the United States to remove it from the F-35 programme in 2019.",
+        recognitionFeatures: {
+            wheels: "Launchers are towed by BAZ-6402 or mounted on 8×8 MAZ-543M trucks.",
+            hull: "Long, flat semi-trailer carrying the launch tubes, with a cab at the front. The radars are on separate trucks.",
+            armament: "Four large cylindrical launch tubes that are raised vertically to fire.",
+            turret: "No turret: the tubes rise from a hinged frame. The 92N6E 'Grave Stone' radar is a large tilted flat panel on a mast."
+        }
     },
     {
         id: 117,
@@ -1928,9 +2150,15 @@ window.equipmentData = [
         ],
         specs: { speed: "65 km/h", armament: "2x 30mm 2A38M, 8x 9M311-M1 SAM", engagementRange: "10 km" },
         inService: 2003,
-        users: ["Russia", "India", "Ukraine", "Syria", "Belarus", "Morocco"],
+        users: ["Russia", "India", "Ukraine", "Belarus", "Morocco", "Myanmar"],
         status: "Active",
-        fact: "The 2S6M1 Tunguska (NATO: SA-19 'Grison') is a unique tracked mobile air defense system combining both guns and missiles. It features twin 30mm autocannons firing 5,000 rounds per minute alongside 8 surface-to-air missiles with 10km range, designed to protect armored units from low-flying aircraft, helicopters, and cruise missiles in all weather conditions."
+        fact: "The 2S6M1 Tunguska (NATO: SA-19 'Grison'), an upgrade of the 2S6 that entered service in 1982, is a unique tracked mobile air defense system combining both guns and missiles. It features twin 30mm autocannons firing 5,000 rounds per minute alongside 8 surface-to-air missiles with 10km range, designed to protect armored units from low-flying aircraft, helicopters, and cruise missiles in all weather conditions.",
+        recognitionFeatures: {
+            wheels: "Tracked GM-352 chassis with six road wheels per side.",
+            hull: "Boxy, flat-sided hull with the engine at the rear.",
+            armament: "Two twin-barrel 30mm cannons on either side of the turret, plus four missile tubes on each side.",
+            turret: "Large, square turret with a rotating search radar on the back and a tracking radar dish on the front."
+        }
     },
     {
         id: 47,
@@ -1939,11 +2167,18 @@ window.equipmentData = [
         origin: "United States",
         coords: [32.7767, -96.7970],
         image: "assets/Patriot.jpg",
-        specs: { speed: "Static", armament: "MIM-104F", engagementRange: "70 km" },
-        inService: 1984,
-        users: ["United States", "Germany", "Japan", "Saudi Arabia", "Israel"],
+        specs: { speed: "Mach 5 (interceptor)", armament: "MIM-104F", engagementRange: "70 km" },
+        inService: 2001,
+        users: ["United States", "Germany", "Japan", "Saudi Arabia", "Netherlands", "Spain", "Greece", "Poland", "Romania", "Sweden", "Ukraine", "Qatar", "United Arab Emirates", "Kuwait", "Jordan", "Egypt", "South Korea", "Taiwan"],
         status: "Active",
-        imageCredit: "Photo: Floevaya mashina / Wikimedia Commons / CC BY-SA 3.0 Germany"
+        imageCredit: "Photo: Floevaya mashina / Wikimedia Commons / CC BY-SA 3.0 Germany",
+        fact: "Patriot's name is often explained as a backronym for 'Phased Array Tracking Radar to Intercept On Target'. Patriot was first used in combat against Iraqi Scud missiles in the 1991 Gulf War. The later PAC-3 missile destroys its target by hitting it directly ('hit-to-kill') rather than exploding nearby, and four PAC-3 missiles fit in the space of one older PAC-2.",
+        recognitionFeatures: {
+            wheels: "Launchers on M901/M903 semi-trailers towed by HEMTT trucks.",
+            hull: "Flat semi-trailer with a large launcher box on a hydraulic frame.",
+            armament: "Box-shaped launch canisters: four large PAC-2 canisters, or packs of four PAC-3 missiles each.",
+            turret: "No turret. The AN/MPQ-65 radar is a separate truck-mounted flat panel."
+        }
     },
     {
         id: 48,
@@ -1956,13 +2191,20 @@ window.equipmentData = [
         inService: 2011,
         users: ["Israel", "United States"],
         status: "Active",
-        imageCredit: "Photo: Israel Defense Forces / Flickr / CC BY 2.0"
+        imageCredit: "Photo: Israel Defense Forces / Flickr / CC BY 2.0",
+        fact: "Iron Dome's radar and computer predict where each incoming rocket will land, and only fire an interceptor at those heading for populated areas or important sites; the rest are allowed to fall in open ground. It was declared operational in March 2011 and made its first interception, of a rocket fired from Gaza, on 7 April 2011.",
+        recognitionFeatures: {
+            wheels: "Towed launcher on a trailer.",
+            hull: "Flat trailer with stabilising legs.",
+            armament: "Rectangular box holding 20 Tamir interceptors, raised to a steep angle.",
+            turret: "No turret. The ELM-2084 radar is a separate flat panel."
+        }
     },
     {
         id: 306,
         name: "SAMP/T",
         type: "Air Defense System",
-        origin: "France/Italy",
+        origin: "France / Italy",
         coords: [48.8566, 2.3522],
         images: [
             "assets/SampT.jpg",
@@ -1974,10 +2216,10 @@ window.equipmentData = [
         status: "Active",
         fact: "The SAMP/T is an advanced European anti-aircraft and anti-missile system developed by Eurosam. Utilizing the hit-to-kill Aster 30 missile, it is specifically designed to intercept highly maneuverable threats, including supersonic cruise missiles and tactical ballistic missiles.",
         recognitionFeatures: {
-            weapons: "Vertical launch system (VLS) module holding 8 circular missile canisters mounted on the rear of a heavy truck chassis.",
+            wheels: "Eight large wheels (8x8 configuration), ensuring it can rapidly redeploy over varied terrain.",
             hull: "Mounted on 8x8 heavy tactical trucks (Renault Kerax in France or Astra in Italy). Features a large, boxy command/launch cabin behind the cab.",
-            armor: "Light splinter and small arms protection for the crew cabin. The system avoids attack through high mobility rather than heavy armor.",
-            trackWheels: "Eight large wheels (8x8 configuration), ensuring it can rapidly redeploy over varied terrain."
+            armament: "Vertical launch system (VLS) module holding 8 circular missile canisters mounted on the rear of a heavy truck chassis.",
+            turret: "No turret. Only light splinter protection for the crew cab; the system relies on mobility rather than armour."
         },
         imageCredits: [
             "Photo: Kevin.B / Wikimedia Commons / CC BY-SA 4.0 — image modified (cropped)",
@@ -1997,9 +2239,9 @@ window.equipmentData = [
         ],
         specs: { speed: "85 km/h", armament: "105mm F2 BK MECA", operationalRange: "800 km" },
         inService: 1981,
-        users: ["France", "Morocco", "Qatar", "Ukraine"],
+        users: ["France", "Morocco", "Qatar", "Ukraine", "Cameroon"],
         status: "Active",
-        fact: "Although it carries a 105mm gun capable of defeating light armor, the AMX-10 RC is classified as a wheeled reconnaissance vehicle, not a tank. Its hydropneumatic suspension allows the driver to adjust ride height on the fly, and it is fully amphibious — propelled through water by two rear-mounted waterjets with no preparation required. France deployed it to Ukraine in early 2023, marking one of the first Western 'tank-like' vehicles sent to the conflict.",
+        fact: "Although it carries a 105mm gun capable of defeating light armor, the AMX-10 RC is classified as a wheeled reconnaissance vehicle, not a tank. Its hydropneumatic suspension allows the driver to adjust ride height on the fly, and the original version is amphibious, propelled through water by two rear-mounted waterjets. France supplied it to Ukraine in 2023, marking one of the first Western 'tank-like' vehicles sent to the conflict.",
         recognitionFeatures: {
             wheels: "6 large road wheels (6x6) in a distinctive 3-axle layout. Tires are notably tall and wide. No tracks whatsoever — a key recognition point vs. similar-looking tracked vehicles.",
             hull: "Low-profile, boxy welded steel hull. Slopes sharply at the front glacis. Driver's hatch on front-left. Rear hull drops off steeply to housing for two waterjets.",
@@ -2025,7 +2267,7 @@ window.equipmentData = [
         inService: 2016,
         users: ["Japan"],
         status: "Active",
-        fact: "The Type 16 MCV (Maneuver Combat Vehicle) was developed by Mitsubishi Heavy Industries specifically for Japan's strategic geography — its 8x8 wheeled configuration allows it to be rapidly airlifted by C-2 transport aircraft to Japan's remote outer islands, such as the Nansei island chain near Taiwan. Despite weighing 26 tonnes and carrying a 105mm gun capable of penetrating most light-to-medium armor, the JGSDF officially classifies it as a 'fire support vehicle' rather than a tank, allowing Japan to circumvent constitutional limits on offensive weapons.",
+        fact: "The Type 16 MCV (Maneuver Combat Vehicle) was developed by Mitsubishi Heavy Industries specifically for Japan's strategic geography — its 8x8 wheeled configuration allows it to be rapidly airlifted by C-2 transport aircraft to Japan's remote outer islands, such as the Nansei island chain near Taiwan. Despite weighing 26 tonnes and carrying a 105mm gun capable of penetrating most light-to-medium armor, the JGSDF officially classifies it as a 'fire support vehicle' rather than a tank.",
         recognitionFeatures: {
             wheels: "8 large road wheels (8x8) in a four-axle layout. Distinctive wide low-profile tires. All four axles are clearly visible with pronounced wheel arches.",
             hull: "Very sleek, angular, low-profile hull with a heavily sloped front glacis. Noticeably more aerodynamic and futuristic in appearance than comparable Western wheeled AFVs. Driver's hatch on front-left.",
@@ -2044,11 +2286,18 @@ window.equipmentData = [
         origin: "Iran",
         coords: [35.6892, 51.3890],
         image: "assets/Bavar_373.jpg",
-        specs: { speed: "Static", armament: "Sayyad-4 missiles", engagementRange: "300 km" },
+        specs: { speed: "Static", armament: "Sayyad-4 missiles", engagementRange: "300 km (claimed)" },
         inService: 2019,
         users: ["Iran"],
         status: "Active",
-        imageCredit: "Photo: M. Hasan Zarifmanesh / Fars Media Corporation / CC BY 4.0 — image modified (background removed)"
+        imageCredit: "Photo: M. Hasan Zarifmanesh / Fars Media Corporation / CC BY 4.0 — image modified (background removed)",
+        fact: "'Bavar' means 'belief' in Persian, and 373 is the abjad numeral value of the phrase 'O Messenger of Allah'. Iran developed the system after Russia blocked delivery of the S-300 to Iran in 2010, and declared it operational in August 2019, calling it a home-grown rival to the S-300.",
+        recognitionFeatures: {
+            wheels: "Launchers on 6×6 or 8×8 trucks.",
+            hull: "Truck with a flat bed and a cab at the front.",
+            armament: "Four box-shaped square launch canisters, raised vertically.",
+            turret: "No turret. The Meraj-4 radar sits on a separate truck."
+        }
     },
     {
         id: 50,
@@ -2060,14 +2309,21 @@ window.equipmentData = [
             "assets/HQ_9.jpg",
             "assets/HQ9_Bravo.jpg"
         ],
-        specs: { speed: "Static", armament: "HQ-9 missiles", engagementRange: "200 km" },
-        inService: 1997,
-        users: ["China", "Pakistan"],
+        specs: { speed: "Static", armament: "HQ-9 missiles", engagementRange: "200 km (estimated)" },
+        inService: 2001,
+        users: ["China", "Pakistan", "Azerbaijan", "Egypt", "Morocco", "Turkmenistan", "Uzbekistan"],
         status: "Active",
         imageCredits: [
             "Photo: Tyg728 / Wikimedia Commons / CC BY-SA 4.0",
             "Photo: Jian Kang / Wikimedia Commons / CC BY 3.0"
-        ]
+        ],
+        fact: "'HQ' stands for Hongqi ('Red Banner'). The HQ-9 is China's main long-range surface-to-air missile system and was influenced by the Russian S-300. It is exported as the FD-2000, and a naval version (HHQ-9) arms China's Type 052C, Type 052D and Type 055 warships.",
+        recognitionFeatures: {
+            wheels: "Launchers on 8×8 Taian TA5380 trucks.",
+            hull: "Long truck with an armoured cab.",
+            armament: "Four large cylindrical tubes, raised vertically.",
+            turret: "No turret. The HT-233 radar is a separate truck-mounted phased array."
+        }
     },
     {
         id: 51,
@@ -2078,52 +2334,76 @@ window.equipmentData = [
         image: "assets/Pantsir_S1.jpg",
         specs: { speed: "90 km/h", armament: "12x Missiles, 2x 30mm Guns", engagementRange: "20 km" },
         inService: 2012,
-        users: ["Russia", "UAE", "Syria", "Iraq", "Algeria"],
+        users: ["Russia", "United Arab Emirates", "Iraq", "Algeria", "Serbia", "Libya", "Ethiopia"],
         status: "Active",
         fact: "The Pantsir-S1 (NATO: SA-22 Greyhound) combines missiles and autocannons to engage aircraft, UAVs, and precision munitions.",
-        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "8×8 KAMAZ-6560 truck chassis (some on tracks).",
+            hull: "Truck with an armoured cab and a combat module mounted on the rear.",
+            armament: "Two 30mm 2A38M cannons and twelve missile tubes mounted in pairs on either side of the turret.",
+            turret: "Square, boxy turret with a rotating search radar on top and a tracking radar on the front."
+        }
     },
     {
         id: 52,
         name: "Strela-10 (SA-13)",
         type: "Air Defense System",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         image: "assets/SA_13.jpg",
         specs: { speed: "61.5 km/h", armament: "4x SAMs ready", engagementRange: "5 km" },
-        inService: 1979,
-        users: ["Russia", "Ukraine", "Afghanistan", "Angola", "Vietnam", "India", "Cuba", "Serbia"],
+        inService: 1976,
+        users: ["Russia", "Ukraine", "Angola", "Vietnam", "India", "Cuba", "Serbia", "Armenia", "Azerbaijan", "Belarus", "Croatia", "Czech Republic", "Georgia", "Kazakhstan", "North Korea"],
         status: "Active",
         fact: "The 9K35 Strela-10 (NATO: SA-13 Gopher) is a highly mobile short-range SAM system built on an amphibious MT-LB chassis. It carries 4 ready-to-fire missiles plus 8 reloads, with missiles reaching Mach 2 to engage low-altitude threats.",
-        imageCredit: "Photo: Srđan Popović / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Srđan Popović / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "Tracked MT-LB chassis with six road wheels per side and no return rollers.",
+            hull: "Low, flat-sided amphibious hull.",
+            armament: "Four box-shaped missile tubes, two on each side of the turret.",
+            turret: "Small rotating mount with two missile boxes on each side and the operator's glazed sight in the middle. There is no large radar dish, unlike the Tor or Buk."
+        }
     },
     {
         id: 53,
         name: "Tor (SA-15)",
         type: "Air Defense System",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         image: "assets/TOR_M1_SA_15.jpg",
         specs: { speed: "65 km/h", armament: "8x SAMs ready", engagementRange: "15 km" },
         inService: 1991,
-        users: ["Russia", "Armenia", "Azerbaijan", "Belarus", "China", "Cyprus", "Egypt", "Greece", "Iran", "Peru", "Ukraine", "Venezuela", "Yemen", "Libya", "Myanmar"],
+        users: ["Russia", "Armenia", "Belarus", "China", "Cyprus", "Egypt", "Greece", "Iran", "Ukraine", "Libya", "Algeria"],
         status: "Active",
         fact: "The Tor-M1 (SA-15 Gauntlet) is an advanced mobile SAM system that can detect up to 48 targets, track 10, and engage 2 simultaneously. Its 8 vertical-launch missiles can reach Mach 2 and the system has a reaction time of just 5-8 seconds.",
-        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "Tracked GM-355 chassis with six road wheels per side.",
+            hull: "High, flat-sided hull with the engine at the rear.",
+            armament: "Eight vertically launched missiles stored inside the turret.",
+            turret: "Large, boxy turret with a rotating search radar on top and a large flat tracking radar on the front."
+        }
     },
     {
         id: 54,
-        name: "Buk (SA-17)",
+        name: "Buk (SA-11/SA-17)",
         type: "Air Defense System",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         image: "assets/Buk_SA_17.jpg",
         specs: { speed: "65 km/h", armament: "4x SAMs ready", engagementRange: "45 km" },
-        inService: 1979,
-        users: ["Russia", "Kazakhstan", "Venezuela", "Belarus", "Finland", "Syria", "Ukraine", "Serbia", "Egypt", "Georgia", "India", "North Korea", "Azerbaijan", "Vietnam", "Armenia"],
+        inService: 1980,
+        users: ["Russia", "Kazakhstan", "Venezuela", "Belarus", "Ukraine", "Egypt", "Georgia", "India", "North Korea", "Azerbaijan", "Armenia", "Algeria", "Iran", "Cyprus"],
         status: "Active",
-        fact: "The Buk missile system (SA-17 Grizzly) is a tracked medium-range SAM system designed to engage aircraft, cruise missiles, and UAVs. Its 9M317 missiles reach Mach 4 with a 45 km range, and the target acquisition radar can detect targets up to 85 km away.",
-        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0"
+        fact: "The Buk missile system (NATO: SA-11 Gadfly; SA-17 Grizzly for the Buk-M2) is a tracked medium-range SAM system designed to engage aircraft, cruise missiles, and UAVs. Its 9M317 missiles reach Mach 4 with a 45 km range, and the target acquisition radar can detect targets up to 85 km away.",
+        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "Tracked GM-569 chassis with six road wheels per side.",
+            hull: "Large hull with the cab at the front.",
+            armament: "Four large missiles on a rotating launcher rail, angled upwards.",
+            turret: "Rotating launcher platform with a large radar dish at the front."
+        }
     },
     {
         id: 153,
@@ -2141,9 +2421,15 @@ window.equipmentData = [
         ],
         specs: { speed: "Static", armament: "THAAD Interceptors", engagementRange: "200 km" },
         inService: 2008,
-        users: ["United States", "UAE", "Saudi Arabia", "South Korea", "Israel"],
+        users: ["United States", "United Arab Emirates", "Saudi Arabia"],
         status: "Active",
-        fact: "THAAD (Terminal High Altitude Area Defense) is a mobile anti-ballistic missile system using 'hit-to-kill' technology to intercept short, medium, and intermediate-range ballistic missiles during their terminal flight phase. Each battery contains 48 interceptors that travel at Mach 8.2 and can engage targets at altitudes up to 150 km - both inside and outside Earth's atmosphere. The UAE became the first foreign operator, achieving the world's first operational intercept of a hostile ballistic missile by THAAD in January 2022."
+        fact: "THAAD (Terminal High Altitude Area Defense) is a mobile anti-ballistic missile system using 'hit-to-kill' technology to intercept short, medium, and intermediate-range ballistic missiles during their terminal flight phase. Each battery contains 48 interceptors that travel at Mach 8.2 and can engage targets at altitudes up to 150 km - both inside and outside Earth's atmosphere. The UAE became the first foreign operator, achieving the world's first operational intercept of a hostile ballistic missile by THAAD in January 2022.",
+        recognitionFeatures: {
+            wheels: "Launchers on Oshkosh M1120 HEMTT trucks with eight large wheels.",
+            hull: "Long truck with a flat bed and an armoured cab.",
+            armament: "Large box holding eight interceptors, raised to a steep angle.",
+            turret: "No turret. The AN/TPY-2 radar is a very large separate flat panel."
+        }
     },
 
     // === ARTILLERY ===
@@ -2156,9 +2442,16 @@ window.equipmentData = [
         image: "assets/caesar_1765118550941.jpg",
         specs: { speed: "100 km/h", armament: "155mm L/52", maximumRange: "42 km" },
         inService: 2008,
-        users: ["France", "Denmark", "Czech Republic", "Ukraine", "Indonesia"],
+        users: ["France", "Ukraine", "Indonesia", "Morocco", "Saudi Arabia", "Thailand", "Estonia", "Armenia"],
         status: "Active",
-        imageCredit: "Photo: Markus Rauchenberger / U.S. Army / Public Domain"
+        imageCredit: "Photo: Markus Rauchenberger / U.S. Army / Public Domain",
+        fact: "CAESAR stands for 'CAmion Équipé d'un Système d'ARtillerie', French for 'truck equipped with an artillery system'. Putting a 155mm gun on a lorry instead of a tank chassis makes it light enough to airlift and quick to set up, fire and drive away before enemy counter-battery fire arrives. France sent it to Afghanistan in 2009, and it has seen heavy use in Ukraine.",
+        recognitionFeatures: {
+            wheels: "6×6 Renault Sherpa truck (8×8 on export and later versions).",
+            hull: "Truck with an armoured cab at the front.",
+            armament: "Long 155mm gun mounted on the rear, with a large spade that drops at the back to brace it for firing.",
+            turret: "No turret: the gun is exposed on the back of the truck."
+        }
     },
     {
         id: 149,
@@ -2171,14 +2464,20 @@ window.equipmentData = [
             "assets/RCH155_Bravo.jpg"
         ],
         specs: { speed: "100 km/h", armament: "155mm L/52", maximumRange: "54 km" },
-        inService: 2024,
-        users: ["Germany", "Ukraine"],
+        inService: 2025,
+        users: ["Ukraine", "Qatar"],
         status: "Active",
-        fact: "The RCH-155 is the world's first artillery system capable of firing while moving, allowing for unprecedented 'shoot-and-scoot' capabilities.",
+        fact: "The RCH-155 is designed to fire while on the move (up to about 30 km/h on suitable ground), crewed by just two soldiers, which allows unprecedented 'shoot-and-scoot' tactics.",
         imageCredits: [
             "Photo: KNDS / KMW",
             "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 3.0"
-        ]
+        ],
+        recognitionFeatures: {
+            wheels: "8×8 Boxer chassis, with the drive module and the gun module combined.",
+            hull: "Boxer driver module with an angled front.",
+            armament: "Long 155mm L/52 gun.",
+            turret: "Uncrewed turret based on the PzH 2000 armament."
+        }
     },
 
     {
@@ -2190,9 +2489,16 @@ window.equipmentData = [
         image: "assets/M270_MLRS.jpg",
         specs: { speed: "64 km/h", armament: "227mm rockets", maximumRange: "300 km" },
         inService: 1983,
-        users: ["United States", "UK", "Germany", "France", "Japan"],
+        users: ["United States", "United Kingdom", "Germany", "France", "Japan", "Italy", "Greece", "Turkey", "Egypt", "Saudi Arabia", "Bahrain", "Finland", "South Korea", "Ukraine"],
         status: "Active",
-        imageCredit: "Photo: SSG Richard Hart / U.S. Department of Defense / Public Domain"
+        imageCredit: "Photo: SSG Richard Hart / U.S. Department of Defense / Public Domain",
+        fact: "The M270 was first used in combat in the 1991 Gulf War, where its M26 rockets scattered hundreds of small bomblets over a wide area. This earned it the nickname 'Steel Rain'. One launcher fires twelve rockets from two six-round pods, or ATACMS ballistic missiles, which Ukraine has used to strike targets in Crimea.",
+        recognitionFeatures: {
+            wheels: "Tracked Bradley chassis with six road wheels per side.",
+            hull: "Armoured crew cab at the front.",
+            armament: "Two large rocket launch pods (six rockets each) on a rotating launcher at the rear.",
+            turret: "Launcher box that rotates and elevates."
+        }
     },
     {
         id: 300,
@@ -2204,15 +2510,21 @@ window.equipmentData = [
             "assets/K239.jpg",
             "assets/K239_Bravo.jpg"
         ],
-        specs: { speed: "90 km/h", armament: "239mm Guided Rockets", maximumRange: "80-290 km" },
+        specs: { speed: "80 km/h", armament: "239mm Guided Rockets", maximumRange: "80-290 km" },
         inService: 2015,
-        users: ["South Korea", "Poland", "UAE"],
+        users: ["South Korea", "Poland", "United Arab Emirates", "Saudi Arabia"],
         status: "Active",
         fact: "The K239 Chunmoo is a highly mobile, multi-caliber rocket artillery system developed by South Korea. Designed for rapid 'shoot-and-scoot' tactics, it can fire various unguided and guided rockets, including 239mm guided rockets with an 80km range and heavier tactical missiles reaching up to 290km. Poland has procured a localized version called Homar-K.",
         imageCredits: [
             "Photo: ROK Ministry of National Defense / Wikimedia Commons / KOGL Type 1",
             "Photo: ROK Ministry of National Defense / Wikimedia Commons / KOGL Type 1"
-        ]
+        ],
+        recognitionFeatures: {
+            wheels: "8×8 Hanwha (formerly Doosan DST) K239L truck chassis.",
+            hull: "Armoured cab at the front.",
+            armament: "Two large rocket pods on a rotating launcher.",
+            turret: "Launcher box that rotates and elevates."
+        }
     },
     {
         id: 57,
@@ -2223,16 +2535,22 @@ window.equipmentData = [
         image: "assets/HIMARS.jpg",
         specs: { speed: "94 km/h", armament: "GMLRS rockets", maximumRange: "92 km" },
         inService: 2005,
-        users: ["United States", "Ukraine", "Poland", "Romania", "Jordan", "Singapore", "UAE", "Australia", "Finland", "Estonia", "Latvia", "Lithuania"],
+        users: ["United States", "Ukraine", "Poland", "Romania", "Jordan", "Singapore", "United Arab Emirates", "Australia", "Estonia", "Taiwan"],
         status: "Active",
         fact: "Unlike older, less accurate artillery, HIMARS uses GPS-guided munitions (GMLRS rockets) with \"sniper-like\" precision, capable of hitting a specific building or target from up to 57 miles (92 km) away.",
-        imageCredit: "Photo: U.S. Army / Public Domain"
+        imageCredit: "Photo: U.S. Army / Public Domain",
+        recognitionFeatures: {
+            wheels: "6×6 FMTV truck chassis.",
+            hull: "Armoured cab at the front.",
+            armament: "One rocket pod (six GMLRS) on a rotating launcher.",
+            turret: "Launcher box that rotates and elevates."
+        }
     },
     {
         id: 156,
         name: "BM-30 Smerch",
         type: "Artillery",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         images: [
             "assets/9a52_BM30.jpg",
@@ -2244,22 +2562,35 @@ window.equipmentData = [
         ],
         specs: { speed: "60 km/h", armament: "300mm rockets", maximumRange: "90 km" },
         inService: 1989,
-        users: ["Russia", "Ukraine", "Belarus", "Algeria", "Kuwait", "India", "Peru", "Syria", "UAE", "Azerbaijan", "Kazakhstan", "Turkmenistan"],
+        users: ["Russia", "Ukraine", "Belarus", "Algeria", "Kuwait", "India", "Syria", "United Arab Emirates", "Azerbaijan", "Kazakhstan", "Turkmenistan", "Armenia", "Libya", "Venezuela"],
         status: "Active",
-        fact: "The BM-30 Smerch (Russian for 'Tornado') is one of the world's most powerful multiple rocket launcher systems. Each 9A52 launch vehicle carries 12 x 300mm rockets that can deliver 280kg warheads to ranges up to 90km. A single salvo from one launcher can devastate an area of 67 hectares, making it one of the most destructive conventional artillery systems ever built."
+        fact: "The BM-30 Smerch (Russian for 'Tornado') is one of the world's most powerful multiple rocket launcher systems. Each 9A52 launch vehicle carries 12 x 300mm rockets that can deliver 280kg warheads to ranges up to 90km. A single salvo from one launcher can devastate an area of 67 hectares, making it one of the most destructive conventional artillery systems ever built.",
+        recognitionFeatures: {
+            wheels: "8×8 MAZ-543M truck chassis.",
+            hull: "Cab at the front.",
+            armament: "Twelve 300mm launch tubes in a large box on the rear.",
+            turret: "Rotating launcher with hydraulic stabilising jacks."
+        }
     },
     {
         id: 58,
         name: "2S19 Msta",
         type: "Artillery",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [56.3269, 44.0059],
         image: "assets/2S19_MSTA.jpg",
         specs: { speed: "60 km/h", armament: "152mm 2A64", maximumRange: "29 km" },
         inService: 1989,
-        users: ["Russia", "Ukraine", "Belarus"],
+        users: ["Russia", "Ukraine", "Azerbaijan", "Georgia", "Venezuela", "Ethiopia"],
         status: "Active",
-        imageCredit: "Photo: Dmitriy Fomin / Flickr / CC BY 2.0"
+        imageCredit: "Photo: Dmitriy Fomin / Flickr / CC BY 2.0",
+        fact: "The 2S19 is named after the Msta River in north-west Russia. It entered Soviet service in 1989, combining a T-80 tank hull with T-72 engine parts. Its 152mm gun has an automatic loading system, and it became Russia's main self-propelled howitzer.",
+        recognitionFeatures: {
+            wheels: "Tracked T-80 chassis with six road wheels per side.",
+            hull: "Large hull with the engine at the rear.",
+            armament: "Long 152mm gun with a muzzle brake and a fume extractor.",
+            turret: "Very large, box-shaped turret with a machine-gun station on the roof."
+        }
     },
     {
         id: 59,
@@ -2268,12 +2599,18 @@ window.equipmentData = [
         origin: "Russia",
         coords: [55.7558, 37.6173],
         image: "assets/Tornado_S.png",
-        specs: { speed: "90 km/h", armament: "300mm rockets", maximumRange: "90 km" },
-        inService: 2011,
+        specs: { speed: "90 km/h", armament: "300mm rockets", maximumRange: "120 km (claimed)" },
+        inService: 2014,
         users: ["Russia"],
         status: "Active",
-        fact: "The Tornado-S features GLONASS satellite navigation and can fire guided rockets with precision strike capabilities, replacing older Soviet-era BM-21, BM-27, and BM-30 rocket systems.",
-        imageCredit: "Photo: Ministry of Defence of the Russian Federation / Mil.ru / CC BY 4.0"
+        fact: "The Tornado-S is an upgraded successor to the BM-30 Smerch. It adds GLONASS satellite navigation and can fire guided rockets for precision strikes. (The separate Tornado-G replaces the smaller BM-21 Grad.)",
+        imageCredit: "Photo: Ministry of Defence of the Russian Federation / Mil.ru / CC BY 4.0",
+        recognitionFeatures: {
+            wheels: "8×8 MAZ-543M truck chassis.",
+            hull: "Cab at the front.",
+            armament: "Twelve 300mm launch tubes in a large launch box.",
+            turret: "Rotating launcher with hydraulic stabilising jacks."
+        }
     },
     {
         id: 60,
@@ -2282,12 +2619,18 @@ window.equipmentData = [
         origin: "Russia",
         coords: [55.5587, 37.0514],
         image: "assets/TOS_1a.jpg",
-        specs: { speed: "60 km/h", armament: "220mm Thermobaric", maximumRange: "6 km" },
+        specs: { speed: "60 km/h", armament: "220mm Thermobaric", maximumRange: "6–10 km" },
         inService: 2001,
-        users: ["Russia", "Azerbaijan", "Iraq", "Kazakhstan", "Saudi Arabia", "Syria"],
+        users: ["Russia", "Azerbaijan", "Iraq", "Kazakhstan", "Saudi Arabia", "Syria", "Algeria", "Armenia", "Tajikistan"],
         status: "Active",
-        fact: "The TOS-1A uses thermobaric rockets that create a massive blast wave and vacuum, capable of destroying bunkers and fortifications.",
-        imageCredit: "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 4.0"
+        fact: "The TOS-1A uses thermobaric rockets that create a powerful blast and overpressure wave that consumes oxygen, capable of destroying bunkers and fortifications.",
+        imageCredit: "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "Tracked T-72 chassis with six road wheels per side.",
+            hull: "Tank hull with the turret replaced by a launcher.",
+            armament: "Large box of 24 launch tubes for 220mm thermobaric rockets.",
+            turret: "Rotating launcher box that rotates and elevates."
+        }
     },
     {
         id: 61,
@@ -2298,9 +2641,16 @@ window.equipmentData = [
         image: "assets/K9_Thunder.jpg",
         specs: { speed: "67 km/h", armament: "155mm L/52", maximumRange: "40 km" },
         inService: 1999,
-        users: ["South Korea", "Turkey", "Poland", "India", "Norway"],
+        users: ["South Korea", "Turkey", "Poland", "India", "Norway", "Australia", "Egypt", "Estonia", "Finland"],
         status: "Active",
-        imageCredit: "Photo: Defense Citizen Network / Wikimedia Commons / CC BY-SA 2.0 Korea"
+        imageCredit: "Photo: Defense Citizen Network / Wikimedia Commons / CC BY-SA 2.0 Korea",
+        fact: "The K9 is the world's best-selling self-propelled howitzer of recent decades, used by armies including Poland, Finland, Norway, Estonia, India, Australia and Egypt. Several countries assemble it locally, such as Turkey (as the T-155 Fırtına) and India (as the K9 Vajra-T).",
+        recognitionFeatures: {
+            wheels: "Tracked chassis with six road wheels per side.",
+            hull: "Hull with the engine at the front.",
+            armament: "Long 155mm L/52 gun with a muzzle brake.",
+            turret: "Large, box-shaped turret with an angular front."
+        }
     },
     {
         id: 62,
@@ -2309,25 +2659,38 @@ window.equipmentData = [
         origin: "North Korea",
         coords: [39.0392, 125.7625],
         image: "assets/M1989.jpg",
-        specs: { speed: "40 km/h", armament: "170mm M-1978", maximumRange: "60 km" },
+        specs: { speed: "40 km/h", armament: "170mm M-1978", maximumRange: "60 km (estimated)" },
         inService: 1978,
-        users: ["North Korea", "Iran"],
+        users: ["North Korea", "Iran", "Russia"],
         status: "Active",
-        imageCredit: "Photo: Stefan Krasowski / Flickr / CC BY 2.0"
+        imageCredit: "Photo: Stefan Krasowski / Flickr / CC BY 2.0",
+        fact: "The 'Koksan' name comes from the North Korean town where Western intelligence first observed the gun. Its 170mm gun is one of the biggest field artillery pieces in service, and its range puts the South Korean capital, Seoul, within reach from just north of the DMZ. The vehicle has no room for its gun crew, who travel in a separate vehicle.",
+        recognitionFeatures: {
+            wheels: "Tracked chassis. The M-1989 uses a lengthened artillery-tractor chassis; the original M-1978 used a Type 59 tank chassis.",
+            hull: "Long, low hull with no room for the gun crew, who travel in a separate vehicle.",
+            armament: "Extremely long 170mm gun, one of the longest artillery barrels in service.",
+            turret: "No turret: the gun sits on an open mount with very limited traverse."
+        }
     },
     {
         id: 63,
         name: "OTR-21 Tochka (SS-21)",
         type: "Tactical Ballistic Missile",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         image: "assets/SS_21.jpg",
         specs: { speed: "Mach 5.3", armament: "Various warheads", maximumRange: "120 km" },
-        inService: 1975,
-        users: ["Russia", "Ukraine", "Belarus", "Kazakhstan", "Armenia", "Yemen"],
+        inService: 1976,
+        users: ["Russia", "Ukraine", "Kazakhstan", "Armenia", "Azerbaijan", "Bulgaria", "North Korea", "Syria"],
         status: "Active",
         fact: "The OTR-21 Tochka (NATO: SS-21 Scarab) is a road-mobile tactical ballistic missile that can carry nuclear, chemical, or conventional warheads and has seen extensive combat use in multiple conflicts.",
-        imageCredit: "Photo: Vladislav Falshivomonetchik / Wikimedia Commons / CC BY-SA 3.0"
+        imageCredit: "Photo: Vladislav Falshivomonetchik / Wikimedia Commons / CC BY-SA 3.0",
+        recognitionFeatures: {
+            body: "Short ballistic missile carried on a six-wheeled, amphibious BAZ-5921 boat-like truck, with the missile hidden under hinged covers.",
+            wings: "Distinctive lattice ('grid') fins at the tail.",
+            seeker: "Inertial guidance under a conical nose.",
+            propulsion: "Single-stage solid-fuel motor, launched from a vertical rail."
+        }
     },
     {
         id: 109,
@@ -2344,10 +2707,16 @@ window.equipmentData = [
             "Photo: Marinha do Brasil / Flickr / CC BY-SA 2.0"
         ],
         specs: { speed: "N/A (Towed)", armament: "105mm L118", maximumRange: "17.2 km" },
-        inService: 1976,
-        users: ["United Kingdom", "United States", "Brazil", "Spain", "UAE", "Australia", "New Zealand", "Ireland", "Portugal", "Thailand", "Ukraine", "20+ countries"],
+        inService: 1974,
+        users: ["United Kingdom", "United States", "Brazil", "Spain", "United Arab Emirates", "New Zealand", "Ireland", "Portugal", "Thailand", "Ukraine", "Kenya", "Morocco", "Oman", "Bahrain", "Botswana", "Malawi", "Nepal"],
         status: "Active",
-        fact: "The L118 Light Gun is a highly mobile 105mm towed howitzer that can be deployed by helicopter or parachute. Its crew can bring it into action in just 30 seconds and achieve a firing rate of 6-8 rounds per minute."
+        fact: "The L118 Light Gun is a highly mobile 105mm towed howitzer that can be deployed by helicopter or parachute. Its crew can bring it into action in just 30 seconds and fire 6-8 rounds per minute. The US Army uses the M119, a licence-built version of its sister gun, the L119.",
+        recognitionFeatures: {
+            wheels: "Two wheels; it is towed.",
+            hull: "Distinctive curved, bow-shaped trail used to brace the gun.",
+            armament: "105mm gun with a double-baffle muzzle brake.",
+            turret: "No turret: towed gun."
+        }
     },
     {
         id: 110,
@@ -2365,15 +2734,21 @@ window.equipmentData = [
         ],
         specs: { speed: "N/A (Towed)", armament: "155mm L/39", maximumRange: "30 km" },
         inService: 2005,
-        users: ["United States", "Australia", "Canada", "India", "Saudi Arabia", "Ukraine", "Colombia"],
+        users: ["United States", "Australia", "Canada", "India", "Saudi Arabia", "Ukraine"],
         status: "Active",
-        fact: "The M777 is an ultra-lightweight 155mm howitzer made with titanium and aluminum alloys, weighing just 4.2 tons—43% lighter than the M198 it replaced. It can fire precision Excalibur rounds up to 40km away with GPS guidance."
+        fact: "The M777 is an ultra-lightweight 155mm howitzer made with titanium and aluminum alloys, weighing just 4.2 tons—about 42% lighter than the M198 it replaced. It can fire precision Excalibur rounds up to 40km away with GPS guidance.",
+        recognitionFeatures: {
+            wheels: "Two wheels; it is towed.",
+            hull: "Very low, angular titanium frame with two long trail legs and two front stabiliser legs.",
+            armament: "Long 155mm gun with a two-chamber muzzle brake.",
+            turret: "No turret: towed gun."
+        }
     },
     {
         id: 111,
         name: "2A18 D-30 Howitzer",
         type: "Artillery",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         images: [
             "assets/howitzer_2A18_D_30.jpg",
@@ -2385,9 +2760,15 @@ window.equipmentData = [
         ],
         specs: { speed: "N/A (Towed)", armament: "122mm D-30", maximumRange: "15.3 km" },
         inService: 1960,
-        users: ["Russia", "China", "Iraq", "Iran", "Syria", "North Korea", "Egypt", "India", "60+ countries"],
+        users: ["Russia", "China", "Iraq", "Iran", "Syria", "North Korea", "Egypt", "India", "Afghanistan", "Algeria", "Angola", "Armenia", "Azerbaijan", "Bangladesh", "Belarus", "Bosnia and Herzegovina", "Burundi", "Cambodia", "Croatia", "Cuba", "Democratic Republic of the Congo", "Djibouti", "Eritrea", "Ethiopia", "Finland", "Georgia", "Ghana", "Guinea-Bissau", "Kazakhstan", "Kyrgyzstan", "Laos", "Lebanon", "Libya", "Madagascar", "Mauritania", "Mongolia", "Montenegro", "Mozambique", "Myanmar", "Nicaragua", "Niger", "Nigeria", "Oman", "Pakistan", "Peru", "Republic of the Congo", "Rwanda", "Serbia", "South Sudan", "Sudan", "Tajikistan", "Tanzania", "Turkmenistan", "Ukraine", "Uzbekistan", "Vietnam", "Zambia", "Zimbabwe"],
         status: "Active",
-        fact: "The D-30's distinctive three-leg carriage allows the gun to traverse a full 360 degrees, enabling rapid engagement of targets in any direction. Despite being designed in the 1960s, it remains in widespread service across 60+ countries and has been used in nearly every major conflict since the Cold War."
+        fact: "The D-30's distinctive three-leg carriage allows the gun to traverse a full 360 degrees, enabling rapid engagement of targets in any direction. Despite being designed in the 1960s, it remains in widespread service across 60+ countries and has been used in nearly every major conflict since the Cold War.",
+        recognitionFeatures: {
+            wheels: "Two wheels; it is towed muzzle-first.",
+            hull: "Distinctive three-leg trail that lets the gun traverse 360°.",
+            armament: "122mm gun with a large muzzle brake.",
+            turret: "No turret: towed gun."
+        }
     },
     {
         id: 112,
@@ -2396,15 +2777,21 @@ window.equipmentData = [
         origin: "China",
         coords: [35.8617, 104.1954],
         image: "assets/PCL_09.png",
-        specs: { speed: "85 km/h", armament: "122mm PL-96", maximumRange: "18 km" },
+        specs: { speed: "85 km/h", armament: "122mm PL-96", maximumRange: "22 km" },
         inService: 2009,
         users: ["China"],
         status: "Active",
-        fact: "The PCL-09 is a truck-mounted 122mm howitzer with exceptional mobility, reaching 85 km/h on roads. With 300+ units in service, it provides rapid-deployment fire support for China's motorized infantry and can extend its range to 27km using rocket-assisted projectiles.",
-        imageCredit: "Photo: 中国新闻社 (China News Service) / YouTube / CC BY 3.0"
+        fact: "The PCL-09 is a truck-mounted 122mm howitzer with exceptional mobility, reaching 85 km/h on roads. It provides rapid-deployment fire support for China's motorized infantry and can extend its range to 27km using rocket-assisted projectiles.",
+        imageCredit: "Photo: 中国新闻社 (China News Service) / YouTube / CC BY 3.0",
+        recognitionFeatures: {
+            wheels: "6×6 Shaanxi truck chassis.",
+            hull: "Armoured cab at the front.",
+            armament: "122mm gun on the back of the truck.",
+            turret: "No turret: the gun is on an open mount."
+        }
     },
     {
-        id: 114,
+        id: 330,
         name: "PLZ-05",
         type: "Artillery",
         origin: "China",
@@ -2421,24 +2808,36 @@ window.equipmentData = [
         inService: 2008,
         users: ["China"],
         status: "Active",
-        fact: "The PLZ-05 is China's most advanced 155mm self-propelled howitzer, featuring an automatic loading system capable of 8-10 rounds per minute. With a 52-caliber barrel, it can fire rocket-assisted rounds up to 50km and specialized projectiles beyond 100km. Weighing 35 tonnes and powered by an 800hp diesel engine, it serves as the backbone of PLA artillery units."
+        fact: "The PLZ-05 is China's most advanced 155mm self-propelled howitzer, featuring an automatic loading system capable of 8-10 rounds per minute. With a 52-caliber barrel, it can fire rocket-assisted rounds up to 50km and specialized projectiles beyond 100km. Weighing 35 tonnes and powered by an 800hp diesel engine, it serves as the backbone of PLA artillery units.",
+        recognitionFeatures: {
+            wheels: "Tracked chassis with six road wheels per side, the drive sprocket at the front and return rollers.",
+            hull: "Hull with the engine at the front.",
+            armament: "Long 155mm gun with a muzzle brake.",
+            turret: "Large, angular turret."
+        }
     },
     {
-        id: 115,
+        id: 331,
         name: "Raad-2",
         type: "Artillery",
         origin: "Iran",
         coords: [32.4279, 53.6880],
         image: "assets/Raad_2.jpg",
-        specs: { speed: "N/A", armament: "155mm HM44", maximumRange: "30 km" },
-        inService: 2013,
+        specs: { speed: "70 km/h", armament: "155mm HM44", maximumRange: "30 km (claimed)" },
+        inService: 1997,
         users: ["Iran"],
         status: "Active",
-        fact: "The Raad-2 is an Iranian domestically-produced 155mm self-propelled howitzer based on a heavily modified chassis. It features the HM44 howitzer with a 30km firing range and represents Iran's efforts to develop indigenous artillery systems despite international sanctions.",
-        imageCredit: "Photo: Sonia Sevilla / Wikimedia Commons / CC0 1.0 — image modified (symbols removed)"
+        fact: "The Raad-2 is an Iranian domestically-produced 155mm self-propelled howitzer based on a heavily modified chassis. It features the HM44 howitzer with a claimed 30 km firing range and represents Iran's efforts to develop indigenous artillery systems despite international sanctions.",
+        imageCredit: "Photo: Sonia Sevilla / Wikimedia Commons / CC0 1.0 — image modified (symbols removed)",
+        recognitionFeatures: {
+            wheels: "Tracked chassis; Wikipedia describes T-72-derived running gear with a hull resembling the BMP-1, recognisable by the cooling-fan cover on the hull.",
+            hull: "Low tracked hull carrying a large rear turret.",
+            armament: "155mm/39-calibre gun that closely resembles the M109A1 gun, with a double-baffle muzzle brake and a fume extractor.",
+            turret: "Large, box-shaped turret laid out like an M109A1 turret."
+        }
     },
     {
-        id: 119,
+        id: 332,
         name: "Archer Artillery System",
         type: "Artillery",
         origin: "Sweden",
@@ -2451,11 +2850,17 @@ window.equipmentData = [
             "Photo: Stridsvagn122 / Wikimedia Commons / CC BY-SA 4.0",
             "Photo: Staff Sgt. Bryan Myhr / U.S. Air National Guard / Public Domain"
         ],
-        specs: { speed: "70 km/h", armament: "155mm L/52", maximumRange: "60 km" },
+        specs: { speed: "70 km/h", armament: "155mm L/52", maximumRange: "40 km (60 km with Excalibur)" },
         inService: 2016,
-        users: ["Sweden", "Norway", "Ukraine"],
+        users: ["Sweden", "United Kingdom", "Ukraine"],
         status: "Active",
-        fact: "The Archer is a Swedish 155mm fully-automated self-propelled howitzer mounted on a Volvo 6×6 all-terrain vehicle. It can fire 20 rounds in 2.5 minutes, has a deployment time under 30 seconds, and can fire Excalibur precision rounds up to 60km. Its crew of 3 operates from an armored cabin, and the system can even be controlled by a single operator."
+        fact: "The Archer is a Swedish 155mm fully-automated self-propelled howitzer mounted on a Volvo 6×6 all-terrain vehicle. It can fire 20 rounds in 2.5 minutes, has a deployment time under 30 seconds, and can fire Excalibur precision rounds up to 60km. Its crew of 3 operates from an armored cabin, and the system can even be controlled by a single operator.",
+        recognitionFeatures: {
+            wheels: "6×6 Volvo A30 articulated dump-truck chassis (RMMV HX2 on later versions).",
+            hull: "Armoured cab at the front.",
+            armament: "155mm L/52 gun, which lowers to lie flat along the back of the vehicle when travelling.",
+            turret: "Uncrewed gun module with an automatic loader."
+        }
     },
 
     // === COMBAT DRONES ===
@@ -2475,8 +2880,15 @@ window.equipmentData = [
         ],
         specs: { speed: "220 km/h", armament: "MAM-L, MAM-C", operationalRange: "150 km" },
         inService: 2014,
-        users: ["Turkey", "Ukraine", "Azerbaijan", "Libya", "Poland"],
-        status: "Active"
+        users: ["Turkey", "Ukraine", "Azerbaijan", "Libya", "Poland", "Qatar", "Morocco", "Ethiopia", "Pakistan", "Nigeria", "Iraq", "Kuwait", "Japan", "Romania", "Croatia", "United Arab Emirates", "Bangladesh", "Turkmenistan", "Kyrgyzstan", "Somalia", "Mali", "Niger", "Togo", "Kenya", "Albania", "Kosovo"],
+        status: "Active",
+        fact: "The TB2 was designed by Baykar, a company led by engineer Selçuk Bayraktar. Its successes against Armenian forces in 2020 and Russian columns in early 2022 made it famous: Ukrainians even wrote a popular song about it. As a relatively cheap armed drone, it has been exported to more than 30 countries.",
+        recognitionFeatures: {
+            wings: "Long, thin, straight high-aspect-ratio wings that blend into the fuselage.",
+            engine: "Single piston engine driving a two-bladed rear pusher propeller.",
+            fuselage: "Slim fuselage with a camera turret under the nose and a fixed tricycle undercarriage.",
+            tail: "Inverted-V tail (the two fins point downwards) mounted at the rear of the fuselage."
+        }
     },
     {
         id: 65,
@@ -2485,12 +2897,18 @@ window.equipmentData = [
         origin: "United States",
         coords: [31.3278, -110.3607],
         image: "assets/MQ_1C.jpg",
-        specs: { speed: "310 km/h", armament: "AGM-114 Hellfire", operationalRange: "400 km" },
+        specs: { speed: "310 km/h", armament: "AGM-114 Hellfire", operationalRange: "400 km (estimated)" },
         inService: 2009,
         users: ["United States"],
         status: "Active",
         fact: "The MQ-1C Gray Eagle can stay airborne for up to 25 hours and is powered by a heavy-fuel engine that can burn diesel or jet fuel.",
-        imageCredit: "Photo Courtesy of U.S. Army / Public Domain — image modified (symbols removed)"
+        imageCredit: "Photo Courtesy of U.S. Army / Public Domain — image modified (symbols removed)",
+        recognitionFeatures: {
+            wings: "Long, straight wings mounted in the middle of the fuselage.",
+            engine: "Heavy-fuel piston engine driving a rear pusher propeller.",
+            fuselage: "Long fuselage with a bulbous satellite-dish nose and a sensor ball underneath.",
+            tail: "Inverted-V tail plus a downward vertical fin under the tail."
+        }
     },
     {
         id: 66,
@@ -2501,9 +2919,16 @@ window.equipmentData = [
         image: "assets/MQ_9_Reaper.jpg",
         specs: { speed: "482 km/h", armament: "Hellfire, GBU-12", operationalRange: "1,850 km" },
         inService: 2007,
-        users: ["United States", "UK", "France", "Italy"],
+        users: ["United States", "United Kingdom", "France", "Italy", "Belgium", "Canada", "Denmark", "Germany", "India", "Japan", "Morocco", "Netherlands", "Poland", "Spain", "Taiwan"],
         status: "Active",
-        imageCredit: "Photo: Lt. Col. Leslie Pratt / U.S. Air Force / Public Domain"
+        imageCredit: "Photo: Lt. Col. Leslie Pratt / U.S. Air Force / Public Domain",
+        fact: "The MQ-9 was designed from the start as a 'hunter-killer' drone, unlike the earlier MQ-1 Predator, which began as an unarmed reconnaissance drone. It is much larger and faster, with a 20 m wingspan and a turboprop engine. Crews fly it by satellite link from bases that can be thousands of miles away.",
+        recognitionFeatures: {
+            wings: "Very long (20 m), straight, thin wings.",
+            engine: "Turboprop engine driving a rear pusher propeller (four-bladed on the ER version).",
+            fuselage: "Long fuselage with a bulbous satellite-dish nose and a sensor ball underneath.",
+            tail: "V-tail (upward) plus a single downward vertical fin under the tail."
+        }
     },
     {
         id: 67,
@@ -2512,11 +2937,18 @@ window.equipmentData = [
         origin: "Iran",
         coords: [35.6892, 51.3890],
         image: "assets/Shahed_136.png",
-        specs: { speed: "185 km/h", armament: "40kg warhead", operationalRange: "2,000 km" },
+        specs: { speed: "185 km/h", armament: "40kg warhead", operationalRange: "2,000–2,500 km (estimated)" },
         inService: 2021,
         users: ["Iran", "Russia"],
         status: "Active",
-        imageCredit: "Photo: trimental / Sketchfab / CC BY 4.0"
+        imageCredit: "Photo: trimental / Sketchfab / CC BY 4.0",
+        fact: "Russia uses the Iranian-designed Shahed-136 under the name Geran-2. It is a cheap, triangle-shaped one-way attack drone, launched in salvoes from racks on the back of a truck. Its small piston engine makes a distinctive buzz that Ukrainians compare to a moped.",
+        recognitionFeatures: {
+            wings: "Cropped delta wing forming a large triangle, with tall vertical winglet fins at the wingtips.",
+            engine: "Small piston engine driving a rear pusher propeller; it sounds like a moped.",
+            fuselage: "Short central fuselage blended into the wing, with the warhead in the nose.",
+            tail: "No tailplane: steering is by the wingtip fins."
+        }
     },
     {
         id: 68,
@@ -2525,11 +2957,18 @@ window.equipmentData = [
         origin: "China",
         coords: [39.9042, 116.4074],
         image: "assets/Wing_Loong2.jpg",
-        specs: { speed: "370 km/h", armament: "BA-7, YZ-212", operationalRange: "4,000 km" },
+        specs: { speed: "370 km/h", armament: "BA-7, YZ-212", endurance: "32 hours" },
         inService: 2017,
-        users: ["China", "UAE", "Saudi Arabia", "Pakistan"],
+        users: ["China", "United Arab Emirates", "Saudi Arabia", "Pakistan", "Algeria", "Bangladesh", "Egypt", "Libya", "Morocco", "Nigeria", "Somalia"],
         status: "Active",
-        imageCredit: "Photo: Mztourist / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Mztourist / Wikimedia Commons / CC BY-SA 4.0",
+        fact: "The Wing Loong II is a Chinese armed drone, often compared to the US MQ-9 Reaper but much cheaper. It has been sold to countries in the Middle East and Africa that could not buy American drones, and the UAE used it for airstrikes in the Libyan civil war. The Chinese military version, the GJ-2, has no wingtip winglets.",
+        recognitionFeatures: {
+            wings: "Long, straight wings with upturned winglets on export versions. The Chinese GJ-2 has none.",
+            engine: "Turboprop engine driving a rear pusher propeller.",
+            fuselage: "Long fuselage with a bulbous nose and a sensor ball underneath.",
+            tail: "V-tail plus a downward vertical fin under the tail."
+        }
     },
     {
         id: 69,
@@ -2543,7 +2982,13 @@ window.equipmentData = [
         users: ["Russia"],
         status: "Active",
         fact: "The Eleron-3SW is a compact tactical reconnaissance UAV weighing only 5.3 kg, launched via catapult and recovered by parachute. It can operate for up to 100 minutes and carries modular payloads including thermal imaging cameras and radio jammers.",
-        imageCredit: "Photo: Ministry of Defence of the Russian Federation / Mil.ru / CC BY 4.0"
+        imageCredit: "Photo: Ministry of Defence of the Russian Federation / Mil.ru / CC BY 4.0",
+        recognitionFeatures: {
+            wings: "Small blended wing body with no separate fuselage, about 1.5 m across.",
+            engine: "Electric motor driving a rear pusher propeller.",
+            fuselage: "No distinct fuselage: the body is blended into the wing.",
+            tail: "No tailplane."
+        }
     },
     {
         id: 70,
@@ -2552,12 +2997,18 @@ window.equipmentData = [
         origin: "Russia",
         coords: [59.9343, 30.3351],
         image: "assets/Orlan_10.jpg",
-        specs: { speed: "150 km/h", armament: "Unarmed (ISR)", operationalRange: "600 km" },
+        specs: { speed: "150 km/h", armament: "Unarmed (ISR)", operationalRange: "110 km (datalink radius)" },
         inService: 2010,
-        users: ["Russia", "Kazakhstan", "Myanmar", "Syria", "Uzbekistan", "Kyrgyzstan"],
+        users: ["Russia", "Kazakhstan", "Myanmar", "Syria", "Uzbekistan", "Kyrgyzstan", "Armenia", "Belarus", "Venezuela"],
         status: "Active",
         fact: "The Orlan-10 is Russia's most widely-used reconnaissance drone with exceptional 16-hour endurance. Launched by catapult and recovered by parachute, it has been extensively deployed in Ukraine and Syria for intelligence gathering and artillery spotting.",
-        imageCredit: "Photo: Mike1979 Russia / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Mike1979 Russia / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wings: "High-mounted straight wings, about 3.1 m span.",
+            engine: "Small piston engine with a two-bladed propeller in the nose.",
+            fuselage: "Short, slim composite fuselage, catapult-launched and recovered by parachute, so it has no landing gear.",
+            tail: "Conventional tail."
+        }
     },
     {
         id: 177,
@@ -2566,11 +3017,11 @@ window.equipmentData = [
         origin: "United States",
         coords: [39.4143, -77.4105], // AAI Corporation, Hunt Valley, Maryland
         image: "assets/RQ7.jpg",
-        specs: { speed: "222 km/h", armament: "Unarmed (EO/IR/Laser)", operationalRange: "125 km" },
+        specs: { speed: "204 km/h", armament: "Unarmed (EO/IR/Laser)", operationalRange: "109.5 km" },
         inService: 2002,
-        users: ["United States", "Australia", "Jordan", "Romania", "Turkey"],
-        status: "Active",
-        fact: "The RQ-7B Shadow is the US Army's primary tactical UAV, providing brigade-level intelligence, surveillance, and reconnaissance (ISR). It carries electro-optical and infrared cameras with a laser designator and can relay live video to ground troops in real time. It is launched from a trailer-mounted catapult and recovered using an arresting wire system — one of the few UAVs designed for short-field arrested landings.",
+        users: ["Turkey", "Italy", "Sweden"],
+        status: "Active - Limited Use (retired by US Army 2024)",
+        fact: "The RQ-7B Shadow was the US Army's primary tactical UAV until it was retired in 2024, providing brigade-level intelligence, surveillance, and reconnaissance (ISR). It carries electro-optical and infrared cameras with a laser designator and can relay live video to ground troops in real time. It is launched from a trailer-mounted catapult and recovered using an arresting wire system — one of the few UAVs designed for short-field arrested landings.",
         recognitionFeatures: {
             wings: "High-wing monoplane with twin tail booms extending from a straight, unswept wing. Winglets on outer wing tips.",
             engine: "Single pusher propeller engine mounted at the rear of the central pod nacelle.",
@@ -2586,12 +3037,19 @@ window.equipmentData = [
         origin: "Australia",
         coords: [-25.2744, 133.7751],
         image: "assets/Ghost_Bat.jpg",
-        specs: { speed: "Mach 0.9", armament: "Modular Bay", operationalRange: "3700 km" },
-        inService: 2021,
+        specs: { speed: "Mach 0.9", armament: "Modular Bay", operationalRange: "3700 km (claimed)" },
+        inService: 2028,
+        inServiceEstimated: true,
         users: ["Australia"],
-        status: "Active",
-        fact: "The MQ-28 Ghost Bat is Australia's first domestically-designed combat aircraft in over 50 years. Operating as a 'loyal wingman' with AI capabilities, it can fly autonomously at high subsonic speeds, carry 500kg of modular payloads, and recently fired its first AMRAAM missile in December 2024.",
-        imageCredit: "Photo: HoHo3143 / Wikimedia Commons / CC BY-SA 4.0"
+        status: "Prototype / Trials",
+        fact: "The MQ-28 Ghost Bat is Australia's first domestically-designed combat aircraft in over 50 years. Operating as a 'loyal wingman' with AI capabilities, it can fly autonomously at high subsonic speeds, carry 500kg of modular payloads, and fired its first AMRAAM missile in December 2025; it is due to enter service around 2028.",
+        imageCredit: "Photo: HoHo3143 / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wings: "Swept, stealthy wings.",
+            engine: "Single turbofan engine buried inside the fuselage.",
+            fuselage: "Sleek, fighter-like stealth fuselage with a sharp chined edge, and a modular nose that can be swapped for different sensors.",
+            tail: "Canted twin tails (V-tail) angled outwards."
+        }
     },
 
     // === ASSAULT RIFLES ===
@@ -2602,17 +3060,24 @@ window.equipmentData = [
         origin: "United States",
         coords: [41.4925, -72.8231],
         image: "assets/m4a1_carbine.jpg",
-        specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "500 m" },
+        specs: { speed: "700–970 rounds/min", armament: "5.56x45mm NATO", effectiveRange: "500 m" },
         inService: 1994,
-        users: ["United States", "NATO allies", "80+ countries worldwide"],
+        users: ["United States", "Argentina", "Australia", "Brazil", "Colombia", "Croatia", "Czech Republic", "Egypt", "France", "Georgia", "Greece", "India", "Indonesia", "Iraq", "Israel", "Italy", "Japan", "Jordan", "Kenya", "Kuwait", "Lebanon", "Malaysia", "Morocco", "New Zealand", "Oman", "Philippines", "Poland", "Saudi Arabia", "Thailand", "Ukraine", "United Kingdom"],
         status: "Active",
-        imageCredit: "Photo: PEO Soldier / Derivative: MathKnight / Wikimedia Commons / Public Domain"
+        imageCredit: "Photo: PEO Soldier / Derivative: MathKnight / Wikimedia Commons / Public Domain",
+        fact: "The original M4 fired three-round bursts. The M4A1 fires fully automatic and has a heavier barrel that copes better with sustained fire. Originally issued mainly to special forces, it became the US Army's standard carbine in the 2010s.",
+        recognitionFeatures: {
+            configuration: "Short AR-15-type carbine with a collapsible stock, and the magazine forward of the grip.",
+            handguard: "Short handguard, either the round ribbed original or a rail system (RIS/RAS), and an 'M4 cut' notch in the barrel just ahead of the handguard.",
+            optics: "Flat-top upper receiver, usually carrying an ACOG, an EOTech or an Aimpoint red dot.",
+            magazine: "Slightly curved 30-round STANAG magazine."
+        }
     },
     {
         id: 73,
         name: "AK-74M",
         type: "Assault Rifle",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [56.8431, 60.6454],
         images: [
             "assets/ak74m_rifle.jpg",
@@ -2622,10 +3087,17 @@ window.equipmentData = [
             "Photo: Vitaly Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
             "Photo: Pkm-betta / Wikimedia Commons / CC0 1.0"
         ],
-        specs: { speed: "N/A", armament: "5.45x39mm", effectiveRange: "500 m" },
+        specs: { speed: "650 rounds/min", armament: "5.45x39mm", effectiveRange: "500 m" },
         inService: 1991,
-        users: ["Russia", "Belarus", "Kazakhstan", "Former Soviet states"],
-        status: "Active"
+        users: ["Russia", "Belarus", "Kazakhstan", "Armenia", "Azerbaijan", "Georgia", "Kyrgyzstan", "Tajikistan", "Turkmenistan", "Uzbekistan", "Ukraine", "Moldova", "Cuba", "Egypt", "Mongolia", "Pakistan", "Myanmar"],
+        status: "Active",
+        fact: "The AK-74 introduced the small, fast 5.45×39mm round, whose bullet has a hollow cavity in its nose. This makes it yaw quickly when it hits a target. The AK-74M, adopted in 1991, added a side-folding polymer stock and a side rail for optics.",
+        recognitionFeatures: {
+            configuration: "Kalashnikov layout with a side-folding solid polymer stock, which sets the M apart from earlier models.",
+            handguard: "Black polymer furniture and a large two-chamber muzzle brake with a flat front face.",
+            optics: "Side rail on the left of the receiver for a scope.",
+            magazine: "Curved 30-round 5.45mm magazine, less sharply curved than an AK-47 magazine, usually black or plum polymer."
+        }
     },
     {
         id: 74,
@@ -2634,26 +3106,38 @@ window.equipmentData = [
         origin: "Russia / India",
         coords: [55.7558, 37.6173],
         image: "assets/AK_203.png",
-        specs: { speed: "N/A", armament: "7.62x39mm", effectiveRange: "800 m" },
-        inService: 2019,
+        specs: { speed: "700 rounds/min", armament: "7.62x39mm", effectiveRange: "500 m" },
+        inService: 2023,
         users: ["Russia", "India"],
         status: "Active",
-        fact: "The AK-203 is the latest Kalashnikov variant chambered in 7.62x39mm. India is producing over 600,000 rifles at its Korwa facility through a joint venture with Russia, replacing the INSAS rifle as the Indian armed forces' standard weapon.",
-        imageCredit: "Photo: Japan Ground Self-Defense Force / Wikimedia Commons / CC BY 4.0 — image modified (flag removed)"
+        fact: "The AK-203 is the latest Kalashnikov variant chambered in 7.62x39mm. India is producing 601,427 rifles, named 'Sher', at its Korwa facility through a joint venture with Russia, replacing the INSAS rifle as the Indian armed forces' standard weapon.",
+        imageCredit: "Photo: Japan Ground Self-Defense Force / Wikimedia Commons / CC BY 4.0 — image modified (flag removed)",
+        recognitionFeatures: {
+            configuration: "Modern Kalashnikov with a folding, telescoping stock.",
+            handguard: "Black polymer handguard with lower Picatinny rails, and a slanted muzzle device.",
+            optics: "Full-length Picatinny rail on a hinged top cover.",
+            magazine: "Steeply curved 30-round 7.62×39mm magazine."
+        }
     },
     {
         id: 75,
         name: "AK-47",
         type: "Assault Rifle",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [56.8431, 60.6454],
         image: "assets/AK47.jpg",
-        specs: { speed: "N/A", armament: "7.62x39mm", effectiveRange: "350 m" },
+        specs: { speed: "600 rounds/min", armament: "7.62x39mm", effectiveRange: "350 m" },
         inService: 1949,
-        users: ["Russia", "100+ countries worldwide"],
+        users: ["Russia", "Algeria", "Angola", "Bangladesh", "China", "Cuba", "Egypt", "Ethiopia", "India", "Iran", "Iraq", "Mozambique", "North Korea", "Pakistan", "Vietnam", "Afghanistan", "Albania", "Armenia", "Azerbaijan", "Belarus", "Benin", "Bosnia and Herzegovina", "Botswana", "Bulgaria", "Burkina Faso", "Burundi", "Cambodia", "Cape Verde", "Central African Republic", "Chad", "Chile", "Comoros", "Democratic Republic of the Congo", "Djibouti", "Equatorial Guinea", "Eritrea", "Finland", "Gabon", "Georgia", "Greece", "Guinea", "Guinea-Bissau", "Guyana", "Hungary", "Indonesia", "Israel", "Kazakhstan", "Kyrgyzstan", "Laos", "Lesotho", "Liberia", "Libya", "Madagascar", "Mali", "Malta", "Moldova", "Mongolia", "Morocco", "Namibia", "Nicaragua", "North Macedonia", "Peru", "Qatar", "Republic of the Congo", "Romania", "São Tomé and Príncipe", "Serbia", "Seychelles", "Sierra Leone", "Somalia", "Sudan", "Suriname", "Syria", "Tajikistan", "Tanzania", "Thailand", "Togo", "Turkey", "Turkmenistan", "Ukraine", "United Arab Emirates", "United States", "Uzbekistan", "Yemen", "Zambia", "Zimbabwe"],
         status: "Active",
-        fact: "Designer Mikhail Kalashnikov initially wanted to build farm equipment, not weapons, but was inspired to create the AK-47 after being wounded in WWII and hearing soldiers complain about their rifles.",
-        imageCredit: "Photo: spaxspore (Kirk Smith) / DeviantArt / CC BY 3.0"
+        fact: "Mikhail Kalashnikov began designing weapons while recovering from wounds suffered in 1941. He later said he would rather have invented something to help farmers, like a lawnmower.",
+        imageCredit: "Photo: spaxspore (Kirk Smith) / DeviantArt / CC BY 3.0",
+        recognitionFeatures: {
+            configuration: "Classic Kalashnikov silhouette with a wooden fixed stock and a gas tube above the barrel.",
+            handguard: "Wooden handguard and upper gas-tube cover. The muzzle is plain with no slant compensator, and the receiver is milled with a long rectangular lightening cut.",
+            optics: "Simple iron sights: a front post inside a hooded ring and a tangent rear sight.",
+            magazine: "Steeply curved 30-round 'banana' magazine with a ribbed steel body."
+        }
     },
     {
         id: 76,
@@ -2662,12 +3146,18 @@ window.equipmentData = [
         origin: "Austria",
         coords: [47.5162, 14.5501],
         image: "assets/Steyr_AUG.jpg",
-        specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "300 m" },
+        specs: { speed: "680–750 rounds/min", armament: "5.56x45mm NATO", effectiveRange: "300 m" },
         inService: 1978,
-        users: ["Austria", "Australia", "New Zealand", "Ireland", "Malaysia", "Saudi Arabia", "40+ countries"],
+        users: ["Austria", "Australia", "Ireland", "Malaysia", "Saudi Arabia", "Argentina", "Indonesia", "Italy", "Luxembourg", "Morocco", "Oman", "Pakistan", "Philippines", "Poland", "Tunisia", "Ukraine", "Uruguay"],
         status: "Active",
         fact: "The Steyr AUG is one of the most successful bullpup rifles ever designed. First adopted by Austria in 1978, it features a modular design allowing quick barrel changes and has been adopted by over 40 countries. Australia's modified version, the F88 Austeyr, is their standard service rifle.",
-        imageCredit: "Photo: MoserB / Wikimedia Commons / Public Domain"
+        imageCredit: "Photo: MoserB / Wikimedia Commons / Public Domain",
+        recognitionFeatures: {
+            configuration: "Bullpup with the magazine behind the grip and a large, sweeping, enclosed trigger guard.",
+            handguard: "Smooth green or black polymer body with a vertical folding forward grip.",
+            optics: "Integral 1.5× optical sight built into the carry handle.",
+            magazine: "Translucent polymer 30-round magazine."
+        }
     },
     {
         id: 77,
@@ -2676,11 +3166,18 @@ window.equipmentData = [
         origin: "North Korea",
         coords: [39.0392, 125.7625],
         image: "assets/Type_88.jpg",
-        specs: { speed: "N/A", armament: "5.45x39mm", effectiveRange: "440 m" },
+        specs: { speed: "N/A", armament: "5.45x39mm", effectiveRange: "440 m (estimated)" },
         inService: 1988,
-        users: ["North Korea"],
+        users: ["North Korea", "Zambia"],
         status: "Active",
-        imageCredit: "Photo: Nomansland511 / Wikimedia Commons / CC BY-SA 3.0"
+        imageCredit: "Photo: Nomansland511 / Wikimedia Commons / CC BY-SA 3.0",
+        fact: "North Korea's Type 88 is its own version of the Soviet AK-74, firing 5.45mm ammunition. Its most distinctive feature is a large helical magazine, reported to hold 100–150 rounds, that sits on top of the receiver. Guards around Kim Jong Un have been seen carrying it.",
+        recognitionFeatures: {
+            configuration: "AK-74-style rifle, often with a top-folding stock.",
+            handguard: "Wooden or polymer furniture and an AK-74-style muzzle brake.",
+            optics: "Basic iron sights.",
+            magazine: "Often seen with a distinctive helical magazine of 100–150 rounds mounted on top of the receiver, a uniquely North Korean feature. It also takes standard curved AK-74-type magazines."
+        }
     },
     {
         id: 78,
@@ -2689,11 +3186,18 @@ window.equipmentData = [
         origin: "Iran",
         coords: [32.4279, 53.6880],
         image: "assets/KH-2002.jpg",
-        specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "450 m" },
+        specs: { speed: "800–850 rounds/min", armament: "5.56x45mm NATO", effectiveRange: "450 m (claimed)" },
         inService: 2004,
         users: ["Iran"],
-        status: "Active",
-        imageCredit: "Photo: Hossein Falemi / Fars Media Corporation / CC BY 4.0 — image modified (symbols removed)"
+        status: "Active - Limited Use",
+        imageCredit: "Photo: Hossein Falemi / Fars Media Corporation / CC BY 4.0 — image modified (symbols removed)",
+        fact: "The Khaybar is an Iranian bullpup rifle, made by converting the DIO S-5.56, Iran's unlicensed copy of the Chinese Norinco CQ, itself a copy of the American M16. Moving the action behind the trigger makes the rifle much shorter without shortening the barrel.",
+        recognitionFeatures: {
+            configuration: "Bullpup conversion of the Iranian-built M16 (S-5.56), with the magazine behind the grip.",
+            handguard: "Bulky angular polymer body. The trigger guard extends into a full-length hand guard.",
+            optics: "Integral carry handle with sights. Rail-equipped versions also exist.",
+            magazine: "30-round STANAG magazine."
+        }
     },
     {
         id: 79,
@@ -2702,12 +3206,18 @@ window.equipmentData = [
         origin: "Belgium",
         coords: [50.6698, 5.6179],
         image: "assets/FN_SCAR.png",
-        specs: { speed: "N/A", armament: "5.56x45mm / 7.62x51mm", effectiveRange: "600 m" },
-        inService: 2004,
+        specs: { speed: "550–650 rounds/min", armament: "5.56x45mm / 7.62x51mm", effectiveRange: "600 m" },
+        inService: 2009,
         users: ["Belgium", "United States", "France", "Germany", "Japan", "South Korea"],
         status: "Active",
         fact: "The SCAR (Special Operations Forces Combat Assault Rifle) was designed specifically for US Special Operations Command and features a modular design that allows barrels to be swapped in minutes.",
-        imageCredit: "Photo: Sgt. Patrik Orcutt / U.S. Government / Public Domain"
+        imageCredit: "Photo: Sgt. Patrik Orcutt / U.S. Government / Public Domain",
+        recognitionFeatures: {
+            configuration: "Modular rifle with a side-folding, telescoping polymer stock.",
+            handguard: "Squared-off aluminium upper receiver with a full-length top rail, and polymer lower and side rails.",
+            optics: "Folding iron sights with an optic on the monolithic top rail.",
+            magazine: "STANAG magazine on the SCAR-L; shorter 20-round 7.62mm magazine on the SCAR-H. Often finished in tan."
+        }
     },
     {
         id: 80,
@@ -2716,12 +3226,18 @@ window.equipmentData = [
         origin: "France",
         coords: [45.4397, 4.3872],
         image: "assets/FAMAS.jpg",
-        specs: { speed: "N/A", armament: "5.56x45mm", effectiveRange: "300 m" },
+        specs: { speed: "900–1,100 rounds/min", armament: "5.56x45mm", effectiveRange: "300 m" },
         inService: 1978,
-        users: ["France", "UAE", "Senegal", "Indonesia"],
+        users: ["France", "United Arab Emirates", "Senegal", "Indonesia", "Djibouti", "Gabon", "Lebanon", "Côte d'Ivoire", "Ukraine"],
         status: "Active - Being Replaced",
-        fact: "Known as 'Le Clairon' (The Bugle) due to its distinctive shape, the FAMAS is a bullpup rifle that has been the standard issue service rifle of the French military since 1978.",
-        imageCredit: "Photo: U.S. Marine Corps photo by Staff Sgt. Akeel Austin / Public Domain"
+        fact: "Known as 'Le Clairon' (The Bugle) due to its distinctive shape, the FAMAS is a bullpup rifle that was the standard French service rifle from 1978 until the HK416F began replacing it in 2017.",
+        imageCredit: "Photo: U.S. Marine Corps photo by Staff Sgt. Akeel Austin / Public Domain",
+        recognitionFeatures: {
+            configuration: "Bullpup with the magazine behind the grip.",
+            handguard: "Very distinctive full-length carry handle running along the top, which earned it the nickname 'Le Clairon' (the bugle).",
+            optics: "Sights are built into the carry handle. No top rail on the F1.",
+            magazine: "Straight 25-round magazine on the F1; 30-round STANAG on the G2. There is a folding bipod at the front."
+        }
     },
     {
         id: 81,
@@ -2730,12 +3246,18 @@ window.equipmentData = [
         origin: "Israel",
         coords: [32.0853, 34.7818],
         image: "assets/IWI_Tavor.jpg",
-        specs: { speed: "N/A", armament: "5.56x45mm", effectiveRange: "500 m" },
+        specs: { speed: "750–950 rounds/min", armament: "5.56x45mm", effectiveRange: "550 m" },
         inService: 2001,
-        users: ["Israel", "India", "Thailand", "Vietnam", "Ukraine"],
+        users: ["Israel", "India", "Thailand", "Vietnam", "Ukraine", "Azerbaijan", "Brazil", "Colombia", "Georgia", "Mexico", "Philippines", "Portugal", "Turkey", "Kenya", "Nigeria"],
         status: "Active",
         fact: "The Tavor is a bullpup rifle that was selected as the standard infantry weapon of the IDF, replacing the M16/M4 family, and has been exported to over 25 countries.",
-        imageCredit: "Photo: Zajje / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Zajje / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            configuration: "Bullpup. The X95 version has a compact, enclosed polymer body.",
+            handguard: "Smooth polymer body, often with a trigger guard that wraps round the whole hand.",
+            optics: "Top rail, usually carrying a Meprolight red dot.",
+            magazine: "30-round STANAG magazine behind the grip."
+        }
     },
     {
         id: 82,
@@ -2751,11 +3273,17 @@ window.equipmentData = [
             "Photo: Mike Weston ABIPP/MOD / OGL v1.0",
             "Photo: Steve Dock/MOD / OGL v1.0"
         ],
-        specs: { speed: "N/A", armament: "5.56x45mm", effectiveRange: "400 m" },
-        inService: 1987,
-        users: ["United Kingdom", "Jamaica"],
+        specs: { speed: "610–775 rounds/min", armament: "5.56x45mm", effectiveRange: "400 m" },
+        inService: 1985,
+        users: ["United Kingdom", "Jamaica", "Ukraine", "Nepal", "Bolivia", "Mozambique", "Papua New Guinea", "Sierra Leone", "Zimbabwe"],
         status: "Active",
-        fact: "The SA80 (L85) is the standard issue service rifle of the British Armed Forces. After initial reliability issues, it was significantly upgraded by Heckler & Koch into the highly reliable A2 and A3 variants."
+        fact: "The SA80 (L85) is the standard issue service rifle of the British Armed Forces. After initial reliability issues, it was significantly upgraded by Heckler & Koch into the highly reliable A2 and A3 variants.",
+        recognitionFeatures: {
+            configuration: "Bullpup. The A3 version is finished in Flat Dark Earth.",
+            handguard: "Rail handguard: a Daniel Defense rail on the A2/A3. The A3 is finished in Flat Dark Earth.",
+            optics: "SUSAT scope on older models, or ACOG/ELCAN on later ones, on a top rail.",
+            magazine: "30-round STANAG magazine behind the grip. The cocking handle is on the right."
+        }
     },
     {
         id: 83,
@@ -2764,14 +3292,21 @@ window.equipmentData = [
         origin: "Germany",
         coords: [51.2993, 8.4168],
         image: "assets/G36.jpg",
-        specs: { speed: "N/A", armament: "5.56x45mm", effectiveRange: "800 m" },
+        specs: { speed: "750 rounds/min", armament: "5.56x45mm", effectiveRange: "600 m" },
         inService: 1997,
-        users: ["Germany", "Spain", "Saudi Arabia", "United Kingdom"],
-        status: "Active",
-        imageCredit: "Photo: KASP / Wikimedia Commons / CC BY-SA 4.0"
+        users: ["Germany", "Spain", "Saudi Arabia", "Lithuania", "Latvia", "Portugal", "Mexico", "Malaysia", "Philippines"],
+        status: "Active - Being Replaced (Germany)",
+        imageCredit: "Photo: KASP / Wikimedia Commons / CC BY-SA 4.0",
+        fact: "In 2012 reports said the German Army's G36 lost accuracy when it overheated in long firefights in Afghanistan. The dispute made national news, though a 2014 government review blamed the ammunition rather than the rifle's design. Germany eventually picked the HK416-based G95A1 to replace it.",
+        recognitionFeatures: {
+            configuration: "Conventional layout with a side-folding skeleton stock.",
+            handguard: "Smooth, rounded black polymer handguard.",
+            optics: "Tall integral carry handle on top, containing a dual 3.5× scope and red-dot optic.",
+            magazine: "Translucent 30-round magazines with studs on the side, which let several be clipped together."
+        }
     },
     {
-        id: 116,
+        id: 333,
         name: "HK416",
         type: "Assault Rifle",
         origin: "Germany",
@@ -2784,11 +3319,17 @@ window.equipmentData = [
             "Photo: Dybdal / Wikimedia Commons / CC BY-SA 2.0",
             "Photo: Armée Française - Opérations militaires / defense.gouv.fr / Etalab-2.0"
         ],
-        specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "600 m" },
-        inService: 2005,
-        users: ["United States", "France", "Norway", "Germany", "Australia", "Netherlands", "20+ countries"],
+        specs: { speed: "850 rounds/min", armament: "5.56x45mm NATO", effectiveRange: "600 m" },
+        inService: 2004,
+        users: ["United States", "France", "Norway", "Germany", "Australia", "Netherlands", "Albania", "Brazil", "Estonia", "Hungary", "Indonesia", "Ireland", "Italy", "Japan", "Jordan", "Lithuania", "Luxembourg", "Malaysia", "Montenegro", "Philippines", "Poland", "Portugal", "Serbia", "Singapore", "Slovakia", "South Korea", "Spain", "Turkey", "Ukraine"],
         status: "Active",
-        fact: "The HK416 is an improved variant of the M4 carbine developed by Heckler & Koch as a more reliable alternative. Used by elite units including US Delta Force and SEAL Team Six, it gained fame as the weapon used in Operation Neptune Spear. France adopted it to replace the FAMAS, and the US Marines use a variant designated M27 IAR."
+        fact: "The HK416 is an improved variant of the M4 carbine developed by Heckler & Koch as a more reliable alternative. Used by elite units including US Delta Force and SEAL Team Six, it gained fame as the weapon used in Operation Neptune Spear. France adopted it to replace the FAMAS, and the US Marines use a variant designated M27 IAR.",
+        recognitionFeatures: {
+            configuration: "AR-15 layout with a gas-piston system and a telescoping stock.",
+            handguard: "Free-floating rail handguard, either quad rail or M-LOK, with a slightly thicker barrel profile than the M4.",
+            optics: "Flat-top rail with flip-up sights and an optic.",
+            magazine: "30-round STANAG magazine; HK steel magazines are common."
+        }
     },
     {
         id: 84,
@@ -2804,25 +3345,37 @@ window.equipmentData = [
             "Photo: Shdowcrwler / Wikimedia Commons / CC BY-SA 3.0",
             "Photo: Brian Armstrong / Wikimedia Commons / CC BY-SA 3.0"
         ],
-        specs: { speed: "N/A", armament: "5.56x45mm", effectiveRange: "800 m" },
+        specs: { speed: "720–850 rounds/min", armament: "5.56x45mm", effectiveRange: "600 m" },
         inService: 2008,
         users: ["Mexico"],
         status: "Active",
-        fact: "The FX-05 'Xiuhcoatl' (Fire Serpent) is an indigenous Mexican rifle designed to replace the G3. It features a design that resembles the G36 but uses a distinct internal mechanism."
+        fact: "The FX-05 'Xiuhcoatl' (Fire Serpent) is an indigenous Mexican rifle designed to replace the G3. It features a design that resembles the G36 but uses a distinct internal mechanism.",
+        recognitionFeatures: {
+            configuration: "Conventional rifle with a side-folding, adjustable stock, resembling the G36.",
+            handguard: "Black polymer handguard and receiver with lower and side accessory rails.",
+            optics: "Integral carry handle with optic and red dot, like the G36.",
+            magazine: "Translucent 30-round magazine."
+        }
     },
     {
-        id: 117,
+        id: 334,
         name: "Vektor LM5 (R5)",
         type: "Assault Rifle",
         origin: "South Africa",
         coords: [-25.7479, 28.2293],
         image: "assets/Vektor_LM5.jpg",
-        specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "500 m" },
+        specs: { speed: "600–750 rounds/min", armament: "5.56x45mm NATO", effectiveRange: "500 m" },
         inService: 1980,
-        users: ["South Africa"],
+        users: ["South Africa", "Burundi", "Rwanda", "Malawi", "Lesotho", "Eswatini", "Republic of the Congo", "Haiti"],
         status: "Active",
         fact: "The Vektor R5 is a South African carbine based on the Israeli Galil, adapted for local conditions. The LM5 is the semi-automatic civilian version. It served as the standard issue carbine for the South African Defence Force and remains in active service, with a 2016 modernization contract extending its lifespan to at least 2020.",
-        imageCredit: "Photo: Craig Lee courtesy of gunsite.co.za / CC BY-SA 3.0"
+        imageCredit: "Photo: Craig Lee courtesy of gunsite.co.za / CC BY-SA 3.0",
+        recognitionFeatures: {
+            configuration: "Galil-derived carbine with a side-folding stock.",
+            handguard: "Longer, ribbed polymer handguard than the Galil's.",
+            optics: "Galil-style flip-up rear sight with night-sight posts.",
+            magazine: "Curved 35-round magazine."
+        }
     },
 
     // === ARMOURED PERSONNEL CARRIERS ===
@@ -2833,12 +3386,18 @@ window.equipmentData = [
         origin: "United States",
         coords: [39.8283, -98.5795],
         image: "assets/HUMVEE.jpg",
-        specs: { speed: "105 km/h", armament: "Various MGs/Launchers", operationalRange: "400 km" },
+        specs: { speed: "113 km/h", armament: "Various MGs/Launchers", operationalRange: "400 km" },
         inService: 1985,
-        users: ["United States", "Afghanistan", "Iraq", "Jordan", "Kuwait", "Kenya", "Honduras", "50+ countries"],
+        users: ["United States", "Afghanistan", "Iraq", "Jordan", "Kuwait", "Kenya", "Honduras", "Canada", "Colombia", "Egypt", "Greece", "Mexico", "Morocco", "Philippines", "Poland", "Saudi Arabia", "Taiwan", "Ukraine"],
         status: "Active",
         fact: "The iconic Humvee (High Mobility Multipurpose Wheeled Vehicle) replaced multiple older vehicles when it entered service in 1985. With over 50 countries using it, the versatile 4x4 can be armed with weapons from M249 SAWs to TOW missiles and serves in roles from troop transport to ambulance.",
-        imageCredit: "Photo: Tobias Nordhausen / Wikimedia Commons / CC BY 2.0"
+        imageCredit: "Photo: Tobias Nordhausen / Wikimedia Commons / CC BY 2.0",
+        recognitionFeatures: {
+            wheels: "4×4 with large off-road tyres set at the extreme corners and very wide track. Portal hubs give it high ground clearance.",
+            hull: "Very wide, low, boxy body with a flat bonnet, a slatted front grille and four doors. Up-armoured versions have thick armoured doors and small windows.",
+            armament: "Usually a roof ring mount carrying an M2 .50 cal, a Mk 19 grenade launcher or an M240, often behind a gunner's shield.",
+            turret: "No turret. The weapon sits on a ring mount behind a gunner's shield or in a small armoured cupola."
+        }
     },
     {
         id: 86,
@@ -2852,7 +3411,13 @@ window.equipmentData = [
         users: ["United Kingdom"],
         status: "Active",
         fact: "The Foxhound LPPV features a V-shaped hull for mine blast protection and modular design allowing the engine to be swapped in just 20-30 minutes. Deployed to Afghanistan and Bosnia, it can carry 6 personnel and reach speeds of 110 km/h while providing MRAP-level protection.",
-        imageCredit: "Photo: Airwolfhound / Wikimedia Commons / CC BY-SA 2.0"
+        imageCredit: "Photo: Airwolfhound / Wikimedia Commons / CC BY-SA 2.0",
+        recognitionFeatures: {
+            wheels: "4×4 with its wheels pushed right out to the corners, well clear of the crew capsule.",
+            hull: "Compact, pod-like V-shaped crew capsule. The engine and drivetrain are a separate front module that can be swapped in the field.",
+            armament: "Lightly armed: an optional roof-mounted 7.62mm GPMG.",
+            turret: "No turret."
+        }
     },
     {
         id: 87,
@@ -2866,7 +3431,13 @@ window.equipmentData = [
         users: ["United Kingdom"],
         status: "Active",
         fact: "The Jackal MWMIK (Mobility Weapon-Mounted Installation Kit) is a high-speed reconnaissance vehicle designed by Supacat for rapid assault and fire support. With a top speed of 130 km/h and 800 km range, it made its combat debut in Afghanistan in 2008, replacing the Land Rover WMIK.",
-        imageCredit: "Photo: Supacat / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Supacat / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "4×4 with large exposed wheels and adjustable air suspension.",
+            hull: "Open-topped with no roof or doors, just a roll cage and stowage bins strapped all over it.",
+            armament: "Heavy weapon (HMG or GMG) on a ring mount over the rear, plus a GPMG at the front for the commander.",
+            turret: "No turret: open weapon mounts."
+        }
     },
     {
         id: 88,
@@ -2877,10 +3448,16 @@ window.equipmentData = [
         image: "assets/Oshkosh.jpg",
         specs: { speed: "105 km/h", armament: "M2/M240/Mk19", operationalRange: "510 km" },
         inService: 2009,
-        users: ["United States", "UAE", "Saudi Arabia", "Croatia", "Ukraine", "Portugal", "Uruguay"],
+        users: ["United States", "United Arab Emirates", "Saudi Arabia", "Croatia", "Ukraine", "Portugal", "Uruguay", "Bahrain", "Iraq", "Morocco", "Poland", "Uzbekistan"],
         status: "Active",
         fact: "The Oshkosh M-ATV combines exceptional mobility with MRAP protection. Featuring a 370hp turbodiesel and advanced TAK-4 suspension with 16 inches of wheel travel, it can maintain 65 mph even with flat tires and traverse terrain impossible for traditional MRAPs.",
-        imageCredit: "Photo: PEOSoldier / U.S. Army / Public Domain"
+        imageCredit: "Photo: PEOSoldier / U.S. Army / Public Domain",
+        recognitionFeatures: {
+            wheels: "4×4 on large tyres with Oshkosh TAK-4 independent suspension, giving it a high, stance-forward look.",
+            hull: "Tall V-shaped armoured cab with large thick armoured windows and four heavy doors, and a short open cargo bed at the rear.",
+            armament: "Roof turret or remote weapon station carrying an M2, M240 or Mk 19.",
+            turret: "O-GPK gunner's turret with transparent armour panels, or a CROWS remote station."
+        }
     },
     {
         id: 89,
@@ -2890,31 +3467,43 @@ window.equipmentData = [
         coords: [-36.7570, 144.2786],
         image: "assets/Bushmaster.jpg",
         specs: { speed: "100 km/h", armament: "7.62mm/12.7mm RWS", operationalRange: "800 km" },
-        inService: 1997,
-        users: ["Australia", "Netherlands", "United Kingdom", "Japan", "Ukraine", "Indonesia", "Jamaica", "Fiji", "New Zealand"],
+        inService: 2004,
+        users: ["Australia", "Netherlands", "United Kingdom", "Japan", "Ukraine", "Indonesia", "Jamaica", "Fiji", "New Zealand", "Spain", "United Arab Emirates", "Libya"],
         status: "Active",
         fact: "The Australian-designed Bushmaster Protected Mobility Vehicle is world-renowned for its V-shaped hull, which deflects blast energy away from the crew, saving countless lives in Iraq and Afghanistan.",
-        imageCredit: "Photo: Ministerie van Defensie / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Ministerie van Defensie / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "4×4 on large single tyres.",
+            hull: "Tall, box-like hull with a V-shaped underside, a wide sloped windscreen with two large panes, and a big rear door.",
+            armament: "Roof-mounted weapon: a 7.62mm or 12.7mm machine gun, or a remote weapon station.",
+            turret: "No turret. The weapon is on a roof ring or a remote weapon station."
+        }
     },
     {
         id: 90,
         name: "BAE ACV",
         type: "APC",
-        origin: "United States",
+        origin: "United States / Italy",
         coords: [39.8283, -98.5795],
         images: [
             "assets/BAE_ACV.jpg",
             "assets/BAE_ACV_Bravo.jpg"
         ],
-        specs: { speed: "105 km/h", armament: "30mm Cannon", operationalRange: "520 km" },
+        specs: { speed: "105 km/h", armament: "12.7mm/40mm RWS (30mm on ACV-30)", operationalRange: "520 km" },
         inService: 2020,
         users: ["United States"],
         status: "Active",
-        fact: "The BAE ACV-30 replaces the aging AAV7 in U.S. Marine Corps service. Capable of swimming at 6 knots and carrying 13 Marines, it features an unmanned turret with 30mm Bushmaster cannon and can reach 65 mph on land while maintaining amphibious assault capabilities.",
+        fact: "The BAE ACV family replaces the ageing AAV7 in US Marine Corps service. Capable of swimming at 6 knots and carrying 13 Marines, the personnel version carries a 12.7mm or 40mm remote weapon station, while the later ACV-30 adds an unmanned turret with a 30mm Bushmaster cannon. On land it can reach 65 mph.",
         imageCredits: [
             "Photo: Kaitlin Kelly / U.S. Marine Corps / Public Domain",
             "Photo: Amphibious Combat Vehicle 180619-M-Z7999-203.jpg / Wikimedia Commons / Public Domain"
-        ]
+        ],
+        recognitionFeatures: {
+            wheels: "8×8, amphibious, derived from the Iveco SuperAV.",
+            hull: "Boat-shaped hull with a sharply angled bow for swimming, tall flat sides and a large rear ramp.",
+            armament: "12.7mm or 40mm remote weapon station; the ACV-30 carries an unmanned 30mm turret.",
+            turret: "Small remote weapon station on the roof, or a 30mm turret on the ACV-30."
+        }
     },
     // Chinese APCs
 
@@ -2925,12 +3514,18 @@ window.equipmentData = [
         origin: "China",
         coords: [35.8617, 104.1954],
         image: "assets/ZBD_04.jpg",
-        specs: { speed: "75 km/h", armament: "30mm cannon", operationalRange: "600 km" },
+        specs: { speed: "65 km/h", armament: "100mm gun + 30mm cannon", operationalRange: "500 km" },
         inService: 2004,
         users: ["China"],
         status: "Active",
-        fact: "The ZBD-04 is amphibious and can swim at speeds up to 30 km/h, making it one of the fastest amphibious IFVs in the world.",
-        imageCredit: "Photo: Dam / Flickr / CC BY 2.0"
+        fact: "The ZBD-04 pairs a 100mm low-pressure gun, which can fire anti-tank missiles, with a 30mm autocannon in the same turret, a layout borrowed from the Russian BMP-3.",
+        imageCredit: "Photo: Dam / Flickr / CC BY 2.0",
+        recognitionFeatures: {
+            wheels: "Tracked, amphibious, with six road wheels per side.",
+            hull: "Boxy, flat hull with a trim vane folded on the front glacis for swimming.",
+            armament: "100mm low-pressure gun/missile launcher with a coaxial 30mm cannon, in the same layout as the Russian BMP-3.",
+            turret: "Turret resembling the BMP-3's, mounted towards the front."
+        }
     },
     {
         id: 92,
@@ -2940,24 +3535,37 @@ window.equipmentData = [
         coords: [35.8617, 104.1954],
         image: "assets/ZBL_08.jpg",
         specs: { speed: "100 km/h", armament: "30mm cannon", operationalRange: "800 km" },
-        inService: 2009,
-        users: ["China", "Venezuela"],
+        inService: 2008,
+        users: ["China", "Venezuela", "Gabon", "Nigeria", "Thailand"],
         status: "Active",
-        fact: "The ZBL-08 is an 8x8 wheeled APC that forms the backbone of China's rapid deployment forces, with over 1,000 units produced.",
-        imageCredit: "Photo: Mil.ru / Ministry of Defence of the Russian Federation / CC BY 4.0"
+        fact: "The ZBL-08 is an 8x8 wheeled APC that forms the backbone of China's rapid deployment forces, with more than 6,000 of the Type 08 family produced.",
+        imageCredit: "Photo: Mil.ru / Ministry of Defence of the Russian Federation / CC BY 4.0",
+        recognitionFeatures: {
+            wheels: "8×8 with even axle spacing.",
+            hull: "Flat-sided hull with a steeply sloped front, the driver at the front left and the engine beside him.",
+            armament: "30mm cannon, often with HJ-73C anti-tank missiles on the turret side.",
+            turret: "Small, low, two-man turret mounted roughly in the centre."
+        }
     },
     {
         id: 93,
         name: "ZSD 89",
-        type: "IFV",
+        type: "APC",
         origin: "China",
         coords: [35.8617, 104.1954],
         image: "assets/ZSD_89.jpg",
-        specs: { speed: "65 km/h", armament: "73mm gun", operationalRange: "500 km" },
-        inService: 1999,
-        users: ["China", "Ethiopia", "Nigeria", "Sri Lanka", "Zimbabwe"],
+        specs: { speed: "65 km/h", armament: "12.7mm QJC-88 HMG", operationalRange: "500 km" },
+        inService: 1990,
+        users: ["China", "Ethiopia", "Nigeria", "Sri Lanka", "Zimbabwe", "Myanmar"],
         status: "Active",
-        imageCredit: "Photo: Chamal Pathirana / Wikimedia Commons / CC BY-SA 3.0"
+        imageCredit: "Photo: Chamal Pathirana / Wikimedia Commons / CC BY-SA 3.0",
+        fact: "The Type 89 (ZSD-89) was developed from the earlier Type 85 armoured personnel carrier and was first shown publicly in 1999. About 1,000 were built for the People's Liberation Army, and it is fully amphibious, driven through the water by its tracks.",
+        recognitionFeatures: {
+            wheels: "Tracked, with five road wheels per side.",
+            hull: "Low, flat, boxy amphibious hull with a sloped front, the engine at the front right and a rear troop door.",
+            armament: "12.7mm heavy machine gun on a roof mount, usually behind a shield.",
+            turret: "No turret: an open cupola mount."
+        }
     },
 
     // US IFVs
@@ -2968,40 +3576,58 @@ window.equipmentData = [
         origin: "United States",
         coords: [39.8283, -98.5795],
         image: "assets/Bradley_Fighting_Vehicle.jpg",
-        specs: { speed: "66 km/h", armament: "25mm Bushmaster, TOW", operationalRange: "400 km" },
+        specs: { speed: "66 km/h", armament: "25mm Bushmaster, TOW", operationalRange: "480 km" },
         inService: 1981,
         users: ["United States", "Saudi Arabia", "Croatia", "Lebanon", "Ukraine"],
         status: "Active",
-        fact: "The M2 Bradley is amphibious and can reach speeds of 7.2 km/h in water, powered by its tracks, making it capable of crossing rivers and water obstacles.",
-        imageCredit: "Photo: Sgt. Timothy Kingston / U.S. Army / Public Domain"
+        fact: "Early M2 Bradleys could swim at 7.2 km/h behind an inflatable flotation screen, but the extra armour added from the M2A2 onwards made today's Bradleys too heavy to float.",
+        imageCredit: "Photo: Sgt. Timothy Kingston / U.S. Army / Public Domain",
+        recognitionFeatures: {
+            wheels: "Tracked, with six road wheels per side and return rollers. Thick side skirts cover the upper suspension.",
+            hull: "Tall, slab-sided, boxy hull, often covered in BUSK appliqué armour or ERA tiles, with a large rear ramp.",
+            armament: "25mm M242 Bushmaster cannon plus a twin TOW missile launcher box on the left side of the turret.",
+            turret: "Two-man turret offset to the right, with the folding TOW box on its left side."
+        }
     },
     {
         id: 95,
         name: "Stryker ICV",
         type: "APC",
-        origin: "United States",
+        origin: "Canada / United States",
         coords: [47.1158, -122.5695],
         image: "assets/Stryker.jpg",
         specs: { speed: "100 km/h", armament: "M2 .50 Cal OR MK19", operationalRange: "500 km" },
         inService: 2002,
-        users: ["United States", "Thailand", "North Macedonia", "Ukraine"],
+        users: ["United States", "Thailand", "North Macedonia", "Ukraine", "Bulgaria", "Argentina"],
         status: "Active",
         fact: "The Stryker family of vehicles is named after two U.S. soldiers who posthumously received the Medal of Honor: PFC Stuart S. Stryker (WWII) and SP4 Robert F. Stryker (Vietnam).",
-        imageCredit: "Photo: U.S. Army / Public Domain"
+        imageCredit: "Photo: U.S. Army / Public Domain",
+        recognitionFeatures: {
+            wheels: "8×8 with even axle spacing.",
+            hull: "Tall, flat, slab-sided hull, often fitted with slat cage armour, with a large rear ramp.",
+            armament: "M2 .50 cal or Mk 19 on a remote weapon station. Later variants carry a 30mm cannon (XM1296 Dragoon).",
+            turret: "Small remote weapon station; no crewed turret."
+        }
     },
     {
         id: 96,
         name: "Boxer",
         type: "APC",
-        origin: "Germany",
+        origin: "Germany / Netherlands",
         coords: [51.1657, 10.4515],
         image: "assets/Boxer.jpg",
-        specs: { speed: "105 km/h", armament: "30mm cannon", operationalRange: "1000 km" },
-        inService: 2009,
-        users: ["Germany", "Netherlands", "Lithuania", "Australia", "United Kingdom", "Qatar", "Slovenia"],
+        specs: { speed: "105 km/h", armament: "12.7mm RWS to 30mm turret (by module)", operationalRange: "1000 km" },
+        inService: 2011,
+        users: ["Germany", "Netherlands", "Lithuania", "Australia", "United Kingdom", "Qatar", "Ukraine"],
         status: "Active",
         fact: "The Boxer features a modular design with interchangeable mission modules, allowing it to serve in roles from infantry transport to battlefield ambulance, reconnaissance, or command vehicle.",
-        imageCredit: "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 4.0 — image modified (symbols removed)"
+        imageCredit: "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 4.0 — image modified (symbols removed)",
+        recognitionFeatures: {
+            wheels: "8×8, very large and heavy.",
+            hull: "Very tall, boxy hull made of two parts: a drive module and an interchangeable mission module that slots on top.",
+            armament: "Ranges from a remote weapon station to a 30mm turret (the Puma/RT-60 turret) depending on the module.",
+            turret: "Remote weapon station or a large turret on the mission module."
+        }
     },
     {
         id: 154,
@@ -3017,11 +3643,17 @@ window.equipmentData = [
             "Photo: Italian Army / esercito.difesa.it / CC BY 2.5",
             "Photo: Mario Antonio Pena Zapatería / Flickr / CC BY-SA 2.0"
         ],
-        specs: { speed: "105 km/h", armament: "105mm OTO Melara", operationalRange: "800 km" },
+        specs: { speed: "108 km/h", armament: "105mm OTO Melara", operationalRange: "800 km" },
         inService: 1991,
-        users: ["Italy", "Spain", "Jordan", "Oman", "Ukraine"],
+        users: ["Italy", "Spain", "Jordan", "Oman", "Ukraine", "Brazil"],
         status: "Active",
-        fact: "The B1 Centauro is a wheeled 8x8 tank destroyer developed by IVECO and OTO Melara for the Italian Army. Its 105mm rifled gun is compatible with standard NATO ammunition and features the same TURMS fire control system used on the Ariete MBT. With a top speed of 105 km/h and 800km range, it offers exceptional strategic mobility - Italy produced 400 units while Spain operates 88 as the VRC-105."
+        fact: "The B1 Centauro is a wheeled 8x8 tank destroyer developed by IVECO and OTO Melara for the Italian Army. Its 105mm rifled gun is compatible with standard NATO ammunition and features the same TURMS fire control system used on the Ariete MBT. With a top speed of 105 km/h and 800km range, it offers exceptional strategic mobility - Italy produced 400 units while Spain operates 88 as the VRC-105.",
+        recognitionFeatures: {
+            wheels: "8×8 with the axles widely spaced.",
+            hull: "Low, flat hull with a sloped front.",
+            armament: "Long 105mm rifled gun with a fume extractor and a muzzle brake, often mistaken for a tank's gun.",
+            turret: "Large, tank-like turret mounted towards the rear."
+        }
     },
     {
         id: 152,
@@ -3035,7 +3667,7 @@ window.equipmentData = [
         ],
         specs: { speed: "100 km/h", armament: "25mm autocannon, 7.62mm MG", range: "750 km" },
         inService: 2008,
-        users: ["France", "Qatar"],
+        users: ["France"],
         status: "Active",
         fact: "The VBCI (Véhicule Blindé de Combat d'Infanterie) is a French wheeled infantry fighting vehicle designed to replace the tracked AMX-10P. It features a modular aluminum hull with add-on titanium armor and provides high mobility and protection for infantry squads.",
         recognitionFeatures: {
@@ -3050,7 +3682,7 @@ window.equipmentData = [
         ]
     },
     {
-        id: 153,
+        id: 335,
         name: "Borsuk",
         type: "IFV",
         origin: "Poland",
@@ -3059,8 +3691,8 @@ window.equipmentData = [
             "assets/Borsuk.jpg",
             "assets/Borsuk_Bravo.jpg"
         ],
-        specs: { speed: "65 km/h", armament: "30mm Mk44S, 2x Spike-LR", operationalRange: "600 km" },
-        inService: 2023,
+        specs: { speed: "65 km/h", armament: "30mm Mk44S, 2x Spike-LR", operationalRange: "550 km" },
+        inService: 2025,
         users: ["Poland"],
         status: "Active",
         fact: "The Borsuk is a fully amphibious modern IFV featuring a remote-controlled ZSSW-30 turret and composite rubber tracks, designed to replace Poland's Soviet-era BWP-1 fleet.",
@@ -3076,7 +3708,7 @@ window.equipmentData = [
         ]
     },
     {
-        id: 154,
+        id: 336,
         name: "K808 White Tiger",
         type: "APC",
         origin: "South Korea",
@@ -3086,8 +3718,8 @@ window.equipmentData = [
             "assets/K808_Bravo.jpg"
         ],
         specs: { speed: "100 km/h", armament: "12.7mm HMG or 40mm AGL", operationalRange: "700 km" },
-        inService: 2016,
-        users: ["South Korea", "Peru"],
+        inService: 2018,
+        users: ["South Korea"],
         status: "Active",
         fact: "The K808 White Tiger is an 8x8 amphibious wheeled armored personnel carrier developed by Hyundai Rotem. It features run-flat tires, a central tire inflation system, and water jets for crossing rivers, replacing older tracked vehicles in the ROK Army.",
         recognitionFeatures: {
@@ -3102,7 +3734,7 @@ window.equipmentData = [
         ]
     },
     {
-        id: 155,
+        id: 337,
         name: "Patria AMV",
         type: "APC",
         origin: "Finland",
@@ -3110,14 +3742,14 @@ window.equipmentData = [
         image: "assets/Patria_AMV.jpg",
         specs: { speed: "100 km/h", armament: "Modular (up to 105mm/120mm)", operationalRange: "800 km" },
         inService: 2004,
-        users: ["Finland", "Poland", "Slovenia", "Croatia", "South Africa", "UAE"],
+        users: ["Finland", "Poland", "Slovenia", "Croatia", "South Africa", "United Arab Emirates", "Slovakia", "Sweden"],
         status: "Active",
         fact: "The Patria AMV (Armored Modular Vehicle) is a multi-role 8x8 military vehicle known for its modular design, allowing it to be fitted with various weapon systems ranging from machine guns to 120mm cannons.",
         recognitionFeatures: {
             wheels: "8x8 configuration with independent hydropneumatic suspension.",
-            hull: "High ground clearance and all-welded steel hull.",
-            design: "Driver front-left, engine front-right. Large rear ramp for troops.",
-            modular: "Roof can accept various turrets (remote weapon stations, medium caliber turrets, or heavy cannon systems)."
+            hull: "High ground clearance and all-welded steel hull. Driver front-left, engine front-right, large rear ramp for troops.",
+            armament: "Varies by version, from remote weapon stations to medium-calibre turrets or heavy cannon systems.",
+            turret: "Modular roof that accepts different turrets or a remote weapon station."
         },
         imageCredit: "Photo: Ex13 / Wikimedia Commons / CC BY-SA 3.0"
     },
@@ -3133,13 +3765,19 @@ window.equipmentData = [
         users: ["Germany"],
         status: "Active",
         fact: "The Puma is one of the world's best-protected IFVs, featuring modular armor that can be up-armored for combat or removed for air transport.",
-        imageCredit: "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 4.0 — image modified (symbols removed)"
+        imageCredit: "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 4.0 — image modified (symbols removed)",
+        recognitionFeatures: {
+            wheels: "Tracked, with six road wheels per side under thick armour skirts.",
+            hull: "Very boxy, flat-sided hull with heavy modular armour panels and a high, flat roof.",
+            armament: "30mm MK30-2 cannon, with a Spike-LR missile launcher box on the turret side.",
+            turret: "Small, low, uncrewed remote turret with a box-shaped missile launcher beside it."
+        }
     },
     {
-        id: 143,
+        id: 338,
         name: "CV90",
         type: "IFV",
-        origin: "Sweden / Czech Republic / Lithuania",
+        origin: "Sweden",
         coords: [60.1282, 18.6435],
         images: [
             "assets/CV90.jpg",
@@ -3149,16 +3787,22 @@ window.equipmentData = [
             "Photo: BAE Systems / Public Domain",
             "Photo: Andrii Nikolaienko / Pexels / CC0 1.0"
         ],
-        specs: { speed: "70 km/h", armament: "30mm/35mm/40mm cannon", operationalRange: "300 km" },
-        inService: 1993,
-        users: ["Sweden", "Norway", "Finland", "Denmark", "Netherlands", "Estonia", "Switzerland", "Czech Republic", "Slovakia", "Ukraine"],
+        specs: { speed: "70 km/h", armament: "30mm/35mm/40mm cannon", operationalRange: "320 km (off-road), up to 900 km (road)" },
+        inService: 1994,
+        users: ["Sweden", "Norway", "Finland", "Denmark", "Netherlands", "Estonia", "Switzerland", "Slovakia", "Ukraine"],
         status: "Active",
-        fact: "The CV90 (Combat Vehicle 90) is a highly successful Swedish infantry fighting vehicle family developed by BAE Systems Hägglunds. While originally built in Sweden, production is now decentralized with assembly in Czech Republic and planned manufacturing in Lithuania. The platform is extremely modular, with variants mounting 30mm, 35mm, or 40mm autocannons, and even 105mm/120mm guns for light tank configurations. Over 1,300 have been produced and it serves in 10 countries."
+        fact: "The CV90 (Combat Vehicle 90) is a highly successful Swedish infantry fighting vehicle family developed by BAE Systems Hägglunds. While originally built in Sweden, production is now decentralized with assembly in Czech Republic and planned manufacturing in Lithuania. The platform is extremely modular, with variants mounting 30mm, 35mm, or 40mm autocannons, and even 105mm/120mm guns for light tank configurations. Over 1,300 have been produced and it serves in 10 countries.",
+        recognitionFeatures: {
+            wheels: "Tracked, with seven road wheels per side.",
+            hull: "Angular hull with a sharply wedge-shaped front, and a rear door for troops.",
+            armament: "30mm, 35mm or 40mm cannon depending on the user.",
+            turret: "Angular, faceted two-man turret mounted centrally, with a low silhouette."
+        }
     },
     {
         id: 98,
         name: "AJAX",
-        type: "IFV",
+        type: "Reconnaissance Vehicle",
         origin: "United Kingdom",
         coords: [55.3781, -3.4360],
         images: [
@@ -3172,8 +3816,14 @@ window.equipmentData = [
         specs: { speed: "70 km/h", armament: "40mm CTAS40", operationalRange: "500 km" },
         inService: 2025,
         users: ["United Kingdom"],
-        status: "Active",
-        fact: "The AJAX features advanced digital architecture with 360-degree situational awareness systems, replacing the British Army's aging Combat Vehicle Reconnaissance (Tracked) fleet."
+        status: "Limited Service - Troubled (IOC withdrawn 2026)",
+        fact: "The AJAX features advanced digital architecture with 360-degree situational awareness systems, replacing the British Army's aging Combat Vehicle Reconnaissance (Tracked) fleet.",
+        recognitionFeatures: {
+            wheels: "Tracked, with seven road wheels per side; noticeably large and heavy.",
+            hull: "Very tall, slab-sided ASCOD-derived hull, much bigger than the CVR(T) it replaces.",
+            armament: "40mm CT40 cased telescoped cannon.",
+            turret: "Large, angular two-man turret with sensor heads on top."
+        }
     },
     {
         id: 314,
@@ -3186,10 +3836,10 @@ window.equipmentData = [
             "assets/FV510_Warrior_Bravo.jpg"
         ],
         specs: { speed: "75 km/h", armament: "30mm L21A1 RARDEN cannon", operationalRange: "660 km" },
-        inService: 1988,
+        inService: 1987,
         users: ["United Kingdom", "Kuwait"],
         status: "Active - Being Withdrawn",
-        fact: "The FV510 Warrior has been the backbone of British mechanized infantry since 1988, carrying a section of troops into battle alongside the Challenger 2 tanks it escorts. A planned mid-life upgrade (WCSP) was cancelled in 2021 after major cost overruns, and the Army is now retiring Warrior in favour of the wheeled Boxer for the mechanized infantry role. It saw extensive combat in the Gulf War, Kosovo, Iraq and Afghanistan.",
+        fact: "The FV510 Warrior has been the backbone of British mechanized infantry since 1987, carrying a section of troops into battle alongside the Challenger 2 tanks it escorts. A planned mid-life upgrade (WCSP) was cancelled in 2021 after major cost overruns, and the Army is now retiring Warrior in favour of the wheeled Boxer for the mechanized infantry role. It saw extensive combat in the Gulf War, Kosovo, Iraq and Afghanistan.",
         recognitionFeatures: {
             hull: "Long, low, boxy tracked hull typical of late-Cold-War IFV design, with sloped glacis plate and a rear-mounted troop compartment with two roof hatches for dismounts.",
             turret: "Compact, low-set two-man turret positioned centrally on the hull — noticeably plainer and more angular than the AJAX's modern faceted turret.",
@@ -3213,7 +3863,13 @@ window.equipmentData = [
         users: ["Israel"],
         status: "Active",
         fact: "The Namer (Hebrew for 'leopard') is based on the Merkava tank chassis and is one of the world's most heavily armored APCs. Weighing 60 tons with advanced armor protection, it can carry 9 troops plus 3 crew and was specifically designed for urban combat operations.",
-        imageCredit: "Photo: Ishaiabigail / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Ishaiabigail / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "Tracked Merkava IV chassis with six large road wheels per side and heavy side skirts.",
+            hull: "Very heavily armoured, tall Merkava-style hull with the engine at the front and a large rear ramp.",
+            armament: "12.7mm or 7.62mm machine gun on a remote weapon station. Later versions carry a 30mm turret.",
+            turret: "Remote weapon station on the roof, often with the Trophy active-protection radar panels on the sides."
+        }
     },
     {
         id: 309,
@@ -3255,35 +3911,53 @@ window.equipmentData = [
         users: ["Russia", "Kazakhstan", "Belarus"],
         status: "Active",
         fact: "The BTR-82A features an upgraded 30mm autocannon and advanced fire control system, making it significantly more lethal than previous BTR variants.",
-        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "8×8, boat-shaped and amphibious.",
+            hull: "Boat-shaped hull with sloped sides and side doors between the second and third axles.",
+            armament: "30mm 2A72 cannon with a coaxial 7.62mm PKTM.",
+            turret: "Small, cone-shaped turret at the front of the vehicle."
+        }
     },
     {
         id: 101,
         name: "BMP-2",
         type: "IFV",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [61.5240, 105.3188],
         image: "assets/BMP_2.jpg",
         specs: { speed: "65 km/h", armament: "30mm 2A42", operationalRange: "600 km" },
         inService: 1980,
-        users: ["Russia", "India", "Finland", "Iran"],
+        users: ["Russia", "India", "Finland", "Iran", "Algeria", "Armenia", "Azerbaijan", "Belarus", "Czech Republic", "Kazakhstan", "Kuwait", "Slovakia", "Sri Lanka", "Ukraine", "Vietnam", "Yemen"],
         status: "Active",
         fact: "The BMP-2 replaced the 73mm gun of the BMP-1 with a versatile 30mm autocannon capable of high-elevation fire against helicopters and low-flying aircraft.",
-        imageCredit: "Photo: Falshuivomonetchik / Wikimedia Commons / Public Domain"
+        imageCredit: "Photo: Falshuivomonetchik / Wikimedia Commons / Public Domain",
+        recognitionFeatures: {
+            wheels: "Tracked, with six road wheels per side and return rollers.",
+            hull: "Very low, flat hull with a steep, ribbed front glacis, and two rear doors.",
+            armament: "Long, thin 30mm 2A42 cannon, with a Konkurs or Fagot ATGM launcher on the turret roof.",
+            turret: "Low, cone-shaped, two-man turret."
+        }
     },
     {
         id: 102,
         name: "BMP-3",
         type: "IFV",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [61.5240, 105.3188],
         image: "assets/BMP_3.jpg",
-        specs: { speed: "70 km/h", armament: "100mm gun", operationalRange: "600 km" },
+        specs: { speed: "72 km/h", armament: "100mm gun", operationalRange: "600 km" },
         inService: 1987,
-        users: ["Russia", "UAE", "Kuwait", "South Korea"],
+        users: ["Russia", "United Arab Emirates", "Kuwait", "South Korea", "Azerbaijan", "Cyprus", "Indonesia", "Iraq", "Turkmenistan", "Venezuela"],
         status: "Active",
         fact: "The BMP-3 is unique among IFVs with its 100mm gun that can fire both conventional rounds and anti-tank guided missiles.",
-        imageCredit: "Photo: Vovvan / Wikimedia Commons / CC BY 3.0"
+        imageCredit: "Photo: Vovvan / Wikimedia Commons / CC BY 3.0",
+        recognitionFeatures: {
+            wheels: "Tracked, with six road wheels per side.",
+            hull: "Flat, boxy hull with the engine at the rear, and a trim vane on the front for swimming.",
+            armament: "100mm low-pressure gun with a coaxial 30mm cannon and a 7.62mm machine gun. Two bow machine guns sit in the front corners of the hull.",
+            turret: "Turret mounted near the front."
+        }
     },
     {
         id: 103,
@@ -3293,11 +3967,17 @@ window.equipmentData = [
         coords: [61.5240, 105.3188],
         image: "assets/BTR_90.jpg",
         specs: { speed: "100 km/h", armament: "30mm 2A42", operationalRange: "800 km" },
-        inService: 2004,
+        inService: 2008,
         users: ["Russia"],
         status: "Limited Service",
         fact: "Despite being one of the most advanced Russian APCs, the BTR-90 was produced in limited numbers due to high costs.",
-        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "8×8, larger and longer than the BTR-80.",
+            hull: "Boat-shaped hull with a steep front and side doors.",
+            armament: "30mm 2A42 cannon plus a Konkurs ATGM launcher (the BMP-2 turret).",
+            turret: "BMP-2-style cone-shaped turret."
+        }
     },
     {
         id: 179,
@@ -3308,6 +3988,7 @@ window.equipmentData = [
         image: "assets/TULPAR.jpg",
         specs: { speed: "70 km/h", armament: "30mm cannon / ATGM", operationalRange: "600 km" },
         inService: 2015,
+        inServiceEstimated: true,
         users: ["Turkey"],
         status: "Prototype / Trials",
         recognitionFeatures: {
@@ -3328,12 +4009,18 @@ window.equipmentData = [
         origin: "Iran",
         coords: [32.4279, 53.6880],
         image: "assets/Rakhsh.jpg",
-        specs: { speed: "105 km/h", armament: "12.7mm MG", operationalRange: "700 km" },
+        specs: { speed: "80 km/h", armament: "12.7mm MG", operationalRange: "700 km (claimed)" },
         inService: 2011,
-        users: ["Iran"],
+        users: ["Iran", "Sudan"],
         status: "Active",
         fact: "Named after the mythical horse of Persian hero Rostam, the Rakhsh is Iran's first domestically produced wheeled APC.",
-        imageCredit: "Photo: Amin Ahouei / Tasnim News Agency / CC BY 4.0"
+        imageCredit: "Photo: Amin Ahouei / Tasnim News Agency / CC BY 4.0",
+        recognitionFeatures: {
+            wheels: "4×4 with large single tyres.",
+            hull: "Boxy, angular armoured hull with a sharply sloped front and small vision blocks.",
+            armament: "12.7mm or 7.62mm machine gun on a roof mount.",
+            turret: "No turret: a roof hatch with a machine-gun mount."
+        }
     },
     {
         id: 105,
@@ -3342,12 +4029,18 @@ window.equipmentData = [
         origin: "Iran",
         coords: [32.4279, 53.6880],
         image: "assets/Boragh.jpg",
-        specs: { speed: "65 km/h", armament: "12.7mm MG", operationalRange: "500 km" },
+        specs: { speed: "65 km/h", armament: "12.7mm MG", operationalRange: "550 km (claimed)" },
         inService: 2000,
-        users: ["Iran"],
+        users: ["Iran", "Sudan"],
         status: "Active",
-        fact: "The Boragh is based on the Soviet BMP-1 design but features significant Iranian modifications including improved armor and NBC protection.",
-        imageCredit: "Photo: M.ATF / military.ir / CC BY-SA 3.0"
+        fact: "The Boragh is based on the Chinese Type 86, a licence-built Soviet BMP-1, but features significant Iranian modifications including improved armor and NBC protection.",
+        imageCredit: "Photo: M.ATF / military.ir / CC BY-SA 3.0",
+        recognitionFeatures: {
+            wheels: "Tracked, with six road wheels per side and return rollers.",
+            hull: "BMP-1-style low hull with a long, sloped, ribbed front glacis and a raised rear troop compartment.",
+            armament: "12.7mm machine gun on the roof in place of the BMP-1's 73mm turret.",
+            turret: "No turret on the APC version: a roof weapon mount."
+        }
     },
 
 
@@ -3355,17 +4048,23 @@ window.equipmentData = [
     // Chinese Bridging
     {
         id: 106,
-        name: "Type 05",
+        name: "ZBD-05",
         type: "IFV",
         origin: "China",
         coords: [35.8617, 104.1954],
         image: "assets/Type_05.jpg",
-        specs: { speed: "54 km/h", armament: "30mm cannon", operationalRange: "500 km" },
+        specs: { speed: "65 km/h", armament: "30mm cannon", operationalRange: "500 km" },
         inService: 2005,
-        users: ["China"],
+        users: ["China", "Venezuela", "Thailand"],
         status: "Active",
-        fact: "It is the world's fastest amphibious armoured fighting vehicle.",
-        imageCredit: "Photo: Mil.ru / Ministry of Defence of the Russian Federation / CC BY 4.0"
+        fact: "It is one of the fastest-swimming armoured vehicles in service, planing at about 30 km/h on water.",
+        imageCredit: "Photo: Mil.ru / Ministry of Defence of the Russian Federation / CC BY 4.0",
+        recognitionFeatures: {
+            wheels: "Tracked, with six road wheels per side that retract when it swims at high speed.",
+            hull: "Flat-bottomed, boat-like planing hull with a large folding bow plane at the front and flaps at the rear.",
+            armament: "30mm cannon with a coaxial 7.62mm machine gun on the ZBD-05. The ZTD-05 tank variant carries a 105mm gun.",
+            turret: "Small, low turret towards the front."
+        }
     },
 
 
@@ -3374,15 +4073,21 @@ window.equipmentData = [
         id: 107,
         name: "MTU-72",
         type: "Armoured Vehicle Launched Bridge",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [61.5240, 105.3188],
         image: "assets/MTU_72.jpg",
         specs: { speed: "60 km/h", armament: "None", operationalRange: "450 km" },
         inService: 1974,
-        users: ["Russia", "Ukraine", "Syria", "Poland"],
+        users: ["Russia", "Ukraine", "Syria"],
         status: "Active",
         fact: "Based on the T-72 tank chassis, the MTU-72 can lay a 20-meter bridge in approximately 3 minutes under combat conditions.",
-        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "Tracked T-72 chassis with six road wheels per side.",
+            hull: "T-72 tank hull with the turret replaced by a bridge-launching mechanism.",
+            armament: "Unarmed.",
+            turret: "No turret. A long two-section bridge lies folded on top of the hull and extends forward over the bow to span a gap."
+        }
     },
     {
         id: 108,
@@ -3391,16 +4096,22 @@ window.equipmentData = [
         origin: "Russia",
         coords: [61.5240, 105.3188],
         image: "assets/TMM_6.jpg",
-        specs: { speed: "60 km/h", armament: "None", operationalRange: "1000 km" },
+        specs: { speed: "70 km/h", armament: "None", operationalRange: "1,100 km" },
         inService: 2000,
         users: ["Russia", "Azerbaijan", "Syria", "Vietnam"],
         status: "Active",
         fact: "The TMM-6 is a versatile truck-mounted scissor bridge system that can be transported long distances on roads and deployed to create river crossings.",
-        imageCredit: "Photo: VoidWanderer / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: VoidWanderer / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "8×8 MZKT-7930 heavy truck, according to Wikipedia.",
+            hull: "Large truck with an unarmoured cab at the front.",
+            armament: "Unarmed.",
+            turret: "No turret. A folded scissor-bridge section is carried on the back and unfolds into a 17 m span."
+        }
     },
 
     {
-        id: 109,
+        id: 339,
         name: "BMR-3M",
         type: "Mine-Clearing Vehicle",
         origin: "Russia",
@@ -3411,24 +4122,36 @@ window.equipmentData = [
         users: ["Russia"],
         status: "Active",
         fact: "The BMR-3M 'Vepr' is an advanced mine-clearing vehicle based on the T-90 tank chassis. Using its KMT-7 mine trawl with solid steel wheels and electromagnetic attachments, it can clear paths through minefields at 5-12 km/h while protected by heavy armor and ERA.",
-        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "Tracked T-90 chassis with six road wheels per side.",
+            hull: "Tank hull without a turret, with a raised armoured crew compartment and a plough or mine-roller frame at the front.",
+            armament: "12.7mm heavy machine gun on the roof.",
+            turret: "No turret. Large KMT-7 mine rollers or a plough are mounted on the front."
+        }
     },
     {
-        id: 110,
+        id: 340,
         name: "GMZ-3",
         type: "Minelayer",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         image: "assets/GMZ_3.jpg",
-        specs: { speed: "60 km/h", armament: "14.5mm MG", operationalRange: "500 km" },
+        specs: { speed: "60 km/h", armament: "7.62mm PKT MG", operationalRange: "500 km" },
         inService: 1984,
-        users: ["Russia", "Armenia", "Azerbaijan", "Belarus", "Kazakhstan", "Kyrgyzstan", "Moldova", "Tajikistan", "Turkmenistan", "Ukraine", "Uzbekistan"],
+        users: ["Russia", "Belarus", "Kazakhstan", "Moldova", "Turkmenistan", "Ukraine", "Uzbekistan"],
         status: "Active",
         fact: "The GMZ-3 tracked minelayer can carry 208 anti-tank mines and rapidly deploy them at up to 16 km/h on the surface or 6 km/h when burying them up to 120mm deep. It automatically lays mines at 5 or 10 meter intervals using a plough assembly.",
-        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "Tracked GM chassis (shared with the 2S3 Akatsiya), with six road wheels per side.",
+            hull: "Long, flat hull with a mine plough and conveyor at the rear that buries the mines.",
+            armament: "Small machine-gun mount on the roof.",
+            turret: "No turret."
+        }
     },
     {
-        id: 152,
+        id: 341,
         name: "Trojan AVRE",
         type: "Combat Engineer Vehicle",
         origin: "United Kingdom",
@@ -3456,35 +4179,47 @@ window.equipmentData = [
 
     // === ELECTRONIC WARFARE ===
     {
-        id: 111,
+        id: 342,
         name: "Krasukha-2",
         type: "Electronic Warfare System",
         origin: "Russia",
         coords: [55.7558, 37.6173],
         image: "assets/Krasukha_2.jpg",
-        specs: { speed: "80 km/h", armament: "None (Jammer)", operationalRange: "250 km" },
+        specs: { speed: "80 km/h", armament: "None (Jammer)", operationalRange: "250 km (claimed)" },
         inService: 2014,
         users: ["Russia", "Algeria", "Iran"],
         status: "Active",
-        fact: "The Krasukha-2 is designed to jam AWACS aircraft and other airborne radars, effectively blinding enemy reconnaissance up to 250 km away.",
-        imageCredit: "Photo: Vitaly V. Kuzmin / Creative Commons Attribution-Share Alike 3.0 Unported"
+        fact: "The Krasukha-2 is designed to jam AWACS aircraft and other airborne radars, reportedly blinding enemy reconnaissance up to 250 km away.",
+        imageCredit: "Photo: Vitaly V. Kuzmin / Creative Commons Attribution-Share Alike 3.0 Unported",
+        recognitionFeatures: {
+            wheels: "8×8 BAZ-6910 heavy-duty truck chassis (some sources say BAZ-6909).",
+            hull: "Large, high-sided truck with a long box-shaped equipment body behind the cab.",
+            armament: "Unarmed: a radar jammer.",
+            turret: "No turret. A large jamming antenna array sits on the back of the truck and folds down when travelling."
+        }
     },
     {
-        id: 112,
+        id: 343,
         name: "R-145BM \"Chaika\"",
         type: "Command and Communication Vehicle",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         image: "assets/R_145BM.jpg",
-        specs: { speed: "80 km/h", armament: "None (Unarmed)", range: "N/A" },
+        specs: { speed: "80 km/h", armament: "None (Unarmed)", operationalRange: "500 km" },
         inService: 1964,
         users: ["Russia", "Ukraine", "Kazakhstan", "Belarus"],
         status: "Active",
         fact: "The R-145BM 'Chaika' (Seagull) is a mobile command post built on the BTR-60 chassis, equipped with advanced radio communications for battlefield coordination.",
-        imageCredit: "Photo: VargaA / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: VargaA / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            wheels: "8×8 BTR-60-based chassis.",
+            hull: "BTR-60 boat-shaped hull with sloped sides and a pointed bow.",
+            armament: "Unarmed.",
+            turret: "No turret. Several whip antennas and a telescopic mast antenna are mounted on the roof."
+        }
     },
     {
-        id: 113,
+        id: 344,
         name: "CZ Bren 2",
         type: "Assault Rifle",
         origin: "Czech Republic",
@@ -3497,14 +4232,20 @@ window.equipmentData = [
             "Photo: Land68 / Wikimedia Commons / CC0 1.0",
             "Photo: Land08 / Wikimedia Commons / CC0 1.0"
         ],
-        specs: { speed: "N/A", armament: "5.56x45mm NATO / 7.62x39mm", effectiveRange: "500 m" },
+        specs: { speed: "850 rounds/min", armament: "5.56x45mm NATO / 7.62x39mm", effectiveRange: "500 m" },
         inService: 2016,
-        users: ["Czech Republic", "Hungary", "France", "Ukraine", "Egypt", "Indonesia", "Slovakia"],
+        users: ["Czech Republic", "Hungary", "France", "Ukraine", "Egypt", "Indonesia", "Slovakia", "Brazil", "Philippines", "Poland", "Portugal", "Mexico", "Argentina", "Vietnam", "Kenya", "Ghana", "Moldova"],
         status: "Active",
-        fact: "The CZ Bren 2 is a highly modular assault rifle featuring a multi-caliber system that allows users to quickly switch between 5.56x45mm NATO and 7.62x39mm by simply changing the barrel, bolt, and magazine well. It's used by Czech forces and French GIGN special forces."
+        fact: "The CZ Bren 2 is a highly modular assault rifle featuring a multi-caliber system that allows users to quickly switch between 5.56x45mm NATO and 7.62x39mm by simply changing the barrel, bolt, and magazine well. It's used by Czech forces and French GIGN special forces.",
+        recognitionFeatures: {
+            configuration: "Conventional modular rifle with an adjustable side-folding stock.",
+            handguard: "Slim aluminium handguard with a top rail and M-LOK slots, and a non-reciprocating side charging handle.",
+            optics: "Monolithic top rail with folding iron sights.",
+            magazine: "Translucent 30-round magazine (5.56mm) or a 7.62×39mm magazine."
+        }
     },
     {
-        id: 114,
+        id: 345,
         name: "Daewoo K2",
         type: "Assault Rifle",
         origin: "South Korea",
@@ -3517,14 +4258,20 @@ window.equipmentData = [
             "Photo: Republic of Korea Armed Forces / Wikimedia Commons / CC BY-SA 2.0",
             "Photo: Sholgunlee / Wikimedia Commons / CC BY 3.0"
         ],
-        specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "500 m" },
+        specs: { speed: "700–900 rounds/min", armament: "5.56x45mm NATO", effectiveRange: "500 m" },
         inService: 1985,
-        users: ["South Korea", "Indonesia", "Iraq", "Cambodia", "Peru", "Philippines", "Nigeria"],
+        users: ["South Korea", "Indonesia", "Iraq", "Cambodia", "Peru", "Philippines", "Nigeria", "Ecuador", "Fiji", "Lebanon", "Mexico", "Nepal", "Senegal", "Thailand"],
         status: "Active",
-        fact: "The Daewoo K2 is a hybrid design combining the robustness of the AK-47's gas piston system with the ergonomics of the M16. Adopted in 1984 to replace the M16A1, it has served as South Korea's standard-issue rifle for over 40 years and features a unique 3-round burst mode alongside semi and full-auto."
+        fact: "The Daewoo K2 is a hybrid design combining the robustness of the AK-47's gas piston system with the ergonomics of the M16. Adopted in 1985 to replace the M16A1, it has served as South Korea's standard-issue rifle for over 40 years and features a unique 3-round burst mode alongside semi and full-auto.",
+        recognitionFeatures: {
+            configuration: "Hybrid layout combining an M16-like receiver with an AK-like gas piston, and a side-folding polymer stock.",
+            handguard: "Ribbed polymer handguard and an M16-style front sight post.",
+            optics: "Iron sights. The K2C1 adds rails.",
+            magazine: "30-round STANAG magazine."
+        }
     },
     {
-        id: 115,
+        id: 346,
         name: "Sako TRG M10",
         type: "Sniper Rifle",
         origin: "Finland",
@@ -3535,24 +4282,36 @@ window.equipmentData = [
         users: ["Finland", "Canada", "Estonia", "Poland", "Sweden"],
         status: "Active",
         fact: "The Sako TRG M10 is a highly modular multi-caliber sniper rifle that allows operators to switch between .338 Lapua Magnum, .300 Winchester Magnum, and 7.62x51mm NATO by simply swapping bolts, barrels, and magazines in the field. Selected as Canada's Multi-Calibre Sniper Weapon in 2022, it delivers sub-MOA accuracy.",
-        imageCredit: "Photo: Ivan 6 / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Ivan 6 / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            configuration: "Bolt-action sniper rifle with a folding, fully adjustable stock.",
+            handguard: "Aluminium chassis with a long rail and side M-LOK attachment points.",
+            optics: "Large variable-power scope on a full-length rail, often with a clip-on thermal imager.",
+            magazine: "Detachable box magazine. Caliber can be changed by swapping the barrel."
+        }
     },
     {
-        id: 116,
+        id: 347,
         name: "SVD Dragunov",
         type: "Sniper Rifle",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         image: "assets/Dragunov.jpg",
         specs: { speed: "N/A", armament: "7.62x54mmR", effectiveRange: "800 m" },
         inService: 1963,
-        users: ["Russia", "China", "India", "Iraq", "Syria", "Ukraine", "Vietnam", "50+ countries"],
+        users: ["Russia", "China", "India", "Iraq", "Syria", "Ukraine", "Vietnam", "Afghanistan", "Albania", "Algeria", "Austria", "Azerbaijan", "Bangladesh", "Belarus", "Bolivia", "Bulgaria", "Central African Republic", "Costa Rica", "Côte d'Ivoire", "Czech Republic", "Egypt", "Finland", "Georgia", "Hungary", "Iran", "Kazakhstan", "Kyrgyzstan", "Latvia", "Lesotho", "Libya", "Mali", "Moldova", "Nicaragua", "Niger", "North Korea", "Pakistan", "Philippines", "Poland", "Senegal", "Serbia", "Slovakia", "Sudan", "Tajikistan", "Turkey", "Turkmenistan", "Uzbekistan", "Venezuela", "Zimbabwe"],
         status: "Active",
-        fact: "The SVD Dragunov is the world's most widely distributed designated marksman rifle. Designed by Yevgeny Dragunov in 1963, over 7 million units have been produced. Unlike traditional sniper rifles, it's semi-automatic and intended to provide squad-level precision fire out to 800 meters, making it one of the most successful military firearms ever created.",
-        imageCredit: "Photo: Hokos / Wikimedia Commons / CC BY-SA 4.0"
+        fact: "The SVD Dragunov is the world's most widely distributed designated marksman rifle. It was designed by Yevgeny Dragunov and adopted by the Soviet Army in 1963. Unlike traditional sniper rifles, it's semi-automatic and intended to provide squad-level precision fire out to 800 meters, making it one of the most successful military firearms ever created.",
+        imageCredit: "Photo: Hokos / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            configuration: "Long, slim semi-automatic rifle with a skeletonised wooden or polymer stock that has a large thumbhole.",
+            handguard: "Ribbed wooden or polymer handguard and a long slotted flash hider.",
+            optics: "PSO-1 4× scope mounted on the left of the receiver.",
+            magazine: "10-round box magazine."
+        }
     },
     {
-        id: 117,
+        id: 348,
         name: "McMillan TAC-50",
         type: "Sniper Rifle",
         origin: "United States",
@@ -3560,13 +4319,19 @@ window.equipmentData = [
         image: "assets/MCMILLAN_TAC_50.png",
         specs: { speed: "N/A", armament: ".50 BMG", effectiveRange: "1800 m" },
         inService: 2000,
-        users: ["Canada", "United States", "France", "Israel", "Turkey", "Ukraine"],
+        users: ["Canada", "United States", "France", "Israel", "Turkey", "Ukraine", "Georgia", "Jordan", "South Africa"],
         status: "Active",
-        fact: "The McMillan TAC-50 holds the record for three of the five longest confirmed sniper kills in history, all achieved by Canadian Joint Task Force 2 snipers. The current #4 record stands at 3,540 meters (2.2 miles), set in Iraq in 2017. Designated C15 by Canada and Mk 15 by US Navy SEALs, it guarantees 0.5 MOA accuracy.",
-        imageCredit: "Photo: Hoxton41 / Wikimedia Commons / CC BY-SA 4.0"
+        fact: "Canadian Joint Task Force 2 snipers using the TAC-50 hold three of the longest confirmed sniper kills, including the Guinness World Record of 3,540 metres (2.2 miles), set in Iraq in 2017. Designated C15 by Canada and Mk 15 by US Navy SEALs, it guarantees 0.5 MOA accuracy.",
+        imageCredit: "Photo: Hoxton41 / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            configuration: "Long bolt-action .50 cal sniper rifle with a fibreglass stock.",
+            handguard: "Free-floating fluted heavy barrel with a large double-port muzzle brake.",
+            optics: "Large variable-power scope on a rail.",
+            magazine: "5-round detachable magazine. A bipod and a monopod under the butt are standard."
+        }
     },
     {
-        id: 118,
+        id: 349,
         name: "L115A3 (AWM)",
         type: "Sniper Rifle",
         origin: "United Kingdom",
@@ -3574,13 +4339,19 @@ window.equipmentData = [
         image: "assets/L115A3.jpg",
         specs: { speed: "N/A", armament: ".338 Lapua Magnum", effectiveRange: "1500 m" },
         inService: 2008,
-        users: ["United Kingdom", "Netherlands", "Germany", "Poland", "Malaysia", "New Zealand"],
+        users: ["United Kingdom"],
         status: "Active",
         fact: "The L115A3, manufactured by Accuracy International, held the world record for longest confirmed sniper kill from 2009 to 2017. British Corporal Craig Harrison engaged two Taliban fighters at 2,475 meters (1.54 miles) in Afghanistan - more than 900 meters beyond the rifle's effective range. The system includes Schmidt & Bender optics and a folding stock.",
-        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            configuration: "Bolt-action sniper rifle with a folding stock and a 'thumbhole' Accuracy International chassis.",
+            handguard: "Olive-green or black aluminium chassis with a muzzle brake and an optional suppressor.",
+            optics: "Schmidt & Bender 5–25× scope, often with a night-sight mount.",
+            magazine: "5-round magazine. A bipod is standard."
+        }
     },
     {
-        id: 119,
+        id: 350,
         name: "FGM-148 Javelin",
         type: "Anti-Tank Missile",
         origin: "United States",
@@ -3588,33 +4359,43 @@ window.equipmentData = [
         image: "assets/FGM_148_Javelin.jpg",
         specs: { speed: "140 m/s", armament: "Tandem HEAT Warhead", maximumRange: "4000 m" },
         inService: 1996,
-        users: ["United States", "Ukraine", "United Kingdom", "France", "Australia", "Estonia", "Poland", "20+ countries"],
+        users: ["United States", "Ukraine", "United Kingdom", "France", "Australia", "Estonia", "Poland", "Albania", "Bahrain", "Croatia", "Czech Republic", "Egypt", "Georgia", "Indonesia", "Ireland", "Jordan", "Lithuania", "New Zealand", "Norway", "Oman", "Qatar", "Saudi Arabia", "Taiwan", "Turkey", "Tunisia", "United Arab Emirates"],
         status: "Active",
         fact: "The FGM-148 Javelin is a revolutionary 'fire-and-forget' anti-tank missile using automatic infrared guidance. Its unique top-attack mode makes it fly 150 meters up before diving down onto the vulnerable top armor of tanks. The soft-launch system allows safe firing from inside buildings. Over 50,000 missiles have been produced, with thousands supplied to Ukraine.",
-        imageCredit: "Photo: U.S. Army Alaska / Wikimedia Commons / CC BY 2.0"
+        imageCredit: "Photo: U.S. Army Alaska / Wikimedia Commons / CC BY 2.0",
+        recognitionFeatures: {
+            design: "Two parts: a reusable Command Launch Unit (CLU) sight with large binocular eyepieces, attached to a disposable launch tube.",
+            tube: "Long olive or tan tube with large end caps.",
+            sight: "Bulky CLU thermal sight, mounted on the left of the tube, with a thick hood."
+        }
     },
     {
         id: 301,
         name: "RPG-7",
         type: "Anti-Tank Weapon",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         image: "assets/RPG.jpg",
         specs: { speed: "115 m/s", armament: "HEAT / Tandem HEAT", maximumRange: "500 m" },
         inService: 1961,
-        users: ["Russia", "China", "Iran", "North Korea", "Over 40 countries"],
+        users: ["Russia", "China", "Iran", "North Korea", "Albania", "Algeria", "Angola", "Armenia", "Azerbaijan", "Bangladesh", "Belarus", "Benin", "Botswana", "Bulgaria", "Burkina Faso", "Cambodia", "Cape Verde", "Central African Republic", "Chad", "Croatia", "Cuba", "Cyprus", "Czech Republic", "Democratic Republic of the Congo", "Djibouti", "Egypt", "Eritrea", "Estonia", "Ethiopia", "Fiji", "Georgia", "Ghana", "Guinea", "Guyana", "Honduras", "Hungary", "Indonesia", "Iraq", "Israel", "Jordan", "Kazakhstan", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Madagascar", "Malaysia", "Mali", "Malta", "Mauritania", "Moldova", "Mongolia", "Morocco", "Mozambique", "Myanmar", "Nicaragua", "Niger", "Nigeria", "North Macedonia", "Pakistan", "Papua New Guinea", "Philippines", "Poland", "Republic of the Congo", "Romania", "Rwanda", "São Tomé and Príncipe", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Somalia", "South Africa", "South Sudan", "Sri Lanka", "Sudan", "Suriname", "Syria", "Tajikistan", "Togo", "Turkey", "Turkmenistan", "Ukraine", "Uzbekistan", "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe"],
         status: "Active",
         fact: "The RPG-7 is the most widely produced and utilized anti-tank weapon in military history. Simple, cheap, and reliable, it has been used in almost every global conflict since the 1960s. Its iconic shape comes from the reusable launch tube and the over-caliber warheads inserted into the front.",
-        imageCredit: "Photo: Michal Maňas / Wikimedia Commons / CC BY 2.5"
+        imageCredit: "Photo: Michal Maňas / Wikimedia Commons / CC BY 2.5",
+        recognitionFeatures: {
+            design: "Reusable shoulder-fired rocket launcher with a long, thin tube and a large, pointed warhead sticking out of the front.",
+            tube: "Steel tube with a wooden heat guard in the middle, and a conical venturi at the rear.",
+            sight: "PGO-7 optical sight on the left, or simple iron sights."
+        }
     },
     {
-        id: 120,
+        id: 351,
         name: "EA-18G Growler",
         type: "Electronic Warfare Aircraft",
         origin: "United States",
         coords: [47.9065, -122.2826],
         image: "assets/EA_18G.jpg",
-        specs: { speed: "Mach 1.6", armament: "AGM-88 HARM, AIM-120", combatRadius: "722 km" },
+        specs: { speed: "Mach 1.8", armament: "AGM-88 HARM, AIM-120", combatRadius: "722 km" },
         inService: 2009,
         users: ["United States", "Australia"],
         status: "Active",
@@ -3628,7 +4409,7 @@ window.equipmentData = [
         imageCredit: "Photo: Senior Airman John Linzmeier / U.S. Air Force / Public Domain"
     },
     {
-        id: 145,
+        id: 352,
         name: "C-5M Super Galaxy",
         type: "Strategic Heavy-Lift Aircraft",
         origin: "United States",
@@ -3641,7 +4422,7 @@ window.equipmentData = [
             "Photo: Kevin Clark / U.S. Air Force / Public Domain",
             "Photo: U.S. Air Force photo by Airman 1st Class Renee Nicole Finona / Public Domain"
         ],
-        specs: { speed: "Mach 0.77", armament: "None (Transport)", ferryRange: "8897 km" },
+        specs: { speed: "Mach 0.77", armament: "None (Transport)", ferryRange: "12,960 km" },
         inService: 2014,
         users: ["United States"],
         status: "Active",
@@ -3654,10 +4435,10 @@ window.equipmentData = [
         }
     },
     {
-        id: 122,
+        id: 353,
         name: "A-50 (Mainstay)",
         type: "Airborne Early Warning Aircraft",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         images: [
             "assets/A_50_Mainstay.jpg",
@@ -3667,8 +4448,8 @@ window.equipmentData = [
             "Photo: Alexxx1979 / Wikimedia Commons / CC BY-SA 3.0",
             "Photo: Michael Sender / jetphotos.net / CC BY-SA 3.0 — image modified (symbols removed)"
         ],
-        specs: { speed: "800 km/h", armament: "None (AWACS)", ferryRange: "5000 km" },
-        inService: 1984,
+        specs: { speed: "800 km/h", armament: "None (AWACS)", range: "7,500 km" },
+        inService: 1985,
         users: ["Russia", "India"],
         status: "Active",
         fact: "The A-50 'Mainstay' features a distinctive 9-meter rotodome housing the Liana/Vega-M radar system, capable of detecting air targets up to 650 km away and tracking up to 150 targets simultaneously. Based on the Il-76 transport, it can guide 10 fighter aircraft for intercept missions. Russia's A-50 fleet has been significantly reduced during the Ukraine conflict, with multiple aircraft reportedly lost.",
@@ -3680,15 +4461,15 @@ window.equipmentData = [
         }
     },
     {
-        id: 123,
+        id: 354,
         name: "Boeing E-3 Sentry",
         type: "Airborne Early Warning Aircraft",
         origin: "United States",
         coords: [47.4979, -122.2188],
         image: "assets/Boeing_E3_Sentry.jpg",
-        specs: { speed: "854 km/h", armament: "None (AWACS)", ferryRange: "9250 km" },
+        specs: { speed: "854 km/h", armament: "None (AWACS)", range: "7,400 km" },
         inService: 1977,
-        users: ["United States", "NATO", "France", "Saudi Arabia", "Chile"],
+        users: ["United States", "France", "Saudi Arabia", "Chile"],
         status: "Active",
         fact: "The E-3 Sentry features a distinctive 30-foot (9.1m) diameter rotating radar dome mounted above the fuselage that completes a full rotation every 10 seconds. Based on the Boeing 707, it can detect low-flying targets at 400 km and track air and sea targets simultaneously. The USAF operates 31 aircraft and plans to replace them with the E-7 Wedgetail starting in 2027. NATO's fleet will operate until 2035.",
         recognitionFeatures: {
@@ -3700,17 +4481,17 @@ window.equipmentData = [
         imageCredit: "Photo: Airwolfhound / Wikimedia Commons / CC BY-SA 2.0"
     },
     {
-        id: 124,
+        id: 355,
         name: "KJ-2000",
         type: "Airborne Early Warning Aircraft",
         origin: "China",
         coords: [34.3416, 108.9398],
         image: "assets/KJ2000.jpg",
-        specs: { speed: "900 km/h", armament: "None (AWACS)", ferryRange: "5000 km" },
+        specs: { speed: "850 km/h (estimated)", armament: "None (AWACS)", range: "5,500 km (estimated)" },
         inService: 2007,
         users: ["China"],
         status: "Active",
-        fact: "The KJ-2000 'Mainring' features a unique fixed disc-shaped radome with three phased-array radar antennas arranged in a triangle, each providing 120-degree coverage for complete 360-degree surveillance. Unlike rotating radomes, this fixed design is more reliable. Based on the Russian Il-76, it was developed after the US blocked an Israeli-Russian AWACS deal. Only 4-5 units built due to limited Il-76 availability. Expected to be replaced by Y-20-based KJ-3000 after 2030.",
+        fact: "The KJ-2000 'Mainring' features a unique fixed disc-shaped radome with three phased-array radar antennas arranged in a triangle, each providing 120-degree coverage for complete 360-degree surveillance. Unlike rotating radomes, this fixed design is more reliable. Based on the Russian Il-76, it was developed after the US blocked an Israeli-Russian AWACS deal. Only about 4-5 are believed to have been built, due to limited Il-76 availability. Expected to be replaced by Y-20-based KJ-3000 after 2030.",
         recognitionFeatures: {
             wings: "High-mounted, swept wings (Il-76 airframe). Four turbofans.",
             engine: "Four turbofan engines mounted on pylons. Distinctive cigar shape.",
@@ -3720,7 +4501,7 @@ window.equipmentData = [
         imageCredit: "Photo: Danny Yu / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
-        id: 150,
+        id: 356,
         name: "E-2 Hawkeye",
         type: "Airborne Early Warning Aircraft",
         origin: "United States",
@@ -3746,35 +4527,49 @@ window.equipmentData = [
         }
     },
     {
-        id: 125,
+        id: 357,
         name: "USS Zumwalt",
         type: "Naval Vessel",
         origin: "United States",
         coords: [43.9147, -69.9644],
         image: "assets/USS_Zumwalt.jpg",
-        specs: { speed: "30 knots", armament: "80 VLS cells, Hypersonic missiles", endurance: "N/A" },
+        specs: { speed: "33.5 knots", armament: "80 Mk 57 VLS cells (CPS hypersonic launchers being integrated)", endurance: "N/A" },
         inService: 2016,
         users: ["United States"],
-        status: "Active",
-        fact: "The USS Zumwalt (DDG-1000) is the most technologically advanced surface combatant ever built, featuring a distinctive angular stealth design with a wave-piercing tumblehome hull. Its all-electric Integrated Power System generates 78 MW of power. Originally equipped with 155mm Advanced Gun Systems, it underwent modernization in 2023-2024 to carry 12 hypersonic missiles in place of the guns. Named after Admiral Elmo Zumwalt, only three ships of this class were built due to costs exceeding $4 billion per vessel.",
-        imageCredit: "Photo: Petty Officer 3rd Class Emiline L. M. Senn / U.S. Navy / Public Domain"
+        status: "Active (in modernisation)",
+        fact: "The USS Zumwalt (DDG-1000) is one of the most technologically advanced surface combatants ever built, featuring a distinctive angular stealth design with a wave-piercing tumblehome hull. Its all-electric Integrated Power System generates 78 MW of power. Originally equipped with 155mm Advanced Gun Systems, it has been refitted to carry 12 Conventional Prompt Strike hypersonic missiles in place of the guns, with the first test firing at sea planned for 2027. Named after Admiral Elmo Zumwalt, only three ships of this class were built due to costs exceeding $4 billion per vessel.",
+        imageCredit: "Photo: Petty Officer 3rd Class Emiline L. M. Senn / U.S. Navy / Public Domain",
+        recognitionFeatures: {
+            size: "Very large destroyer of about 186 m and 15,000+ t, bigger than most cruisers.",
+            masts: "No conventional mast. The sensors are built flush into the faceted deckhouse.",
+            armament: "Peripheral VLS cells around the deck edges. The bow now carries hypersonic missile tubes in place of the original twin 155mm gun turrets.",
+            superstructure: "One tall, pyramid-shaped, angular deckhouse with inward-sloping faceted sides, designed for stealth.",
+            hull: "Wave-piercing tumblehome hull whose sides slope inwards above the waterline, with a sharp inverted-looking bow."
+        }
     },
     {
         id: 140,
         name: "Zubr-class LCAC",
         type: "Naval Vessel",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         image: "assets/Zubr_class_LCAC.jpg",
         specs: { speed: "63 knots", armament: "2x AK-630, 140mm Rockets", endurance: "560 km" },
         inService: 1986,
         users: ["Russia", "Greece", "China"],
         status: "Active",
-        fact: "The Zubr-class (NATO: Pomornik) is the world's largest military hovercraft, capable of carrying 3 main battle tanks or 10 armored vehicles plus 140 troops at speeds up to 63 knots (117 km/h). Its unique air cushion design allows it to operate over water, ice, sand, and marshland. Armed with two 30mm AK-630 CIWS and 140mm rocket launchers, it can defend itself while delivering amphibious forces. Greece operates the largest fleet outside Russia with 4 vessels.",
-        imageCredit: "Photo: Petty Officer 1st Class John Bellino / U.S. Navy / Public Domain"
+        fact: "The Zubr-class (NATO: Pomornik) is the world's largest military hovercraft, capable of carrying 3 main battle tanks or 10 armored vehicles plus 140 troops at speeds up to 63 knots (117 km/h). Its unique air cushion design allows it to operate over water, ice, sand, and marshland. Armed with two 30mm AK-630 CIWS and 140mm rocket launchers, it can defend itself while delivering amphibious forces. Greece bought four, but retired most of them and had just one left in service by 2026.",
+        imageCredit: "Photo: Petty Officer 1st Class John Bellino / U.S. Navy / Public Domain",
+        recognitionFeatures: {
+            size: "World's largest military hovercraft, about 57 m long and 25 m wide.",
+            masts: "Short mast on the central superstructure, plus radar and sensor fits on the cabins.",
+            armament: "Two retractable 22-tube 140mm rocket launchers on the bow and AK-630 30mm gatling turrets.",
+            superstructure: "Three huge 'pylon' towers on the rear deck, each carrying a ducted four-bladed propeller, with large lift-fan intakes along the sides.",
+            hull: "Raft-like hull riding on a thick black rubber skirt, with a central vehicle deck and bow and stern ramps."
+        }
     },
     {
-        id: 126,
+        id: 358,
         name: "Glock 17",
         type: "Pistol",
         origin: "Austria",
@@ -3791,13 +4586,19 @@ window.equipmentData = [
         inService: 1982,
         users: ["Austria", "United States", "United Kingdom", "France", "Norway", "Sweden", "Netherlands", "Finland", "Switzerland", "Portugal", "Iraq", "Latvia"],
         status: "Active",
-        fact: "The Glock 17 revolutionized firearm design as the first commercially successful polymer-framed pistol. Its 'Safe Action' trigger system and 17-round magazine capacity set new industry standards. Used by law enforcement in 48+ countries and 65% of US police agencies, it's known for extreme reliability - able to fire after being buried in sand, submerged in water, or frozen in ice."
+        fact: "The Glock 17 revolutionized firearm design as the first commercially successful polymer-framed pistol. Its 'Safe Action' trigger system and 17-round magazine capacity set new industry standards. Used by law enforcement in 48+ countries and 65% of US police agencies, it's known for extreme reliability - able to fire after being buried in sand, submerged in water, or frozen in ice.",
+        recognitionFeatures: {
+            configuration: "Full-size polymer-frame, striker-fired pistol with a boxy, square slide.",
+            handguard: "Squared slide with serrations, and a flat 'Safe Action' trigger with a central blade.",
+            optics: "Fixed U-notch rear sight and dot front sight.",
+            magazine: "17-round double-stack magazine in a thick, square grip."
+        }
     },
     {
-        id: 127,
+        id: 359,
         name: "Makarov PM",
         type: "Pistol",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         images: [
             "assets/Makarov_PM.jpg",
@@ -3809,12 +4610,18 @@ window.equipmentData = [
         ],
         specs: { speed: "N/A", armament: "9x18mm Makarov", effectiveRange: "50 m" },
         inService: 1951,
-        users: ["Russia", "Ukraine", "Bulgaria", "China", "East Germany", "Vietnam", "North Korea", "Poland", "Czech Republic"],
+        users: ["Russia", "Ukraine", "Bulgaria", "China", "Vietnam", "Belarus", "Kazakhstan", "Georgia", "Armenia", "Cuba", "Mongolia", "Afghanistan", "Albania", "Algeria", "Angola", "Azerbaijan", "Eritrea", "Ethiopia", "Iraq", "Kyrgyzstan", "Laos", "Libya", "Malta", "Moldova", "Mozambique", "Nicaragua", "North Macedonia", "Sierra Leone", "Somalia", "Syria", "Tajikistan", "Turkmenistan", "Uzbekistan", "Zimbabwe"],
         status: "Active",
-        fact: "The Makarov PM was the standard Soviet military sidearm for over 50 years. Its 9x18mm cartridge was specifically designed to be the most powerful round possible in a simple blowback pistol. Despite being officially replaced by the PYa in 2003, millions remain in service across former Soviet states. The design is so simple and reliable that it can function in extreme cold (-50°C) without lubricant."
+        fact: "The Makarov PM was the standard Soviet military sidearm for over 50 years. Its 9x18mm cartridge was specifically designed to be the most powerful round possible in a simple blowback pistol. Despite being officially replaced by the PYa in 2003, millions remain in service across former Soviet states. The design is so simple and reliable that it can function in extreme cold (-50°C) without lubricant.",
+        recognitionFeatures: {
+            configuration: "Small, slim, double-action pistol with an all-metal frame and rounded edges.",
+            handguard: "Smooth, rounded slide with fine rear serrations, and an exposed hammer.",
+            optics: "Simple fixed iron sights.",
+            magazine: "8-round single-stack magazine with a heel release, and plastic grips with a star."
+        }
     },
     {
-        id: 128,
+        id: 360,
         name: "SIG Sauer P320",
         type: "Pistol",
         origin: "United States",
@@ -3831,10 +4638,16 @@ window.equipmentData = [
         inService: 2017,
         users: ["United States", "Australia", "Canada", "Denmark", "Switzerland", "Spain", "Thailand"],
         status: "Active",
-        fact: "The SIG Sauer P320 won the U.S. Army's Modular Handgun System competition in 2017, replacing the M9 Beretta after 32 years. Designated M17 (full-size) and M18 (compact), its revolutionary modular design allows the serialized stainless steel chassis to be swapped between different grip modules and calibers. It's now the standard sidearm for all U.S. military branches."
+        fact: "The SIG Sauer P320 won the U.S. Army's Modular Handgun System competition in 2017, replacing the M9 Beretta after 32 years. Designated M17 (full-size) and M18 (compact), its revolutionary modular design allows the serialized stainless steel chassis to be swapped between different grip modules and calibers. It's now the standard sidearm for all U.S. military branches.",
+        recognitionFeatures: {
+            configuration: "Modular striker-fired pistol, issued in coyote tan as the M17/M18.",
+            handguard: "Squared slide with front and rear serrations, and a rail on the frame.",
+            optics: "The slide is cut for an optic, and military versions carry a red dot.",
+            magazine: "17-round magazine or an extended 21-round one."
+        }
     },
     {
-        id: 129,
+        id: 361,
         name: "QSZ-92",
         type: "Pistol",
         origin: "China",
@@ -3842,13 +4655,19 @@ window.equipmentData = [
         image: "assets/QSZ_92.jpg",
         specs: { speed: "N/A", armament: "9x19mm / 5.8x21mm", effectiveRange: "50 m" },
         inService: 1998,
-        users: ["China", "Bangladesh", "Cambodia", "Hong Kong"],
+        users: ["China", "Bangladesh", "Cambodia", "Hong Kong", "Iraq", "South Sudan"],
         status: "Active",
         fact: "The QSZ-92 (Type 92) is China's standard military sidearm, featuring a unique rotating barrel locking system. Available in 5.8mm (20-round magazine) for officers and 9mm (15-round) for special forces. Development began in 1992, and it was first publicly seen during the 1999 Macau handover. The polymer frame design makes it one of China's most modern indigenous pistols.",
-        imageCredit: "Photo: Dan3031949 / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Dan3031949 / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            configuration: "Polymer-frame, hammer-fired pistol.",
+            handguard: "Slim, angular slide on a polymer frame with an accessory rail.",
+            optics: "Fixed three-dot sights.",
+            magazine: "15-round (9mm) or 20-round (5.8mm) double-stack magazine."
+        }
     },
     {
-        id: 130,
+        id: 362,
         name: "A-29 Super Tucano",
         type: "Light Attack Aircraft",
         origin: "Brazil",
@@ -3861,9 +4680,9 @@ window.equipmentData = [
             "Photo: Philippine Air Force / Public Domain",
             "Photo: Johnson Barros / Flickr / CC BY 2.0 — image modified (cropped, symbols removed)"
         ],
-        specs: { speed: "593 km/h", armament: "2x 12.7mm MGs, 1,550kg ordnance", combatRadius: "550 km" },
+        specs: { speed: "590 km/h", armament: "2x 12.7mm MGs, 1,550kg ordnance", combatRadius: "550 km" },
         inService: 2003,
-        users: ["Brazil", "United States", "Colombia", "Philippines", "Indonesia", "Nigeria", "Afghanistan", "Portugal", "Lebanon", "Dominican Republic"],
+        users: ["Brazil", "United States", "Colombia", "Philippines", "Indonesia", "Nigeria", "Portugal", "Lebanon", "Dominican Republic", "Chile", "Ecuador", "Ghana", "Honduras", "Mali", "Mauritania", "Paraguay", "Uruguay", "Angola", "Burkina Faso", "Panama", "Turkmenistan"],
         status: "Active",
         fact: "The A-29 Super Tucano is a turboprop light attack and counter-insurgency aircraft that has become one of the world's most successful COIN platforms, operated by 22+ air forces. Its 6+ hour endurance, armored cockpit, and ability to carry precision munitions make it ideal for asymmetric warfare. The US Air Force operates it for training foreign allies, and it has seen extensive combat in Afghanistan, Colombia, and Nigeria.",
         recognitionFeatures: {
@@ -3874,7 +4693,7 @@ window.equipmentData = [
         }
     },
     {
-        id: 131,
+        id: 363,
         name: "Beretta 92",
         type: "Pistol",
         origin: "Italy",
@@ -3882,10 +4701,16 @@ window.equipmentData = [
         image: "assets/Beretta_92.jpg",
         specs: { speed: "N/A", armament: "9x19mm Parabellum", effectiveRange: "50 m" },
         inService: 1976,
-        users: ["United States", "Italy", "France", "Brazil", "Egypt", "Iraq", "South Korea", "Turkey"],
+        users: ["United States", "Italy", "France", "Brazil", "Egypt", "Iraq", "South Korea", "Turkey", "Albania", "Algeria", "Argentina", "Canada", "Colombia", "Côte d'Ivoire", "Georgia", "India", "Indonesia", "Japan", "Jordan", "Kuwait", "Libya", "Luxembourg", "Malaysia", "Malta", "Mexico", "Monaco", "Morocco", "Nigeria", "Pakistan", "Peru", "Philippines", "Portugal", "Russia", "Slovenia", "South Africa", "Sudan", "Syria", "Thailand", "United Kingdom"],
         status: "Active",
         fact: "The Beretta 92 served as the U.S. military's standard sidearm for 32 years (1985-2017), designated as the M9. It replaced the iconic M1911 and was itself replaced by the SIG Sauer P320. Over 600,000 M9 pistols were delivered to the U.S. military. The 92FS variant is still widely used by police and military forces in 30+ countries worldwide.",
-        imageCredit: "Photo: U.S. Bureau of Alcohol, Tobacco, Firearms and Explosives / Public Domain — image modified (markings removed)"
+        imageCredit: "Photo: U.S. Bureau of Alcohol, Tobacco, Firearms and Explosives / Public Domain — image modified (markings removed)",
+        recognitionFeatures: {
+            configuration: "All-metal, double-action pistol.",
+            handguard: "Open-top slide that exposes much of the barrel, a distinctive Beretta feature.",
+            optics: "Fixed three-dot sights.",
+            magazine: "15-round magazine. The hammer is exposed."
+        }
     },
     {
         id: 132,
@@ -3901,7 +4726,7 @@ window.equipmentData = [
             "Photo: Alex Beltyukov / airliners.net / CC BY-SA 3.0",
             "Photo: Roman Dergunov / Wikimedia Commons / CC BY-SA 4.0"
         ],
-        specs: { speed: "300 km/h", armament: "30mm cannon, Vikhr ATGMs, rockets", range: "460 km" },
+        specs: { speed: "315 km/h", armament: "30mm cannon, Vikhr ATGMs, rockets", range: "545 km" },
         inService: 2011,
         users: ["Russia", "Egypt"],
         status: "Active",
@@ -3914,7 +4739,7 @@ window.equipmentData = [
         }
     },
     {
-        id: 156,
+        id: 364,
         name: "AH-1Z Viper",
         type: "Attack Helicopter",
         origin: "United States",
@@ -3927,7 +4752,7 @@ window.equipmentData = [
             "Photo: Acroterion / Wikimedia Commons / CC BY-SA 4.0",
             "Photo: Lance Cpl. Christopher O'Quin / U.S. Marine Corps / Public Domain"
         ],
-        specs: { speed: "411 km/h", armament: "20mm M197 cannon, AGM-114 Hellfire, AIM-9 Sidewinder", combatRadius: "231 km" },
+        specs: { speed: "296 km/h (cruise)", armament: "20mm M197 cannon, AGM-114 Hellfire, AIM-9 Sidewinder", combatRadius: "231 km" },
         inService: 2010,
         users: ["United States", "Bahrain", "Czech Republic"],
         status: "Active",
@@ -3953,9 +4778,9 @@ window.equipmentData = [
             "Photo: Gian Marco Anzellotti / Wikimedia Commons / CC BY 2.0",
             "Photo: Steve Lynes / Wikimedia Commons / CC BY 2.0"
         ],
-        specs: { speed: "Mach 1.2", armament: "Up to 3,000 kg (training weapons, gun pods, missiles)", range: "1,925 km" },
-        inService: 2010,
-        users: ["Italy", "Israel", "Poland", "Singapore", "Greece", "Qatar", "Nigeria", "Egypt"],
+        specs: { speed: "Mach 0.95", armament: "Up to 3,000 kg (training weapons, gun pods, missiles)", range: "1,925 km" },
+        inService: 2012,
+        users: ["Italy", "Israel", "Poland", "Singapore", "Greece", "Qatar", "Turkmenistan"],
         status: "Active",
         fact: "The M-346 Master is one of the world's most advanced lead-in fighter trainers (LIFT), designed to simulate 4th and 5th generation fighters. Its unique 'Embedded Tactical Training System' allows student pilots to train against virtual threats displayed on cockpit screens, reducing the need for expensive live-fly aggressor aircraft. The Israeli version, designated 'Lavi', can be rapidly converted into a light combat aircraft.",
         recognitionFeatures: {
@@ -3979,7 +4804,7 @@ window.equipmentData = [
             "Photo: MSgt Christopher Boitz / U.S. Air Force / Public Domain",
             "Photo: SrA Julianne Showalter / U.S. Air Force / Public Domain"
         ],
-        specs: { speed: "671 km/h", armament: "30mm GAU-23, 105mm M102 howitzer, GBU-39 SDB, AGM-176 Griffin", ferryRange: "4,828 km" },
+        specs: { speed: "671 km/h", armament: "30mm GAU-23, 105mm M102 howitzer, GBU-39 SDB, AGM-176 Griffin", range: "4,828 km" },
         inService: 2017,
         users: ["United States"],
         status: "Active",
@@ -4000,24 +4825,36 @@ window.equipmentData = [
         image: "assets/SR25.jpg",
         specs: { speed: "N/A", armament: "7.62x51mm NATO", effectiveRange: "800 m" },
         inService: 1990,
-        users: ["United States", "Israel", "Australia", "Poland", "Thailand", "Turkey"],
+        users: ["United States", "Israel", "Australia", "Philippines"],
         status: "Active",
         fact: "The SR-25 (Stoner Rifle-25) was designed by Eugene Stoner, the father of the AR-15, and combines the inherent accuracy of a bolt-action rifle with the rapid follow-up shot capability of a semi-automatic. It shares 60% parts commonality with the AR-15 and has served as the basis for the U.S. Navy Mk 11 and U.S. Army M110 Semi-Automatic Sniper Systems.",
-        imageCredit: "Photo: Zachi Evenor / Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Zachi Evenor / Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            configuration: "AR-10-style semi-automatic sniper rifle, similar to a scaled-up M16.",
+            handguard: "Free-floating rail handguard over a heavy barrel.",
+            optics: "Variable-power scope on the flat-top rail. A bipod is often fitted.",
+            magazine: "20-round 7.62mm magazine."
+        }
     },
     {
         id: 133,
         name: "MP5",
         type: "Submachine Gun",
-        origin: "Germany",
+        origin: "West Germany",
         coords: [48.7758, 9.1829],
         image: "assets/MP5.jpg",
-        specs: { speed: "N/A", armament: "9x19mm Parabellum", effectiveRange: "200 m" },
+        specs: { speed: "800 rounds/min", armament: "9x19mm Parabellum", effectiveRange: "200 m" },
         inService: 1966,
-        users: ["Germany", "United States", "United Kingdom", "France", "Japan", "Australia", "Italy", "Norway"],
+        users: ["Germany", "United States", "United Kingdom", "France", "Japan", "Australia", "Italy", "Norway", "Afghanistan", "Albania", "Algeria", "Argentina", "Azerbaijan", "Bahrain", "Bangladesh", "Belarus", "Belgium", "Bosnia and Herzegovina", "Brazil", "Brunei", "Bulgaria", "Cameroon", "Canada", "Chile", "China", "Costa Rica", "Côte d'Ivoire", "Croatia", "Cuba", "Cyprus", "Czech Republic", "Democratic Republic of the Congo", "Denmark", "Ecuador", "Egypt", "Estonia", "Fiji", "Finland", "Georgia", "Ghana", "Honduras", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Jamaica", "Jordan", "Kazakhstan", "Kenya", "Kuwait", "Latvia", "Lebanon", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Malaysia", "Malta", "Mauritius", "Mexico", "Montenegro", "Morocco", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "Pakistan", "Peru", "Philippines", "Poland", "Portugal", "Qatar", "Romania", "Russia", "Saudi Arabia", "Serbia", "Singapore", "Slovakia", "Slovenia", "South Africa", "South Korea", "Spain", "Sudan", "Sweden", "Switzerland", "Thailand", "Turkey", "Ukraine", "United Arab Emirates", "Uruguay", "Vatican City", "Vietnam", "Zambia"],
         status: "Active",
         fact: "The Heckler & Koch MP5 is arguably the most iconic submachine gun in history, used by over 40 nations' military and police forces. Its roller-delayed blowback system provides exceptional accuracy for an SMG. The British SAS made it world-famous during the 1980 Iranian Embassy siege. It remains the gold standard for counter-terrorism units worldwide, including the FBI, Navy SEALs, and GSG-9.",
-        imageCredit: "Photo: Tony Hisgett / Flickr / CC BY 2.0"
+        imageCredit: "Photo: Tony Hisgett / Flickr / CC BY 2.0",
+        recognitionFeatures: {
+            configuration: "Compact submachine gun with a steeply curved magazine and a fixed or retractable stock.",
+            handguard: "Slim polymer handguard or tactical light handguard, and a cocking handle in a tube above the handguard.",
+            optics: "Drum-style rotary rear sight and a hooded front sight.",
+            magazine: "Distinctive curved 30-round 9mm magazine."
+        }
     },
     {
         id: 134,
@@ -4035,7 +4872,7 @@ window.equipmentData = [
         ],
         specs: { speed: "Mach 1.4", armament: "SCALP EG, GBU-12, MICA", combatRadius: "1,480 km" },
         inService: 1995,
-        users: ["France", "Egypt", "Greece", "India", "Peru", "Taiwan", "UAE"],
+        users: ["France"],
         status: "Active",
         fact: "The Mirage 2000D is a two-seat strike variant developed from the Mirage 2000N nuclear bomber. It has been the workhorse of the French Air Force, extensively deployed in the Balkans, Afghanistan, Libya, Mali, and Syria. A mid-life upgrade program is keeping 55 aircraft operational until at least 2035, integrating modern weapons like SCALP cruise missiles and precision-guided bombs.",
         recognitionFeatures: {
@@ -4061,7 +4898,7 @@ window.equipmentData = [
         ],
         specs: { speed: "65 km/h", armament: "125mm smoothbore", operationalRange: "400 km" },
         inService: 1997,
-        users: ["China", "Sudan"],
+        users: ["China", "Sudan", "Tanzania"],
         status: "Active",
         recognitionFeatures: {
             wheels: "6 rubber-tired road wheels. Torsion bar suspension. Drive sprocket at rear.",
@@ -4091,7 +4928,7 @@ window.equipmentData = [
             armament: "105mm rifled main gun, characteristic of the original K1 models.",
             turret: "Angular, Abrams-like turret with composite armor."
         },
-        fact: "The K1 MBT was developed for the Republic of Korea Army with assistance from General Dynamics, heavily basing its design on the American M1 Abrams. Because of its visual similarity and origin, it is often nicknamed the 'Baby Abrams'.",
+        fact: "The K1 MBT was developed for the Republic of Korea Army with assistance from General Dynamics, heavily basing its design on the American M1 Abrams. Its hydropneumatic suspension lets it 'kneel' and tilt its hull, which is useful in Korea's hilly terrain.",
         imageCredits: [
             "Photo: SGT CHRISTOPHER KAUFMANN, USA / U.S. Army / Public Domain",
             "Photo: TSGT James E. Lotz, U.S. Air Force / Public Domain"
@@ -4125,7 +4962,7 @@ window.equipmentData = [
     },
     {
         id: 182,
-        name: "T-90A",
+        name: "T-90",
         type: "Main Battle Tank",
         origin: "Russia",
         coords: [55.7558, 37.6173],
@@ -4135,7 +4972,7 @@ window.equipmentData = [
         ],
         specs: { speed: "60 km/h", armament: "125mm 2A46M smoothbore", operationalRange: "550 km" },
         inService: 1992,
-        users: ["Russia", "India", "Algeria", "Syria"],
+        users: ["Russia", "India", "Algeria", "Syria", "Armenia", "Azerbaijan", "Iraq", "Myanmar", "Turkmenistan", "Uganda", "Vietnam"],
         status: "Active",
         recognitionFeatures: {
             wheels: "6 road wheels per side, resembling the T-72 system.",
@@ -4153,7 +4990,7 @@ window.equipmentData = [
         id: 136,
         name: "AKM",
         type: "Assault Rifle",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [56.8431, 53.2044],
         images: [
             "assets/AKM.jpg",
@@ -4163,11 +5000,17 @@ window.equipmentData = [
             "Photo: Levvuori / Wikimedia Commons / Public Domain",
             "Photo: Vitaly V. Kuzmin / vitalykuzmin.net / CC BY-SA 4.0"
         ],
-        specs: { speed: "N/A", armament: "7.62x39mm", effectiveRange: "350 m" },
+        specs: { speed: "600 rounds/min", armament: "7.62x39mm", effectiveRange: "300 m" },
         inService: 1959,
-        users: ["Russia", "China", "Egypt", "Iraq", "Vietnam", "North Korea", "Cuba", "Syria", "Afghanistan"],
+        users: ["Russia", "China", "Egypt", "Iraq", "Vietnam", "North Korea", "Cuba", "Syria", "Afghanistan", "Albania", "Algeria", "Angola", "Armenia", "Azerbaijan", "Bangladesh", "Belarus", "Benin", "Bosnia and Herzegovina", "Bulgaria", "Cambodia", "Cape Verde", "Central African Republic", "Chad", "Chile", "Comoros", "Republic of the Congo", "Democratic Republic of the Congo", "Djibouti", "El Salvador", "Equatorial Guinea", "Eritrea", "Ethiopia", "Finland", "France", "Gabon", "Georgia", "Ghana", "Guinea", "Guinea-Bissau", "Guyana", "Hungary", "India", "Indonesia", "Iran", "Israel", "Côte d'Ivoire", "Kazakhstan", "Kenya", "Kuwait", "Kyrgyzstan", "Laos", "Lesotho", "Liberia", "Libya", "Madagascar", "Mali", "Malta", "Moldova", "Mongolia", "Morocco", "Mozambique", "Nicaragua", "Niger", "Nigeria", "North Macedonia", "Pakistan", "Panama", "Peru", "Philippines", "Poland", "Qatar", "Romania", "São Tomé and Príncipe", "Seychelles", "Sierra Leone", "Slovenia", "Somalia", "South Sudan", "Sudan", "Suriname", "Sweden", "Tajikistan", "Tanzania", "Togo", "Turkey", "Turkmenistan", "Uganda", "Ukraine", "United Arab Emirates", "Uzbekistan", "Venezuela", "Yemen", "Zambia", "Zimbabwe"],
         status: "Active",
-        fact: "The AKM (Avtomat Kalashnikova Modernizirovanniy) is the modernized version of the legendary AK-47, featuring a stamped steel receiver instead of milled, reducing weight by 1kg. It became the most widely produced variant of the Kalashnikov series and is often mistakenly called an AK-47. The slanted muzzle brake was added to reduce muzzle climb during automatic fire."
+        fact: "The AKM (Avtomat Kalashnikova Modernizirovanniy) is the modernized version of the legendary AK-47, featuring a stamped steel receiver instead of milled, reducing weight by 1kg. It became the most widely produced variant of the Kalashnikov series and is often mistakenly called an AK-47. The slanted muzzle brake was added to reduce muzzle climb during automatic fire.",
+        recognitionFeatures: {
+            configuration: "Kalashnikov layout with a wooden fixed stock or underfolding metal stock.",
+            handguard: "Laminated wood, and a slanted muzzle compensator that is the easiest way to tell it from an AK-47.",
+            optics: "Simple iron sights, with a stamped receiver and a dimple above the magazine well.",
+            magazine: "Curved 30-round steel or polymer magazine."
+        }
     },
     {
         id: 137,
@@ -4183,11 +5026,17 @@ window.equipmentData = [
             "Photo: Staff Sgt. Candace Mundt / U.S. Army / Public Domain",
             "Photo: Master Sgt. Matt Hecht / U.S. Air National Guard / Public Domain"
         ],
-        specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "550 m" },
+        specs: { speed: "700–950 rounds/min", armament: "5.56x45mm NATO", effectiveRange: "550 m" },
         inService: 1964,
-        users: ["United States", "Canada", "Australia", "Israel", "South Korea", "Philippines", "Thailand"],
+        users: ["United States", "Canada", "Israel", "South Korea", "Philippines", "Thailand", "Afghanistan", "Albania", "Antigua and Barbuda", "Argentina", "Azerbaijan", "Bahrain", "Bangladesh", "Barbados", "Belize", "Bolivia", "Bosnia and Herzegovina", "Brazil", "Brunei", "Cambodia", "Cameroon", "Central African Republic", "Chile", "Colombia", "Costa Rica", "Côte d'Ivoire", "Cyprus", "Czech Republic", "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Estonia", "Fiji", "France", "Gabon", "Georgia", "Ghana", "Greece", "Grenada", "Guatemala", "Haiti", "Honduras", "Hungary", "India", "Indonesia", "Iraq", "Italy", "Jamaica", "Japan", "Jordan", "Kenya", "Kuwait", "Latvia", "Lebanon", "Lesotho", "Liberia", "Lithuania", "Malaysia", "Mauritius", "Mexico", "Monaco", "Mongolia", "Morocco", "Myanmar", "Nepal", "Netherlands", "Nicaragua", "Nigeria", "North Korea", "Oman", "Pakistan", "Panama", "Papua New Guinea", "Peru", "Portugal", "Qatar", "Romania", "Senegal", "Serbia", "Sierra Leone", "Singapore", "Somalia", "South Africa", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Syria", "Taiwan", "Timor-Leste", "Tunisia", "Turkey", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "Uruguay", "Vietnam", "Yemen"],
         status: "Active",
-        fact: "The M16, designed by Eugene Stoner, revolutionized infantry warfare with its lightweight design and smaller 5.56mm cartridge, allowing soldiers to carry more ammunition. It has served American forces for over 50 years across Vietnam, Iraq, and Afghanistan. Early reliability issues in Vietnam were resolved with the M16A1, and it spawned the iconic M4 carbine. The M16 family has been used by over 80 nations worldwide."
+        fact: "The M16, designed by Eugene Stoner, revolutionized infantry warfare with its lightweight design and smaller 5.56mm cartridge, allowing soldiers to carry more ammunition. It served as the standard US rifle from the Vietnam War until the 2010s, when the M4 carbine replaced it, seeing action in Vietnam, Iraq and Afghanistan. Early reliability issues in Vietnam were resolved with the M16A1, and it spawned the iconic M4 carbine. The M16 family has been used by over 80 nations worldwide.",
+        recognitionFeatures: {
+            configuration: "Long AR-15 rifle with a fixed full-length stock.",
+            handguard: "Round ribbed handguard and a triangular front sight post on the barrel.",
+            optics: "Carry handle on the A1/A2. The A4 has a flat-top rail.",
+            magazine: "20- or 30-round STANAG magazine."
+        }
     },
     {
         id: 138,
@@ -4205,25 +5054,36 @@ window.equipmentData = [
         ],
         specs: { speed: "N/A", armament: "12 gauge", effectiveRange: "50 m" },
         inService: 1999,
-        users: ["United States", "United Kingdom", "Italy", "Portugal", "Serbia", "Slovakia", "Slovenia", "Spain"],
+        users: ["United States", "United Kingdom", "Italy", "Portugal", "Serbia", "Slovakia", "Slovenia", "Spain", "Australia", "Belgium", "France", "Denmark", "Ireland", "Malaysia", "Georgia", "Ukraine"],
         status: "Active",
-        fact: "The Benelli M4 (designated M1014 by the USMC and L128A1 by the British) was the first gas-operated shotgun adopted for widespread U.S. military service. Its proprietary ARGO gas system uses two self-cleaning stainless steel pistons, allowing it to reliably cycle any ammunition from light loads to 3-inch magnums without adjustment. It can fire over 25,000 rounds without major part replacement."
+        fact: "The Benelli M4 (designated M1014 by the USMC and L128A1 by the British) was the first gas-operated shotgun adopted for widespread U.S. military service. Its proprietary ARGO gas system uses two self-cleaning stainless steel pistons, allowing it to reliably cycle any ammunition from light loads to 3-inch magnums without adjustment. It can fire over 25,000 rounds without major part replacement.",
+        recognitionFeatures: {
+            configuration: "Semi-automatic 12-gauge shotgun with a collapsible stock.",
+            handguard: "Thick polymer fore-end around a tubular magazine under the barrel.",
+            optics: "Ghost-ring rear sight and a Picatinny rail for a red dot.",
+            magazine: "Tubular magazine for 7+1 shells."
+        }
     },
 
     // === ANTI-TANK WEAPONS ===
     {
-        id: 118,
+        id: 365,
         name: "9M133 Kornet-EM",
         type: "Anti-Tank Missile",
         origin: "Russia",
         coords: [55.7558, 37.6173],
         image: "assets/Kornet_EM.jpg",
-        specs: { speed: "N/A", armament: "ATGM", maximumRange: "10 km" },
+        specs: { speed: "N/A", armament: "ATGM", maximumRange: "8 km (AT) / 10 km (HE)" },
         inService: 2012,
-        users: ["Russia", "Syria", "Algeria", "India", "Iraq", "Iran", "Libya", "UAE", "20+ countries"],
+        users: ["Russia", "Bahrain", "Algeria", "Saudi Arabia", "Iran", "Serbia"],
         status: "Active",
         fact: "The Kornet-EM is an advanced Russian anti-tank guided missile with a maximum range of 10km, featuring laser beam-riding guidance and automatic target tracking. It can penetrate 1,300mm of armor after reactive armor and is also effective against helicopters and UAVs. Used extensively in modern conflicts, it represents one of the most lethal ATGMs in service today.",
-        imageCredit: "Photo: Wikimedia Commons / CC BY-SA 4.0"
+        imageCredit: "Photo: Wikimedia Commons / CC BY-SA 4.0",
+        recognitionFeatures: {
+            design: "Tripod-mounted anti-tank missile system, often seen in pairs on vehicle mounts (Kornet-EM).",
+            tube: "Long, thick, sealed missile tube carried on top of the launcher.",
+            sight: "Box-shaped thermal and optical guidance unit for laser beam-riding guidance, mounted under or beside the tube."
+        }
     },
     {
         id: 142,
@@ -4240,10 +5100,16 @@ window.equipmentData = [
             "Photo: IDF Spokesperson's Unit / CC BY-SA 3.0"
         ],
         specs: { speed: "N/A", armament: "155mm L/52", maximumRange: "40 km" },
-        inService: 2024,
-        users: ["Israel", "Asia-Pacific (undisclosed)"],
+        inService: 2025,
+        users: ["Israel"],
         status: "Active",
-        fact: "The Sigma 155, designated 'Ro'em' (thunderous) in Israel, is a wheeled 155mm self-propelled howitzer manufactured by Elbit Systems. Mounted on an Oshkosh 10x10 truck, it features a fully automated remote-controlled turret that allows a crew of just 3 to operate from inside an armored cabin. It can fire 8-10 rounds per minute, carry 40 rounds onboard, and transition from travel to fire mode in one minute. First operational firing by IDF gunners occurred in June 2024, replacing older M109 howitzers."
+        fact: "The Sigma 155, designated 'Ro'em' (thunderous) in Israel, is a wheeled 155mm self-propelled howitzer manufactured by Elbit Systems. Mounted on an Oshkosh 10x10 truck, it features a fully automated remote-controlled turret that allows a crew of just 3 to operate from inside an armored cabin. It can fire 8-10 rounds per minute, carry 40 rounds onboard, and transition from travel to fire mode in one minute. First operational firing by IDF gunners occurred in June 2024, replacing older M109 howitzers.",
+        recognitionFeatures: {
+            wheels: "10×10 Oshkosh truck chassis.",
+            hull: "Armoured crew cab at the front.",
+            armament: "155mm L/52 gun with a muzzle brake.",
+            turret: "Uncrewed, fully automated turret on the back of the truck."
+        }
     },
     {
         id: 160,
@@ -4252,18 +5118,24 @@ window.equipmentData = [
         origin: "Russia",
         coords: [56.8519, 60.6122],
         image: "assets/Lancet.jpg",
-        specs: { speed: "80-110 km/h", armament: "3kg HE Warhead", maximumRange: "40 km" },
-        inService: 2019,
+        specs: { speed: "110 km/h (300 km/h dive)", armament: "3kg HE Warhead", maximumRange: "40 km (claimed)" },
+        inService: 2020,
         users: ["Russia"],
         status: "Active",
         fact: "The ZALA Lancet-3 is a Russian loitering munition developed by ZALA Aero Group, a subsidiary of Kalashnikov Concern. Weighing just 12kg, it can loiter over battlefields for 40 minutes before diving at up to 300 km/h onto targets. Often paired with the Orlan-10 reconnaissance drone for target acquisition, it has proven devastatingly effective against artillery, air defense systems, and armored vehicles. Upgraded variants carry heavier 5kg warheads or thermobaric payloads.",
-        imageCredit: "Photo: Mztourist / Wikimedia Commons / CC BY 4.0"
+        imageCredit: "Photo: Mztourist / Wikimedia Commons / CC BY 4.0",
+        recognitionFeatures: {
+            wings: "Two sets of X-shaped wings, one at the front and one at the rear of the body.",
+            engine: "Electric motor driving a rear pusher propeller.",
+            fuselage: "Long, thin, tube-shaped body with a camera in the nose.",
+            tail: "The rear X-wing set acts as the tail."
+        }
     },
     {
         id: 161,
         name: "Aérospatiale Gazelle",
         type: "Light Helicopter",
-        origin: "United Kingdom / France",
+        origin: "France",
         coords: [48.8566, 2.3522],
         images: [
             "assets/Gazelle.jpg",
@@ -4273,14 +5145,14 @@ window.equipmentData = [
             "Photo: Aircaft @ Gloucestershire Airport By James / Flickr / CC BY-SA 2.0",
             "Photo: Airwolfhound / Wikimedia Commons / CC BY-SA 4.0"
         ],
-        specs: { speed: "310 km/h", armament: "HOT ATGMs / 20mm Cannon", range: "670 km (estimated)" },
+        specs: { speed: "310 km/h", armament: "HOT ATGMs / 20mm Cannon", range: "670 km (max)" },
         inService: 1973,
-        users: ["France", "United Kingdom", "Egypt", "Kuwait", "Morocco", "Serbia", "Lebanon", "Qatar", "Syria", "Kenya"],
+        users: ["France", "Egypt", "Kuwait", "Morocco", "Serbia", "Lebanon", "Qatar", "Cyprus", "Iraq", "Bosnia and Herzegovina", "Cameroon", "Rwanda", "Tunisia", "Malawi", "Burundi", "Angola", "Niger"],
         status: "Active",
-        fact: "The Aérospatiale Gazelle was the first helicopter to feature a fenestron (enclosed fan-in-fin tail rotor) instead of a conventional tail rotor, making it quieter and safer on the ground. Over 1,775 units were built between 1967-1996. British Army Gazelles saw action in the Falklands War, and French Gazelles armed with HOT missiles destroyed numerous Iraqi tanks during the Gulf War.",
+        fact: "The Aérospatiale Gazelle was the first helicopter to feature a fenestron (enclosed fan-in-fin tail rotor) instead of a conventional tail rotor, making it quieter and safer on the ground. Around 1,700 were built between 1967 and 1996. British Gazelles saw action in the Falklands War, and HOT-armed French and Kuwaiti Gazelles attacked Iraqi armour during the 1991 Gulf War.",
         recognitionFeatures: {
             rotors: "Three-blade main rotor. Distinctive fenestron (enclosed fan-in-fin) tail rotor - no exposed tail rotor blades.",
-            engine: "Single Turbomeca Astazou turboshaft mounted above cabin. Exhaust on left side behind rotor mast.",
+            engine: "Single Turbomeca Astazou turboshaft mounted above the cabin, with its exhaust behind the rotor mast.",
             fuselage: "Sleek, streamlined cabin with large bubble canopy. Skid landing gear. Seats up to 5 (2 crew + 3 passengers).",
             tail: "Long, slender tail boom with prominent fenestron shroud at end. Small horizontal stabilizer on tail boom."
         }
@@ -4326,16 +5198,22 @@ window.equipmentData = [
             "Photo: Stuart Hill/MOD / Open Government Licence v3.0"
         ],
         specs: { speed: "N/A", armament: "7.62x51mm NATO", effectiveRange: "800 m" },
-        inService: 2010,
-        users: ["United Kingdom", "New Zealand"],
+        inService: 2009,
+        users: ["United Kingdom"],
         status: "Active",
         fact: "The L129A1 is a 7.62mm Sharpshooter rifle procured by the British Army to engage targets beyond the effective range of the 5.56mm SA80. Manufactured by Lewis Machine & Tool (LMT) in the US as the LM308MWS, it was selected over the HK417 and FN SCAR-H for its superior accuracy. It features a monolithic upper receiver and a quick-change barrel system.",
+        recognitionFeatures: {
+            configuration: "AR-10-type semi-automatic sharpshooter rifle with a 16-inch barrel.",
+            handguard: "Free-floating rail handguard with a bipod.",
+            optics: "ACOG 6×48 sight with a red dot on top.",
+            magazine: "20-round 7.62mm magazine."
+        }
     },
     {
         id: 163,
         name: "Tupolev Tu-160 'Blackjack'",
         type: "Strategic Bomber",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [51.4880, 46.2120],
         images: [
             "assets/TU160.jpg",
@@ -4349,7 +5227,7 @@ window.equipmentData = [
         inService: 1987,
         users: ["Russia"],
         status: "Active",
-        fact: "The Tupolev Tu-160 (NATO: Blackjack) is the world's largest and heaviest combat aircraft, and the fastest bomber in service. Known to its pilots as the 'White Swan' due to its anti-flash white paint and graceful design, it features variable-sweep wings and can carry up to 40,000 kg of ordnance in two internal bays. It holds 44 world records for speed and altitude.",
+        fact: "The Tupolev Tu-160 (NATO: Blackjack) is the largest and heaviest supersonic combat aircraft ever built, and the fastest bomber in service. Known to its pilots as the 'White Swan' due to its anti-flash white paint and graceful design, it features variable-sweep wings and can carry up to 40,000 kg of ordnance in two internal bays. It holds 44 world records for speed and altitude.",
         recognitionFeatures: {
             wings: "Variable-sweep wings (swing-wing). Long, tapered with blunt tips when extended. Swept back 65° for high speed.",
             engine: "Four large turbofan engines in two pods under the fixed wing roots. Rectangular intakes.",
@@ -4361,7 +5239,7 @@ window.equipmentData = [
         id: 164,
         name: "Tupolev Tu-95 'Bear'",
         type: "Strategic Bomber",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [51.4880, 46.2120],
         images: [
             "assets/TU95.jpg",
@@ -4385,7 +5263,7 @@ window.equipmentData = [
     },
 
     {
-        id: 112,
+        id: 366,
         name: "WZ523",
         type: "APC",
         origin: "China",
@@ -4396,7 +5274,7 @@ window.equipmentData = [
         ],
         specs: { speed: "85 km/h", armament: "12.7mm Heavy MG", operationalRange: "600 km" },
         inService: 1984,
-        users: ["China", "Namibia", "Niger", "Gabon", "Ghana"],
+        users: ["China", "Namibia", "Niger", "Gabon", "Ghana", "Chad", "Ethiopia", "Sudan"],
         status: "Active",
         recognitionFeatures: {
             wheels: "6x6 wheeled configuration. Torsion bar suspension. Large gap between 2nd and 3rd wheel.",
@@ -4424,7 +5302,7 @@ window.equipmentData = [
             "Photo: Gerben van Es/Ministerie van Defensie / CC BY-SA 4.0",
             "Photo: A. Piladis, KAM / GFDL"
         ],
-        specs: { speed: "60 km/h", armament: "155mm L52", maximumRange: "40 km" },
+        specs: { speed: "67 km/h", armament: "155mm L52", maximumRange: "40 km" },
         inService: 1998,
         users: ["Germany", "Italy", "Netherlands", "Greece", "Lithuania", "Croatia", "Hungary", "Qatar", "Ukraine"],
         status: "Active",
@@ -4448,7 +5326,7 @@ window.equipmentData = [
         ],
         specs: { speed: "67 km/h", armament: "12.7mm M2 Browning", operationalRange: "480 km" },
         inService: 1960,
-        users: ["United States", "Israel", "Australia", "Turkey", "Egypt", "Taiwan", "Greece", "South Korea", "Ukraine", "50+ countries"],
+        users: ["United States", "Israel", "Australia", "Turkey", "Egypt", "Taiwan", "Greece", "South Korea", "Ukraine", "Afghanistan", "Argentina", "Bahrain", "Benin", "Bolivia", "Bosnia and Herzegovina", "Brazil", "Cambodia", "Canada", "Chile", "Colombia", "Cyprus", "Denmark", "Ecuador", "Germany", "Guatemala", "Indonesia", "Iran", "Iraq", "Jordan", "Kuwait", "Lebanon", "Lithuania", "Morocco", "North Macedonia", "Norway", "Pakistan", "Peru", "Philippines", "Poland", "Portugal", "Saudi Arabia", "Singapore", "Spain", "Sudan", "Switzerland", "Thailand", "Tunisia", "Uruguay", "Vietnam", "Yemen"],
         status: "Active",
         recognitionFeatures: {
             wheels: "5 road wheels per side. Drive sprocket at front, idler at rear. No track return rollers.",
@@ -4466,15 +5344,15 @@ window.equipmentData = [
         id: 167,
         name: "BM-21 Grad",
         type: "Artillery",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [55.7558, 37.6173],
         images: [
             "assets/BM21.jpg",
             "assets/BM21_Bravo.jpg"
         ],
-        specs: { speed: "75 km/h", armament: "122mm 40-barrel MLRS", maximumRange: "40 km" },
+        specs: { speed: "75 km/h", armament: "122mm 40-barrel MLRS", maximumRange: "20–40 km" },
         inService: 1963,
-        users: ["Russia", "Ukraine", "Syria", "Egypt", "India", "Vietnam", "50+ countries"],
+        users: ["Russia", "Ukraine", "Syria", "Egypt", "India", "Vietnam", "Afghanistan", "Algeria", "Angola", "Armenia", "Azerbaijan", "Bangladesh", "Belarus", "Bosnia and Herzegovina", "Botswana", "Bulgaria", "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "Chad", "China", "Côte d'Ivoire", "Croatia", "Cuba", "Cyprus", "Democratic Republic of the Congo", "Ecuador", "Eritrea", "Ethiopia", "Finland", "Georgia", "Ghana", "Greece", "Iran", "Iraq", "Kazakhstan", "Kyrgyzstan", "Lebanon", "Mali", "Mauritania", "Mexico", "Mongolia", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nicaragua", "Nigeria", "North Korea", "North Macedonia", "Pakistan", "Peru", "Poland", "Republic of the Congo", "Romania", "Rwanda", "Senegal", "Slovakia", "Somalia", "South Sudan", "Sri Lanka", "Sudan", "Tajikistan", "Tanzania", "Thailand", "Togo", "Turkey", "Turkmenistan", "Uganda", "United Arab Emirates", "Uzbekistan", "Venezuela", "Zambia", "Zimbabwe"],
         status: "Active",
         recognitionFeatures: {
             wheels: "Mounted on 6x6 truck chassis (typically Ural-375D or Ural-4320).",
@@ -4492,7 +5370,7 @@ window.equipmentData = [
         id: 168,
         name: "Flakpanzer Gepard",
         type: "Air Defense System",
-        origin: "Germany",
+        origin: "West Germany",
         coords: [51.1657, 10.4515],
         images: [
             "assets/Gepard_1a2.jpg",
@@ -4500,7 +5378,7 @@ window.equipmentData = [
         ],
         specs: { speed: "65 km/h", armament: "2x 35mm Oerlikon KDA", effectiveRange: "5.5 km" },
         inService: 1976,
-        users: ["Germany", "Brazil", "Jordan", "Romania", "Qatar", "Ukraine"],
+        users: ["Brazil", "Romania", "Ukraine"],
         status: "Active",
         recognitionFeatures: {
             wheels: "7 road wheels per side with track return rollers. Leopard 1 chassis.",
@@ -4524,9 +5402,9 @@ window.equipmentData = [
             "assets/FIM92_Stinger.jpg",
             "assets/FIM92_Stinger_Bravo.png"
         ],
-        specs: { speed: "Mach 2.54", armament: "3 kg HE warhead", engagementRange: "4.8 km" },
+        specs: { speed: "Mach 2.2", armament: "3 kg HE warhead", engagementRange: "4.8 km" },
         inService: 1981,
-        users: ["United States", "Ukraine", "Taiwan", "NATO allies", "29+ countries"],
+        users: ["United States", "Ukraine", "Taiwan", "Australia", "Denmark", "Egypt", "Finland", "France", "Germany", "Greece", "India", "Israel", "Italy", "Japan", "South Korea", "Netherlands", "Norway", "Pakistan", "Qatar", "Saudi Arabia", "Turkey", "United Kingdom"],
         status: "Active",
         recognitionFeatures: {
             design: "Shoulder-fired MANPADS with a distinctive box-like IFF antenna (the 'hockey puck' or folding grid) often attached to the launcher tube/gripstock.",
@@ -4547,9 +5425,9 @@ window.equipmentData = [
         coords: [31.2304, 121.4737],
         images: ["assets/Type_075_LHD.jpg", "assets/Type_075_LHD_Bravo.jpg"],
         specs: {
-            speed: "23 knots",
-            armament: "2x H/PJ-11 30mm CIWS, 2x HHQ-10 SAM",
-            operationalRange: "6,000 nautical miles"
+            speed: "23 knots (estimated)",
+            armament: "2x H/PJ-14 30mm CIWS, 2x HHQ-10 SAM",
+            operationalRange: "6,000 nautical miles (estimated)"
         },
         inService: 2021,
         users: ["China"],
@@ -4561,7 +5439,7 @@ window.equipmentData = [
             superstructure: "Compact, boxy island superstructure set well to the starboard side and positioned aft of amidships — leaving the forward two-thirds of the flight deck completely clear.",
             hull: "Full-length flat flight deck with no ski-jump ramp. Squared-off transom stern with a large floodable well-deck gate for launching landing craft. Raked plumb bow with a slight knuckle at the waterline."
         },
-        fact: "China's first domestically produced Landing Helicopter Dock, the Type 075 can simultaneously operate up to 30 helicopters and land a full marine battalion by air and sea in a single wave. Three vessels were built in rapid succession between 2018 and 2024, a pace that surprised Western naval analysts.",
+        fact: "China's first domestically produced Landing Helicopter Dock, the Type 075 carries around 30 helicopters, has six deck landing spots and can land a full marine battalion by air and sea. Four were commissioned in just a few years, a pace that surprised Western naval analysts.",
         imageCredits: [
             { author: "迪圖春秋", source: "Wikimedia Commons", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Hainan_(31)_moored_at_China_Merchants_Wharf.jpg" },
             { author: "星海军事", source: "Wikimedia Commons", license: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Type_075.jpg" }
@@ -4575,7 +5453,7 @@ window.equipmentData = [
         coords: [47.7423, -122.7275], // Naval Base Kitsap (Bangor)
         images: ["assets/Ohio_Class_SSBN.jpg"],
         specs: {
-            speed: "25 knots (submerged)",
+            speed: "20+ knots (submerged)",
             armament: "20x Trident II D5 SLBMs, 4x 533mm torpedo tubes",
             operationalRange: "Unlimited (nuclear)"
         },
@@ -4602,7 +5480,7 @@ window.equipmentData = [
         coords: [56.0664, -4.8197], // HMNB Clyde (Faslane)
         images: ["assets/Astute.jpg", "assets/Astute_Bravo.jpg"],
         specs: {
-            speed: "30 knots (submerged)",
+            speed: "30 knots (submerged) (estimated)",
             armament: "6x 533mm torpedo tubes (Spearfish, Tomahawk Block IV)",
             operationalRange: "Unlimited (nuclear)"
         },
@@ -4644,7 +5522,7 @@ window.equipmentData = [
             superstructure: "Stealth-influenced 'faceted' superstructure built with raked, angled surfaces rather than vertical bulkheads. Mounts four large, flat octagonal SPY-1 radar arrays.",
             hull: "Steel hull and superstructure (rather than aluminum) with angled sides. Has a raised bow that flares outward vigorously, and a flight deck at the stern."
         },
-        fact: "The Arleigh Burke-class is the longest-running destroyer production program in U.S. Navy history. Built around the revolutionary Aegis Combat System, these ships were the first U.S. Navy vessels to be designed specifically to combat the threat of massive Soviet anti-ship missile raids during the Cold War.",
+        fact: "The Arleigh Burke-class is the longest-running destroyer production program in U.S. Navy history. They are built around the Aegis Combat System, first fielded on the Ticonderoga-class cruisers, and were designed to defeat massed Soviet anti-ship missile raids during the Cold War.",
         imageCredits: [
             { author: "U.S. Navy photo by Journalist 2nd Class Patrick Reilly", source: "Navy.mil", license: "Public Domain", url: "http://www.navy.mil/view_image.asp?id=5114" },
             { author: "MC2 James R. Evans/U.S. Navy", source: "Wikimedia Commons", license: "Public Domain", url: "https://commons.wikimedia.org/wiki/File:Flickr_-_Official_U.S._Navy_Imagery_-_The_Arleigh_Burke-class_guided-missile_destroyer_USS_Momsen_(DDG_92)_arrives_alongside_the_Nimitz-class_aircraft_carrier_USS_Carl_Vinson_(CVN_70).jpg" }
@@ -4660,7 +5538,7 @@ window.equipmentData = [
         specs: {
             speed: "30 knots",
             armament: "64x universal VLS cells, 1x 130mm gun, CIWS",
-            operationalRange: "4,500 nautical miles"
+            operationalRange: "4,500 nautical miles (estimated)"
         },
         inService: 2014,
         users: ["China"],
@@ -4682,13 +5560,13 @@ window.equipmentData = [
         id: 174,
         name: "Slava-class Cruiser",
         type: "Naval Vessel",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [69.0689, 33.4162], // Severomorsk Naval Base
         images: ["assets/Slava.jpg", "assets/Slava_Bravo.jpg"],
         specs: {
             speed: "32 knots",
             armament: "16x P-1000 Vulkan ASMs, 64x S-300F SAMs, Twin 130mm gun",
-            operationalRange: "10,000 nautical miles"
+            operationalRange: "6,800 nautical miles"
         },
         inService: 1982,
         users: ["Russia"],
@@ -4718,7 +5596,7 @@ window.equipmentData = [
             armament: "1x 57mm Bofors gun, 8x RBS15 ASMs, 4x 400mm torpedoes",
             operationalRange: "2,500 nautical miles"
         },
-        inService: 2002,
+        inService: 2009,
         users: ["Sweden"],
         status: "Active",
         recognitionFeatures: {
@@ -4728,7 +5606,7 @@ window.equipmentData = [
             superstructure: "A single, sloping continuous block that blends seamlessly into the hull. Features heavily raked, flat surfaces designed to deflect radar waves.",
             hull: "Extremely angular, multi-faceted hull with a pointed bow and a flat, flush flight deck at the stern. Exhaust is expelled underwater at the stern rather than through traditional funnels."
         },
-        fact: "The Visby-class was the first vessel in the world to feature fully operational stealth technology. Its hull is constructed almost entirely from a carbon-fiber-reinforced plastic sandwich, making it completely non-magnetic, highly shock-resistant, and roughly 50% lighter than equivalent steel.",
+        fact: "The Visby class was one of the first warships designed from the keel up for stealth. Its hull is constructed almost entirely from a carbon-fiber-reinforced plastic sandwich, making it almost non-magnetic, highly shock-resistant, and roughly 50% lighter than equivalent steel.",
         imageCredits: [
             { author: "Mark Harkin", source: "Wikimedia Commons", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:K31_HSwMS_Visby_(8643086211).jpg" },
             { author: "Einarspetz", source: "Wikimedia Commons", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Helsingb_(2).JPG" }
@@ -4743,7 +5621,7 @@ window.equipmentData = [
         image: "assets/Type08.jpg",
         specs: { speed: "100 km/h", armament: "105mm gun (ZTL-11) or 30mm (ZBL-08)", operationalRange: "800 km" },
         inService: 2008,
-        users: ["China", "Venezuela", "Thailand", "Nigeria"],
+        users: ["China", "Venezuela", "Thailand", "Nigeria", "Gabon"],
         status: "Active",
         recognitionFeatures: {
             wheels: "8x8 wheeled chassis. Evenly spaced large wheels.",
@@ -4762,8 +5640,8 @@ window.equipmentData = [
         coords: [45.4215, -75.6972],
         image: "assets/Lav6.jpg",
         specs: { speed: "100 km/h", armament: "25mm M242 Bushmaster", operationalRange: "600 km" },
-        inService: 2015,
-        users: ["Canada", "Saudi Arabia"],
+        inService: 2016,
+        users: ["Canada", "Saudi Arabia", "Ukraine"],
         status: "Active",
         recognitionFeatures: {
             wheels: "8x8 wheeled chassis with noticeable wheel hubs. Upgraded, heavy-duty suspension.",
@@ -4781,17 +5659,17 @@ window.equipmentData = [
         origin: "China",
         coords: [35.8617, 104.1954],
         image: "assets/GQL111.jpg",
-        specs: { speed: "90 km/h", armament: "None", operationalRange: "800 km" },
+        specs: { speed: "90 km/h (estimated)", armament: "None", operationalRange: "800 km (estimated)" },
         inService: 2005,
-        users: ["China", "Peru"],
+        users: ["China"],
         status: "Active",
         recognitionFeatures: {
             wheels: "8x8 heavy truck chassis, typically with large off-road tires.",
             hull: "Standard forward cab configuration with a massive folding bridge payload carried on the rear flatbed.",
-            deployment: "Utilizes a scissors-type unfolding mechanism operated hydraulically from the rear of the vehicle to extend the bridge section.",
-            payload: "Carries a distinct foldable bridge span that rests flat and extends over the cab during transport."
+            armament: "None. A hydraulic scissors mechanism at the rear unfolds the bridge section.",
+            turret: "No turret. The foldable bridge span rests flat and extends over the cab during transport."
         },
-        fact: "The GQL-111 is a Chinese truck-mounted scissors-type heavy mechanized bridge system designed to quickly span rivers and anti-tank ditches. A single vehicle can deploy a 15-meter bridge segment in under 10 minutes, and multiple segments can be connected for wider crossings.",
+        fact: "The GQL-111 is a Chinese truck-mounted scissors-type heavy mechanized bridge system designed to quickly span rivers and anti-tank ditches. A single vehicle lays one bridge segment within minutes, and multiple segments can be connected for wider crossings.",
         imageCredit: "Photo: Bryan L. Castro / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
@@ -4803,7 +5681,7 @@ window.equipmentData = [
         image: "assets/PC_21.jpg",
         specs: { speed: "685 km/h (370 kn)", armament: "Optional: up to 1,150 kg on 5 hardpoints (gun pods, rockets, light bombs)", range: "1,330 km" },
         inService: 2008,
-        users: ["Switzerland", "Singapore", "United Arab Emirates", "Qatar", "Saudi Arabia", "Australia", "Spain", "France", "Jordan", "India"],
+        users: ["Switzerland", "Singapore", "United Arab Emirates", "Qatar", "Saudi Arabia", "Australia", "Spain", "France", "Jordan", "Canada", "United Kingdom"],
         status: "Active",
         recognitionFeatures: {
             wings: "Low-mounted, gently swept monoplane wings with distinctive downturned winglets at the tips. Clean, fighter-like planform.",
@@ -4821,9 +5699,9 @@ window.equipmentData = [
         origin: "Singapore",
         coords: [1.3521, 103.8198],
         image: "assets/SAR_21_MMS.jpg",
-        specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "460 m" },
+        specs: { speed: "450–650 rounds/min", armament: "5.56x45mm NATO", effectiveRange: "460 m" },
         inService: 1999,
-        users: ["Singapore", "Bahrain", "Brunei"],
+        users: ["Singapore", "Brunei", "Botswana", "Indonesia", "Morocco", "Peru", "Thailand", "Sri Lanka"],
         status: "Active",
         recognitionFeatures: {
             configuration: "Compact bullpup layout — magazine and action sit well behind the trigger/pistol grip, packing a full-length barrel into a short overall length.",
@@ -4844,9 +5722,9 @@ window.equipmentData = [
             "assets/NSM.jpg",
             "assets/NSM_Bravo.jpg"
         ],
-        specs: { speed: "High subsonic (Mach 0.9)", armament: "125 kg HE blast-fragmentation", maximumRange: "185+ km" },
+        specs: { speed: "High subsonic (Mach 0.93)", armament: "125 kg HE blast-fragmentation", maximumRange: "185+ km" },
         inService: 2012,
-        users: ["Norway", "Poland", "United States", "Malaysia", "Germany", "Romania", "Canada", "Australia"],
+        users: ["Norway", "Poland", "United States", "Australia", "Netherlands", "United Kingdom"],
         status: "Active",
         recognitionFeatures: {
             body: "Slender, faceted composite airframe with a chined, trapezoidal cross-section designed to minimise radar signature — a clearly stealthy shape rather than a simple tube.",
@@ -4872,7 +5750,7 @@ window.equipmentData = [
         ],
         specs: { speed: "90 km/h", armament: "155mm L/52 gun-howitzer", maximumRange: "41 km (54+ km rocket-assisted)" },
         inService: 2015,
-        users: ["Serbia", "Bangladesh", "Myanmar", "Cyprus", "Kenya"],
+        users: ["Serbia", "Bangladesh", "Myanmar", "Cyprus", "Kenya", "Azerbaijan"],
         status: "Active",
         recognitionFeatures: {
             wheels: "Mounted on a high-mobility 8×8 wheeled truck chassis with large off-road tyres — a wheeled gun-truck, not a tracked vehicle. Hydraulic stabiliser spades drop at the rear to brace the platform before firing.",
@@ -4893,9 +5771,9 @@ window.equipmentData = [
         origin: "Serbia",
         coords: [44.0165, 20.9114],
         image: "assets/Zastava_M21_C.jpg",
-        specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "500 m" },
+        specs: { speed: "680 rounds/min", armament: "5.56x45mm NATO", effectiveRange: "450 m (600 m with optics)" },
         inService: 2004,
-        users: ["Serbia"],
+        users: ["Serbia", "Azerbaijan", "Bosnia and Herzegovina", "Cameroon", "Iraq", "Lebanon", "North Macedonia", "Peru"],
         status: "Active",
         recognitionFeatures: {
             configuration: "Modernised Kalashnikov-pattern layout — long-stroke gas piston above the barrel, pistol grip, magazine ahead of the trigger. The 'C' is the compact carbine: a shortened barrel and a side-folding skeleton stock for a much smaller package than the standard M21.",
@@ -4915,7 +5793,7 @@ window.equipmentData = [
         image: "assets/Zuzana_2.jpg",
         specs: { speed: "90 km/h", armament: "155mm L/52 gun-howitzer", maximumRange: "41 km" },
         inService: 2021,
-        users: ["Slovakia", "Ukraine"],
+        users: ["Slovakia", "Ukraine", "Cyprus"],
         status: "Active",
         recognitionFeatures: {
             wheels: "Carried on a high-mobility Tatra 8×8 wheeled chassis with large off-road tyres and a central rear stabiliser — a wheeled gun system rather than a tracked one.",
@@ -4933,9 +5811,9 @@ window.equipmentData = [
         origin: "Croatia",
         coords: [45.8150, 15.9819],
         image: "assets/VHS_2.jpg",
-        specs: { speed: "N/A", armament: "5.56x45mm NATO", effectiveRange: "500 m" },
+        specs: { speed: "750–860 rounds/min", armament: "5.56x45mm NATO", effectiveRange: "500 m" },
         inService: 2009,
-        users: ["Croatia"],
+        users: ["Croatia", "Albania", "Bosnia and Herzegovina", "Cameroon", "Iraq", "Togo"],
         status: "Active",
         recognitionFeatures: {
             configuration: "Compact bullpup layout — the magazine and action sit behind the trigger/pistol grip, packing a full-length barrel into a short overall length. Smooth, rounded one-piece polymer shell with clean lines, often likened to the French FAMAS.",
@@ -4963,7 +5841,7 @@ window.equipmentData = [
             armament: "Light-vehicle armament only — a roof ring mount or remote weapon station for a pintle-mounted 7.62mm or 12.7mm machine gun; the patrol/internal-security variant is frequently fielded unarmed.",
             turret: "No turret — a circular open roof hatch/weapon ring (or low-profile RWS) above the crew compartment rather than an enclosed gun turret."
         },
-        fact: "The NIMR Ajban is a 4×4 light protected patrol and tactical vehicle built by NIMR Automotive, the Abu Dhabi-based vehicle arm of the UAE's EDGE Group — making it one of the few armoured vehicles in service designed and produced in the Gulf rather than the usual US/European/Russian suppliers. The Ajban 440A is the protected internal-security member of a modular family that shares a common chassis across patrol, command, ambulance and weapons-carrier roles. Built around a V-shaped hull for mine and IED protection, run-flat tyres and a roughly 7.5-tonne class GVW, it forms the backbone of UAE land forces and has been exported across the Middle East and North Africa.",
+        fact: "The NIMR Ajban is a 4×4 light protected patrol and tactical vehicle built by NIMR Automotive, the Abu Dhabi-based vehicle arm of the UAE's EDGE Group — making it one of the few armoured vehicles in service designed and produced in the Gulf rather than the usual US/European/Russian suppliers. The Ajban 440A is the protected internal-security member of a modular family that shares a common chassis across patrol, command, ambulance and weapons-carrier roles. Built around a V-shaped hull for mine and IED protection, run-flat tyres and a gross weight of around 10–12.5 tonnes, it forms the backbone of UAE land forces and has been exported across the Middle East and North Africa.",
         imageCredit: "Photo: AboJasam909 / Wikimedia Commons / CC0 1.0 Public Domain"
     },
     {
@@ -4977,8 +5855,8 @@ window.equipmentData = [
             "assets/Gaz_tigr_bravo.jpg"
         ],
         specs: { speed: "140 km/h", armament: "12.7mm Kord / 7.62mm PKP / 30mm AGS-17 (roof mount)", operationalRange: "1,000 km" },
-        inService: 2006,
-        users: ["Russia", "Belarus", "Armenia", "Kazakhstan", "Serbia", "Uruguay", "Brazil"],
+        inService: 2005,
+        users: ["Russia", "Belarus", "Armenia", "Kazakhstan", "Uruguay", "Algeria", "Chad", "Kyrgyzstan", "Mongolia", "Nicaragua", "Tajikistan", "Uzbekistan"],
         status: "Active",
         recognitionFeatures: {
             wheels: "4×4 on four very large, widely spaced off-road tyres with chunky tread and central tyre inflation; tall ground clearance and big, squared-off wheel arches give it a high, planted stance.",
@@ -5004,7 +5882,7 @@ window.equipmentData = [
         ],
         specs: { speed: "130 km/h", armament: "12.7mm HMG / HJ-8 or HJ-9 ATGM (variant dependent)", operationalRange: "600 km" },
         inService: 2007,
-        users: ["China", "Bangladesh"],
+        users: ["China", "Bangladesh", "Belarus", "Cambodia", "Cuba", "Gabon", "Laos", "Mali", "Venezuela", "Vietnam", "Zimbabwe"],
         status: "Active",
         recognitionFeatures: {
             wheels: "4×4 on four large, widely spaced off-road tyres with independent suspension. It is wide and low like a Humvee, with big wheel arches pushed out to the corners.",
@@ -5029,8 +5907,8 @@ window.equipmentData = [
             "assets/vab_bravo.jpg"
         ],
         specs: { speed: "110 km/h", armament: "12.7mm M2 / 7.62mm machine gun (roof mount)", operationalRange: "1,200 km" },
-        inService: 1976,
-        users: ["France", "Morocco", "Lebanon", "Qatar", "United Arab Emirates", "Cyprus", "Côte d'Ivoire", "Ukraine"],
+        inService: 1979,
+        users: ["France", "Morocco", "Lebanon", "United Arab Emirates", "Cyprus", "Côte d'Ivoire", "Ukraine", "Kuwait", "Oman", "Saudi Arabia", "Indonesia", "Gabon", "Tunisia", "Chad", "Central African Republic", "Benin", "Brunei"],
         status: "Active",
         recognitionFeatures: {
             wheels: "4×4 (some variants 6×6) on four large, evenly spaced road wheels with a long gap between the axles. Wheel arches are cut squarely into the slab hull sides, and there are no side skirts.",
@@ -5038,7 +5916,7 @@ window.equipmentData = [
             armament: "Light armament only: a roof-mounted cupola or ring with a 12.7mm M2 heavy machine gun or a 7.62mm machine gun, often with a small gun shield. Later VAB Mk3s and upgraded vehicles may carry a remote weapon station instead.",
             turret: "No turret on the troop-carrier version, just a raised roof hatch and weapon cupola just behind the windscreen. Specialist variants have mounted 20mm turrets, mortars or missile launchers."
         },
-        fact: "The VAB (Véhicule de l'Avant Blindé, 'front armoured vehicle') has been the workhorse of the French Army since 1976, with around 5,000 built by Renault, now Arquus, in more than 30 versions. These include ambulances, command posts, mortar carriers, anti-tank missile launchers and electronic-warfare vehicles. It is fully amphibious, driven through the water by two rear waterjets, and has served on nearly every French operation from Lebanon and the Balkans to Afghanistan and the Sahel. France donated retired VABs to Ukraine from 2022, where they have been fitted with anti-drone cages and jammers, a sign of how far the 1970s design has had to adapt to modern warfare.",
+        fact: "The VAB (Véhicule de l'Avant Blindé, 'front armoured vehicle') has been the workhorse of the French Army since 1979, with around 5,000 built by Renault, now Arquus, in more than 30 versions. These include ambulances, command posts, mortar carriers, anti-tank missile launchers and electronic-warfare vehicles. It is fully amphibious, driven through the water by two rear waterjets, and has served on nearly every French operation from Lebanon and the Balkans to Afghanistan and the Sahel. France donated retired VABs to Ukraine from 2022, where they have been fitted with anti-drone cages and jammers, a sign of how far the 1970s design has had to adapt to modern warfare.",
         imageCredits: [
             "Photo: ArmyInform / Ministry of Defence of Ukraine / CC BY 4.0 — image modified (cropped)",
             "Photo: General Staff of the Armed Forces of Ukraine / Wikimedia Commons / CC BY 4.0 — image modified (cropped)"
@@ -5051,9 +5929,9 @@ window.equipmentData = [
         origin: "South Africa",
         coords: [-25.7479, 28.2293],
         image: "assets/MGL.jpg",
-        specs: { speed: "N/A", armament: "40×46mm grenade (6-round cylinder)", effectiveRange: "375 m" },
+        specs: { speed: "N/A", armament: "40×46mm grenade (6-round cylinder)", effectiveRange: "400 m" },
         inService: 1983,
-        users: ["South Africa", "United States", "United Kingdom", "India", "60+ countries"],
+        users: ["South Africa", "United States", "India", "Azerbaijan", "Bangladesh", "Brazil", "Czech Republic", "Denmark", "Georgia", "Japan", "Malaysia", "Pakistan", "Philippines", "Rwanda", "South Korea", "Sri Lanka", "Taiwan", "Thailand", "Turkey", "Ukraine", "Vietnam"],
         status: "Active",
         recognitionFeatures: {
             configuration: "Unmistakable oversized-revolver layout — a fat rotating six-shot cylinder sits between the pistol grip and a short barrel, with a folding or collapsible skeleton shoulder stock. It looks like a giant revolver rather than a rifle.",
@@ -5073,7 +5951,7 @@ window.equipmentData = [
         image: "assets/Piorun.jpg",
         specs: { speed: "~660 m/s (Mach 1.9)", armament: "Single IR/UV-guided missile (~1.8 kg warhead)", engagementRange: "6.5 km" },
         inService: 2019,
-        users: ["Poland", "Ukraine", "Norway", "Estonia"],
+        users: ["Poland", "Ukraine", "Norway", "Estonia", "Belgium", "Georgia", "Latvia", "Lithuania", "Moldova", "Sweden", "United States"],
         status: "Active",
         recognitionFeatures: {
             design: "Shoulder-fired MANPADS in the classic Soviet-derived layout it grew out of — a slim launch tube carried on the shoulder with a separate gripstock/trigger unit clipped underneath. Often seen fitted to a lightweight pintle or the twin-rail 'Poprad'/tripod mounts.",
@@ -5119,9 +5997,9 @@ window.equipmentData = [
             "assets/Pizarro.jpg",
             "assets/Pizarro_Bravo.jpg"
         ],
-        specs: { speed: "70 km/h", armament: "30mm Mauser MK 30-2 autocannon", operationalRange: "500 km" },
-        inService: 1998,
-        users: ["Spain", "Austria"],
+        specs: { speed: "72 km/h", armament: "30mm Mauser MK 30-2 autocannon", operationalRange: "500 km" },
+        inService: 2002,
+        users: ["Spain"],
         status: "Active",
         recognitionFeatures: {
             wheels: "Fully tracked — seven road wheels per side with the drive sprocket at the front, idler at the rear and return rollers along the top. No road wheels: a key recognition point versus wheeled IFVs like the VBCI or Boxer.",
@@ -5145,9 +6023,9 @@ window.equipmentData = [
             "assets/ASTROS2.jpg",
             "assets/ASTROS2_Bravo.jpg"
         ],
-        specs: { speed: "90 km/h", armament: "Modular 127–300mm rockets / AV-TM 300 missile", maximumRange: "Up to 300 km" },
+        specs: { speed: "100 km/h", armament: "Modular 127–300mm rockets / AV-TM 300 missile", maximumRange: "Up to 300 km" },
         inService: 1983,
-        users: ["Brazil", "Saudi Arabia", "Malaysia", "Indonesia", "Qatar", "Angola"],
+        users: ["Brazil", "Saudi Arabia", "Malaysia", "Indonesia", "Qatar", "Angola", "Iraq"],
         status: "Active",
         recognitionFeatures: {
             wheels: "Carried on a high-mobility 6×6 all-terrain truck chassis (the Avibras/Tectran AV-VBT) with large off-road tyres — a wheeled rocket system, not a tracked one.",
@@ -5171,9 +6049,9 @@ window.equipmentData = [
             "assets/M249_Para_ACOG.jpg",
             "assets/M249_Para_ACOG_Bravo.jpg"
         ],
-        specs: { speed: "N/A", armament: "5.56×45mm NATO", effectiveRange: "800 m" },
+        specs: { speed: "850 rounds/min", armament: "5.56×45mm NATO", effectiveRange: "800 m" },
         inService: 1984,
-        users: ["United States", "Australia", "Canada", "United Kingdom", "75+ countries"],
+        users: ["United States", "Argentina", "Colombia", "Czech Republic", "Georgia", "Hungary", "Iraq", "Lebanon", "Malaysia", "Nepal", "Pakistan", "Philippines", "Thailand", "Ukraine"],
         status: "Active",
         recognitionFeatures: {
             configuration: "Belt-fed light machine gun / squad automatic weapon with a long fluted quick-change barrel, a carry handle on top, a folding bipod under the muzzle and an open-bolt gas-piston action. This Para variant has a shortened barrel and a sliding tubular collapsible stock.",
@@ -5195,8 +6073,8 @@ window.equipmentData = [
         coords: [59.3268, 14.5241],
         image: "assets/CarlGustaf_M4.jpg",
         specs: { speed: "N/A", armament: "84mm recoilless (HEAT, HE, smoke, illum)", effectiveRange: "500 m (1,000+ m guided)" },
-        inService: 2014,
-        users: ["Sweden", "United States", "United Kingdom", "India", "Estonia", "40+ countries"],
+        inService: 2017,
+        users: ["Sweden", "United States", "United Kingdom", "India", "Estonia", "Denmark", "Hungary", "Lithuania", "Malaysia", "Norway", "Poland", "Slovakia", "Slovenia"],
         status: "Active",
         recognitionFeatures: {
             design: "Reloadable shoulder-fired 84mm recoilless rifle — a long tube fired off the shoulder, with a hinged breech at the rear that swings open to load a fresh round, so the launcher is reused (unlike single-shot rockets such as the AT4 or NLAW). This M4 is the lightweight carbon-fibre-jacketed version with a folding forward grip and an adjustable shoulder rest.",
@@ -5213,9 +6091,9 @@ window.equipmentData = [
         origin: "Israel",
         coords: [32.0853, 34.7818],
         image: "assets/Galil_Ace_N.jpg",
-        specs: { speed: "N/A", armament: "5.56×45mm NATO", effectiveRange: "500 m" },
+        specs: { speed: "620–880 rounds/min", armament: "5.56×45mm NATO", effectiveRange: "500 m" },
         inService: 2008,
-        users: ["Israel", "Colombia", "Chile", "Vietnam", "25+ countries"],
+        users: ["Colombia", "Chile", "Vietnam", "Mexico", "Peru", "Philippines", "India", "Ukraine", "Thailand", "Guatemala", "Honduras", "El Salvador"],
         status: "Active",
         recognitionFeatures: {
             configuration: "Modernised Kalashnikov-pattern rifle — long-stroke gas piston and rotating bolt inherited from the original IMI Galil (itself an AK derivative), but rebuilt with polymer furniture, ambidextrous controls and a side-folding skeleton stock. Cleaner, more angular lines than a classic AK.",
@@ -5223,7 +6101,7 @@ window.equipmentData = [
             optics: "Full-length flat-top Picatinny rail running along the top of the receiver and over the gas tube for optics, with fold-down back-up iron sights — a Western-style mounting that replaces the AK's rear notch.",
             magazine: "Curved 30-round box magazine; the 5.56mm ACE feeds from STANAG/M16-compatible magazines, while the 7.62×39mm versions keep AK-pattern mags."
         },
-        fact: "The Galil ACE is Israel Weapon Industries' modernised version of the IMI Galil — the rifle Israel developed after the 1973 Yom Kippur War when it wanted a weapon with Kalashnikov reliability in the desert. The ACE keeps that rugged long-stroke AK action but adds polymer furniture, full-length rails and far better ergonomics, in 5.56mm, 7.62×39mm and 7.62×51mm models. It became a major export success: Colombia (which license-produces it through Indumil), Chile and Vietnam all adopted the ACE as their standard service rifle, spreading an Israeli design across South America and South-East Asia.",
+        fact: "The Galil ACE is Israel Weapon Industries' modernised version of the IMI Galil — the rifle Israel developed after the 1967 Six-Day War, when its FAL rifles jammed in the desert sand, and adopted in 1972. The ACE keeps that rugged long-stroke AK action but adds polymer furniture, full-length rails and far better ergonomics, in 5.56mm, 7.62×39mm and 7.62×51mm models. It became a major export success: Colombia (which license-produces it through Indumil), Chile and Vietnam all adopted the ACE as their standard service rifle, spreading an Israeli design across South America and South-East Asia.",
         imageCredit: "Photo: IWI – Israel Weapon Industries / Wikimedia Commons / CC BY 4.0"
     },
     {
@@ -5246,7 +6124,7 @@ window.equipmentData = [
             armament: "105mm M35 rifled gun (a low-recoil development of the classic M68) with a fume extractor, plus a coaxial 7.62mm and a roof-mounted .50-cal M2. Smaller-calibre than the 120mm guns of modern MBTs.",
             turret: "Conventional manned three-man turret with a rear bustle rack, sized for direct infantry fire support rather than tank-versus-tank duelling."
         },
-        fact: "The M10 Booker is the US Army's new tracked armoured fire-support vehicle, built by General Dynamics under the 'Mobile Protected Firepower' programme and entering service in 2024. Although widely called a light tank, the Army insists it is an 'assault gun' meant to give infantry brigade combat teams their own protected direct-fire punch rather than to fight other tanks. It rides on a hull from GDLS's Griffin II demonstrator — part of the same ASCOD family as the Spanish Pizarro and British Ajax — and is named after two soldiers: Private Robert D. Booker, a Medal of Honor recipient killed in WWII, and Staff Sergeant Stevon A. Booker, killed during the 2003 advance on Baghdad. In a striking reversal, the US Army cancelled the programme in 2025 — issuing a 'termination for convenience' after only about two dozen vehicles had been built. The supposedly light tank had ballooned to roughly 40 tonnes, too heavy to airdrop or move easily by air as originally intended, leaving it without a clear role barely a year after entering service.",
+        fact: "The M10 Booker is the US Army's new tracked armoured fire-support vehicle, built by General Dynamics under the 'Mobile Protected Firepower' programme and delivered for testing from 2024. Although widely called a light tank, the Army insists it is an 'assault gun' meant to give infantry brigade combat teams their own protected direct-fire punch rather than to fight other tanks. It rides on a hull from GDLS's Griffin II demonstrator — part of the same ASCOD family as the Spanish Pizarro and British Ajax — and is named after two soldiers: Private Robert D. Booker, a Medal of Honor recipient killed in WWII, and Staff Sergeant Stevon A. Booker, killed during the 2003 advance on Baghdad. In a striking reversal, the US Army cancelled the programme in 2025 — issuing a 'termination for convenience' after only about two dozen vehicles had been built. The supposedly light tank had ballooned to roughly 40 tonnes, too heavy to airdrop or move easily by air as originally intended, leaving it without a clear role barely a year after deliveries began.",
         imageCredits: [
             "Photo: U.S. Army / Public Domain",
             "Photo: Bernardo Fuller / U.S. Army (DVIDS) / Public Domain — image modified (cropped, symbols removed)"
@@ -5256,7 +6134,7 @@ window.equipmentData = [
         id: 220,
         name: "T-80B",
         type: "Main Battle Tank",
-        origin: "Russia",
+        origin: "Soviet Union",
         coords: [59.9343, 30.3351],
         images: [
             "assets/T80B.jpg",
@@ -5264,7 +6142,7 @@ window.equipmentData = [
         ],
         specs: { speed: "70 km/h", armament: "125mm 2A46 smoothbore", operationalRange: "335 km" },
         inService: 1978,
-        users: ["Russia", "Ukraine", "Belarus", "Cyprus"],
+        users: ["Russia", "Ukraine"],
         status: "Active",
         recognitionFeatures: {
             wheels: "Six road wheels per side on torsion-bar suspension with the drive sprocket at the rear. The flat, dished road wheels and the rubber side-skirts hiding the upper track run are the quickest way to tell a T-80 apart from the externally similar T-72 and T-64.",
@@ -5288,9 +6166,9 @@ window.equipmentData = [
             "assets/FN_P90.jpg",
             "assets/FN_P90_Bravo.jpg"
         ],
-        specs: { speed: "N/A", armament: "5.7×28mm", effectiveRange: "200 m" },
-        inService: 1991,
-        users: ["Belgium", "United States", "France", "Saudi Arabia", "40+ countries"],
+        specs: { speed: "900 rounds/min", armament: "5.7×28mm", effectiveRange: "200 m" },
+        inService: 1990,
+        users: ["Belgium", "United States", "France", "Saudi Arabia", "Argentina", "Austria", "Brazil", "Canada", "Cyprus", "Czech Republic", "Dominican Republic", "El Salvador", "Greece", "Guatemala", "India", "Indonesia", "Ireland", "Italy", "Jordan", "Lebanon", "Libya", "Luxembourg", "Malaysia", "Mauritania", "Mexico", "Netherlands", "Pakistan", "Papua New Guinea", "Peru", "Philippines", "Poland", "Portugal", "Romania", "Singapore", "Slovakia", "Spain", "Suriname", "Taiwan", "Thailand", "Trinidad and Tobago", "Turkey", "Ukraine", "Venezuela"],
         status: "Active",
         recognitionFeatures: {
             configuration: "Compact bullpup personal-defence weapon with a smooth, futuristic one-piece polymer shell and a fully ambidextrous layout. The trigger sits well forward with the action behind it, and spent cases eject straight down through the grip — giving it an unmistakable sci-fi silhouette.",
@@ -5316,7 +6194,7 @@ window.equipmentData = [
         ],
         specs: { speed: "70 km/h", armament: "35mm Wotan autocannon / Spike LR2", operationalRange: "500 km" },
         inService: 2022,
-        users: ["Hungary"],
+        users: ["Hungary", "Ukraine"],
         status: "Active",
         recognitionFeatures: {
             wheels: "Fully tracked — six road wheels per side with the drive sprocket at the front. A large, modern tracked IFV (up to ~50 tonnes), not a wheeled vehicle.",
@@ -5363,9 +6241,9 @@ window.equipmentData = [
         origin: "United States",
         coords: [38.8814, -77.0365],
         image: "assets/PSRL1.jpg",
-        specs: { speed: "N/A", armament: "40mm RPG-7 rockets (HEAT/HE/thermobaric)", effectiveRange: "330 m" },
+        specs: { speed: "N/A", armament: "40mm RPG-7 rockets (HEAT/HE/thermobaric)", effectiveRange: "Up to 800 m (round-dependent)" },
         inService: 2017,
-        users: ["Ukraine", "United States"],
+        users: ["Ukraine", "United States", "Peru", "Turkey"],
         status: "Active",
         recognitionFeatures: {
             design: "Shoulder-fired, reusable rocket launcher that is a near-direct copy of the Soviet RPG-7 — same long tube with a central pistol grip and trigger, a conical blast venturi at the rear and an over-calibre warhead protruding from the front. The American PSRL-1 is told apart from a genuine RPG-7 by its modern furniture: polymer grips, a Picatinny-railed handguard and rail-mounted optics in place of the RPG-7's bare wooden/steel heat shield and leaf sight.",
@@ -5385,7 +6263,7 @@ window.equipmentData = [
             "assets/9K720_Iskander_SS26_Stone.jpg",
             "assets/9K720_Iskander_SS26_Stone_Bravo.jpg"
         ],
-        specs: { speed: "Mach 6-7", armament: "Conventional or nuclear warhead (~700 kg)", maximumRange: "500 km" },
+        specs: { speed: "Mach 6-7", armament: "Conventional or nuclear warhead (~700 kg)", maximumRange: "500 km (claimed)" },
         inService: 2006,
         users: ["Russia", "Armenia", "Algeria", "Belarus"],
         status: "Active",
@@ -5413,7 +6291,13 @@ window.equipmentData = [
         users: ["Germany", "United States"],
         status: "Active",
         fact: "The Walther PDP (Performance Duty Pistol) is a German striker-fired 9mm pistol launched by Carl Walther in 2021 as the successor to the popular PPQ. Its headline feature is that it is optics-ready straight from the factory — the slide is milled for a direct-mount micro red-dot under a cover plate — at a time when red-dot duty pistols were becoming the new standard. It also brought Walther's aggressive 'SuperTerrain' slide serrations, a refined Performance Duty Trigger and a deeply sculpted grip. Sold in Full-Size, Compact and subcompact forms, the Compact 4-inch shown here mates a shorter grip with a 4-inch barrel, and the line has become a strong seller on the US commercial and law-enforcement market.",
-        imageCredit: "Photo: Fdik / Wikimedia Commons / CC0 1.0 Public Domain — image modified (background removed)"
+        imageCredit: "Photo: Fdik / Wikimedia Commons / CC0 1.0 Public Domain — image modified (background removed)",
+        recognitionFeatures: {
+            configuration: "Compact polymer striker-fired pistol, cut for an optic.",
+            handguard: "Squared slide with deep 'SuperTerrain' serrations.",
+            optics: "Comes ready for a red dot, mounted on top of the slide.",
+            magazine: "15-round magazine."
+        }
     },
     {
         id: 227,
@@ -5423,8 +6307,8 @@ window.equipmentData = [
         coords: [51.1657, 10.4515],
         image: "assets/FUCHS2_NBC.jpg",
         specs: { speed: "105 km/h", armament: "7.62mm MG (self-defence)", operationalRange: "800 km" },
-        inService: 2004,
-        users: ["Germany", "United States", "United Arab Emirates", "Saudi Arabia", "United Kingdom", "Kuwait"],
+        inService: 2007,
+        users: ["Algeria", "Kuwait", "United Kingdom", "United Arab Emirates"],
         status: "Active",
         recognitionFeatures: {
             wheels: "6×6 wheeled chassis on large off-road run-flat tyres. Fully amphibious, swimming via two propellers at the rear — a wheeled vehicle, not tracked.",
@@ -5432,7 +6316,7 @@ window.equipmentData = [
             armament: "Lightly armed for self-defence only — typically a single roof-mounted 7.62mm machine gun and smoke-grenade launchers. Its mission is detection and reconnaissance, not fighting.",
             turret: "No turret — a low, hatch-covered roof carries sensor masts and antennas, with the CBRN suite (mass spectrometer, chemical agent detectors and radiation sensors) housed inside the hull instead of a gun turret."
         },
-        fact: "The TPz Fuchs ('Fox') is a German 6×6 amphibious armoured transport vehicle built by Rheinmetall, and the NBC reconnaissance variant is effectively a mobile chemical laboratory on wheels. It drives straight through contaminated ground while its onboard mass spectrometer, chemical detectors and sampling probes identify nuclear, biological and chemical hazards and automatically drop marker flags so following troops can route around the danger. The US Army bought it as the M93 Fox and used it famously during the 1991 Gulf War to hunt for Iraqi chemical weapons. The Fuchs 2 is the modernised version with improved protection and payload, and CBRN-recon Fuchs serve with armies across Europe and the Gulf — including the UAE vehicle pictured here.",
+        fact: "The TPz Fuchs ('Fox') is a German 6×6 amphibious armoured transport vehicle built by Rheinmetall, and the NBC reconnaissance variant is effectively a mobile chemical laboratory on wheels. It drives straight through contaminated ground while its onboard mass spectrometer, chemical detectors and sampling probes identify nuclear, biological and chemical hazards and automatically drop marker flags so following troops can route around the danger. US troops used German-supplied Fuchs NBC vehicles to hunt for Iraqi chemical weapons in the 1991 Gulf War, and the US Army later adopted it as the M93 Fox. The Fuchs 2 is the modernised version with improved protection and payload, and CBRN-recon Fuchs serve with armies across Europe and the Gulf — including the UAE vehicle pictured here.",
         imageCredit: "Photo: UndateableOne / Wikimedia Commons / CC BY-SA 4.0 — image modified (cropped)"
     },
     {
@@ -5445,7 +6329,7 @@ window.equipmentData = [
             "assets/Mowag_Piranha_IIIC.jpg",
             "assets/MOWAG_Piranha_IIIC_Bravo.jpg"
         ],
-        specs: { speed: "100 km/h", armament: "30mm ORCWS-30 cannon", operationalRange: "750 km" },
+        specs: { speed: "100 km/h", armament: "12.7mm–30mm (variant dependent)", operationalRange: "750 km" },
         inService: 2008,
         users: ["Belgium", "Spain", "Ireland", "Denmark", "Switzerland", "Romania"],
         status: "Active",
@@ -5493,13 +6377,19 @@ window.equipmentData = [
         ],
         specs: { speed: "21 km/h", armament: "Unarmed (EO/IR cameras)", operationalRange: "2 km" },
         inService: 2012,
-        users: ["United Kingdom", "United States", "Norway", "France", "Australia", "40+ countries"],
+        users: ["United Kingdom", "United States", "Norway", "France", "Australia", "Algeria", "Denmark", "Germany", "India", "Indonesia", "Ireland", "Malaysia", "Morocco", "Netherlands", "New Zealand", "Poland", "South Africa", "Spain", "Switzerland", "Turkey", "Ukraine", "Vietnam"],
         status: "Active",
-        fact: "The Black Hornet is a nano-helicopter reconnaissance drone — barely 10cm long and weighing about 33 grams, small enough to sit in the palm of a hand or a soldier's pocket. Developed by Prox Dynamics in Norway (now part of Teledyne FLIR), it gives an individual soldier their own personal spy in the sky: it flies near-silently for around 25 minutes out to about 2km, streaming live day or thermal video so troops can peek over a ridge or into a building without exposing themselves. First fielded by the British Army around 2013, the Personal Reconnaissance System is now used by more than 40 armed forces around the world.",
+        fact: "The Black Hornet is a nano-helicopter reconnaissance drone — palm-sized and weighing about 33 grams, small enough to sit in the palm of a hand or a soldier's pocket. Developed by Prox Dynamics in Norway (now part of Teledyne FLIR), it gives an individual soldier their own personal spy in the sky: it flies near-silently for around 25 minutes out to about 2km, streaming live day or thermal video so troops can peek over a ridge or into a building without exposing themselves. First fielded by the British Army around 2013, the Personal Reconnaissance System is now used by more than 40 armed forces around the world.",
         imageCredits: [
             "Photo: Corporal Daniel Wiepen / MOD / OGL v1.0 — image modified (cropped)",
             "Photo: Henrysz / Wikimedia Commons / CC BY 4.0"
-        ]
+        ],
+        recognitionFeatures: {
+            rotors: "Tiny two-bladed main rotor and a small tail rotor.",
+            engine: "Electric motor.",
+            fuselage: "Tiny palm-sized fuselage with a camera pod under the nose.",
+            tail: "Thin tail boom with a tail rotor at the end."
+        }
     },
     {
         id: 231,
@@ -5513,7 +6403,7 @@ window.equipmentData = [
         ],
         specs: { speed: "70 km/h", armament: "2x MICLIC line charges, mine plough, 12.7mm RWS", operationalRange: "400 km" },
         inService: 2009,
-        users: ["United States"],
+        users: ["United States", "Ukraine", "Australia"],
         status: "Active",
         recognitionFeatures: {
             wheels: "Fully tracked — built on the M1 Abrams main battle tank chassis with seven road wheels per side, so it has an Abrams' size, speed and heavy armour but no big tank gun.",
@@ -5521,7 +6411,7 @@ window.equipmentData = [
             armament: "Not a gun tank — it carries two rear-mounted MICLIC (Mine-Clearing Line Charge) launchers: rockets that drag a long explosive-filled hose across a minefield and detonate it to blast a clear lane. Self-defence is a remote-operated .50-cal machine gun.",
             turret: "No main-gun turret — a low remote weapon station and the boxy MICLIC launch racks sit where an Abrams turret would be, giving it an unmistakable gunless silhouette on an Abrams body."
         },
-        fact: "The M1150 Assault Breacher Vehicle, nicknamed the 'Shredder', is a US combat-engineer vehicle built on the M1 Abrams tank chassis and operated by both the Army and Marine Corps. Its job is to punch a safe lane through minefields and obstacles under fire: a full-width mine plough rips up buried mines while two rear-mounted line charges fire rockets that drag explosive-filled hoses across the ground and detonate them to clear a path in seconds. Riding on the Abrams hull gives it the protection and pace to lead an armoured assault and breach defences that would stop other engineer vehicles cold.",
+        fact: "The M1150 Assault Breacher Vehicle, nicknamed the 'Shredder', is a US combat-engineer vehicle built on the M1 Abrams tank chassis and used by the US Army (and formerly the Marine Corps). Its job is to punch a safe lane through minefields and obstacles under fire: a full-width mine plough rips up buried mines while two rear-mounted line charges fire rockets that drag explosive-filled hoses across the ground and detonate them to clear a path in seconds. Riding on the Abrams hull gives it the protection and pace to lead an armoured assault and breach defences that would stop other engineer vehicles cold.",
         imageCredits: [
             "Photo: Cpl. Alisha Grezlik / U.S. Army / Public Domain",
             "Photo: Spc. Tyler Kingsbury / U.S. Army / Public Domain — image modified (cropped)"
@@ -5591,7 +6481,7 @@ window.equipmentData = [
         ],
         specs: { speed: "100 km/h", armament: "Up to 3x 7.62mm machine guns", operationalRange: "700 km" },
         inService: 1986,
-        users: ["Egypt", "Algeria", "Kuwait", "Oman", "Sudan", "Mali", "Burundi", "Burkina Faso"],
+        users: ["Egypt", "Algeria", "Kuwait", "Oman", "Sudan", "Mali", "Burundi", "Burkina Faso", "Democratic Republic of the Congo"],
         status: "Active",
         recognitionFeatures: {
             wheels: "Wheeled 4x4 — built on a militarised Mercedes-Benz LAP 1117/32 truck chassis, so it rides high on four large road wheels with a distinctly commercial-truck stance rather than tracks.",
@@ -5599,7 +6489,7 @@ window.equipmentData = [
             armament: "No autocannon in the base APC — just up to three pintle-mounted 7.62mm machine guns (one over the commander, two by the roof hatches). Turreted variants (Fahd-240/280) add a 23mm or 30mm cannon.",
             turret: "Base model has no rotating turret — only open or shielded machine-gun mounts on the roof, giving it a clean, boxy, turretless outline."
         },
-        fact: "The Fahd is Egypt's home-built 4x4 wheeled armoured personnel carrier, produced by the Kader Factory for Developed Industries and in service since 1986. To keep it affordable and easy to maintain, it is built on a militarised Mercedes-Benz LAP 1117/32 truck chassis clothed in an all-welded steel box body — a layout that gives it a strong family resemblance to the German Fuchs. A two-man crew carries up to ten infantry, who can fire from four ports along each side, while up to three 7.62mm machine guns provide covering fire. Egypt fields roughly 1,400 of them as the backbone of its mechanised infantry, and the type has been widely exported across Africa and the Middle East, with turreted and autocannon-armed variants developed over the years.",
+        fact: "The Fahd is Egypt's home-built 4x4 wheeled armoured personnel carrier, produced by the Kader Factory for Developed Industries and in service since 1986. To keep it affordable and easy to maintain, it is built on a militarised Mercedes-Benz LAP 1117/32 truck chassis clothed in an all-welded steel box body — a layout designed by Germany's Thyssen Henschel that gives it a strong family resemblance to the German Fuchs. A two-man crew carries up to ten infantry, who can fire from four ports along each side, while up to three 7.62mm machine guns provide covering fire. Egypt fields roughly 1,400 of them as the backbone of its mechanised infantry, and the type has been widely exported across Africa and the Middle East, with turreted and autocannon-armed variants developed over the years.",
         imageCredits: [
             "Photo: ctsnow / Flickr / CC BY 2.0 — image modified (cropped, flag removed)",
             "Photo: Gigi Ibrahim / Flickr / CC BY 2.0 — image modified (cropped)"
@@ -5642,7 +6532,7 @@ window.equipmentData = [
         specs: { speed: "100 km/h", armament: "12.7mm RWS / 7.62mm MG", operationalRange: "700 km" },
         inService: 2007,
         inServiceEstimated: true,
-        users: ["Azerbaijan", "Jordan", "Kazakhstan"],
+        users: ["Azerbaijan", "Jordan", "Gabon"],
         status: "Active",
         recognitionFeatures: {
             wheels: "6×6 on six very large run-flat tyres with high ground clearance — a tall, mine-protected wheeled APC, not a tracked vehicle.",
@@ -5655,9 +6545,9 @@ window.equipmentData = [
     },
     {
         id: 235,
-        name: "Marder 1A5",
+        name: "Marder 1",
         type: "IFV",
-        origin: "Germany",
+        origin: "West Germany",
         coords: [51.1657, 10.4515],
         image: "assets/Marder_1A5.jpg",
         specs: { speed: "75 km/h", armament: "20mm Rh202 autocannon / MILAN ATGM", operationalRange: "520 km" },
@@ -5685,8 +6575,8 @@ window.equipmentData = [
         ],
         specs: { speed: "Mach 1.8", armament: "20mm M61 Vulcan / IRIS-T / Meteor BVRAAM", combatRadius: "1,000 km (estimated)" },
         inService: 2026,
-        inServiceEstimated: true,
-        users: ["South Korea", "Indonesia"],
+        inServiceEstimated: false,
+        users: ["South Korea"],
         status: "Active",
         recognitionFeatures: {
             wings: "Trapezoidal wings with clipped tips, blended smoothly into the fuselage for reduced radar signature, though it carries weapons on external pylons unlike a true stealth design.",
@@ -5738,7 +6628,7 @@ window.equipmentData = [
         ],
         specs: { speed: "281 km/h", armament: "20mm three-barrel cannon / UMTAS ATGM / Cirit rockets / Stinger", operationalRange: "537 km" },
         inService: 2014,
-        users: ["Turkey", "Philippines", "Nigeria"],
+        users: ["Turkey", "Philippines", "Nigeria", "Iraq", "Somalia"],
         status: "Active",
         recognitionFeatures: {
             rotors: "Five-blade main rotor on a short mast above the cabin, and a small two-blade tail rotor mounted high on the tail fin.",
@@ -5762,7 +6652,7 @@ window.equipmentData = [
             "assets/HAL_Teja.jpg",
             "assets/HAL_Teja_Bravo.jpg"
         ],
-        specs: { speed: "Mach 1.6", armament: "23mm GSh-23 cannon / Astra BVRAAM / R-73", combatRadius: "500 km (estimated)" },
+        specs: { speed: "Mach 1.8", armament: "23mm GSh-23 cannon / Astra BVRAAM / R-73", combatRadius: "500 km (estimated)" },
         inService: 2016,
         users: ["India"],
         status: "Active",
@@ -5816,7 +6706,7 @@ window.equipmentData = [
             "assets/Iver_Huitfeldt_Bravo.jpg"
         ],
         specs: { speed: "28 knots", armament: "2x 76mm guns, 32-cell Mk 41 VLS (SM-2), ESSM, Harpoon ASMs", operationalRange: "9,000 nautical miles" },
-        inService: 2011,
+        inService: 2012,
         users: ["Denmark"],
         status: "Active",
         recognitionFeatures: {
@@ -5852,7 +6742,7 @@ window.equipmentData = [
             armament: "Slim 100mm rifled gun with a box-shaped thermal sight mounted directly above its base. A 12.7mm machine gun sits on the roof.",
             turret: "Rounded, T-55-style turret with wedge-shaped armour blocks on either side of the gun, and clusters of smoke grenade launchers along the sides."
         },
-        fact: "Bizonul means 'The Bison'. The TR-85 grew out of Romania's effort to build its own tanks instead of relying on the Soviet Union. It looks like a T-55, but has a longer hull, an extra pair of road wheels and a Romanian engine based on the Leopard 1's. The M1 upgrade, carried out with mostly French partners between 1997 and 2009, brought 54 tanks closer to NATO standards with new sights, armour and electronics.",
+        fact: "Bizonul means 'The Bison'. The TR-85 grew out of Romania's effort to build its own tanks instead of relying on the Soviet Union. It looks like a T-55, but has a longer hull, an extra pair of road wheels and a Romanian engine similar in concept to the Leopard 1's. The M1 upgrade, carried out with mostly French partners between 1997 and 2009, brought 54 tanks closer to NATO standards with new sights, armour and electronics.",
         imageCredits: [
             "Photo: Sgt. William A. Tanner, U.S. Army / Wikimedia Commons / Public Domain",
             "Photo: 7th Army Joint Multinational Training Command / Wikimedia Commons / CC BY 2.0"
@@ -5895,7 +6785,7 @@ window.equipmentData = [
             "assets/BTR-4_Bravo.jpg"
         ],
         specs: { speed: "110 km/h", armament: "30mm autocannon, 7.62mm MG, anti-tank missiles", operationalRange: "690 km" },
-        inService: 2012,
+        inService: 2009,
         users: ["Ukraine", "Iraq", "Myanmar", "Indonesia", "Nigeria"],
         status: "Active",
         recognitionFeatures: {
@@ -5920,7 +6810,7 @@ window.equipmentData = [
             "assets/F-CK-1.jpg",
             "assets/F-CK-1_Bravo.jpg"
         ],
-        specs: { speed: "Mach 1.2 (unconfirmed)", armament: "20mm M61A1, Sky Sword I/II missiles", operationalRange: "1,100 km" },
+        specs: { speed: "Mach 1.8", armament: "20mm M61A1, Sky Sword I/II missiles", operationalRange: "1,100 km" },
         inService: 1992,
         users: ["Taiwan"],
         status: "Active",
@@ -5930,7 +6820,7 @@ window.equipmentData = [
             fuselage: "Small and slender, with a long pointed nose and a bubble canopy. Comes in single-seat and two-seat versions.",
             tail: "Single tall, swept tail fin, with tailplanes that angle slightly downwards."
         },
-        fact: "Taiwan built the Ching-kuo, also called the Indigenous Defense Fighter, after the United States refused to sell it the F-16 and F-20 under pressure from China. American companies still helped: General Dynamics, the maker of the F-16, worked on the airframe, which is why the two look alike. It is named after former president Chiang Ching-kuo. Around 130 were built, and Taiwan did get F-16s in the 1990s. Its top speed is not confirmed, and estimates range from Mach 1.2 to Mach 1.8.",
+        fact: "Taiwan built the Ching-kuo, also called the Indigenous Defense Fighter, after the United States refused to sell it the F-16 and F-20 under pressure from China. American companies still helped: General Dynamics, the maker of the F-16, worked on the airframe, which is why the two look alike. It is named after former president Chiang Ching-kuo. Around 130 were built, and Taiwan did get F-16s in the 1990s. Its top speed is about Mach 1.8.",
         imageCredits: [
             "Photo: RudolphChen / Wikimedia Commons / CC BY-SA 4.0",
             "Photo: 王常松 Chang-Song Wang / Wikimedia Commons / CC BY-SA 2.5"
@@ -5987,6 +6877,26 @@ window.equipmentData = [
             "Photo: Sergio Godoy / Wikimedia Commons / CC BY 3.0 — image modified (cropped)",
             "Photo: Lux Valens / Wikimedia Commons / CC BY-SA 3.0"
         ]
+    },
+    {
+        id: 246,
+        name: "FP-5 Flamingo",
+        type: "Cruise Missile",
+        origin: "Ukraine",
+        coords: [50.4501, 30.5234],
+        image: "assets/FP5_Flamingo.jpg",
+        specs: { speed: "950 km/h", armament: "1,150 kg warhead (claimed)", maximumRange: "3,000 km (claimed)" },
+        inService: 2025,
+        users: ["Ukraine"],
+        status: "Active",
+        recognitionFeatures: {
+            body: "Very large, fat cigar-shaped fuselage (around 12–14 m long) with a smooth, rounded nose and a long thin probe sticking out of the tip. Far bulkier than a Tomahawk or Storm Shadow, it weighs about 6 tonnes at launch.",
+            wings: "One pair of long, straight, fixed wings set well back on the fuselage, under the engine pod, spanning about 6 m. They do not fold. Four small control fins in an X shape sit at the very tail.",
+            seeker: "No imaging or radar seeker in the nose. It navigates by satellite (GPS/GNSS) with an anti-jamming antenna and an inertial backup, flying to pre-set coordinates.",
+            propulsion: "The giveaway: a large jet engine pod (an AI-25TL turbofan, the same type that powers the L-39 jet trainer) sits on top of the rear fuselage, giving it a V-1 'flying bomb' look. A solid-fuel rocket booster gets it off the ground at launch."
+        },
+        fact: "The FP-5 Flamingo is a Ukrainian ground-launched cruise missile built by Fire Point, a defence start-up founded after Russia's 2022 invasion. Revealed in August 2025, it is claimed to carry a 1,150 kg warhead over 3,000 km, about twice the range of a Tomahawk Block V, although these figures come from the manufacturer and have not been independently confirmed. It keeps costs low with a simple design: a composite airframe, a repurposed Soviet-era jet trainer engine and satellite guidance instead of terrain-matching cameras. Fire Point says each one costs under US$600,000. Its first reported combat use was against an FSB outpost in Crimea on 30 August 2025, and it was reportedly used in the November 2026 strikes on the Kerch Strait Bridge.",
+        imageCredit: "Photo: Krzysztof Popławski / Wikimedia Commons / CC BY 4.0"
     }
 ];
 

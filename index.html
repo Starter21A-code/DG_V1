@@ -113,13 +113,14 @@
                 <!-- Service Record: career rank on the left, medals on the right -->
                 <button id="awards-btn" class="service-record-btn" title="Service Record">
                     <span class="service-record-label">SERVICE RECORD</span>
+                    <span class="sq-badge sq-badge-corner" data-squad-badge hidden></span>
                     <span class="service-record-body">
                         <span id="rank-chip" class="rank-summary"></span>
                         <img src="Awards/Awards_Icon.png" alt="" class="service-record-medal">
                     </span>
                 </button>
             </div>
-            <div class="version-display">V2.8</div>
+            <div class="version-display">V2.9</div>
         </div>
 
         <!-- Awards / Service Record Screen -->
@@ -128,10 +129,20 @@
                 <div class="awards-header">
                     <button id="awards-back-btn" class="back-btn">← BACK</button>
                     <h2>SERVICE <span class="highlight">RECORD</span></h2>
-                    <p>Earn medals for your achievements</p>
+                    <p>Your rank, medals, stats and squad</p>
                     <div id="awards-rank" class="rank-summary awards-rank"></div>
                 </div>
 
+                <!-- MEDALS | STATS | SQUAD switch (also swipe left / right) -->
+                <div class="sr-tabs" role="tablist" aria-label="Service Record">
+                    <button type="button" class="sr-tab active" role="tab" id="sr-tab-medals" data-page="medals" aria-selected="true" aria-controls="sr-page-medals">MEDALS <span class="sr-tab-count" id="sr-medal-count"></span></button>
+                    <button type="button" class="sr-tab" role="tab" id="sr-tab-stats" data-page="stats" aria-selected="false" aria-controls="sr-page-stats" tabindex="-1">STATS</button>
+                    <button type="button" class="sr-tab" role="tab" id="sr-tab-squad" data-page="squad" aria-selected="false" aria-controls="sr-page-squad" tabindex="-1">SQUAD <span class="sq-badge" data-squad-badge hidden></span></button>
+                    <span class="sr-tab-indicator" aria-hidden="true"></span>
+                </div>
+
+                <div class="sr-pages" id="sr-pages">
+                <section class="sr-page" id="sr-page-medals" role="tabpanel" aria-labelledby="sr-tab-medals">
                 <div class="awards-grid" id="awards-grid">
                     <!-- Placeholder medal slots. Real awards + icons will be added later. -->
                     <div class="award-card locked"><div class="award-medal"><span class="award-lock">🔒</span></div><span class="award-name">Locked</span><span class="award-desc">Coming soon</span></div>
@@ -145,7 +156,17 @@
                     <div class="award-card locked"><div class="award-medal"><span class="award-lock">🔒</span></div><span class="award-name">Locked</span><span class="award-desc">Coming soon</span></div>
                 </div>
 
-                <p class="awards-footnote">Tap a medal for details. Keep playing to unlock them all.</p>
+                <p class="awards-footnote">Tap a medal for details. Swipe for your stats and squad.</p>
+                </section>
+
+                <section class="sr-page" id="sr-page-stats" role="tabpanel" aria-labelledby="sr-tab-stats" hidden>
+                    <div id="sr-stats"></div>
+                </section>
+
+                <section class="sr-page" id="sr-page-squad" role="tabpanel" aria-labelledby="sr-tab-squad" hidden>
+                    <div id="sr-squad" class="sr-file"></div>
+                </section>
+                </div>
             </div>
 
             <!-- Medal detail bottom-sheet -->
@@ -172,10 +193,6 @@
                     <button id="daily-global-leaderboard-btn" class="btn daily-option secondary">
                         <span class="option-icon">🌍</span>
                         <span class="option-text">LEADERBOARD</span>
-                    </button>
-                    <button id="daily-leaderboard-btn" class="btn daily-option secondary">
-                        <span class="option-icon">🏆</span>
-                        <span class="option-text">YOUR STATS</span>
                     </button>
                 </div>
                 <button id="daily-options-cancel-btn" class="btn text-btn">← BACK</button>
@@ -293,59 +310,13 @@
                 <button id="leaderboard-close-btn" class="close-btn">✕</button>
                 <h2 id="lb-modal-title">DAILY <span class="highlight">CHALLENGE</span></h2>
 
-                <!-- Top-level tabs: MY STATS | LEADERBOARD (hidden — opened directly via buttons) -->
-                <div class="lb-main-tabs hidden">
-                    <button class="lb-main-tab active" data-tab="stats">MY STATS</button>
-                    <button class="lb-main-tab" data-tab="global">🌍 LEADERBOARD</button>
-                </div>
-
-                <!-- ── MY STATS TAB ── -->
-                <div class="lb-tab-panel" id="lb-panel-stats">
-                    <!-- Career rank + XP -->
-                    <div id="stats-rank" class="rank-summary pp-rank"></div>
-
-                    <!-- Stats Dashboard -->
-                    <div class="stats-dashboard">
-                        <div class="stat-card">
-                            <div class="stat-icon">🏆</div>
-                            <div class="stat-value" id="stat-best">-</div>
-                            <div class="stat-label">Best Score</div>
-                            <div class="stat-date" id="stat-best-date"></div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon">📊</div>
-                            <div class="stat-value" id="stat-average">-</div>
-                            <div class="stat-label">Average</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon">🔥</div>
-                            <div class="stat-value" id="stat-streak">0</div>
-                            <div class="stat-label">Day Streak</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon">⭐</div>
-                            <div class="stat-value" id="stat-total">0</div>
-                            <div class="stat-label">Total Days</div>
-                        </div>
-                    </div>
-
-                    <!-- Progress Chart -->
-                    <div class="progress-section">
-                        <h3>Last 7 Days</h3>
-                        <div class="chart-container">
-                            <canvas id="progress-chart" width="360" height="120"></canvas>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- ── GLOBAL LEADERBOARD TAB ── -->
-                <div class="lb-tab-panel hidden" id="lb-panel-global">
+                <div class="lb-tab-panel" id="lb-panel-global">
                     <!-- Period sub-tabs -->
                     <div class="lb-period-tabs">
                         <button class="lb-period-tab active" data-period="daily">DAILY</button>
                         <button class="lb-period-tab" data-period="weekly">WEEKLY</button>
                         <button class="lb-period-tab" data-period="monthly">MONTHLY</button>
+                        <button class="lb-period-tab" data-period="squad" title="Today's daily: you and your squad">SQUAD</button>
                     </div>
 
                     <!-- Reset countdown for the active period -->
@@ -530,6 +501,15 @@
 
                     <h4>🔥 Combo Multiplier</h4>
                     <p>Chain <strong>4 or more correct answers in a row</strong> to activate a <strong>×1.5 combo multiplier</strong> on every subsequent correct guess — until you break the streak.</p>
+
+                    <h3>Reading the Specs</h3>
+                    <p>Some figures are secret or disputed, so they carry a label:</p>
+                    <ul>
+                        <li><strong>(claimed):</strong> stated by the maker or government, but not independently verified</li>
+                        <li><strong>(estimated):</strong> worked out by analysts, because no official figure has been published</li>
+                        <li><strong>(unconfirmed):</strong> sources disagree and no reliable figure exists</li>
+                    </ul>
+                    <p>Labelled figures are never used as quiz answers.</p>
 
                     <h3>Tips</h3>
                     <ul>
@@ -927,6 +907,14 @@
                     <button class="category-btn" data-category="Drones & Missiles">DRONES & MISSILES</button>
                     <button class="category-btn" data-category="Small Arms">SMALL ARMS</button>
                     <button class="category-btn" data-category="Support Vehicles">SUPPORT</button>
+                    <!-- Search: an icon that opens into a text box -->
+                    <div class="practice-search" id="practice-search">
+                        <button type="button" class="practice-search-toggle" id="practice-search-toggle" aria-label="Search equipment" aria-expanded="false" aria-controls="practice-search-input">
+                            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                        </button>
+                        <input type="search" id="practice-search-input" class="practice-search-input" placeholder="Search name, type or country" autocomplete="off" spellcheck="false" tabindex="-1" aria-label="Search equipment">
+                        <button type="button" class="practice-search-clear" id="practice-search-clear" aria-label="Clear search" tabindex="-1">&times;</button>
+                    </div>
                 </div>
 
                 <!-- Country Filters -->
@@ -981,24 +969,24 @@
                                         <span class="spec-value" id="practice-modal-type"></span>
                                     </div>
                                     <div class="spec-row">
-                                        <span class="spec-label">SPEED:</span>
-                                        <span class="spec-value" id="practice-modal-speed"></span>
+                                        <span class="spec-label">IN SERVICE:</span>
+                                        <span class="spec-value" id="practice-modal-service"></span>
                                     </div>
                                     <div class="spec-row">
-                                        <span class="spec-label">ARMAMENT:</span>
-                                        <span class="spec-value" id="practice-modal-armament"></span>
+                                        <span class="spec-label">SPEED:</span>
+                                        <span class="spec-value" id="practice-modal-speed"></span>
                                     </div>
                                     <div class="spec-row">
                                         <span class="spec-label" id="practice-modal-range-label">RANGE:</span>
                                         <span class="spec-value" id="practice-modal-range"></span>
                                     </div>
-                                    <div class="spec-row">
-                                        <span class="spec-label">IN SERVICE:</span>
-                                        <span class="spec-value" id="practice-modal-service"></span>
-                                    </div>
-                                    <div class="spec-row">
+                                    <div class="spec-row full-width">
                                         <span class="spec-label">STATUS:</span>
                                         <span class="spec-value" id="practice-modal-status"></span>
+                                    </div>
+                                    <div class="spec-row full-width">
+                                        <span class="spec-label">ARMAMENT:</span>
+                                        <span class="spec-value" id="practice-modal-armament"></span>
                                     </div>
                                     <div class="spec-row full-width">
                                         <span class="spec-label">OPERATORS:</span>
@@ -1171,6 +1159,7 @@
                     <p>Actual Origin: <span id="actual-origin" class="highlight">Unknown</span></p>
                     <p>Distance Error: <span id="distance-error">0</span></p>
                     <p>Points Awarded: +<span id="points-awarded">0</span></p>
+                    <p id="operator-bonus-line" class="operator-bonus-line hidden">Operator Bonus: <span id="operator-bonus-text"></span></p>
                     <p id="daily-time-penalty" class="daily-time-penalty hidden">Speed Modifier: <span id="daily-multiplier-value">100%</span></p>
                 </div>
 

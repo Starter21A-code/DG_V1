@@ -6897,6 +6897,278 @@ window.equipmentData = [
         },
         fact: "The FP-5 Flamingo is a Ukrainian ground-launched cruise missile built by Fire Point, a defence start-up founded after Russia's 2022 invasion. Revealed in August 2025, it is claimed to carry a 1,150 kg warhead over 3,000 km, about twice the range of a Tomahawk Block V, although these figures come from the manufacturer and have not been independently confirmed. It keeps costs low with a simple design: a composite airframe, a repurposed Soviet-era jet trainer engine and satellite guidance instead of terrain-matching cameras. Fire Point says each one costs under US$600,000. Its first reported combat use was against an FSB outpost in Crimea on 30 August 2025, and it was reportedly used in the November 2026 strikes on the Kerch Strait Bridge.",
         imageCredit: "Photo: Krzysztof Popławski / Wikimedia Commons / CC BY 4.0"
+    },
+    // === ADDED V3.0 ===
+    {
+        id: 367,
+        name: "MiG-21 Fishbed",
+        type: "Fighter Aircraft",
+        origin: "Soviet Union",
+        coords: [55.7558, 37.6173],
+        images: [
+            "assets/MiG21_Fishbed.jpg",
+            "assets/MiG21_Fishbed_Bravo.jpg"
+        ],
+        specs: {
+            speed: "Mach 2.05",
+            armament: "23mm GSh-23L, R-60 / R-3S missiles",
+            combatRadius: "370 km"
+        },
+        inService: 1959,
+        users: [
+            "Libya",
+            "Mali",
+            "Mozambique",
+            "North Korea"
+        ],
+        status: "Active",
+        recognitionFeatures: {
+            wings: "Small, sharply swept delta wing (57° leading edge) set at mid-fuselage height, with short fences on the upper surface. A 'tailed delta': it also has separate swept tailplanes.",
+            engine: "Single turbojet. The giveaway is the round air intake in the very nose with a movable cone (shock cone) sitting in the middle of it, and a single exhaust nozzle at the tail.",
+            fuselage: "Long, slim, tube-like body with a small canopy blending into a spine along the back (a bigger 'hump' on later versions). A long pitot boom sticks out from the top of the nose.",
+            tail: "One large, broad swept fin, swept tailplanes set low on the rear fuselage, and a small ventral fin underneath. Usually seen with a big centreline drop tank."
+        },
+        fact: "The MiG-21 is the most-produced supersonic jet in history: about 11,500 were built between 1959 and 1986, mostly in the Soviet Union but also under licence in India and Czechoslovakia, and China's copy, the J-7, added thousands more. Around 60 countries have flown it. Its delta wing and nose intake made it a fast-climbing interceptor, but it lost speed quickly in turns and its small fuel tanks gave it a short range. By the 2020s operators were retiring it fast: Croatia flew Europe's last MiG-21s until 2024, and India retired its final MiG-21 Bisons in September 2025, after a long run of crashes had earned the type the nickname 'flying coffin'.",
+        imageCredits: [
+            "Photo: Gojanovic123456789 / Wikimedia Commons / CC BY-SA 4.0",
+            "Photo: Mihai Zamfirescu (mapn.ro) / Wikimedia Commons / CC BY-SA 3.0"
+        ]
+    },
+    {
+        id: 368,
+        name: "T-54/T-55",
+        type: "Main Battle Tank",
+        origin: "Soviet Union",
+        coords: [57.9194, 59.965],
+        images: [
+            "assets/T55.jpg",
+            "assets/T55_Bravo.jpg"
+        ],
+        specs: {
+            speed: "50 km/h",
+            armament: "100mm D-10T rifled gun",
+            operationalRange: "500 km"
+        },
+        inService: 1948,
+        users: [
+            "Algeria",
+            "Angola",
+            "Armenia",
+            "Azerbaijan",
+            "Cambodia",
+            "Central African Republic",
+            "Chad",
+            "Republic of the Congo",
+            "Democratic Republic of the Congo",
+            "Cuba",
+            "Egypt",
+            "Equatorial Guinea",
+            "Eritrea",
+            "Ethiopia",
+            "Georgia",
+            "Guinea",
+            "Iran",
+            "Iraq",
+            "Côte d'Ivoire",
+            "Laos",
+            "Lebanon",
+            "Libya",
+            "Mali",
+            "Mauritania",
+            "Mongolia",
+            "Mozambique",
+            "Myanmar",
+            "Namibia",
+            "Nicaragua",
+            "Nigeria",
+            "North Korea",
+            "Pakistan",
+            "Peru",
+            "Russia",
+            "Rwanda",
+            "Sri Lanka",
+            "Somalia",
+            "South Sudan",
+            "Sudan",
+            "Syria",
+            "Tanzania",
+            "Togo",
+            "Uganda",
+            "Ukraine",
+            "Uruguay",
+            "Uzbekistan",
+            "Vietnam",
+            "Yemen",
+            "Zambia",
+            "Zimbabwe"
+        ],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Five large road wheels each side with no return rollers above them, and a clear gap between the first and second wheel. Drive sprocket at the rear. The T-62 looks similar but has wider gaps between its rear wheels.",
+            hull: "Low, flat hull with a steep, smooth front plate and long track guards. Spare fuel drums are often strapped to the rear deck.",
+            armament: "Long 100 mm D-10T rifled gun with a bore evacuator (a bulge) near the muzzle, a 7.62 mm coaxial machine gun, and often a 12.7 mm DShK on the loader's hatch. Later tanks have an infrared searchlight beside the gun.",
+            turret: "Low, smooth, dome-shaped cast turret placed well forward, like an upturned bowl. Much rounder than the angular turrets of modern tanks."
+        },
+        fact: "The T-54 and its improved version, the T-55, make up the most-produced tank family in history, with an estimated 96,500 to 100,000 built, including China's Type 59 copies and tanks made in Poland and Czechoslovakia. The T-55 arrived in 1958 with protection against nuclear fallout and room for more ammunition. Designed for a war in Europe, it instead fought in almost every conflict of the late 20th century, from the Middle East and Vietnam to Angola and the Gulf War, and dozens of armies still use it. In 2023 Russia pulled old T-54s and T-55s out of storage to send to the war in Ukraine.",
+        imageCredits: [
+            "Photo: John Harwood / Wikimedia Commons / CC BY 2.0",
+            "Photo: Roko Poljak / Wikimedia Commons / CC BY-SA 4.0"
+        ]
+    },
+    {
+        id: 369,
+        name: "Mi-28 Havoc",
+        type: "Attack Helicopter",
+        origin: "Russia",
+        coords: [47.2357, 39.7015],
+        images: [
+            "assets/Mi28_Havoc.jpg",
+            "assets/Mi28_Havoc_Bravo.jpg"
+        ],
+        specs: {
+            speed: "320 km/h",
+            armament: "30mm 2A42 cannon, Ataka ATGMs, rockets",
+            range: "435 km"
+        },
+        inService: 2009,
+        users: [
+            "Russia",
+            "Algeria",
+            "Iraq",
+            "Uganda",
+            "Iran"
+        ],
+        status: "Active",
+        recognitionFeatures: {
+            rotors: "Five-blade main rotor. On the Mi-28N/NM a round radar dome sits on top of the rotor mast. The tail rotor is unusual: four blades set in an 'X' (scissor) shape instead of evenly spaced.",
+            engine: "Two turboshaft engines in separate pods high on either side of the fuselage, with their exhausts bent downwards and outwards to reduce the heat signature.",
+            fuselage: "Classic gunship shape: stepped tandem cockpits with flat armoured glass, gunner in front and pilot behind and higher. A 30 mm cannon on a turret under the nose, and short stub wings with two weapons pylons each.",
+            tail: "Long, slim tail boom ending in a swept fin, with the scissor tail rotor on the right-hand side. Fixed wheeled undercarriage with a tailwheel."
+        },
+        fact: "The Mi-28 was designed as the Soviet answer to the American AH-64 Apache and first flew in 1982, but it lost the Soviet army's competition to the Kamov Ka-50 and only entered Russian service in 2009, as the night-capable Mi-28N 'Night Hunter'. Its two cockpits are armoured and the crew sit in energy-absorbing seats, and a small compartment in the fuselage can carry two or three people to rescue a downed crew. It has seen heavy combat in Syria and Ukraine, and the upgraded Mi-28NM can fire the long-range LMUR missile. In early 2026 Iran began receiving export Mi-28NEs.",
+        imageCredits: [
+            "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
+            "Photo: Anna Zvereva / Wikimedia Commons / CC BY-SA 2.0"
+        ]
+    },
+    {
+        id: 370,
+        name: "DF-17",
+        type: "Medium-Range Ballistic Missile",
+        origin: "China",
+        coords: [39.9042, 116.4074],
+        image: "assets/DF17.jpg",
+        specs: {
+            speed: "Mach 5–10 (glide vehicle)",
+            armament: "DF-ZF hypersonic glide vehicle",
+            maximumRange: "1,800–2,500 km"
+        },
+        inService: 2019,
+        users: [
+            "China"
+        ],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Carried on a large 10×10 wheeled transporter-erector-launcher with a flat-fronted, boxy armoured cab.",
+            hull: "Long, flat launcher bed with equipment lockers running along the sides beneath the missile.",
+            armament: "A single missile with a very unusual tip: instead of a pointed cone it ends in a flat, wedge-shaped glider (the DF-ZF) with a sharp nose and angled fins, sitting on top of a plain cylindrical rocket booster.",
+            turret: "No turret. The missile lies flat for travel and is raised upright by the launcher to fire."
+        },
+        fact: "The DF-17 was first shown in public at China's National Day parade in October 2019, and a 2020 US Air Force study called it the first missile with a hypersonic glide vehicle to be operationally deployed. Instead of flying a predictable ballistic arc, its rocket booster (taken from the DF-16) releases the DF-ZF glider, which skims through the upper atmosphere at Mach 5–10 and can manoeuvre on the way down, making it far harder to track and shoot down. With a range of about 1,800–2,500 km, analysts expect it would be aimed at targets such as US bases on Okinawa. Chinese commentators say it carries a conventional warhead, but US intelligence believes it could also be nuclear-armed.",
+        imageCredit: "Photo: 颐园居 / Wikimedia Commons / CC BY-SA 4.0 — image modified (symbols removed)"
+    },
+    {
+        id: 371,
+        name: "IRIS-T SLM",
+        type: "Air Defense System",
+        origin: "Germany",
+        coords: [47.7667, 9.1667],
+        image: "assets/IRIS_T_SLM.jpg",
+        specs: {
+            speed: "Mach 3 (interceptor)",
+            armament: "8 IRIS-T SL missiles per launcher",
+            engagementRange: "40 km"
+        },
+        inService: 2022,
+        users: [
+            "Germany",
+            "Ukraine",
+            "Egypt",
+            "Estonia"
+        ],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Mounted on a MAN military truck (8×8 on most launchers, a 6×6 on lighter ones) with a large, square cab.",
+            hull: "Flat rear bed with a tall equipment box behind the cab and the launcher frame at the very back.",
+            armament: "Eight square canisters in two rows of four, raised almost vertical to fire. The missiles launch straight up and then turn towards their target.",
+            turret: "No turret. The canister pack is raised on a hydraulic arm at the rear. The radar (usually a Hensoldt TRML-4D) and the command post ride on separate trucks."
+        },
+        fact: "IRIS-T SLM is a German medium-range air defence system made by Diehl Defence. Its missile is a surface-launched version of the IRIS-T air-to-air missile with a larger rocket motor and a nose cone that drops away after launch. Ukraine received the first operational system in October 2022, two years before Germany's own air force, and Ukrainian officials have reported very high interception rates against Russian cruise missiles and drones. A fire unit combines a radar, a command post and three launchers with eight missiles each, and the system is part of the European Sky Shield Initiative, with orders from several more European countries.",
+        imageCredit: "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 4.0 — image modified (symbols removed)"
+    },
+    {
+        id: 372,
+        name: "INS Vikrant",
+        type: "Naval Vessel",
+        origin: "India",
+        coords: [9.9312, 76.2673],
+        images: [
+            "assets/INS_Vikrant.jpg",
+            "assets/INS_Vikrant_Bravo.jpg"
+        ],
+        specs: {
+            speed: "28 knots",
+            armament: "Air wing of 30 aircraft (MiG-29K + helicopters)",
+            operationalRange: "7,500 nautical miles"
+        },
+        inService: 2022,
+        users: [
+            "India"
+        ],
+        status: "Active",
+        recognitionFeatures: {
+            size: "Medium-sized aircraft carrier: 262 m long and about 45,000 tonnes, far smaller than a US supercarrier.",
+            masts: "A single compact island on the right-hand (starboard) side, topped by a tall mast carrying radars, with a large radome beside it.",
+            armament: "Flies MiG-29K jets and helicopters. Barak 8 missile launchers and AK-630 guns for self-defence. No catapults: jets take off from a ski-jump and land on arrester wires.",
+            superstructure: "The island sits roughly midway along the deck, well behind the bow ramp. The flight deck has an angled landing strip.",
+            hull: "The giveaway is the sharply upswept ski-jump ramp at the bow. The flight deck overhangs a plain grey hull."
+        },
+        fact: "INS Vikrant (R11) is the first aircraft carrier designed and built in India. It was built by Cochin Shipyard in Kochi and commissioned on 2 September 2022, taking the name of India's first carrier, a former British ship that served from 1961 to 1997. Like INS Vikramaditya, it launches jets from a ski-jump instead of catapults, flying MiG-29K fighters while India waits for the Rafale M jets it ordered from France in 2025. India says about 76% of the ship's material and equipment was made in India, putting it among the few countries able to build their own carriers.",
+        imageCredits: [
+            "Photo: Indian Navy / Wikimedia Commons / GODL-India",
+            "Photo: Cochin Shipyard Limited / Wikimedia Commons / GODL-India"
+        ]
+    },
+    {
+        id: 373,
+        name: "Xi'an Y-20 Kunpeng",
+        type: "Transport Aircraft",
+        origin: "China",
+        coords: [34.3416, 108.9398],
+        images: [
+            "assets/Y20_Kunpeng.jpg",
+            "assets/Y20_Kunpeng_Bravo.jpg"
+        ],
+        specs: {
+            speed: "920 km/h",
+            armament: "Cargo/Troops",
+            range: "4,000 km (with 66 t payload)"
+        },
+        inService: 2016,
+        users: [
+            "China"
+        ],
+        status: "Active",
+        recognitionFeatures: {
+            wings: "High-mounted swept wing with drooping tips (anhedral), carrying four engines in pods under the wing.",
+            engine: "Four turbofans. Early aircraft use Russian D-30KP-2 engines; newer ones have China's own WS-20, in fatter, rounder nacelles.",
+            fuselage: "Very wide, fat body with a rounded nose and the cockpit windows set high. Large landing-gear bulges low on each side and a loading ramp under the upswept rear.",
+            tail: "T-tail: a tall swept fin with the tailplane on top, much like the American C-17. Unlike the C-17, it has no winglets on its wingtips."
+        },
+        fact: "The Y-20, nicknamed Kunpeng after a giant bird of Chinese myth, is China's first home-grown heavy military transport. It first flew in 2013 and entered PLA Air Force service in 2016. It can lift about 66 tonnes, and Chinese state media say it can carry two Type 15 light tanks. Its shape is often compared to the American C-17. Early aircraft flew on Russian D-30 engines until China's own WS-20 was ready, and the family now includes the YY-20A, which refuels other aircraft in flight. Around 100 have been built, and Chinese fans call it 'Chubby Girl' (Pang Niu) because of its fat fuselage.",
+        imageCredits: [
+            "Photo: Alert5 / Wikimedia Commons / CC BY-SA 4.0 — image modified (symbols removed)",
+            "Photo: Ministry of Defence of the Russian Federation / Wikimedia Commons / CC BY 4.0"
+        ]
     }
 ];
-

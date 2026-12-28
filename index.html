@@ -104,8 +104,8 @@
                 <p class="tagline">Identify where defence technology was built. Secure the Intel.</p>
 
                 <div class="start-buttons">
-                    <button id="start-btn" class="btn primary">START GAME</button>
-                    <button id="daily-btn" class="btn daily">DAILY CHALLENGE</button>
+                    <button id="start-btn" class="btn primary">START MISSION</button>
+                    <button id="daily-btn" class="btn daily">SPECIAL OPS<span class="ops-dot" id="ops-dot" hidden aria-label="Today's daily not played yet"></span></button>
                 </div>
 
                 <button id="practice-btn" class="btn secondary">PRACTICE HUB<span id="practice-btn-count" class="practice-btn-count"></span></button>
@@ -120,7 +120,7 @@
                     </span>
                 </button>
             </div>
-            <div class="version-display">V2.9</div>
+            <div class="version-display">V3.0</div>
         </div>
 
         <!-- Awards / Service Record Screen -->
@@ -180,22 +180,51 @@
             </div>
         </div>
 
-        <!-- Daily Challenge Options Modal -->
+        <!-- Special Ops menu: Daily Challenge, Last Stand, Duel, Leaderboard -->
         <div id="daily-options-modal" class="modal hidden">
             <div class="modal-content daily-options-content">
-                <h2>DAILY <span class="highlight">CHALLENGE</span></h2>
-                <p class="daily-info">Same 5 targets for all players today!</p>
+                <h2>SPECIAL <span class="highlight">OPS</span></h2>
                 <div class="daily-option-buttons">
-                    <button id="daily-play-btn" class="btn daily-option">
-                        <span class="option-icon">🎮</span>
-                        <span class="option-text">PLAY TODAY'S CHALLENGE</span>
+                    <button id="daily-play-btn" class="btn ops-option ops-daily">
+                        <span class="option-icon" aria-hidden="true">📅</span>
+                        <span class="option-text">
+                            <span class="ops-title">DAILY CHALLENGE</span>
+                            <span class="ops-sub" id="ops-daily-status">60-second speedrun · same targets for everyone</span>
+                        </span>
                     </button>
-                    <button id="daily-global-leaderboard-btn" class="btn daily-option secondary">
-                        <span class="option-icon">🌍</span>
-                        <span class="option-text">LEADERBOARD</span>
+                    <button id="ops-laststand-btn" class="btn ops-option">
+                        <span class="option-icon" aria-hidden="true">🛡️</span>
+                        <span class="option-text">
+                            <span class="ops-title">LAST STAND</span>
+                            <span class="ops-sub" id="ops-laststand-status">Three lives. How far can you go?</span>
+                        </span>
+                    </button>
+                    <button id="ops-duel-btn" class="btn ops-option">
+                        <span class="option-icon" aria-hidden="true">⚔️</span>
+                        <span class="option-text">
+                            <span class="ops-title">DUEL</span>
+                            <span class="ops-sub" id="ops-duel-status">Same targets as a squadmate, in your own time</span>
+                        </span>
+                    </button>
+                    <button id="daily-global-leaderboard-btn" class="btn ops-option ops-secondary">
+                        <span class="option-icon" aria-hidden="true">🏆</span>
+                        <span class="option-text">
+                            <span class="ops-title">LEADERBOARD</span>
+                            <span class="ops-sub">Daily, weekly, monthly and squad</span>
+                        </span>
                     </button>
                 </div>
                 <button id="daily-options-cancel-btn" class="btn text-btn">← BACK</button>
+            </div>
+        </div>
+
+        <!-- Duel: new duel, your move, waiting, results -->
+        <div id="duel-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="duel-title">
+            <div class="modal-content duel-content">
+                <button id="duel-close-btn" class="close-btn" aria-label="Close">✕</button>
+                <h2 id="duel-title">⚔️ <span class="highlight">DUEL</span></h2>
+                <div id="duel-body"></div>
+                <button id="duel-back-btn" class="btn text-btn">← SPECIAL OPS</button>
             </div>
         </div>
 
@@ -217,7 +246,7 @@
 
         <div id="game-options-modal" class="modal hidden">
             <div class="modal-content game-options-content">
-                <h2>GAME <span class="highlight">OPTIONS</span></h2>
+                <h2 id="game-options-title">GAME <span class="highlight">OPTIONS</span></h2>
                 <p class="game-options-info">Customize your game filters</p>
 
                 <div class="game-options-filters">
@@ -273,7 +302,7 @@
                     <button id="daily-start-btn" class="btn primary">BEGIN MISSION</button>
                     <button id="daily-cancel-btn" class="btn secondary">CANCEL</button>
                 </div>
-                <p class="daily-info">Same 5 targets for all players today!</p>
+                <p class="daily-info">Same targets for every player today!</p>
             </div>
         </div>
 
@@ -485,8 +514,10 @@
 
                     <h3>Game Modes</h3>
                     <ul>
-                        <li><strong>Start Game:</strong> Play 5 random rounds at your own pace</li>
-                        <li><strong>Daily Challenge:</strong> A <strong>60-second speedrun</strong> — identify as many targets as possible before time runs out. The same target set is shared by all players each day</li>
+                        <li><strong>Start Mission:</strong> Play 5 random rounds at your own pace, in Standard or Hard Mode</li>
+                        <li><strong>Special Ops → Daily Challenge:</strong> A <strong>60-second speedrun</strong> — identify as many targets as possible before time runs out. The same target set is shared by all players each day</li>
+                        <li><strong>Special Ops → Last Stand:</strong> Endless random targets with <strong>three lives</strong>. Every wrong country costs a life. See how many targets you can survive</li>
+                        <li><strong>Special Ops → Duel:</strong> Challenge a squadmate. You pick the equipment and mode, they play the same targets in their own time</li>
                         <li><strong>Practice Hub:</strong> Browse and study all available equipment to improve your
                             knowledge</li>
                     </ul>
@@ -1063,6 +1094,7 @@
                     <div id="combo-indicator" class="combo-indicator hidden">
                         <span id="combo-streak-count">0</span><span class="combo-fire">🔥</span>
                     </div>
+                    <div id="lives-display" class="lives-display hidden" role="img"></div>
                     <div class="round-container"><span id="round-label">ROUND: </span><span id="round">1</span></div>
                     <button id="quit-game-btn" class="quit-btn" title="Quit Game">✕</button>
                 </div>
@@ -1159,6 +1191,7 @@
                     <p>Actual Origin: <span id="actual-origin" class="highlight">Unknown</span></p>
                     <p>Distance Error: <span id="distance-error">0</span></p>
                     <p>Points Awarded: +<span id="points-awarded">0</span></p>
+                    <p id="lives-line" class="lives-line hidden"></p>
                     <p id="operator-bonus-line" class="operator-bonus-line hidden">Operator Bonus: <span id="operator-bonus-text"></span></p>
                     <p id="daily-time-penalty" class="daily-time-penalty hidden">Speed Modifier: <span id="daily-multiplier-value">100%</span></p>
                 </div>

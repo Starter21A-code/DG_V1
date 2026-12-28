@@ -2908,6 +2908,11 @@ body {
     margin-top: 0.25rem;
 }
 
+/* No empty strip under the answers before one is picked */
+.bonus-result:empty {
+    display: none;
+}
+
 .bonus-result.correct {
     color: #00ff88;
 }
@@ -7724,3 +7729,256 @@ body {
     .lb-period-tab { padding: 0.35rem 0.55rem; }
     .sq-code { font-size: 1.6rem; letter-spacing: 0.22em; }
 }
+
+
+/* ===== Special Ops menu ===== */
+.btn.daily { position: relative; }
+
+/* Today's daily not played yet */
+.ops-dot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff4d4d;
+    box-shadow: 0 0 0 2px var(--bg-color);
+}
+
+.ops-dot[hidden] { display: none; }
+
+.btn.ops-option {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    margin-top: 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn.ops-option:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: rgba(0, 255, 136, 0.45);
+    background: rgba(0, 255, 136, 0.06);
+}
+
+.btn.ops-option.ops-daily {
+    border: none;
+    background: linear-gradient(135deg, #ff9500 0%, #ff5500 100%);
+    color: #fff;
+}
+
+.btn.ops-option.ops-daily:hover {
+    background: linear-gradient(135deg, #ff9500 0%, #ff5500 100%);
+    box-shadow: 0 5px 20px rgba(255, 149, 0, 0.4);
+}
+
+/* Already played: still opens (to say so), but steps back visually */
+.btn.ops-option.ops-daily.done {
+    background: rgba(255, 149, 0, 0.12);
+    border: 1px solid rgba(255, 149, 0, 0.45);
+    color: #ffb84d;
+    box-shadow: none;
+}
+
+.btn.ops-option.ops-secondary {
+    border-color: rgba(0, 255, 136, 0.5);
+    color: var(--accent-color);
+}
+
+.btn.ops-option:disabled {
+    cursor: default;
+    opacity: 0.55;
+}
+
+.ops-title {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ops-sub {
+    display: block;
+    text-transform: none;
+    margin-top: 0.15rem;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.35;
+    opacity: 0.85;
+}
+
+.ops-soon {
+    flex-shrink: 0;
+    padding: 0.2rem 0.45rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#daily-options-modal .daily-options-content { max-width: 420px; }
+
+
+/* ===== Duel ===== */
+.duel-content {
+    position: relative;
+    max-width: 440px;
+    max-height: 88vh;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.duel-content h2 { text-align: center; }
+
+.duel-note {
+    margin: 0.5rem 0 1rem;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.btn.duel-wide { width: 100%; margin: 0.25rem 0 0.5rem; }
+
+.duel-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0.4rem;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.duel-list { display: grid; }
+
+.duel-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'name side' 'meta side';
+    align-items: center;
+    gap: 0.1rem 0.75rem;
+    width: 100%;
+    padding: 0.6rem 0.25rem;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: none;
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    text-align: left;
+}
+
+.duel-row:last-child { border-bottom: none; }
+
+button.duel-row { cursor: pointer; }
+button.duel-row:hover, button.duel-row:focus-visible { background: rgba(0, 255, 136, 0.05); outline: none; }
+
+.duel-name {
+    grid-area: name;
+    overflow: hidden;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.duel-meta {
+    grid-area: meta;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+.duel-actions, .duel-state, .duel-result, .duel-go {
+    grid-area: side;
+    justify-self: end;
+}
+
+.duel-actions { display: flex; align-items: center; gap: 0.6rem; }
+.duel-decline { color: var(--text-secondary); font-weight: 500; }
+.duel-state { color: var(--text-secondary); font-size: 0.75rem; }
+.duel-go { color: var(--accent-color); font-size: 1.3rem; }
+
+.duel-result {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+.duel-result.won { color: var(--accent-color); }
+.duel-result.lost { color: #ff6b6b; }
+
+.duel-table {
+    width: 100%;
+    margin-top: 0.75rem;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.duel-table th, .duel-table td {
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    text-align: right;
+}
+
+.duel-table th { color: var(--text-secondary); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.5px; }
+.duel-table th:first-child, .duel-table td:first-child { text-align: left; color: var(--text-secondary); }
+.duel-table tr.won td:nth-child(2) { color: var(--accent-color); font-weight: 700; }
+.duel-table tr.lost td:nth-child(3) { font-weight: 700; }
+
+.duel-debrief { display: block; max-width: 320px; margin: 0.25rem auto 0; }
+
+/* A duel waiting on the Special Ops menu */
+.btn.ops-option.has-move { border-color: rgba(255, 77, 77, 0.6); }
+.btn.ops-option.has-move .ops-sub { color: #ff8a8a; opacity: 1; }
+
+.pp-squad { flex-wrap: wrap; }
+.duel-inline-detail { padding: 0 0.25rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); } .duel-inline-detail .duel-table { margin-top: 0.25rem; }
+
+
+/* ===== Last Stand ===== */
+.lives-display {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid rgba(255, 77, 77, 0.4);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.45);
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.lives-display.hidden { display: none; }
+
+.life { color: #ff4d4d; text-shadow: 0 0 6px rgba(255, 77, 77, 0.6); transition: color 0.3s ease, opacity 0.3s ease; }
+.life.lost { color: rgba(255, 255, 255, 0.25); text-shadow: none; }
+
+.lives-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0.35rem 0;
+    color: #ff8a8a;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.lives-line.hidden { display: none; }
+.lives-line.final { color: #ff4d4d; }
+.lives-line-hearts { font-size: 1rem; letter-spacing: 1px; }

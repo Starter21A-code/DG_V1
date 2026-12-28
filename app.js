@@ -690,6 +690,8 @@ function setupEventListeners() {
     document.getElementById('restart-btn').addEventListener('click', () => {
         if (state.isDailyMode) {
             switchScreen('start');
+        } else if (state.isLastStand) {
+            startLastStand();
         } else if (state.isReviewMode) {
             startMistakeReview();
         } else if (state.challenge) {
@@ -1966,6 +1968,7 @@ function equipmentMatchesCategory(eq, category) {
                 eq.type === 'Air-to-Ground Missile' ||
                 eq.type === 'Intercontinental Ballistic Missile' ||
                 eq.type === 'Tactical Ballistic Missile' ||
+                eq.type === 'Medium-Range Ballistic Missile' ||
                 eq.type === 'Loitering Munition';
         case 'Support Vehicles':
             return eq.type === 'Electronic Warfare System' ||
@@ -2008,8 +2011,18 @@ let gameFilters = {
     categories: GAME_CATEGORIES.map(c => c.key)
 };
 
-function showGameOptionsModal() {
+function showGameOptionsModal(opts = {}) {
     const modal = document.getElementById('game-options-modal');
+    // Duel mode: same options, titled for the squadmate being challenged
+    if (!opts.duelName) duelState.pendingStart = null;
+    const title = document.getElementById('game-options-title');
+    const info = document.querySelector('#game-options-modal .game-options-info');
+    const begin = document.getElementById('game-begin-btn');
+    if (title) title.innerHTML = opts.duelName ? 'DUEL <span class="highlight">OPTIONS</span>' : 'GAME <span class="highlight">OPTIONS</span>';
+    if (info) info.textContent = opts.duelName
+        ? `vs ${opts.duelName}. They'll get the same targets and mode.`
+        : 'Customize your game filters';
+    if (begin) begin.textContent = opts.duelName ? 'BEGIN DUEL' : 'BEGIN';
     // Reset filters to default (all countries, all equipment-type categories on)
     document.getElementById('game-origin-filter').value = 'all';
     gameFilters.origin = 'all';
@@ -2086,7 +2099,11 @@ function setupGameOptionsModal() {
         state.isHardMode = hardModeToggle ? hardModeToggle.checked : false;
 
         hideGameOptionsModal();
+        const duel = duelState.pendingStart;
+        duelState.pendingStart = null;
         startGame(false, gameFilters);
+        // Set after startGame(), which clears any duel left over from an earlier game
+        if (duel && state.gameData.length) state.duelOutgoing = Object.assign({ label: duelFilterLabel(gameFilters) }, duel);
     });
 
     // Equipment-type accordion expand/collapse
@@ -2125,7 +2142,11 @@ function setupGameOptionsModal() {
     document.getElementById('game-origin-filter').addEventListener('change', updateGameTypeState);
 
     // Cancel button - go back
-    document.getElementById('game-options-cancel-btn').addEventListener('click', hideGameOptionsModal);
+    document.getElementById('game-options-cancel-btn').addEventListener('click', () => {
+        hideGameOptionsModal();
+        // Backing out of a duel's options returns to the squadmate list
+        if (duelState.pendingStart) { duelState.pendingStart = null; openDuelModal('pick'); }
+    });
 
     // Close on background click
     document.getElementById('game-options-modal').addEventListener('click', (e) => {
@@ -2187,7 +2208,42 @@ function getFilteredEquipment(filters) {
     return filtered;
 }
 
-function startGame(isDailyMode = false, filters = null, reviewItems = null, challenge = null) {
+// ── Last Stand ───────────────────────────────────────────────
+// Endless Standard rounds of completely random equipment. Each wrong country
+// costs a life; the run ends when all LAST_STAND_LIVES are gone.
+const LAST_STAND_LIVES = 3;
+
+function startLastStand() {
+    startGame(false, null, null, null, { lastStand: true });
+}
+
+// Keep at least one target queued past the current round, so the preload and
+// the next round always have something. Each pass is a fresh shuffle of
+// everything, without repeating the item just played.
+function topUpLastStandTargets() {
+    while (state.gameData.length < state.round + 1) {
+        const last = state.gameData[state.gameData.length - 1];
+        const next = shuffleArray(equipmentData.slice());
+        if (next[0] === last && next.length > 1) next.push(next.shift());
+        state.gameData.push(...next);
+    }
+}
+
+function livesHTML(lives) {
+    return Array.from({ length: LAST_STAND_LIVES }, (_, i) =>
+        `<span class="life${i < lives ? '' : ' lost'}" aria-hidden="true">♥</span>`).join('');
+}
+
+function updateLivesDisplay() {
+    const el = document.getElementById('lives-display');
+    if (!el) return;
+    el.classList.toggle('hidden', !state.isLastStand);
+    if (!state.isLastStand) return;
+    el.innerHTML = livesHTML(state.lives);
+    el.setAttribute('aria-label', `${state.lives} ${state.lives === 1 ? 'life' : 'lives'} left`);
+}
+
+function startGame(isDailyMode = false, filters = null, reviewItems = null, challenge = null, opts = {}) {
     clearTimeout(state.roundTimeout);
     stopDailyTimer();
     stopSpeedrunTimer();
@@ -2205,6 +2261,11 @@ function startGame(isDailyMode = false, filters = null, reviewItems = null, chal
     state.missedThisGame = [];
     state.challenge = challenge;
     state.challengeReplay = !!challenge && hasPlayedTargets(challenge.items);
+    state.duelOutgoing = null; // a duel is attached by its caller after this
+    state.duelIncoming = null;
+    state.isLastStand = !!opts.lastStand;
+    state.lives = LAST_STAND_LIVES;
+    state.lastStandBest = null;
     state.imagesShown = [];
     // Speedrun state reset
     state.speedrunResults = [];
@@ -2214,7 +2275,11 @@ function startGame(isDailyMode = false, filters = null, reviewItems = null, chal
     state.targetsCleared = 0;
     state.speedrunScoreProgression = [];
 
-    if (reviewItems) {
+    if (state.isLastStand) {
+        state.isHardMode = false;
+        state.maxRounds = Infinity; // set to the rounds played when the run ends
+        state.gameData = shuffleArray(equipmentData.slice());
+    } else if (reviewItems) {
         state.isHardMode = false;
         state.maxRounds = reviewItems.length;
         state.gameData = shuffleArray(reviewItems);
@@ -2239,6 +2304,7 @@ function startGame(isDailyMode = false, filters = null, reviewItems = null, chal
     }
 
     switchScreen('game');
+    updateLivesDisplay();
     loadRound();
 
     if (isDailyMode) {
@@ -2281,6 +2347,7 @@ function loadRound() {
     stopDailyTimer();
     state.frostRevealPercentage = 0;
 
+    if (state.isLastStand) topUpLastStandTargets();
     state.currentEquipment = state.gameData[state.round - 1];
     state.userGuess = null;
     state.selectedCountry = null;
@@ -2294,7 +2361,7 @@ function loadRound() {
         dom.round.textContent = state.targetsCleared;
     } else {
         if (roundLabel) roundLabel.textContent = state.isReviewMode ? 'REVIEW: ' : 'ROUND: ';
-        dom.round.textContent = `${state.round}/${state.maxRounds}`;
+        dom.round.textContent = state.isLastStand ? String(state.round) : `${state.round}/${state.maxRounds}`;
     }
 
     // Get random image if equipment has multiple images (support both old 'image' and new 'images' format)
@@ -2527,6 +2594,12 @@ function submitGuess() {
         totalPoints: points
     };
 
+    if (state.isLastStand && !isCorrectCountry) {
+        state.lives = Math.max(0, state.lives - 1);
+        state.currentRoundResult.lifeLost = true;
+        updateLivesDisplay();
+    }
+
     showRoundResult(distanceKm, points, actual, state.selectedCountry || "Unknown Territory", isCorrectCountry);
 }
 
@@ -2632,10 +2705,23 @@ function showRoundResult(distance, points, actual, detectedName, isCorrect) {
 
     // Update button text based on round
     const nextBtn = document.getElementById('next-btn');
-    if (state.round >= state.maxRounds) {
-        nextBtn.textContent = 'RESULTS';
+    if (state.isLastStand ? state.lives <= 0 : state.round >= state.maxRounds) {
+        nextBtn.textContent = state.isLastStand ? 'FINAL DEBRIEF' : 'RESULTS';
     } else {
         nextBtn.textContent = 'NEXT TARGET';
+    }
+
+    // Last Stand: what this round cost
+    const livesLine = document.getElementById('lives-line');
+    if (livesLine) {
+        const lost = state.isLastStand && state.currentRoundResult && state.currentRoundResult.lifeLost;
+        livesLine.classList.toggle('hidden', !lost);
+        if (lost) {
+            const left = state.lives;
+            livesLine.innerHTML = `<span class="lives-line-hearts">${livesHTML(left)}</span>${
+                left === 0 ? 'No lives left. Run over.' : left === 1 ? '−1 life · last life!' : `−1 life · ${left} left`}`;
+            livesLine.classList.toggle('final', left === 0);
+        }
     }
 
     // Generate multiple choice options
@@ -2689,7 +2775,18 @@ function showRevealLegend(operatorCount) {
     el.id = 'reveal-legend';
     el.innerHTML = '<span class="legend-item"><span class="legend-swatch origin"></span>Built here</span>' +
         `<span class="legend-item"><span class="legend-swatch operator"></span>Operators (${operatorCount})</span>`;
-    state.map.getContainer().appendChild(el);
+    const mapEl = state.map.getContainer();
+    mapEl.appendChild(el);
+    // Sit below the zoom buttons when they share the corner (as on phones)
+    const zoom = mapEl.querySelector('.leaflet-control-zoom');
+    if (zoom) {
+        const m = mapEl.getBoundingClientRect();
+        const z = zoom.getBoundingClientRect();
+        const k = el.getBoundingClientRect();
+        const overlapsX = z.left < k.right && z.right > k.left;
+        const overlapsY = z.top < k.bottom && z.bottom > k.top;
+        if (z.width && overlapsX && overlapsY) el.style.top = Math.round(z.bottom - m.top + 8) + 'px';
+    }
 }
 
 function hideRevealLegend() {
@@ -3520,13 +3617,11 @@ function setupResultPageNavigation() {
         newDot.addEventListener('click', () => goToResultPage(index));
     });
 
-    // Swipe detection on pages container
-    if (pagesContainer) {
-        // Remove existing listener by cloning
-        const newContainer = pagesContainer.cloneNode(true);
-        pagesContainer.parentNode.replaceChild(newContainer, pagesContainer);
-        const finalContainer = document.getElementById('result-pages-container');
-        finalContainer.addEventListener('scroll', handleResultPageScroll);
+    // Swipe detection on pages container. Attached once: the panel is kept,
+    // not cloned each round, so its size watcher stays attached
+    if (pagesContainer && !pagesContainer.dataset.swipeBound) {
+        pagesContainer.dataset.swipeBound = '1';
+        pagesContainer.addEventListener('scroll', handleResultPageScroll);
     }
 
     // Initialize indicators
@@ -3554,19 +3649,29 @@ function goToResultPage(pageIndex) {
     }
 }
 
-function updateResultHeight(pageIndex) {
-    const pagesContainer = document.getElementById('result-pages-container');
-    if (!pagesContainer) return;
+// The swipeable panels (equipment profile in-game and in the Practice Hub)
+// are as tall as the page on show. A one-off measurement went stale whenever
+// the text reflowed after it (web font arriving, panel still settling, photo
+// credit or "show more" changing), leaving a big empty gap or clipping. So
+// each page is watched, and the panel follows the page on show.
+function fitPagedPanel(container, pageSelector, pageIndex) {
+    if (!container) return;
+    const pages = container.querySelectorAll(pageSelector);
+    const page = pages[pageIndex] || pages[0];
+    if (!page) return;
+    const height = page.offsetHeight; // 0 while the panel is hidden: keep the last value
+    if (height > 0) container.style.height = height + 'px';
+}
 
-    // Get the active page element and measure its full content height
-    const pages = pagesContainer.querySelectorAll('.result-page');
-    if (pages && pages[pageIndex]) {
-        const page = pages[pageIndex];
-        const height = page.scrollHeight;
-        if (height > 0) {
-            pagesContainer.style.height = height + 'px';
-        }
-    }
+function watchPagedPanel(containerId, pageSelector, getPage) {
+    const container = document.getElementById(containerId);
+    if (!container || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => fitPagedPanel(container, pageSelector, getPage()));
+    container.querySelectorAll(pageSelector).forEach(page => observer.observe(page));
+}
+
+function updateResultHeight(pageIndex) {
+    fitPagedPanel(document.getElementById('result-pages-container'), '.result-page', pageIndex);
 }
 
 function handleResultPageScroll() {
@@ -3605,7 +3710,7 @@ function nextRound() {
         state.currentRoundResult = null;
     }
 
-    if (state.round >= state.maxRounds) {
+    if (state.isLastStand ? state.lives <= 0 : state.round >= state.maxRounds) {
         endGame();
     } else {
         state.round++;
@@ -3715,9 +3820,14 @@ function getRandomQuote(rating) {
 
 function endGame() {
     playGameOverSound();
+    // Last Stand: scored like a Standard game of however many rounds were played
+    if (state.isLastStand) state.maxRounds = Math.max(1, state.roundResults.length);
 
     renderDebriefMistakes();
     renderChallengeResult();
+    if (state.isLastStand) renderLastStandResult();
+    if (state.duelIncoming) document.getElementById('share-label').textContent = 'CHALLENGE A FRIEND';
+    handleDuelEnd();
     if (state.isReviewMode) {
         // Practice only: nothing is recorded beyond the mistakes list itself
         const ids = state.roundResults.filter(r => r.bonusCorrect).length;
@@ -3864,6 +3974,7 @@ function endGame() {
 
 // Helpers
 function switchScreen(screenName) {
+    if (screenName === 'start') updateSpecialOpsStatus(); // daily may have just been played
     // Remove both 'hidden' and 'active' classes first, then add appropriate classes
     // This fixes bug where 'active' class (display:flex !important) overrides 'hidden' class
     Object.values(screens).forEach(el => {
@@ -4136,6 +4247,7 @@ function setupPracticeHub() {
     });
     setupServiceRecordTabs();
     setupSquad();
+    setupDuel();
 
     // Tap a medal tile → open its detail bottom-sheet (delegated; survives re-render)
     const awardsGrid = document.getElementById('awards-grid');
@@ -4196,6 +4308,9 @@ function setupPracticeHub() {
 
     // Setup modal page navigation for recognition features
     setupModalPageNavigation();
+    // Both swipeable profile panels follow the size of the page on show
+    watchPagedPanel('modal-pages-container', '.modal-page', () => currentModalPage);
+    watchPagedPanel('result-pages-container', '.result-page', () => currentResultPage);
 
     setupPracticeSearch();
 }
@@ -4468,7 +4583,7 @@ function resetModalPages() {
     currentModalPage = 0;
     const pagesContainer = document.getElementById('modal-pages-container');
     if (pagesContainer) {
-        pagesContainer.scrollLeft = 0;
+        pagesContainer.scrollTo({ left: 0, behavior: 'instant' });
     }
     updatePageIndicators();
 
@@ -4526,19 +4641,7 @@ function goToModalPage(pageIndex) {
 }
 
 function updateModalHeight(pageIndex) {
-    const pagesContainer = document.getElementById('modal-pages-container');
-    if (!pagesContainer) return;
-
-    // Get the active page element
-    const pages = pagesContainer.querySelectorAll('.modal-page');
-    if (pages && pages[pageIndex]) {
-        // Calculate the height of the content within the page
-        const content = pages[pageIndex].firstElementChild;
-        if (content) {
-            const height = content.offsetHeight;
-            pagesContainer.style.height = height + 'px';
-        }
-    }
+    fitPagedPanel(document.getElementById('modal-pages-container'), '.modal-page', pageIndex);
 }
 
 function handleModalPageScroll() {
@@ -4814,9 +4917,10 @@ function setupDailyChallenge() {
     const optionsCancelBtn = document.getElementById('daily-options-cancel-btn');
     const leaderboardCloseBtn = document.getElementById('leaderboard-close-btn');
 
-    // Open options modal when clicking daily button
+    // SPECIAL OPS button opens the menu (Daily Challenge first)
     dailyBtn.addEventListener('click', (e) => {
         e.preventDefault();
+        updateSpecialOpsStatus();
         optionsModal.classList.remove('hidden');
     });
 
@@ -4977,6 +5081,63 @@ function getDailyEquipment() {
     }
 
     return selectedItems;
+}
+
+// Debrief: how far the run got, against the personal best before it
+function renderLastStandResult() {
+    const el = document.getElementById('challenge-result');
+    const n = state.roundResults.length;
+    // recordStandardGameStats() runs after this, so the old best is read here
+    const p = getProfile();
+    const prev = p.bestLastStandRounds || 0;
+    const first = !(p.lastStandRuns > 0);
+    const best = !first && n > prev;
+    el.classList.remove('hidden');
+    el.classList.toggle('won', best);
+    el.textContent = `🛡️ Lasted ${n} target${n === 1 ? '' : 's'}` + (
+        first ? ' · Your first Last Stand'
+        : best ? ` · New personal best (was ${prev})`
+        : ` · Your best is ${prev}`);
+}
+
+// Today's daily status in the Special Ops menu, and the dot on its button
+function updateSpecialOpsStatus() {
+    const played = !!hasPlayedToday();
+    const dot = document.getElementById('ops-dot');
+    if (dot) dot.hidden = played;
+    const status = document.getElementById('ops-daily-status');
+    const playBtn = document.getElementById('daily-play-btn');
+    if (!status || !playBtn) return;
+    const data = getDailyData();
+    const today = (data.history || {})[getTodaysSeed().toString()];
+    const streak = calculateDailyStats(data.history || {}).currentStreak;
+    const streakText = streak ? ` · 🔥 ${streak}-day streak` : '';
+    if (played) {
+        status.textContent = today ? `Done today: ${Number(today.score).toLocaleString()}${streakText}` : `Played today${streakText}`;
+    } else {
+        status.textContent = streak ? `Not played yet · keep your ${streak}-day streak` : '60-second speedrun · same targets for everyone';
+    }
+    playBtn.classList.toggle('done', played);
+
+    // Duels waiting for this player
+    const yourMove = squadUid() && duelState.loaded ? duelsYourMove().length : 0;
+    if (dot) {
+        dot.hidden = played && !yourMove;
+        dot.setAttribute('aria-label', yourMove ? `${yourMove} duel${yourMove === 1 ? '' : 's'} waiting` : "Today's daily not played yet");
+    }
+    const duelStatus = document.getElementById('ops-duel-status');
+    if (duelStatus) duelStatus.textContent = yourMove
+        ? `${yourMove} duel${yourMove === 1 ? '' : 's'} waiting for your move`
+        : 'Same targets as a squadmate, in your own time';
+    document.getElementById('ops-duel-btn')?.classList.toggle('has-move', !!yourMove);
+
+    const lsStatus = document.getElementById('ops-laststand-status');
+    if (lsStatus) {
+        const best = getProfile().bestLastStandRounds || 0;
+        lsStatus.textContent = best
+            ? `Three lives · your best is ${best} target${best === 1 ? '' : 's'}`
+            : 'Three lives. How far can you go?';
+    }
 }
 
 function hasPlayedToday() {
@@ -5365,6 +5526,14 @@ function generateShareText() {
             `Can you beat me? \uD83C\uDFAF\n\uD83D\uDD17 ${getShareLink()}`;
     }
 
+    if (state.isLastStand) {
+        const n = state.roundResults.length;
+        const ids = state.roundResults.filter(r => r.bonusCorrect).length;
+        return `\uD83C\uDF96\uFE0F DEFENCE GUESSER\n\uD83D\uDEE1\uFE0F Last Stand\n${divider}\n` +
+            `Lasted ${n} target${n === 1 ? '' : 's'}\n${score}\n\u2705 ${ids} identified\n\n` +
+            `How long can you last? \uD83C\uDFAF\n\uD83D\uDD17 ${getShareLink()}`;
+    }
+
     const modeLine = state.isHardMode ? '\uD83D\uDD12 Hard Mode' : '\uD83C\uDFAE Standard Game';
     const rounds = state.roundResults.map((r, i) => {
         const locEmoji = r.locationCorrect ? '\uD83C\uDFAF' : '\uD83D\uddFA\uFE0F';
@@ -5506,11 +5675,12 @@ function renderChallengeResult() {
     }
 
     // Own games count as played too, so opening your own link can't earn XP twice
-    if (!state.isDailyMode && !state.isReviewMode) markTargetsPlayed(state.gameData);
+    if (!state.isDailyMode && !state.isReviewMode && !state.isLastStand) markTargetsPlayed(state.gameData);
 
     document.getElementById('share-label').textContent = state.isDailyMode ? 'SHARE YOUR SCORE'
+        : state.isLastStand ? 'SHARE YOUR RUN'
         : state.challenge ? 'SEND YOUR SCORE BACK' : 'CHALLENGE A FRIEND';
-    document.getElementById('share-hint').classList.toggle('hidden', state.isDailyMode);
+    document.getElementById('share-hint').classList.toggle('hidden', state.isDailyMode || state.isLastStand);
 }
 
 function shareToX() {
@@ -6530,6 +6700,7 @@ function renderSquadPage() {
             <span class="sq-mate-meta">
                 ${m.medals !== null ? `<span title="Medals">${m.medals}/${MEDALS.length} medals</span>` : ''}
                 <span title="Current streak">${m.streak ? `🔥 ${m.streak}` : 'No streak'}</span>
+                ${duelRecordText(duelRecord(m.uid)) ? `<span title="Your duel record against them">⚔️ ${duelRecordText(duelRecord(m.uid))}</span>` : ''}
             </span>
             <span class="sq-mate-today${m.today !== undefined ? ' done' : ''}">${m.today !== undefined ? `✓ ${fmtNum(m.today)}` : 'Not played'}</span>
         </div>`).join('');
@@ -6616,6 +6787,10 @@ function setupSquad() {
         const btn = e.target.closest('[data-pp-squad]');
         if (!btn) return;
         const { ppSquad: action, uid, name } = btn.dataset;
+        if (action === 'duel') {
+            document.getElementById('daily-leaderboard-modal')?.classList.add('hidden');
+            return startDuelSetup(uid, name);
+        }
         btn.disabled = true;
         let msg = null;
         if (action === 'add') msg = await sendSquadRequest(uid, name);
@@ -6641,7 +6816,7 @@ function playerCardSquadHTML(otherUid, name) {
     } else {
         const link = squadLinkWith(otherUid);
         if (!link) inner = `<button type="button" class="sq-btn primary" data-pp-squad="add" ${attrs}>＋ ADD TO SQUAD</button>`;
-        else if (link.status === 'accepted') inner = `<span class="sq-tag">✓ IN YOUR SQUAD</span><button type="button" class="sr-link sq-remove" data-pp-squad="remove" ${attrs}>Remove</button>`;
+        else if (link.status === 'accepted') inner = `<span class="sq-tag">✓ SQUADMATE</span><button type="button" class="sq-btn primary" data-pp-squad="duel" ${attrs}>⚔️ DUEL</button><button type="button" class="sr-link sq-remove" data-pp-squad="remove" ${attrs}>Remove</button>`;
         else if (link.to === me) inner = `<button type="button" class="sq-btn primary" data-pp-squad="accept" ${attrs}>ACCEPT SQUAD REQUEST</button>`;
         else inner = `<span class="sq-tag muted">REQUEST SENT</span><button type="button" class="sr-link sq-remove" data-pp-squad="cancel" ${attrs}>Cancel</button>`;
     }
@@ -6672,7 +6847,9 @@ window.addEventListener('hashchange', () => {
 // Called on every auth change
 async function onSquadAuthChange() {
     squadState.loaded = false;
+    duelState.loaded = false;
     await loadSquad(true);
+    loadDuels(true);
     const code = squadState.pendingInvite;
     if (!code) return;
     if (!squadUid()) {
@@ -6749,6 +6926,391 @@ function renderSquadLeaderboard(entries) {
 }
 
 
+// ── Duel ─────────────────────────────────────────────────────
+// Asynchronous head-to-head with a squadmate, like a chess.com daily game:
+// the challenger picks the options (same as Start Mission), plays 5 targets and
+// sends the duel; the squadmate then has DUEL_DAYS to play the same targets.
+//   duels/{autoId}  { members:[from,to], pair, from, to, names, hard, targets,
+//                     label, fromScore, fromRounds, toScore, toRounds,
+//                     status:'waiting'|'complete'|'declined', createdAt,
+//                     expiresAt, completedAt }
+// Targets use the same codes as challenge links (name hash + photo index).
+
+const DUEL_DAYS = 3;
+const DUEL_MAX_SCORE = 50000; // 5 rounds × 10,000 in either mode
+
+const duelState = {
+    loaded: false,
+    loading: null,
+    error: null,       // 'rules' | 'network' | null
+    duels: [],
+    pendingStart: null // { uid, name }: options chosen, game not yet begun
+};
+
+function duelMillis(ts) {
+    return ts && typeof ts.toMillis === 'function' ? ts.toMillis() : (typeof ts === 'number' ? ts : 0);
+}
+
+function duelExpired(d) {
+    return d.status === 'waiting' && duelMillis(d.expiresAt) && duelMillis(d.expiresAt) < Date.now();
+}
+
+function duelOther(d) {
+    return d.from === squadUid() ? d.to : d.from;
+}
+
+function duelOtherName(d) {
+    const other = duelOther(d);
+    const pub = squadState.profiles[other];
+    return (pub && pub.callsign) || (d.names && d.names[other]) || 'PLAYER';
+}
+
+function duelsYourMove() {
+    const me = squadUid();
+    return duelState.duels.filter(d => d.status === 'waiting' && d.to === me && !duelExpired(d));
+}
+
+function duelsWaitingOnThem() {
+    const me = squadUid();
+    return duelState.duels.filter(d => d.status === 'waiting' && d.from === me && !duelExpired(d));
+}
+
+function duelsFinished() {
+    return duelState.duels
+        .filter(d => d.status !== 'waiting' || duelExpired(d))
+        .sort((a, b) => (duelMillis(b.completedAt) || duelMillis(b.expiresAt)) - (duelMillis(a.completedAt) || duelMillis(a.expiresAt)));
+}
+
+// My score, their score, and the outcome of a finished duel
+function duelOutcome(d) {
+    const me = squadUid();
+    const mine = d.from === me ? d.fromScore : d.toScore;
+    const theirs = d.from === me ? d.toScore : d.fromScore;
+    if (d.status === 'declined') return { mine, theirs, result: 'declined' };
+    if (duelExpired(d)) return { mine, theirs, result: 'expired' };
+    return { mine, theirs, result: mine > theirs ? 'won' : mine < theirs ? 'lost' : 'draw' };
+}
+
+// Head-to-head record against one squadmate (completed duels only)
+function duelRecord(otherUid) {
+    const rec = { won: 0, lost: 0, draw: 0 };
+    duelState.duels.forEach(d => {
+        if (d.status !== 'complete' || duelOther(d) !== otherUid) return;
+        rec[duelOutcome(d).result]++;
+    });
+    return rec;
+}
+
+function duelRecordText(rec) {
+    if (!rec.won && !rec.lost && !rec.draw) return '';
+    return `${rec.won}–${rec.lost}${rec.draw ? `–${rec.draw}` : ''}`;
+}
+
+function loadDuels(force = false) {
+    if (!squadUid()) {
+        Object.assign(duelState, { loaded: false, duels: [], error: null });
+        updateSpecialOpsStatus();
+        return Promise.resolve();
+    }
+    if (duelState.loading) return duelState.loading;
+    if (duelState.loaded && !force) return Promise.resolve();
+    duelState.loading = (async () => {
+        try {
+            const snap = await db.collection('duels').where('members', 'array-contains', squadUid()).limit(300).get();
+            duelState.duels = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+            duelState.loaded = true;
+            duelState.error = null;
+        } catch (e) {
+            console.warn('[Duel] Load failed:', e);
+            duelState.error = squadErrorKind(e);
+        } finally {
+            duelState.loading = null;
+        }
+        updateSpecialOpsStatus();
+        renderDuelModal();
+        renderSquadPage();
+    })();
+    return duelState.loading;
+}
+
+// "Tanks, Aircraft · America & Europe" for the chosen Start Mission filters
+function duelFilterLabel(filters) {
+    const parts = [];
+    const cats = filters.categories || [];
+    if (cats.length && cats.length < GAME_CATEGORIES.length) {
+        const names = GAME_CATEGORIES.filter(c => cats.includes(c.key)).map(c => c.label);
+        parts.push(names.length <= 3 ? names.join(', ') : `${names.length} equipment types`);
+    } else {
+        parts.push('All equipment');
+    }
+    if (filters.origin && filters.origin !== 'all') {
+        const opt = document.querySelector(`#game-origin-filter option[value="${filters.origin}"]`);
+        if (opt) parts.push(opt.textContent.trim());
+    }
+    return parts.join(' · ').slice(0, 80);
+}
+
+// ── The duel menu ────────────────────────────────────────────
+let duelView = 'home'; // 'home' | 'pick'
+
+async function openDuelModal(view = 'home') {
+    duelView = view;
+    document.getElementById('daily-options-modal')?.classList.add('hidden');
+    document.getElementById('duel-modal').classList.remove('hidden');
+    renderDuelModal();
+    if (squadUid()) {
+        await Promise.all([loadSquad(), loadDuels(true)]);
+        renderDuelModal();
+    }
+}
+
+function closeDuelModal() {
+    document.getElementById('duel-modal').classList.add('hidden');
+}
+
+function renderDuelModal() {
+    const body = document.getElementById('duel-body');
+    if (!body || document.getElementById('duel-modal').classList.contains('hidden')) return;
+    const back = document.getElementById('duel-back-btn');
+    if (back) back.textContent = duelView === 'pick' ? '← DUELS' : '← SPECIAL OPS';
+
+    if (!squadUid()) {
+        body.innerHTML = `<p class="duel-note">Duels are played against your squadmates, so you need to be signed in.</p>
+            <button type="button" class="btn primary duel-wide" data-duel="signin">SIGN IN</button>`;
+        return;
+    }
+    if (duelState.error === 'rules' || squadState.error === 'rules') {
+        body.innerHTML = `<p class="duel-note">Duels aren't switched on yet. Check back soon.</p>`;
+        return;
+    }
+    if (!duelState.loaded || !squadState.loaded) {
+        body.innerHTML = duelState.error || squadState.error
+            ? `<p class="duel-note">Couldn't load your duels. Check your connection.</p>
+               <button type="button" class="btn secondary duel-wide" data-duel="retry">TRY AGAIN</button>`
+            : `<p class="duel-note">Loading your duels…</p>`;
+        return;
+    }
+
+    const mates = squadmates();
+    if (duelView === 'pick') {
+        body.innerHTML = mates.length
+            ? `<p class="duel-note">Who are you challenging?</p>
+               <div class="duel-list">${mates.map(l => {
+                   const uid = squadOther(l);
+                   const rec = duelRecordText(duelRecord(uid));
+                   const xp = (squadState.profiles[uid] || {}).xp;
+                   return `<button type="button" class="duel-row duel-pick" data-duel="pick" data-uid="${escapeHtml(uid)}" data-name="${escapeHtml(squadName(l))}">
+                        <span class="duel-name">${rankAbbrHTML(xp)}${escapeHtml(squadName(l))}</span>
+                        <span class="duel-meta">${rec ? `You ${rec}` : 'No duels yet'}</span>
+                        <span class="duel-go">›</span>
+                    </button>`;
+               }).join('')}</div>`
+            : `<p class="duel-note">Add squadmates to duel them. Share your squad code from the Service Record.</p>
+               <button type="button" class="btn secondary duel-wide" data-duel="squad">BUILD YOUR SQUAD</button>`;
+        return;
+    }
+
+    const yourMove = duelsYourMove();
+    const waiting = duelsWaitingOnThem();
+    const finished = duelsFinished().slice(0, 10);
+    const timeLeft = d => {
+        const ms = duelMillis(d.expiresAt) - Date.now();
+        const h = Math.max(1, Math.round(ms / 3600000));
+        return h >= 24 ? `${Math.round(h / 24)}d left` : `${h}h left`;
+    };
+    const mode = d => `${d.hard ? 'Hard Mode' : 'Standard'} · ${escapeHtml(d.label || 'All equipment')}`;
+
+    const moveRows = yourMove.map(d => `
+        <div class="duel-row">
+            <span class="duel-name">${escapeHtml(duelOtherName(d))}</span>
+            <span class="duel-meta">${mode(d)} · ${timeLeft(d)}</span>
+            <span class="duel-actions">
+                <button type="button" class="sq-btn primary" data-duel="play" data-id="${escapeHtml(d.id)}">PLAY</button>
+                <button type="button" class="sr-link duel-decline" data-duel="decline" data-id="${escapeHtml(d.id)}">Decline</button>
+            </span>
+        </div>`).join('');
+    const waitRows = waiting.map(d => `
+        <div class="duel-row">
+            <span class="duel-name">${escapeHtml(duelOtherName(d))}</span>
+            <span class="duel-meta">You scored ${fmtNum(d.fromScore)} · ${timeLeft(d)}</span>
+            <span class="duel-state">Their move</span>
+        </div>`).join('');
+    const doneRows = finished.map(d => {
+        const o = duelOutcome(d);
+        const label = { won: 'WON', lost: 'LOST', draw: 'DRAW', declined: 'DECLINED', expired: 'EXPIRED' }[o.result];
+        const score = o.result === 'declined' || o.result === 'expired'
+            ? (typeof o.mine === 'number' ? `You ${fmtNum(o.mine)}` : 'Not played')
+            : `${fmtNum(o.mine)} – ${fmtNum(o.theirs)}`;
+        return `<button type="button" class="duel-row duel-done" data-duel="detail" data-id="${escapeHtml(d.id)}">
+            <span class="duel-name">${escapeHtml(duelOtherName(d))}</span>
+            <span class="duel-meta">${score}</span>
+            <span class="duel-result ${o.result}">${label}</span>
+        </button>`;
+    }).join('');
+
+    body.innerHTML = `
+        <button type="button" class="btn primary duel-wide" data-duel="new">⚔️ NEW DUEL</button>
+        ${yourMove.length ? `<h3 class="duel-heading">Your move <span class="sq-badge">${yourMove.length}</span></h3><div class="duel-list">${moveRows}</div>` : ''}
+        ${waiting.length ? `<h3 class="duel-heading">Waiting for them</h3><div class="duel-list">${waitRows}</div>` : ''}
+        ${finished.length ? `<h3 class="duel-heading">Results</h3><div class="duel-list">${doneRows}</div>` : ''}
+        ${!yourMove.length && !waiting.length && !finished.length
+            ? `<p class="duel-note">Challenge a squadmate: you choose the equipment and mode, play 5 targets, and they get ${DUEL_DAYS} days to beat your score on the same ones.</p>` : ''}
+`;
+}
+
+// Round-by-round comparison of a finished duel
+function duelDetailHTML(d) {
+    const me = squadUid();
+    const mine = (d.from === me ? d.fromRounds : d.toRounds) || [];
+    const theirs = (d.from === me ? d.toRounds : d.fromRounds) || [];
+    const n = Math.max(mine.length, theirs.length);
+    if (!n) return '';
+    const rows = Array.from({ length: n }, (_, i) => {
+        const a = mine[i], b = theirs[i];
+        const cls = typeof a === 'number' && typeof b === 'number' ? (a > b ? 'won' : a < b ? 'lost' : '') : '';
+        return `<tr class="${cls}"><td>R${i + 1}</td><td>${typeof a === 'number' ? fmtNum(a) : '–'}</td><td>${typeof b === 'number' ? fmtNum(b) : '–'}</td></tr>`;
+    }).join('');
+    return `<table class="duel-table">
+        <thead><tr><th></th><th>You</th><th>${escapeHtml(duelOtherName(d))}</th></tr></thead>
+        <tbody>${rows}</tbody></table>`;
+}
+
+function setupDuel() {
+    document.getElementById('ops-duel-btn')?.addEventListener('click', () => openDuelModal('home'));
+    document.getElementById('ops-laststand-btn')?.addEventListener('click', () => {
+        document.getElementById('daily-options-modal')?.classList.add('hidden');
+        startLastStand();
+    });
+    document.getElementById('duel-close-btn')?.addEventListener('click', closeDuelModal);
+    document.getElementById('duel-back-btn')?.addEventListener('click', () => {
+        if (duelView === 'pick') { duelView = 'home'; renderDuelModal(); return; }
+        closeDuelModal();
+        updateSpecialOpsStatus();
+        document.getElementById('daily-options-modal')?.classList.remove('hidden');
+    });
+    const modal = document.getElementById('duel-modal');
+    modal?.addEventListener('click', async e => {
+        if (e.target === modal) return closeDuelModal();
+        const btn = e.target.closest('[data-duel]');
+        if (!btn) return;
+        const action = btn.dataset.duel;
+        if (action === 'signin') { closeDuelModal(); return openSignInModal(); }
+        if (action === 'retry') return openDuelModal(duelView);
+        if (action === 'squad') { closeDuelModal(); return openServiceRecord('squad', 'start'); }
+        if (action === 'new') { duelView = 'pick'; return renderDuelModal(); }
+        if (action === 'pick') return startDuelSetup(btn.dataset.uid, btn.dataset.name);
+        if (action === 'play') return playDuel(btn.dataset.id);
+        if (action === 'detail') {
+            // Round-by-round table opens under the tapped result (tap again to close)
+            const d = duelState.duels.find(x => x.id === btn.dataset.id);
+            const open = modal.querySelector('.duel-inline-detail');
+            const wasThis = open && open.dataset.id === btn.dataset.id;
+            if (open) open.remove();
+            btn.setAttribute('aria-expanded', 'false');
+            if (!d || wasThis) return;
+            const html = duelDetailHTML(d);
+            if (!html) return;
+            btn.insertAdjacentHTML('afterend', `<div class="duel-inline-detail" data-id="${escapeHtml(d.id)}">${html}</div>`);
+            btn.setAttribute('aria-expanded', 'true');
+            return;
+        }
+        if (action === 'decline') {
+            const d = duelState.duels.find(x => x.id === btn.dataset.id);
+            if (!d || !confirm(`Decline ${duelOtherName(d)}'s duel?`)) return;
+            btn.disabled = true;
+            try {
+                await db.collection('duels').doc(d.id).update({ status: 'declined', completedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                d.status = 'declined';
+                d.completedAt = Date.now();
+            } catch (err) {
+                console.warn('[Duel] Decline failed:', err);
+                showAuthToast("Couldn't decline. Check your connection.");
+            }
+            renderDuelModal();
+            updateSpecialOpsStatus();
+        }
+    });
+}
+
+// Challenger: options first, using the Start Mission options sheet
+function startDuelSetup(uid, name) {
+    duelState.pendingStart = { uid, name };
+    closeDuelModal();
+    closePlayerProfile();
+    showGameOptionsModal({ duelName: name });
+}
+
+// Squadmate: play the challenger's targets
+function playDuel(id) {
+    const d = duelState.duels.find(x => x.id === id);
+    if (!d) return;
+    const callsign = sanitiseCallsign(d.names && d.names[d.from]) || '-';
+    const challenge = parseChallenge(`1.${d.hard ? 'h' : 'n'}.${Math.min(d.fromScore || 0, 999999)}.${callsign}.${d.targets}`);
+    if (!challenge) {
+        showAuthToast("This duel uses equipment that has since changed, so it can't be played.");
+        return;
+    }
+    challenge.callsign = duelOtherName(d);
+    closeDuelModal();
+    startGame(false, null, null, challenge);
+    state.duelIncoming = d;
+}
+
+// Called from endGame(): send a new duel or answer one, and say so on the debrief
+async function handleDuelEnd() {
+    const out = state.duelOutgoing, inc = state.duelIncoming;
+    state.duelOutgoing = null;
+    state.duelIncoming = null;
+    if (!out && !inc) return;
+    const el = document.getElementById('challenge-result');
+    const rounds = state.roundResults.map(r => Math.round(r.totalPoints || 0));
+    const score = Math.round(state.score);
+
+    if (out) {
+        el.classList.remove('hidden', 'won');
+        el.textContent = `Sending your duel to ${out.name}…`;
+        const me = squadUid();
+        const pair = squadPairId(me, out.uid);
+        const targets = state.gameData.map((eq, i) => equipmentCode(eq.name) + (state.imagesShown[i] || 0)).join('');
+        const doc = {
+            members: [me, out.uid], pair, from: me, to: out.uid,
+            names: { [me]: squadCallsign(), [out.uid]: out.name },
+            hard: !!state.isHardMode, targets, label: out.label || 'All equipment',
+            fromScore: score, fromRounds: rounds, toScore: null, toRounds: null,
+            status: 'waiting',
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            expiresAt: firebase.firestore.Timestamp.fromMillis(Date.now() + DUEL_DAYS * 86400000)
+        };
+        try {
+            const ref = await db.collection('duels').add(doc);
+            duelState.duels.push(Object.assign({ id: ref.id }, doc, { createdAt: Date.now() }));
+            el.textContent = `⚔️ Duel sent to ${out.name}. They have ${DUEL_DAYS} days to beat ${fmtNum(score)}.`;
+        } catch (e) {
+            console.warn('[Duel] Send failed:', e);
+            el.textContent = e.code === 'permission-denied'
+                ? `Couldn't send the duel. Is ${out.name} still in your squad?`
+                : "Couldn't send the duel. Check your connection.";
+        }
+        return;
+    }
+
+    // Answering: the verdict line is already written by renderChallengeResult()
+    const base = el.textContent;
+    try {
+        await db.collection('duels').doc(inc.id).update({
+            toScore: score, toRounds: rounds, status: 'complete',
+            names: Object.assign({}, inc.names, { [squadUid()]: squadCallsign() }),
+            completedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        Object.assign(inc, { toScore: score, toRounds: rounds, status: 'complete', completedAt: Date.now() });
+        el.innerHTML = `${escapeHtml(base)}<span class="duel-debrief">${duelDetailHTML(inc)}</span>`;
+    } catch (e) {
+        console.warn('[Duel] Answer failed:', e);
+        el.textContent = `${base} · Couldn't save the result${e.code === 'permission-denied' ? ' (the duel may have expired)' : ''}.`;
+    }
+    updateSpecialOpsStatus();
+}
+
 // Pull the cloud profile, merge with local, save locally, push merged back.
 // Runs on every page load while signed in (picks up other-device progress)
 // and immediately after linking/signing in with Google.
@@ -6811,7 +7373,7 @@ function mergeProfiles(local, cloud) {
     // both devices progressed independently, but it can never inflate a medal.
     ['standardGames', 'correctIds', 'correctLocations', 'perfectGames', 'bestStandardScore',
      'hardModeGames', 'bestHardScore', 'sharpEyeIds', 'bestDailyScore', 'longestStreak',
-     'bestDailyTargets', 'flawlessDailies', 'xp'
+     'bestDailyTargets', 'flawlessDailies', 'xp', 'lastStandRuns', 'bestLastStandRounds', 'bestLastStandScore'
     ].forEach(k => { m[k] = Math.max(l[k] || 0, c[k] || 0); });
 
     // Podium flags and the XP back-fill flag: true anywhere = true
@@ -7700,6 +8262,9 @@ function getDefaultProfile() {
         longestStreak: 0,
         bestDailyTargets: 0,
         flawlessDailies: 0,
+        lastStandRuns: 0,         // Last Stand runs finished
+        bestLastStandRounds: 0,   // most targets survived in one run
+        bestLastStandScore: 0,
         firstPlaceDaily: false,   // finished #1 on a completed daily leaderboard
         firstPlaceWeekly: false,  // finished #1 on a completed weekly leaderboard
         firstPlaceMonthly: false, // finished #1 on a completed monthly leaderboard
@@ -7801,6 +8366,7 @@ function renderDebriefMistakes() {
     screens.gameOver.classList.toggle('review-debrief', review);
     document.getElementById('debrief-title').innerHTML = review
         ? 'REVIEW <span class="highlight">COMPLETE</span>'
+        : state.isLastStand ? 'LAST <span class="highlight">STAND</span>'
         : 'MISSION <span class="highlight">DEBRIEF</span>';
 
     let text = '';
@@ -7883,8 +8449,17 @@ function recordStandardGameStats() {
         const rounds = state.roundResults || [];
         const isHard = state.isHardMode;
 
-        p.standardGames++;
-        if (isHard) p.hardModeGames++;
+        const lastStand = state.isLastStand;
+        if (lastStand) {
+            // Its own bests; IDs, countries and categories still count toward medals
+            p.lastStandRuns = (p.lastStandRuns || 0) + 1;
+            state.lastStandBest = { rounds: p.bestLastStandRounds || 0, score: p.bestLastStandScore || 0 };
+            p.bestLastStandRounds = Math.max(p.bestLastStandRounds || 0, rounds.length);
+            p.bestLastStandScore = Math.max(p.bestLastStandScore || 0, state.score);
+        } else {
+            p.standardGames++;
+            if (isHard) p.hardModeGames++;
+        }
 
         let allLoc = rounds.length > 0;
         let allId = rounds.length > 0;
@@ -7905,9 +8480,11 @@ function recordStandardGameStats() {
             }
         });
 
-        if (state.score > p.bestStandardScore) p.bestStandardScore = state.score;
-        if (isHard && state.score > p.bestHardScore) p.bestHardScore = state.score;
-        if (allLoc && allId) p.perfectGames++;
+        if (!lastStand) {
+            if (state.score > p.bestStandardScore) p.bestStandardScore = state.score;
+            if (isHard && state.score > p.bestHardScore) p.bestHardScore = state.score;
+            if (allLoc && allId) p.perfectGames++;
+        }
 
         saveProfile(p);
     });
@@ -8309,7 +8886,8 @@ function renderServiceStats() {
         ${srRow('Correct IDs', fmtNum(p.correctIds))}
         ${srRow('Cold War / Modern IDs', `${fmtNum((p.idEraCounts || {})['Cold War'])} / ${fmtNum((p.idEraCounts || {}).Modern)}`)}
         ${srRow('Best Hard Mode score', p.hardModeGames ? fmtNum(p.bestHardScore) : '–')}
-        ${srRow('Sharp Eye IDs', fmtNum(p.sharpEyeIds), `under ${SHARP_EYE_THRESHOLD}% revealed`)}`;
+        ${srRow('Sharp Eye IDs', fmtNum(p.sharpEyeIds), `under ${SHARP_EYE_THRESHOLD}% revealed`)}
+        ${srRow('Last Stand best', p.lastStandRuns ? `${fmtNum(p.bestLastStandRounds)} targets` : '–', p.lastStandRuns ? `${fmtNum(p.bestLastStandScore)} pts best score` : '')}`;
 
     // Identified by category (kept from before): one-hue bars scaled to the top category
     const cats = GAME_CATEGORIES.map(c => ({ label: c.label, n: (p.idCategoryCounts || {})[c.key] || 0 }));
@@ -8792,6 +9370,7 @@ document.getElementById('rank-overlay-btn')?.addEventListener('click', () => {
 
 updateRankDisplays();
 updateMistakeCounts();
+updateSpecialOpsStatus();
 readChallengeFromUrl();
 // Fallback for when Firebase never reports an auth state (offline / blocked):
 // the auth listener normally triggers the back-fill once any cloud merge is done.

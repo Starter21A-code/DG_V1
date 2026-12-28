@@ -7029,6 +7029,7 @@ function loadDuels(force = false) {
         updateSpecialOpsStatus();
         renderDuelModal();
         renderSquadPage();
+        renderServiceStats();
     })();
     return duelState.loading;
 }
@@ -7373,7 +7374,7 @@ function mergeProfiles(local, cloud) {
     // both devices progressed independently, but it can never inflate a medal.
     ['standardGames', 'correctIds', 'correctLocations', 'perfectGames', 'bestStandardScore',
      'hardModeGames', 'bestHardScore', 'sharpEyeIds', 'bestDailyScore', 'longestStreak',
-     'bestDailyTargets', 'flawlessDailies', 'xp', 'lastStandRuns', 'bestLastStandRounds', 'bestLastStandScore'
+     'bestDailyTargets', 'flawlessDailies', 'xp', 'lastStandRuns', 'bestLastStandRounds', 'bestLastStandScore', 'lastStandTargets'
     ].forEach(k => { m[k] = Math.max(l[k] || 0, c[k] || 0); });
 
     // Podium flags and the XP back-fill flag: true anywhere = true
@@ -8265,6 +8266,7 @@ function getDefaultProfile() {
         lastStandRuns: 0,         // Last Stand runs finished
         bestLastStandRounds: 0,   // most targets survived in one run
         bestLastStandScore: 0,
+        lastStandTargets: 0,      // targets survived across all runs (for the average)
         firstPlaceDaily: false,   // finished #1 on a completed daily leaderboard
         firstPlaceWeekly: false,  // finished #1 on a completed weekly leaderboard
         firstPlaceMonthly: false, // finished #1 on a completed monthly leaderboard
@@ -8453,6 +8455,7 @@ function recordStandardGameStats() {
         if (lastStand) {
             // Its own bests; IDs, countries and categories still count toward medals
             p.lastStandRuns = (p.lastStandRuns || 0) + 1;
+            p.lastStandTargets = (p.lastStandTargets || 0) + rounds.length;
             state.lastStandBest = { rounds: p.bestLastStandRounds || 0, score: p.bestLastStandScore || 0 };
             p.bestLastStandRounds = Math.max(p.bestLastStandRounds || 0, rounds.length);
             p.bestLastStandScore = Math.max(p.bestLastStandScore || 0, state.score);
@@ -8643,6 +8646,7 @@ function openServiceRecord(page = 'medals', returnTo = 'start') {
     renderServiceStats();
     renderSquadPage();
     if (page === 'squad') loadSquad(true);
+    if (squadUid()) loadDuels(true);
     showServiceRecordPage(page, false);
     switchScreen('awards');
     const scroller = document.querySelector('.awards-container');
@@ -8725,6 +8729,8 @@ function setupServiceRecordTabs() {
             const catBtn = document.querySelector(`.category-btn[data-category="${btn.dataset.category}"]`);
             if (catBtn) setActiveCategory(catBtn, btn.dataset.category);
         }
+        if (btn.dataset.srAction === 'duel') openDuelModal('home');
+        if (btn.dataset.srAction === 'laststand') startLastStand();
         if (btn.dataset.srAction === 'daily') {
             switchScreen('start');
             document.getElementById('daily-btn')?.click();
@@ -8800,6 +8806,107 @@ function srSection(code, title, body) {
             <h3 class="sr-file-heading"><span class="sr-file-code">${code}</span>${title}</h3>
             ${body}
         </section>`;
+}
+
+// Duel record, worked out from the duels saved online (a duel you send is
+// decided on the other player's device, so a local counter would miss it)
+function duelServiceRecord() {
+    const done = duelState.duels
+        .filter(d => d.status === 'complete')
+        .sort((a, b) => duelMillis(a.completedAt) - duelMillis(b.completedAt));
+    const rec = { won: 0, lost: 0, draw: 0, fought: done.length, bestScore: 0, biggestWin: 0, streak: 0, bestStreak: 0, rivals: {} };
+    done.forEach(d => {
+        const o = duelOutcome(d);
+        rec[o.result]++;
+        rec.bestScore = Math.max(rec.bestScore, o.mine || 0);
+        if (o.result === 'won') {
+            rec.biggestWin = Math.max(rec.biggestWin, (o.mine || 0) - (o.theirs || 0));
+            rec.streak++;
+            rec.bestStreak = Math.max(rec.bestStreak, rec.streak);
+        } else {
+            rec.streak = 0;
+        }
+        const other = duelOther(d);
+        const r = rec.rivals[other] || (rec.rivals[other] = { n: 0, won: 0, lost: 0, draw: 0, name: duelOtherName(d) });
+        r.n++; r[o.result]++;
+    });
+    rec.rival = Object.values(rec.rivals).sort((a, b) => b.n - a.n)[0] || null;
+    return rec;
+}
+
+function specialOpsHTML(p) {
+    // Duel
+    let duel;
+    const link = (action, text) => `<button type="button" class="sr-link" data-sr-action="${action}">${text} ›</button>`;
+    if (!squadUid()) {
+        duel = `<p class="sr-empty">Sign in and add a squadmate to duel. Your win–loss record shows here. ${link('duel', 'Set up a duel')}</p>`;
+    } else if (!duelState.loaded) {
+        duel = `<p class="sr-empty">${duelState.error ? "Couldn't load your duel record. Check your connection." : 'Loading your duel record…'}</p>`;
+    } else {
+        const r = duelServiceRecord();
+        const yourMove = duelsYourMove().length;
+        const moveRow = yourMove ? `
+            <div class="sr-callout">
+                <span><strong>${yourMove}</strong> duel${yourMove === 1 ? '' : 's'} waiting for your move</span>
+                ${link('duel', 'Play now')}
+            </div>` : '';
+        if (!r.fought) {
+            duel = `<p class="sr-empty">No duels fought yet. Wins, losses and your top rival show here once a duel is settled. ${link('duel', 'Challenge a squadmate')}</p>${moveRow}`;
+        } else {
+            const decided = r.won + r.lost;
+            duel = `
+            <div class="sr-headline">
+                <div>
+                    <span class="sr-headline-label">Duels won</span>
+                    <span class="sr-headline-value">${fmtNum(r.won)}</span>
+                </div>
+                <div class="sr-headline-side">
+                    <span>Record <strong>${r.won}–${r.lost}${r.draw ? `–${r.draw}` : ''}</strong></span>
+                    <span><strong>${decided ? Math.round(r.won / decided * 100) : 0}%</strong> win rate</span>
+                </div>
+            </div>
+            ${srRow('Duels fought', fmtNum(r.fought))}
+            ${srRow('Win streak', `${fmtNum(r.streak)}`, `best ${fmtNum(r.bestStreak)}`)}
+            ${srRow('Best duel score', fmtNum(r.bestScore))}
+            ${srRow('Biggest win', r.biggestWin ? `+${fmtNum(r.biggestWin)}` : '–', 'points ahead')}
+            ${r.rival ? srRow('Top rival', escapeHtml(r.rival.name), `${r.rival.won}–${r.rival.lost}${r.rival.draw ? `–${r.rival.draw}` : ''} in ${r.rival.n} duel${r.rival.n === 1 ? '' : 's'}`) : ''}
+            ${moveRow}`;
+        }
+    }
+
+    // Last Stand
+    let stand;
+    const runs = p.lastStandRuns || 0;
+    if (!runs) {
+        stand = `<p class="sr-empty">No Last Stand runs yet. Your longest run and best score show here. ${link('laststand', 'Start a Last Stand')}</p>`;
+    } else {
+        // Runs from before the total was kept: the longest run is the floor
+        const total = Math.max(p.lastStandTargets || 0, p.bestLastStandRounds || 0);
+        const avg = total / runs;
+        stand = `
+            <div class="sr-headline">
+                <div>
+                    <span class="sr-headline-label">Longest run</span>
+                    <span class="sr-headline-value">${fmtNum(p.bestLastStandRounds)}<small> target${p.bestLastStandRounds === 1 ? '' : 's'}</small></span>
+                </div>
+                <div class="sr-headline-side">
+                    <span><strong>${fmtNum(runs)}</strong> run${runs === 1 ? '' : 's'}</span>
+                    ${avg ? `<span>Average <strong>${avg.toFixed(1)}</strong> targets</span>` : ''}
+                </div>
+            </div>
+            ${srRow('Best score', fmtNum(p.bestLastStandScore))}
+            ${srRow('Targets survived', fmtNum(total), 'all runs')}`;
+    }
+
+    return `
+        <div class="sr-ops-block">
+            <span class="sr-intel-title">⚔️ DUEL</span>
+            ${duel}
+        </div>
+        <div class="sr-ops-block">
+            <span class="sr-intel-title">🛡️ LAST STAND</span>
+            ${stand}
+        </div>`;
 }
 
 function renderServiceStats() {
@@ -8886,8 +8993,7 @@ function renderServiceStats() {
         ${srRow('Correct IDs', fmtNum(p.correctIds))}
         ${srRow('Cold War / Modern IDs', `${fmtNum((p.idEraCounts || {})['Cold War'])} / ${fmtNum((p.idEraCounts || {}).Modern)}`)}
         ${srRow('Best Hard Mode score', p.hardModeGames ? fmtNum(p.bestHardScore) : '–')}
-        ${srRow('Sharp Eye IDs', fmtNum(p.sharpEyeIds), `under ${SHARP_EYE_THRESHOLD}% revealed`)}
-        ${srRow('Last Stand best', p.lastStandRuns ? `${fmtNum(p.bestLastStandRounds)} targets` : '–', p.lastStandRuns ? `${fmtNum(p.bestLastStandScore)} pts best score` : '')}`;
+        ${srRow('Sharp Eye IDs', fmtNum(p.sharpEyeIds), `under ${SHARP_EYE_THRESHOLD}% revealed`)}`;
 
     // Identified by category (kept from before): one-hue bars scaled to the top category
     const cats = GAME_CATEGORIES.map(c => ({ label: c.label, n: (p.idCategoryCounts || {})[c.key] || 0 }));
@@ -8942,6 +9048,7 @@ function renderServiceStats() {
             ${srSection('03', 'Service history', history_ + review)}
             ${srSection('04', 'Identified by category', `<div class="sr-bars">${catRows}</div>`)}
             ${srSection('05', 'Daily Challenge', dailyBody)}
+            ${srSection('06', 'Special Ops', specialOpsHTML(p))}
             <p class="sr-footnote">Kept on this device${typeof auth !== 'undefined' && auth.currentUser && !auth.currentUser.isAnonymous ? ' and synced to your account' : ''}.</p>
         </div>`;
 }

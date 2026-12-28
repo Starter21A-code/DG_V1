@@ -7982,3 +7982,16 @@ button.duel-row:hover, button.duel-row:focus-visible { background: rgba(0, 255, 
 .lives-line.hidden { display: none; }
 .lives-line.final { color: #ff4d4d; }
 .lives-line-hearts { font-size: 1rem; letter-spacing: 1px; }
+
+/* Service Record: Special Ops (Duel + Last Stand) */
+.sr-ops-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sr-ops-block + .sr-ops-block {
+    margin-top: 1.1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}

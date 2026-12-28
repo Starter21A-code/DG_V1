@@ -1,0 +1,198 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Public profile cards — shown when a player taps a leaderboard row
+    match /publicProfiles/{uid} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && request.resource.data.keys().hasOnly(['schema','callsign','bestDailyScore','averageScore','totalDays','totalPoints','currentStreak','lastPlayedKey','longestStreak','medals','updatedAt','xp'])
+        && request.resource.data.callsign is string
+        && request.resource.data.callsign.size() <= 32
+        && (!('xp' in request.resource.data) || (request.resource.data.xp is number && request.resource.data.xp >= 0 && request.resource.data.xp <= 1000000));
+    }
+
+    // Leaderboard collection — used by Defence Guesser daily challenge
+    match /leaderboards/{docId} {
+
+      // Anyone can read the leaderboard (it's public by design)
+      allow read: if true;
+
+      // Signed-in players (guests included) can write only their own entry
+      allow write: if request.auth != null
+        && request.resource.data.keys().hasOnly(
+          ['playerName', 'deviceId', 'uid', 'score', 'dateKey', 'weekKey', 'monthKey', 'timestamp', 'xp']
+        )
+        && request.resource.data.playerName is string
+        && request.resource.data.deviceId is string
+        && request.resource.data.score is number
+        && request.resource.data.dateKey is string
+        && request.resource.data.weekKey is string
+        && request.resource.data.monthKey is string
+        && (!('xp' in request.resource.data) || (request.resource.data.xp is number && request.resource.data.xp >= 0 && request.resource.data.xp <= 1000000))
+
+        // Callsign rules — max 16 chars, non-empty
+        && request.resource.data.playerName.size() >= 1
+        && request.resource.data.playerName.size() <= 16
+
+        // Device ID must be a plausible UUID length
+        && request.resource.data.deviceId.size() >= 8
+        && request.resource.data.deviceId.size() <= 64
+
+        // Score must be a sane integer in the realistic range
+        && request.resource.data.score >= 0
+        && request.resource.data.score <= 499998
+
+        // The entry must carry the signed-in user's own uid
+        && request.resource.data.uid == request.auth.uid
+
+        // Slot is either date_uid (current app), or the older date_deviceId
+        // slot as long as it isn't someone else's existing entry
+        && (
+          docId == request.resource.data.dateKey + '_' + request.auth.uid
+          || (
+            docId == request.resource.data.dateKey + '_' + request.resource.data.deviceId
+            && (resource == null || resource.data.uid == request.auth.uid)
+          )
+        )
+
+        // Timestamp must be the server timestamp (not client-spoofed)
+        && request.resource.data.timestamp == request.time;
+
+      // No one can delete leaderboard entries
+      allow delete: if false;
+    }
+
+    // Player profiles — cloud-synced progress for Google-signed-in players.
+    // Each player can only touch their own doc; guest (anonymous) sessions
+    // stay local-only and can't create profile docs at all.
+    match /profiles/{uid} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == uid
+                         && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    // ── Squad ───────────────────────────────────────────────
+    // Signed in with Google or email (not an anonymous guest session)
+    function isMember() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    // Share codes: one per player, written once by its owner
+    match /squadCodes/{code} {
+      allow get: if isMember();
+      allow list: if isMember() && resource.data.uid == request.auth.uid;
+      allow create: if isMember()
+        && code.matches('^[A-Z0-9]{6}$')
+        && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid;
+      allow update: if false;
+      allow delete: if isMember() && resource.data.uid == request.auth.uid;
+    }
+
+    // One doc per pair of players: sender creates it, recipient accepts it,
+    // either can delete it. Only the two members can read it.
+    match /squadLinks/{linkId} {
+      allow read: if isMember() && request.auth.uid in resource.data.members;
+
+      allow create: if isMember()
+        && request.resource.data.keys().hasOnly(['members', 'from', 'to', 'status', 'names', 'createdAt'])
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.to is string
+        && request.resource.data.to != request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.members is list
+        && request.resource.data.members.size() == 2
+        && request.resource.data.members[0] < request.resource.data.members[1]
+        && request.resource.data.members.hasAll([request.auth.uid, request.resource.data.to])
+        && linkId == request.resource.data.members[0] + '_' + request.resource.data.members[1]
+        && request.resource.data.names is map
+        && request.resource.data.names.size() <= 2;
+
+      allow update: if isMember()
+        && resource.data.status == 'pending'
+        && resource.data.to == request.auth.uid
+        && request.resource.data.status == 'accepted'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'names', 'acceptedAt'])
+        && request.resource.data.names is map
+        && request.resource.data.names.size() <= 2;
+
+      allow delete: if isMember() && request.auth.uid in resource.data.members;
+    }
+
+    // ── Duels ───────────────────────────────────────────────
+    // A score from one 5-round game (10,000 a round at most, in either mode)
+    function isDuelScore(v) {
+      return v is int && v >= 0 && v <= 50000;
+    }
+
+    // One duel between two squadmates. The challenger creates it with their
+    // score; only the opponent can answer (or decline) it, and only before it
+    // expires. Only the two players can read it; either can delete it.
+    match /duels/{duelId} {
+      allow read: if isMember() && request.auth.uid in resource.data.members;
+
+      allow create: if isMember()
+        && request.resource.data.keys().hasOnly(['members', 'pair', 'from', 'to', 'names', 'hard', 'targets', 'label',
+                                                 'fromScore', 'fromRounds', 'toScore', 'toRounds', 'status',
+                                                 'createdAt', 'expiresAt'])
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.to is string
+        && request.resource.data.to != request.auth.uid
+        && request.resource.data.members == [request.auth.uid, request.resource.data.to]
+        // pair = the two uids sorted and joined by "_" (the squadLinks doc id)
+        && ((request.auth.uid < request.resource.data.to
+             && request.resource.data.pair == request.auth.uid + '_' + request.resource.data.to)
+            || (request.resource.data.to < request.auth.uid
+             && request.resource.data.pair == request.resource.data.to + '_' + request.auth.uid))
+        // Squadmates only
+        && get(/databases/$(database)/documents/squadLinks/$(request.resource.data.pair)).data.status == 'accepted'
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.hard is bool
+        && request.resource.data.targets is string
+        && request.resource.data.targets.size() <= 35
+        && request.resource.data.label is string
+        && request.resource.data.label.size() <= 80
+        && request.resource.data.names is map
+        && request.resource.data.names.size() <= 2
+        && isDuelScore(request.resource.data.fromScore)
+        && request.resource.data.fromRounds is list
+        && request.resource.data.fromRounds.size() <= 5
+        && request.resource.data.toScore == null
+        && request.resource.data.toRounds == null
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt <= request.time + duration.value(4, 'd');
+
+      allow update: if isMember()
+        && resource.data.to == request.auth.uid
+        && resource.data.status == 'waiting'
+        && (
+          // Answer: the opponent's score, before the duel expires
+          (request.resource.data.status == 'complete'
+            && request.time < resource.data.expiresAt
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['toScore', 'toRounds', 'status', 'names', 'completedAt'])
+            && isDuelScore(request.resource.data.toScore)
+            && request.resource.data.toRounds is list
+            && request.resource.data.toRounds.size() <= 5
+            && request.resource.data.names is map
+            && request.resource.data.names.size() <= 2)
+          ||
+          // Decline
+          (request.resource.data.status == 'declined'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'completedAt']))
+        );
+
+      allow delete: if isMember() && request.auth.uid in resource.data.members;
+    }
+
+    // Lock down everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

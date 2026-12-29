@@ -7245,7 +7245,7 @@ window.equipmentData = [
         origin: "Soviet Union",
         coords: [55.3949, 43.8408],
         images: [
-            "assets/BTR80.jpg",
+            "assets/BTR80_v2.jpg",
             "assets/BTR80_Bravo.jpg"
         ],
         specs: { speed: "80 km/h", armament: "14.5mm KPVT heavy MG", operationalRange: "600 km" },
@@ -7260,7 +7260,7 @@ window.equipmentData = [
         },
         fact: "The BTR-80 swims using a single waterjet at the rear, and its central tyre-inflation system lets it keep driving with punctured tyres. It is the base for the BTR-82A, which looks almost the same but carries a 30mm cannon.",
         imageCredits: [
-            "Photo: Aberdeen Proving Ground / Wikimedia Commons / CC BY 2.0",
+            "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0 — image modified (cropped, background vehicle and markings removed)",
             "Photo: Wikimedia Commons / Public Domain"
         ]
     },
@@ -7350,7 +7350,7 @@ window.equipmentData = [
         coords: [-26.2125, 28.2626],
         images: [
             "assets/Ratel.jpg",
-            "assets/Ratel_Bravo.jpg"
+            "assets/Ratel_Bravo_v2.jpg"
         ],
         specs: { speed: "105 km/h", armament: "20mm cannon (Ratel 20) / 90mm gun (Ratel 90)", operationalRange: "1,000 km" },
         inService: 1976,
@@ -7365,7 +7365,7 @@ window.equipmentData = [
         fact: "Ratel is Afrikaans for the honey badger. It was the first wheeled infantry fighting vehicle to enter service anywhere, and its long range suited South Africa's Border War in the vast bush of Angola and Namibia.",
         imageCredits: [
             "Photo: Bob Adams / Wikimedia Commons / CC BY-SA 2.0",
-            "Photo: JMK / Wikimedia Commons / CC BY-SA 3.0 — image modified (symbols removed)"
+            "Photo: Freedom's Falcon / Wikimedia Commons / CC BY-SA 4.0 — image modified (cropped, flag removed)"
         ]
     },
     {

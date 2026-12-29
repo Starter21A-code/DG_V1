@@ -8,11 +8,13 @@ window.equipmentData = [
         coords: [39.8283, -98.5795],
         images: [
             "assets/m1_abrams_1765118350420.jpg",
-            "assets/m1_abrams_bravo.jpg"
+            "assets/m1_abrams_bravo.jpg",
+            "assets/M1_Abrams_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: Spc. Matthew Marcellus / U.S. Army / Public Domain",
-            "Photo: Unknown author / U.S. Army Heritage and Education Center / Public Domain"
+            "Photo: Unknown author / U.S. Army Heritage and Education Center / Public Domain",
+            "Photo: Sgt. James Dunn / Wikimedia Commons / Public Domain"
         ],
         specs: { speed: "67 km/h", armament: "120mm M256", operationalRange: "426 km" },
         inService: 1980,
@@ -34,11 +36,13 @@ window.equipmentData = [
         coords: [51.1657, 10.4515],
         images: [
             "assets/leopard2_17655118389229.jpg",
-            "assets/Leopard_2A7_bravo.jpg"
+            "assets/Leopard_2A7_bravo.jpg",
+            "assets/Leopard_2A7_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: Fric.matej / Wikimedia Commons / CC BY-SA 4.0",
-            "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 4.0 — image modified (symbols removed)"
+            "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 4.0 — image modified (symbols removed)",
+            "Photo: Senior Master Sgt. Richard Ebensberger / U.S. Air Force / Public Domain — image modified (background aircraft removed)"
         ],
         specs: { speed: "70 km/h", armament: "120mm L/55", operationalRange: "450 km" },
         inService: 2014,
@@ -86,11 +90,13 @@ window.equipmentData = [
         coords: [55.3781, -3.4360],
         images: [
             "assets/challenger2_1765118411349.jpg",
-            "assets/Challenger_2_Bravo.jpg"
+            "assets/Challenger_2_Bravo.jpg",
+            "assets/Challenger_2_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: Graeme Main/MOD / Wikimedia Commons / OGL v1.0",
-            "Photo: KyūMaruOtami / Wikimedia Commons / CC BY 4.0"
+            "Photo: KyūMaruOtami / Wikimedia Commons / CC BY 4.0",
+            "Photo: Cpl Rigg/MOD / Wikimedia Commons / OGL v1.0"
         ],
         specs: { speed: "59 km/h", armament: "120mm L30A1", operationalRange: "550 km" },
         inService: 1998,
@@ -113,11 +119,13 @@ window.equipmentData = [
         coords: [55.7558, 37.6173],
         images: [
             "assets/T_14.jpg",
-            "assets/T14_bravo.jpg"
+            "assets/T14_bravo.jpg",
+            "assets/T14_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
-            "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 4.0"
+            "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 4.0",
+            "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0 — image modified (symbols removed)"
         ],
         specs: { speed: "75–80 km/h (claimed)", armament: "125mm 2A82-1M", operationalRange: "500 km" },
         inService: 2024,
@@ -141,10 +149,12 @@ window.equipmentData = [
         coords: [31.0461, 34.8516],
         images: [
             "assets/merkava4_1765118431134.jpg",
-            "assets/Merkava_Mk4_bravo.jpg"
+            "assets/Merkava_Mk4_bravo.jpg",
+            "assets/Merkava_Mk4_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: MathKnight and Zachi Evenor / Wikimedia Commons / CC BY-SA 4.0",
+            "Photo: IDF Spokesperson's Unit / Wikimedia Commons / CC BY-SA 3.0",
             "Photo: IDF Spokesperson's Unit / Wikimedia Commons / CC BY-SA 3.0"
         ],
         specs: { speed: "64 km/h", armament: "120mm MG253", operationalRange: "500 km" },
@@ -168,11 +178,13 @@ window.equipmentData = [
         coords: [35.8617, 104.1954],
         images: [
             "assets/type99a_tank.jpg",
-            "assets/Type_99a_bravo.jpg"
+            "assets/Type_99a_bravo.jpg",
+            "assets/Type_99a_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: Tyg728 / Wikimedia Commons / CC BY-SA 4.0",
-            "Photo: Max Smith / Wikimedia Commons / Public Domain"
+            "Photo: Max Smith / Wikimedia Commons / Public Domain",
+            "Photo: Tyg728 / Wikimedia Commons / CC BY-SA 4.0 — image modified (cropped, symbols removed)"
         ],
         specs: { speed: "76 km/h (estimated)", armament: "125mm ZPT-98", operationalRange: "600 km (estimated)" },
         inService: 2011,
@@ -195,11 +207,13 @@ window.equipmentData = [
         coords: [35.9078, 127.7669],
         images: [
             "assets/k2_black_panther.jpg",
-            "assets/K2_black_panther_bravo.jpg"
+            "assets/K2_black_panther_bravo.jpg",
+            "assets/K2_Black_Panther_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: Staff Sgt. Matthew Foster / U.S. National Guard / Public Domain",
-            "Photo: Simta / Wikimedia Commons / CC BY-SA 3.0 — image modified (symbols removed)"
+            "Photo: Simta / Wikimedia Commons / CC BY-SA 3.0 — image modified (symbols removed)",
+            "Photo: Staff Sgt. Jason Cochran / U.S. Air Force / Public Domain"
         ],
         specs: { speed: "70 km/h", armament: "120mm L/55", operationalRange: "450 km" },
         inService: 2014,
@@ -355,11 +369,13 @@ window.equipmentData = [
         coords: [20.5937, 78.9629],
         images: [
             "assets/arjun_mk2.jpg",
-            "assets/Arjun_Mk2_Bravo.jpg"
+            "assets/Arjun_Mk2_Bravo.jpg",
+            "assets/Arjun_Mk2_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: Anirvan Shukla / Wikimedia Commons / CC BY-SA 3.0",
-            "Photo: Anirvan Shukla / Wikimedia Commons / CC BY-SA 3.0"
+            "Photo: Anirvan Shukla / Wikimedia Commons / CC BY-SA 3.0",
+            "Photo: DRDO / Wikimedia Commons / GODL-India — image modified (symbols removed)"
         ],
         specs: { speed: "58 km/h", armament: "120mm rifled gun", operationalRange: "450 km" },
         inService: 2028,
@@ -382,11 +398,13 @@ window.equipmentData = [
         coords: [50.4501, 30.5234],
         images: [
             "assets/T84_Oplot.jpg",
-            "assets/T84_Oplot_Bravo.jpg"
+            "assets/T84_Oplot_Bravo.jpg",
+            "assets/T84_Oplot_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: VoidWanderer / Wikimedia Commons / CC BY-SA 4.0",
-            "Photo: VoidWanderer / Wikimedia Commons / CC BY-SA 4.0"
+            "Photo: VoidWanderer / Wikimedia Commons / CC BY-SA 4.0",
+            "Photo: 7th Army Training Command / Wikimedia Commons / Public Domain — image modified (symbols removed)"
         ],
         specs: { speed: "70 km/h", armament: "125mm KBA-3", operationalRange: "540 km" },
         inService: 1999,
@@ -408,11 +426,13 @@ window.equipmentData = [
         coords: [46.2276, 2.2137],
         images: [
             "assets/leclerc.jpg",
-            "assets/Leclerc_bravo.jpg"
+            "assets/Leclerc_bravo.jpg",
+            "assets/Leclerc_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: Daniel Steger / OpenPhoto.net / CC BY-SA 2.5",
-            "Photo: David Monniaux / Wikimedia Commons / CC BY-SA 2.0 France"
+            "Photo: David Monniaux / Wikimedia Commons / CC BY-SA 2.0 France",
+            "Photo: Staff Sgt. Kathleen Polanco / U.S. Army / Public Domain — image modified (symbols removed)"
         ],
         specs: { speed: "71 km/h", armament: "120mm CN120-26", operationalRange: "550 km" },
         inService: 1992,
@@ -434,11 +454,13 @@ window.equipmentData = [
         coords: [41.9028, 12.4964],
         images: [
             "assets/C1_Ariete.jpg",
-            "assets/C1_Ariete_Bravo.jpg"
+            "assets/C1_Ariete_Bravo.jpg",
+            "assets/C1_Ariete_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: Italian Army / esercito.difesa.it / CC BY 2.5",
-            "Photo: Kaminski / Wikimedia Commons / CC BY-SA 3.0"
+            "Photo: Kaminski / Wikimedia Commons / CC BY-SA 3.0",
+            "Photo: 7th Army Training Command / Wikimedia Commons / CC BY 2.0 — image modified (symbols removed)"
         ],
         specs: { speed: "65 km/h", armament: "120mm OTO Melara L/44", operationalRange: "600 km" },
         inService: 1995,
@@ -460,11 +482,13 @@ window.equipmentData = [
         coords: [36.2048, 138.2529],
         images: [
             "assets/type_10.jpg",
-            "assets/Type10_bravo.jpg"
+            "assets/Type10_bravo.jpg",
+            "assets/Type10_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: TGoto / Wikimedia Commons / Public Domain",
-            "Photo: Los688 / Wikimedia Commons / CC0 1.0"
+            "Photo: Los688 / Wikimedia Commons / CC0 1.0",
+            "Photo: Japan Ground Self-Defense Force / Wikimedia Commons / CC BY-SA 3.0"
         ],
         specs: { speed: "70 km/h", armament: "120mm L/44", operationalRange: "500 km" },
         inService: 2012,
@@ -488,11 +512,13 @@ window.equipmentData = [
         coords: [-30.5595, 22.9375],
         images: [
             "assets/Olifant.png",
-            "assets/Olifant_bravo.jpg"
+            "assets/Olifant_bravo.jpg",
+            "assets/Olifant_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: Spore1200 / Wikimedia Commons / CC BY-SA 4.0",
-            "Photo: Danie van der Merwe / Flickr / CC BY 2.0"
+            "Photo: Danie van der Merwe / Flickr / CC BY 2.0",
+            "Photo: Bob Adams / Wikimedia Commons / CC BY-SA 2.0 — image modified (background vehicle removed)"
         ],
         specs: { speed: "58 km/h", armament: "105mm rifled gun", operationalRange: "350 km" },
         inService: 1976,
@@ -515,11 +541,13 @@ window.equipmentData = [
         coords: [56.3269, 44.0059],
         images: [
             "assets/T72.jpg",
-            "assets/T72_Bravo.jpg"
+            "assets/T72_Bravo.jpg",
+            "assets/T72_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: Turkmen / Wikimedia Commons / CC BY 4.0 — image modified (symbols removed)",
-            "Photo: Vitaly V. Kuzmin / vitalykuzmin.net / CC BY-SA 4.0"
+            "Photo: Vitaly V. Kuzmin / vitalykuzmin.net / CC BY-SA 4.0",
+            "Photo: Sgt. Kalie Jones / U.S. Army / Public Domain"
         ],
         specs: { speed: "60 km/h", armament: "125mm 2A46M", operationalRange: "500 km" },
         inService: 1973,
@@ -3530,7 +3558,7 @@ window.equipmentData = [
     {
         id: 92,
         name: "ZBL-08",
-        type: "APC",
+        type: "IFV",
         origin: "China",
         coords: [35.8617, 104.1954],
         image: "assets/ZBL_08.jpg",
@@ -3538,7 +3566,7 @@ window.equipmentData = [
         inService: 2008,
         users: ["China", "Venezuela", "Gabon", "Nigeria", "Thailand"],
         status: "Active",
-        fact: "The ZBL-08 is an 8x8 wheeled APC that forms the backbone of China's rapid deployment forces, with more than 6,000 of the Type 08 family produced.",
+        fact: "The ZBL-08 is the 8x8 wheeled infantry fighting vehicle that forms the backbone of China's rapid deployment forces, with more than 6,000 of the Type 08 family produced.",
         imageCredit: "Photo: Mil.ru / Ministry of Defence of the Russian Federation / CC BY 4.0",
         recognitionFeatures: {
             wheels: "8×8 with even axle spacing.",
@@ -4890,11 +4918,13 @@ window.equipmentData = [
         coords: [35.8617, 104.1954],
         images: [
             "assets/Type_96_ZTZ_96.jpg",
-            "assets/Type_96_Bravo.jpg"
+            "assets/Type_96_Bravo.jpg",
+            "assets/Type_96_Charlie.jpg"
         ],
         imageCredits: [
             "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 3.0",
-            "Photo: Vitaly V. Kuzmin / vitalykuzmin.net / CC BY-SA 4.0"
+            "Photo: Vitaly V. Kuzmin / vitalykuzmin.net / CC BY-SA 4.0",
+            "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped, symbols removed)"
         ],
         specs: { speed: "65 km/h", armament: "125mm smoothbore", operationalRange: "400 km" },
         inService: 1997,
@@ -4968,7 +4998,8 @@ window.equipmentData = [
         coords: [55.7558, 37.6173],
         images: [
             "assets/T90.jpg",
-            "assets/T90_Bravo.jpg"
+            "assets/T90_Bravo.jpg",
+            "assets/T90_Charlie.jpg"
         ],
         specs: { speed: "60 km/h", armament: "125mm 2A46M smoothbore", operationalRange: "550 km" },
         inService: 1992,
@@ -4983,7 +5014,8 @@ window.equipmentData = [
         fact: "The T-90 is a third-generation Russian main battle tank that essentially combines the reliable chassis of the T-72 with the advanced turret and combat systems of the T-80. It frequently features the 'Shtora-1' active protection system, renowned for its red-glowing infrared dazzlers designed to spoof incoming wire-guided missiles.",
         imageCredits: [
             "Photo: Vyacheslav Argenberg / Wikimedia Commons / CC BY 4.0",
-            "Photo: Vyacheslav Argenberg / Wikimedia Commons / CC BY 4.0"
+            "Photo: Vyacheslav Argenberg / Wikimedia Commons / CC BY 4.0",
+            "Photo: Aleksey Kitaev / Wikimedia Commons / CC BY-SA 3.0"
         ]
     },
     {
@@ -5614,23 +5646,24 @@ window.equipmentData = [
     },
     {
         id: 200,
-        name: "Type 08",
-        type: "IFV",
+        name: "ZTL-11",
+        type: "Tank Destroyer",
         origin: "China",
         coords: [35.8617, 104.1954],
-        image: "assets/Type08.jpg",
-        specs: { speed: "100 km/h", armament: "105mm gun (ZTL-11) or 30mm (ZBL-08)", operationalRange: "800 km" },
-        inService: 2008,
-        users: ["China", "Venezuela", "Thailand", "Nigeria", "Gabon"],
+        image: "assets/ZTL11.jpg",
+        specs: { speed: "100 km/h", armament: "105mm ZPL-98A rifled gun", operationalRange: "800 km" },
+        inService: 2011,
+        inServiceEstimated: true,
+        users: ["China", "Nigeria"],
         status: "Active",
         recognitionFeatures: {
-            wheels: "8x8 wheeled chassis. Evenly spaced large wheels.",
-            hull: "Boat-shaped hull for amphibious operations with a trim vane at the front.",
-            armament: "105mm rifled gun on the ZTL-11 assault gun variant, or 30mm autocannon on the ZBL-08 variant.",
-            turret: "Angular welded turret mounted towards the rear of the hull on the assault gun variant."
+            wheels: "8x8, with four large, evenly spaced wheels per side.",
+            hull: "Boat-shaped amphibious Type 08 hull with a wide, flat front and a trim vane folded on the nose.",
+            armament: "Long 105mm rifled gun, often with a muzzle cover, plus a coaxial machine gun and a 12.7mm machine gun on the roof.",
+            turret: "Large, angular turret set towards the rear of the hull, with clusters of smoke-grenade launchers on each side."
         },
-        fact: "The Type 08 is a family of eight-wheeled amphibious, modular armored vehicles. The ZTL-11 variant functions as an assault gun and tank destroyer, armed with a 105mm rifled gun capable of firing armor-piercing rounds and anti-tank guided missiles.",
-        imageCredit: "Photo: Tyg728 / Wikimedia Commons / CC BY-SA 4.0"
+        fact: "The ZTL-11 is the assault-gun version of China's Type 08 8x8 family, and its turret is based on the Type 05 amphibious light tank. Its 105mm gun can fire laser-guided anti-tank missiles as well as shells. Around 1,250 serve with China's army and marines, and Nigeria operates the export version, the ST1.",
+        imageCredit: "Photo: Tyg728 / Wikimedia Commons / CC BY-SA 4.0 — image modified (cropped, symbols removed)"
     },
     {
         id: 201,
@@ -6112,7 +6145,8 @@ window.equipmentData = [
         coords: [39.8283, -98.5795],
         images: [
             "assets/M10.jpg",
-            "assets/M10_Bravo.jpg"
+            "assets/M10_Bravo.jpg",
+            "assets/M10_Charlie.jpg"
         ],
         specs: { speed: "64 km/h", armament: "105mm M35 rifled gun", operationalRange: "560 km" },
         inService: 2024,
@@ -6127,7 +6161,8 @@ window.equipmentData = [
         fact: "The M10 Booker is the US Army's new tracked armoured fire-support vehicle, built by General Dynamics under the 'Mobile Protected Firepower' programme and delivered for testing from 2024. Although widely called a light tank, the Army insists it is an 'assault gun' meant to give infantry brigade combat teams their own protected direct-fire punch rather than to fight other tanks. It rides on a hull from GDLS's Griffin II demonstrator — part of the same ASCOD family as the Spanish Pizarro and British Ajax — and is named after two soldiers: Private Robert D. Booker, a Medal of Honor recipient killed in WWII, and Staff Sergeant Stevon A. Booker, killed during the 2003 advance on Baghdad. In a striking reversal, the US Army cancelled the programme in 2025 — issuing a 'termination for convenience' after only about two dozen vehicles had been built. The supposedly light tank had ballooned to roughly 40 tonnes, too heavy to airdrop or move easily by air as originally intended, leaving it without a clear role barely a year after deliveries began.",
         imageCredits: [
             "Photo: U.S. Army / Public Domain",
-            "Photo: Bernardo Fuller / U.S. Army (DVIDS) / Public Domain — image modified (cropped, symbols removed)"
+            "Photo: Bernardo Fuller / U.S. Army (DVIDS) / Public Domain — image modified (cropped, symbols removed)",
+            "Photo: Christopher Kaufmann / U.S. Army / Public Domain"
         ]
     },
     {
@@ -6138,7 +6173,8 @@ window.equipmentData = [
         coords: [59.9343, 30.3351],
         images: [
             "assets/T80B.jpg",
-            "assets/T80B_Bravo.jpg"
+            "assets/T80B_Bravo.jpg",
+            "assets/T80B_Charlie.jpg"
         ],
         specs: { speed: "70 km/h", armament: "125mm 2A46 smoothbore", operationalRange: "335 km" },
         inService: 1978,
@@ -6153,7 +6189,8 @@ window.equipmentData = [
         fact: "The T-80 was the first tank in the world to enter service powered solely by a gas-turbine engine, giving it sports-car acceleration and earning it the nickname the 'flying tank'. The T-80B of 1978 was a major upgrade with thicker composite armour, a new fire-control system and the ability to launch the Kobra guided missile from its main gun. That turbine made it blisteringly fast but extremely thirsty — a thirst that, together with heavy losses during the disastrous 1995 assault on Grozny, gave it a mixed reputation. Designed at the Kirov plant in Leningrad (now St Petersburg), it remains in service with Russia, Ukraine and Belarus, and has been used by both sides in the war in Ukraine.",
         imageCredits: [
             "Photo: Vitaly V. Kuzmin / vitalykuzmin.net / CC BY-SA 4.0 — image modified (cropped, symbols removed)",
-            "Photo: Vitaly V. Kuzmin / vitalykuzmin.net / CC BY-SA 4.0 — image modified (cropped)"
+            "Photo: Vitaly V. Kuzmin / vitalykuzmin.net / CC BY-SA 4.0 — image modified (cropped)",
+            "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0"
         ]
     },
     {
@@ -6730,7 +6767,8 @@ window.equipmentData = [
         coords: [44.4268, 26.1025],
         images: [
             "assets/TR-85M1.jpg",
-            "assets/TR-85M1_Bravo.jpg"
+            "assets/TR-85M1_Bravo.jpg",
+            "assets/TR-85M1_Charlie.jpg"
         ],
         specs: { speed: "60 km/h", armament: "100mm A308 rifled gun", operationalRange: "400 km" },
         inService: 1997,
@@ -6745,7 +6783,8 @@ window.equipmentData = [
         fact: "Bizonul means 'The Bison'. The TR-85 grew out of Romania's effort to build its own tanks instead of relying on the Soviet Union. It looks like a T-55, but has a longer hull, an extra pair of road wheels and a Romanian engine similar in concept to the Leopard 1's. The M1 upgrade, carried out with mostly French partners between 1997 and 2009, brought 54 tanks closer to NATO standards with new sights, armour and electronics.",
         imageCredits: [
             "Photo: Sgt. William A. Tanner, U.S. Army / Wikimedia Commons / Public Domain",
-            "Photo: 7th Army Joint Multinational Training Command / Wikimedia Commons / CC BY 2.0"
+            "Photo: 7th Army Joint Multinational Training Command / Wikimedia Commons / CC BY 2.0",
+            "Photo: MApN / Wikimedia Commons / CC BY-SA 3.0 — image modified (symbols removed)"
         ]
     },
     {
@@ -6942,7 +6981,8 @@ window.equipmentData = [
         coords: [57.9194, 59.965],
         images: [
             "assets/T55.jpg",
-            "assets/T55_Bravo.jpg"
+            "assets/T55_Bravo.jpg",
+            "assets/T55_Charlie.jpg"
         ],
         specs: {
             speed: "50 km/h",
@@ -7012,7 +7052,8 @@ window.equipmentData = [
         fact: "The T-54 and its improved version, the T-55, make up the most-produced tank family in history, with an estimated 96,500 to 100,000 built, including China's Type 59 copies and tanks made in Poland and Czechoslovakia. The T-55 arrived in 1958 with protection against nuclear fallout and room for more ammunition. Designed for a war in Europe, it instead fought in almost every conflict of the late 20th century, from the Middle East and Vietnam to Angola and the Gulf War, and dozens of armies still use it. In 2023 Russia pulled old T-54s and T-55s out of storage to send to the war in Ukraine.",
         imageCredits: [
             "Photo: John Harwood / Wikimedia Commons / CC BY 2.0",
-            "Photo: Roko Poljak / Wikimedia Commons / CC BY-SA 4.0"
+            "Photo: Roko Poljak / Wikimedia Commons / CC BY-SA 4.0",
+            "Photo: Chamal Pathirana / Wikimedia Commons / CC BY-SA 3.0 — image modified (symbols removed)"
         ]
     },
     {
@@ -7169,6 +7210,345 @@ window.equipmentData = [
         imageCredits: [
             "Photo: Alert5 / Wikimedia Commons / CC BY-SA 4.0 — image modified (symbols removed)",
             "Photo: Ministry of Defence of the Russian Federation / Wikimedia Commons / CC BY 4.0"
+        ]
+    },
+    {
+        id: 374,
+        name: "BMP-1",
+        type: "IFV",
+        origin: "Soviet Union",
+        coords: [55.441, 65.3411],
+        images: [
+            "assets/BMP1.jpg",
+            "assets/BMP1_Bravo.jpg"
+        ],
+        specs: { speed: "65 km/h", armament: "73mm 2A28 Grom", operationalRange: "600 km" },
+        inService: 1966,
+        users: ["Russia", "Ukraine", "Poland", "Greece", "Bulgaria", "Belarus", "Kazakhstan", "Kyrgyzstan", "Azerbaijan", "Mongolia", "Cuba", "Vietnam", "India", "Iran", "Syria", "Libya", "Ethiopia", "Sudan", "Myanmar", "Cambodia", "Sri Lanka"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Tracked, with six road wheels and three return rollers per side. Drive sprocket at the front.",
+            hull: "Very low hull with a sharply pointed, ribbed nose. Four roof hatches over the troop compartment and two rear doors, which double as fuel tanks.",
+            armament: "Short, stubby 73mm low-pressure gun, with a rail for a Malyutka (AT-3 Sagger) anti-tank missile above it.",
+            turret: "Small, low, cone-shaped one-man turret in the middle of the hull."
+        },
+        fact: "The BMP-1 was the first mass-produced infantry fighting vehicle: its troops could fight from inside through firing ports rather than just ride to battle. More than 20,000 were built in the Soviet Union alone.",
+        imageCredits: [
+            "Photo: Kalabaha1969 / Wikimedia Commons / CC0",
+            "Photo: Łukasz Golowanow, Konflikty.pl / Wikimedia Commons / Attribution"
+        ]
+    },
+    {
+        id: 375,
+        name: "BTR-80",
+        type: "APC",
+        origin: "Soviet Union",
+        coords: [55.3949, 43.8408],
+        images: [
+            "assets/BTR80.jpg",
+            "assets/BTR80_Bravo.jpg"
+        ],
+        specs: { speed: "80 km/h", armament: "14.5mm KPVT heavy MG", operationalRange: "600 km" },
+        inService: 1986,
+        users: ["Russia", "Afghanistan", "Algeria", "Angola", "Armenia", "Azerbaijan", "Bangladesh", "Belarus", "Burundi", "Chad", "Colombia", "Djibouti", "Georgia", "Hungary", "Indonesia", "Iraq", "Côte d'Ivoire", "Kazakhstan", "Kyrgyzstan", "Moldova", "Mongolia", "Myanmar", "Nicaragua", "North Korea", "North Macedonia", "Pakistan", "Serbia", "Sri Lanka", "Sudan", "Syria", "Tajikistan", "Turkmenistan", "Uganda", "Ukraine", "Uzbekistan", "Venezuela", "Yemen"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "8x8, with a slightly wider gap between the second and third wheels.",
+            hull: "Long, boat-shaped hull with a sloping nose. A two-part side door sits between the second and third wheels, which the older BTR-70 does not have.",
+            armament: "14.5mm KPVT heavy machine gun with a coaxial 7.62mm PKT. The newer BTR-82A has a 30mm cannon instead.",
+            turret: "Small, cone-shaped one-man turret, with six smoke-grenade launchers across its rear."
+        },
+        fact: "The BTR-80 swims using a single waterjet at the rear, and its central tyre-inflation system lets it keep driving with punctured tyres. It is the base for the BTR-82A, which looks almost the same but carries a 30mm cannon.",
+        imageCredits: [
+            "Photo: Aberdeen Proving Ground / Wikimedia Commons / CC BY 2.0",
+            "Photo: Wikimedia Commons / Public Domain"
+        ]
+    },
+    {
+        id: 376,
+        name: "K21",
+        type: "IFV",
+        origin: "South Korea",
+        coords: [35.228, 128.6811],
+        images: [
+            "assets/K21.jpg",
+            "assets/K21_Bravo.jpg"
+        ],
+        specs: { speed: "70 km/h", armament: "40mm K40 autocannon", operationalRange: "500 km" },
+        inService: 2009,
+        users: ["South Korea"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Tracked, with six rubber-tyred road wheels per side. Drive sprocket at the front.",
+            hull: "Low, angular hull with a sloped front and flat sides. Flotation bags are stowed along the sides for crossing rivers.",
+            armament: "40mm cannon, one of the largest on any IFV, with a coaxial 7.62mm machine gun.",
+            turret: "Two-man turret with flat, slab-sided armour and sensor heads on the roof."
+        },
+        fact: "The K21 swims rivers by inflating flotation bags along its sides, and its 40mm gun is one of the biggest fitted to an infantry fighting vehicle. Its hull is aluminium, with glass-fibre and ceramic composite armour to keep the weight down.",
+        imageCredits: [
+            "Photo: Republic of Korea Armed Forces / Wikimedia Commons / CC BY-SA 2.0",
+            "Photo: Spc. Joe Cantu / U.S. Army / Public Domain"
+        ]
+    },
+    {
+        id: 377,
+        name: "AMPV",
+        type: "APC",
+        origin: "United States",
+        coords: [39.9626, -76.7277],
+        images: [
+            "assets/AMPV.jpg",
+            "assets/AMPV_Bravo.jpg"
+        ],
+        specs: { speed: "61 km/h", armament: "12.7mm M2 heavy MG", operationalRange: "362 km" },
+        inService: 2023,
+        users: ["United States"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Tracked, using the M2 Bradley's running gear: six road wheels per side.",
+            hull: "Tall, boxy, turretless Bradley hull with a high, flat roof and a large rear ramp. Much bigger than the M113 it replaces.",
+            armament: "Usually a single 12.7mm machine gun on a small open-top mount. Medical versions are unarmed.",
+            turret: "Most have no turret. A newer version adds a remote turret with a 30mm cannon."
+        },
+        fact: "The AMPV replaces the Vietnam-era M113 in US armoured brigades. It is a turretless Bradley that comes in five versions: general purpose, mission command, mortar carrier, medical evacuation and medical treatment.",
+        imageCredits: [
+            "Photo: Spc. Michelle Lessard-Terry / U.S. Army / Public Domain",
+            "Photo: Maj. Carson Petry / U.S. Army / Public Domain"
+        ]
+    },
+    {
+        id: 378,
+        name: "FV432",
+        type: "APC",
+        origin: "United Kingdom",
+        coords: [52.7009, -2.5156],
+        images: [
+            "assets/FV432.jpg",
+            "assets/FV432_Bravo.jpg"
+        ],
+        specs: { speed: "52 km/h", armament: "7.62mm L7 GPMG", operationalRange: "580 km" },
+        inService: 1963,
+        users: ["United Kingdom", "Ukraine", "Mozambique"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Tracked, with five road wheels per side.",
+            hull: "Tall, flat-sided steel box with a sloped nose, a large circular roof hatch over the troop compartment and one big rear door. Upgraded Bulldogs carry extra slab armour.",
+            armament: "Usually a single 7.62mm GPMG at the commander's cupola.",
+            turret: "No turret on most. A few were fitted with a 30mm Rarden cannon turret."
+        },
+        fact: "The FV432 has served the British Army since 1963. Upgraded Mark 3 versions, named Bulldog, went to Iraq from 2007 with extra armour, and the UK has since sent some to Ukraine.",
+        imageCredits: [
+            "Photo: Kaitseliit / Wikimedia Commons / CC BY 2.0",
+            "Photo: Simon Q / Wikimedia Commons / CC BY 2.0"
+        ]
+    },
+    {
+        id: 379,
+        name: "Ratel",
+        type: "IFV",
+        origin: "South Africa",
+        coords: [-26.2125, 28.2626],
+        images: [
+            "assets/Ratel.jpg",
+            "assets/Ratel_Bravo.jpg"
+        ],
+        specs: { speed: "105 km/h", armament: "20mm cannon (Ratel 20) / 90mm gun (Ratel 90)", operationalRange: "1,000 km" },
+        inService: 1976,
+        users: ["South Africa", "Cameroon", "Central African Republic", "Djibouti", "Ghana", "Jordan", "Libya", "Morocco", "Rwanda", "Senegal", "Yemen", "Zambia"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "6x6, with three large wheels per side.",
+            hull: "Long, tall, slab-sided hull. The driver sits at the very front behind large bulletproof windows, and there are firing ports along the sides.",
+            armament: "Depends on the version: a 20mm cannon (Ratel 20), a 60mm mortar (Ratel 60) or a 90mm gun (Ratel 90).",
+            turret: "Two-man turret set behind the driver's cab."
+        },
+        fact: "Ratel is Afrikaans for the honey badger. It was the first wheeled infantry fighting vehicle to enter service anywhere, and its long range suited South Africa's Border War in the vast bush of Angola and Namibia.",
+        imageCredits: [
+            "Photo: Bob Adams / Wikimedia Commons / CC BY-SA 2.0",
+            "Photo: JMK / Wikimedia Commons / CC BY-SA 3.0 — image modified (symbols removed)"
+        ]
+    },
+    {
+        id: 380,
+        name: "BMD-4M",
+        type: "IFV",
+        origin: "Russia",
+        coords: [55.441, 65.3411],
+        images: [
+            "assets/BMD4M.jpg",
+            "assets/BMD4M_Bravo.jpg"
+        ],
+        specs: { speed: "70 km/h", armament: "100mm 2A70 + 30mm 2A72", operationalRange: "500 km" },
+        inService: 2016,
+        users: ["Russia"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Tracked, with five small road wheels and four return rollers per side. Adjustable suspension lowers the hull.",
+            hull: "Small, low, flat hull with a pointed, boat-shaped nose. Much smaller than a BMP.",
+            armament: "100mm gun that can also fire anti-tank missiles, a 30mm cannon beside it and a 7.62mm machine gun.",
+            turret: "Bakhcha-U turret, the same as the much larger BMP-3's, with a 30mm cannon mounted alongside the 100mm gun."
+        },
+        fact: "The BMD-4M is light enough to be dropped by parachute from transport aircraft such as the Il-76, yet it carries the same heavy turret as the BMP-3. Deliveries to Russia's airborne troops began in 2015, and it officially entered service in 2016.",
+        imageCredits: [
+            "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0",
+            "Photo: Dmitriy Fomin / Wikimedia Commons / CC BY 2.0 — image modified (symbols removed)"
+        ]
+    },
+    {
+        id: 381,
+        name: "Dardo",
+        type: "IFV",
+        origin: "Italy",
+        coords: [44.1025, 9.8241],
+        images: [
+            "assets/Dardo.jpg",
+            "assets/Dardo_Bravo.jpg"
+        ],
+        specs: { speed: "70 km/h", armament: "25mm Oerlikon KBA", operationalRange: "600 km" },
+        inService: 1998,
+        users: ["Italy"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Tracked, with six rubber-lined road wheels and three return rollers per side, partly hidden by side skirts.",
+            hull: "Angular hull with a sloped glacis, side skirts and a rear ramp.",
+            armament: "25mm cannon with a coaxial 7.62mm machine gun. A TOW anti-tank missile launcher can be fitted on each side of the turret.",
+            turret: "Two-man Hitfist turret on the roof."
+        },
+        fact: "Only 200 Dardos were built, against a planned 500, after cuts to Italy's defence budget. They serve with the Bersaglieri regiments and have been used in Iraq and Afghanistan.",
+        imageCredits: [
+            "Photo: Spc. Uriel Ramirez / U.S. Army / Public Domain — image modified (symbols removed)",
+            "Photo: Italian Army / esercito.difesa.it / CC BY 2.5"
+        ]
+    },
+    {
+        id: 382,
+        name: "VBTP-MR Guarani",
+        type: "APC",
+        origin: "Brazil",
+        coords: [-19.4658, -44.2467],
+        images: [
+            "assets/Guarani.jpg",
+            "assets/Guarani_Bravo.jpg"
+        ],
+        specs: { speed: "110 km/h", armament: "12.7mm M2 (REMAX) or 30mm (UT-30BR)", operationalRange: "600 km" },
+        inService: 2014,
+        users: ["Brazil", "Ghana", "Lebanon", "Philippines"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "6x6, with three large, evenly spaced wheels per side.",
+            hull: "Tall, boxy, amphibious hull with a sharp wedge-shaped nose and a trim vane folded on the front.",
+            armament: "Usually a 12.7mm machine gun in a remote weapon station. Some have a 30mm cannon turret.",
+            turret: "Small remote weapon station on the roof, or the larger UT-30BR turret on the IFV version."
+        },
+        fact: "The Guarani is built by Iveco at Sete Lagoas in Brazil to replace the Brazilian Army's old EE-11 Urutu. Brazil's contract covers 2,044 vehicles, to be delivered between 2012 and 2030.",
+        imageCredits: [
+            "Photo: Exército Brasileiro / Wikimedia Commons / CC BY 2.0 — image modified (symbols removed)",
+            "Photo: Ministério da Defesa / Wikimedia Commons / CC BY 2.0 — image modified (symbols removed)"
+        ]
+    },
+    {
+        id: 383,
+        name: "Type 89 IFV",
+        type: "IFV",
+        origin: "Japan",
+        coords: [35.5714, 139.3734],
+        images: [
+            "assets/Type89_IFV.jpg",
+            "assets/Type89_IFV_Bravo.jpg"
+        ],
+        specs: { speed: "70 km/h", armament: "35mm Oerlikon KDE", operationalRange: "400 km" },
+        inService: 1989,
+        users: ["Japan"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Tracked, with six road wheels and three return rollers per side. Idler at the rear.",
+            hull: "Long, low, flat-sided hull with a sloped front.",
+            armament: "35mm cannon and coaxial 7.62mm machine gun, plus a Type 79 Jyu-MAT anti-tank missile launcher on each side of the turret.",
+            turret: "Large, boxy two-man turret, with the boxy missile launchers mounted on its sides."
+        },
+        fact: "Only 68 Type 89s were built between 1989 and 2004, and most serve with the 11th Infantry Regiment of the 7th Division in Hokkaido, Japan's only armoured division.",
+        imageCredits: [
+            "Photo: Toshinori baba / Wikimedia Commons / CC BY-SA 4.0",
+            "Photo: Los688 / Wikimedia Commons / CC0"
+        ]
+    },
+    {
+        id: 384,
+        name: "T-15 Armata",
+        type: "IFV",
+        origin: "Russia",
+        coords: [57.9194, 59.965],
+        images: [
+            "assets/T15.jpg",
+            "assets/T15_Bravo.jpg"
+        ],
+        specs: { speed: "70 km/h", armament: "30mm 2A42 + 4 Kornet ATGMs", operationalRange: "550 km" },
+        inService: 2015,
+        inServiceEstimated: true,
+        users: ["Russia"],
+        status: "Prototype / Trials",
+        recognitionFeatures: {
+            wheels: "Tracked, with seven large road wheels per side: the same running gear as the T-14 tank.",
+            hull: "Huge, long, tall hull with the engine at the front, so troops leave by a rear ramp. Covered in slab-sided armour panels.",
+            armament: "30mm cannon, a 7.62mm machine gun and four Kornet anti-tank missiles in two pairs.",
+            turret: "Unmanned, remote-controlled Bumerang-BM turret, with the missile launchers on either side."
+        },
+        fact: "At nearly 50 tonnes, the T-15 is one of the heaviest infantry fighting vehicles ever built, and heavier than most tanks. It was first shown in the 2015 Victory Day parade, but very few have been delivered.",
+        imageCredits: [
+            "Photo: Nickel nitride / Wikimedia Commons / CC0 — image modified (symbols removed)",
+            "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0 — image modified (symbols removed)"
+        ]
+    },
+    {
+        id: 385,
+        name: "WZ551 (Type 92)",
+        type: "IFV",
+        origin: "China",
+        coords: [29.563, 106.5516],
+        images: [
+            "assets/WZ551.jpg",
+            "assets/WZ551_Bravo.jpg"
+        ],
+        specs: { speed: "85 km/h", armament: "25mm ZPT-90 cannon", operationalRange: "800 km" },
+        inService: 1990,
+        users: ["China", "Algeria", "Angola", "Argentina", "Bosnia and Herzegovina", "Burkina Faso", "Burundi", "Cameroon", "Chad", "Djibouti", "Equatorial Guinea", "Ethiopia", "Gabon", "Guinea", "Indonesia", "Iran", "Côte d'Ivoire", "Kenya", "Laos", "Mali", "Mauritania", "Mozambique", "Myanmar", "Nepal", "Niger", "Oman", "Papua New Guinea", "Pakistan", "Senegal", "Sri Lanka", "Sudan", "Tanzania", "Venezuela", "Zambia", "Zimbabwe"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "6x6, with three large wheels per side.",
+            hull: "Boxy, boat-shaped amphibious hull with a sloped front and a trim vane, and waterjets at the rear.",
+            armament: "25mm cannon with a coaxial 7.62mm machine gun on the IFV. APC versions carry a 12.7mm machine gun.",
+            turret: "Small one-man turret on the roof."
+        },
+        fact: "The WZ551 looks so much like France's VAB that it is often mistaken for one, although it is larger inside. Its family includes the ZSL-92 IFV and the PTL-02 100mm wheeled tank destroyer.",
+        imageCredits: [
+            "Photo: Chamal Pathirana / Wikimedia Commons / CC BY-SA 3.0",
+            "Photo: Negi / Wikimedia Commons / CC BY-SA 3.0 — image modified (symbols removed)"
+        ]
+    },
+    {
+        id: 386,
+        name: "AIFV (YPR-765)",
+        type: "IFV",
+        origin: "United States",
+        coords: [37.3382, -121.8863],
+        images: [
+            "assets/AIFV.jpg",
+            "assets/AIFV_Bravo.jpg"
+        ],
+        specs: { speed: "61 km/h", armament: "25mm Oerlikon KBA", operationalRange: "490 km" },
+        inService: 1977,
+        users: ["Bahrain", "Chile", "Egypt", "Jordan", "Lebanon", "Morocco", "Malaysia", "Philippines", "Turkey", "United Arab Emirates", "Ukraine"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Tracked, with five road wheels per side, like the M113 it was developed from.",
+            hull: "M113-style aluminium box with sloped upper sides, firing ports with vision blocks and a rear ramp.",
+            armament: "25mm cannon with a coaxial 7.62mm machine gun. Some versions carry only a 12.7mm machine gun.",
+            turret: "Small one-man turret on the right of the hull, behind the engine."
+        },
+        fact: "FMC developed the AIFV from the M113, but the US Army chose the Bradley instead. The Netherlands bought it as the YPR-765, and Belgium and Turkey built it under licence.",
+        imageCredits: [
+            "Photo: U.S. Naval Forces Central Command / Wikimedia Commons / Public Domain — image modified (symbols removed)",
+            "Photo: Alf van Beem / Wikimedia Commons / CC0 — image modified (symbols removed)"
         ]
     }
 ];

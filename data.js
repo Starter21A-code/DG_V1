@@ -7715,7 +7715,7 @@ window.equipmentData = [
         coords: [59.6689, 9.6502],
         images: [
             "assets/NASAMS.jpg",
-            "assets/NASAMS_Bravo.jpg"
+            "assets/NASAMS_Launcher.jpg"
         ],
         specs: { speed: "Mach 4 (AMRAAM)", armament: "AIM-120 AMRAAM, AMRAAM-ER and AIM-9X, 6 per launcher", engagementRange: "25 km (AMRAAM); further with AMRAAM-ER" },
         inService: 1994,
@@ -7730,7 +7730,7 @@ window.equipmentData = [
         fact: "NASAMS fires the same AMRAAM missiles that fighter jets carry, so an air force can share one stock of missiles between its aircraft and its ground launchers. It helps guard the airspace over Washington, D.C., and Ukraine has used it to shoot down Russian cruise missiles and drones.",
         imageCredits: [
             "Photo: Soldatnytt / Wikimedia Commons / CC BY 2.0 — image modified (cropped)",
-            "Photo: Outisnn / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped, flag, number plate and unit markings removed)"
+            "Photo: Outisnn / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped to the launcher, lettering removed)"
         ]
     },
     {
@@ -7871,8 +7871,8 @@ window.equipmentData = [
         origin: "United States",
         coords: [38.627, -90.1994],
         images: [
-            "assets/Harpoon.jpg",
-            "assets/Harpoon_Bravo.jpg"
+            "assets/Harpoon_Display.jpg",
+            "assets/Harpoon_Side.jpg"
         ],
         specs: { speed: "864 km/h (high subsonic)", armament: "221 kg HE warhead", maximumRange: "Over 120 km (ship-launched)" },
         inService: 1977,
@@ -7886,8 +7886,8 @@ window.equipmentData = [
         },
         fact: "The Harpoon is the most widely used Western anti-ship missile, with more than 7,500 built. It flies just above the sea to stay under enemy radar, and in June 2022 Ukraine said it sank the Russian navy tug Spasatel Vasily Bekh, weeks after Denmark and the Netherlands sent it Harpoons.",
         imageCredits: [
-            "Photo: U.S. Marine Corps / Sgt. Akeel Austin / Public Domain — image modified (cropped, lettering removed)",
-            "Photo: U.S. Navy / MC3 Kevin V. Cunningham / Public Domain — image modified (cropped, another ship removed)"
+            "Photo: Hunini / Wikimedia Commons / CC BY-SA 4.0 — image modified (cropped, lettering removed)",
+            "Photo: Boevaya mashina / Wikimedia Commons / CC BY-SA 3.0 DE — image modified (cropped, lettering and sign text removed)"
         ]
     },
     {
@@ -7896,7 +7896,7 @@ window.equipmentData = [
         type: "Anti-Ship Missile",
         origin: "France",
         coords: [47.081, 2.3988],
-        images: ["assets/Exocet.jpg", "assets/Exocet_Display.jpg"],
+        images: ["assets/Exocet_Studio.jpg", "assets/Exocet_Display.jpg"],
         specs: { speed: "Mach 0.93 (high subsonic)", armament: "165 kg HE warhead", maximumRange: "40 km (original MM38) to around 200 km (MM40 Block 3)" },
         inService: 1975,
         users: ["France", "Argentina", "Venezuela", "Georgia", "Belgium", "Brazil", "Brunei", "Bulgaria", "Cameroon", "Chile", "Colombia", "Cyprus", "Ecuador", "Egypt", "Germany", "Greece", "India", "Indonesia", "Iraq", "Kuwait", "Libya", "Malaysia", "Morocco", "Oman", "Pakistan", "Peru", "Qatar", "South Africa", "South Korea", "Thailand", "Tunisia", "Turkey", "United Arab Emirates", "United Kingdom", "Uruguay"],
@@ -7909,7 +7909,7 @@ window.equipmentData = [
         },
         fact: "Exocet is French for flying fish, a good name for a missile that skims just above the waves. It became famous in the 1982 Falklands War, when an Exocet fired from an Argentine Super Étendard jet struck the destroyer HMS Sheffield, which later sank. It can be launched from ships, aircraft, submarines and the shore.",
         imageCredits: [
-            "Photo: David Monniaux / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped, lettering removed)",
+            "Photo: David Monniaux, cut out by Rama / Wikimedia Commons / CC BY-SA 3.0 — image modified (background removed, cropped, lettering removed)",
             "Photo: Tim Sheerman-Chase / Wikimedia Commons / CC BY 4.0 — image modified (cropped, lettering removed)"
         ]
     },
@@ -8058,7 +8058,7 @@ window.equipmentData = [
         type: "Mortar",
         origin: "United Kingdom / Canada",
         coords: [52.3555, -1.1743],
-        images: ["assets/L16_Mortar.jpg", "assets/L16_Mortar_Bravo.jpg"],
+        images: ["assets/L16_Mortar_Ground.jpg", "assets/L16_Mortar_Bravo.jpg"],
         specs: { speed: "N/A (carried in three loads)", armament: "81mm HE, smoke and illumination bombs", maximumRange: "5,650 m" },
         inService: 1965,
         users: ["United Kingdom", "Canada", "United States", "Australia", "Austria", "Belize", "Brazil", "Guyana", "India", "Japan", "Kenya", "Malawi", "Malaysia", "Netherlands", "New Zealand", "Nigeria", "Norway", "Oman", "Portugal", "Qatar", "Saudi Arabia", "United Arab Emirates", "Yemen"],
@@ -8071,7 +8071,7 @@ window.equipmentData = [
         },
         fact: "The L16 was designed jointly by Britain and Canada, and American forces use their own version of it, the M252. It breaks down into three loads of about 11 kg each, so a crew can carry it into battle. At Goose Green in 1982, the mortar teams of 2 Para fired more than 1,000 rounds.",
         imageCredits: [
-            "Photo: Cpl Paul Jarvis / British Army/MOD / OGL v1.0 — image modified (cropped)",
+            "Photo: Hisamikabunomura / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped)",
             "Photo: Cpl Gary Kendall / British Army/MOD / OGL v1.0 — image modified (cropped, badges removed)"
         ]
     },
@@ -8081,7 +8081,7 @@ window.equipmentData = [
         type: "Cruise Missile",
         origin: "India / Russia",
         coords: [17.385, 78.4867],
-        images: ["assets/BrahMos.jpg", "assets/BrahMos_Bravo.jpg"],
+        images: ["assets/BrahMos_Display.jpg", "assets/BrahMos_Side.jpg"],
         specs: { speed: "Mach 2.8", armament: "200–300 kg warhead", maximumRange: "290 km (original and export versions)" },
         inService: 2007,
         users: ["India", "Philippines"],
@@ -8094,8 +8094,8 @@ window.equipmentData = [
         },
         fact: "BrahMos is named after two rivers, the Brahmaputra in India and the Moskva in Russia. It flies at nearly three times the speed of sound, while most cruise missiles, including Tomahawk, fly slower than sound. It can be launched from trucks, ships and fighter jets, and India used it in combat against Pakistan in May 2025.",
         imageCredits: [
-            "Photo: Hemantphoto79 / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped, lettering removed)",
-            "Photo: Vitaly V. Kuzmin / vitalykuzmin.net / CC BY-SA 4.0 — image modified (cropped, flags and lettering removed)"
+            "Photo: Anurag Singla / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped, flags and lettering removed)",
+            "Photo: Allocer / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped, flags and lettering removed)"
         ]
     },
     {

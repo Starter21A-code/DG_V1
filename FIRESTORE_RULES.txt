@@ -190,6 +190,43 @@ service cloud.firestore {
       allow delete: if isMember() && request.auth.uid in resource.data.members;
     }
 
+    // ── Battle Guesser ─────────────────────────────────────
+    // Game-day key (YYYYMMDD) for a moment, using the 07:00 UTC reset
+    function battleDayKey(t) {
+      return string(t.year() * 10000 + t.month() * 100 + t.day());
+    }
+
+    // One result per player per game day, posted once and never changed.
+    // The day must be today's (or yesterday's, for a battle started just before the reset).
+    match /battleScores/{docId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['playerName', 'uid', 'dateKey', 'score', 'clues', 'band', 'km', 'xp', 'timestamp'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.dateKey is string
+        && docId == request.resource.data.dateKey + '_' + request.auth.uid
+        && (request.resource.data.dateKey == battleDayKey(request.time - duration.value(7, 'h'))
+            || request.resource.data.dateKey == battleDayKey(request.time - duration.value(31, 'h')))
+        && request.resource.data.playerName is string
+        && request.resource.data.playerName.size() >= 1
+        && request.resource.data.playerName.size() <= 16
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0
+        && request.resource.data.score <= 5000
+        && request.resource.data.clues is int
+        && request.resource.data.clues >= 0
+        && request.resource.data.clues <= 4
+        && request.resource.data.band in ['hit', 'zone', 'close', 'region', 'off']
+        && request.resource.data.km is int
+        && request.resource.data.km >= 0
+        && request.resource.data.km <= 25000
+        && request.resource.data.xp is int
+        && request.resource.data.xp >= 0
+        && request.resource.data.xp <= 1000000
+        && request.resource.data.timestamp == request.time;
+      allow update, delete: if false;
+    }
+
     // Lock down everything else
     match /{document=**} {
       allow read, write: if false;

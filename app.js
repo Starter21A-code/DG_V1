@@ -690,6 +690,8 @@ function setupEventListeners() {
     document.getElementById('restart-btn').addEventListener('click', () => {
         if (state.isDailyMode) {
             switchScreen('start');
+        } else if (state.isBattleMode) {
+            startBattleGuesser();
         } else if (state.isLastStand) {
             startLastStand();
         } else if (state.isReviewMode) {
@@ -1977,6 +1979,8 @@ function equipmentMatchesCategory(eq, category) {
                 eq.type === 'Wheeled Vehicle-Launched Bridge' ||
                 eq.type === 'Mine-Clearing Vehicle' ||
                 eq.type === 'Minelayer' ||
+                eq.type === 'Armoured Recovery Vehicle' ||
+                eq.type === 'Counter-Battery Radar' ||
                 eq.type === 'Multi-Purpose Tracked Vehicle' ||
                 eq.type === 'Combat Engineer Vehicle' ||
                 eq.type === 'Tank Support Vehicle' ||
@@ -2243,6 +2247,936 @@ function updateLivesDisplay() {
     el.setAttribute('aria-label', `${state.lives} ${state.lives === 1 ? 'life' : 'lives'} left`);
 }
 
+// ── Battle Guesser ───────────────────────────────────────────
+// One battle a day, the same for everyone, from battles fought since April 1982
+// (battles.js). The player pins where it happened; a pin inside the battle area
+// scores in full, otherwise the score falls with the distance to the area's
+// nearest edge. Only the first photo shows at the start: the second photo is the
+// first clue, then the written clues. Each clue lowers the most the round can score.
+// Once today's battle is played, the mode replays past battles for practice, with no XP.
+const BATTLE_CLUE_SHARES = [1, 0.85, 0.7, 0.55, 0.4]; // most a round can score after 0–4 clues
+const BATTLE_DAILY_KEY = 'dgBattleDaily';
+const BATTLE_EPOCH = Date.UTC(2026, 0, 1); // day 0 of the battle cycle
+const BATTLE_SIDE_COLOURS = { a: '#4da3ff', b: '#ff8c42' };
+// Distance points (GeoGuessr-style decay) go up to 4,500; landing inside the battle area adds the rest
+const BATTLE_DISTANCE_MAX = 4500;
+const BATTLE_DIRECT_HIT_BONUS = 500;
+
+// battles.js is fetched the first time the mode starts, so the main game stays light
+let battleDataLoading = null;
+function loadBattleData() {
+    if (Array.isArray(window.battleData)) return Promise.resolve();
+    if (!battleDataLoading) {
+        battleDataLoading = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'battles.js';
+            script.onload = resolve;
+            script.onerror = () => { battleDataLoading = null; script.remove(); reject(new Error('battles.js failed to load')); };
+            document.body.appendChild(script);
+        });
+    }
+    return battleDataLoading;
+}
+
+// A fixed shuffle of the battles, so every player gets the same one each day and
+// no battle comes round again until all have been used. (Adding battles reshuffles it.)
+function battleOrder() {
+    const list = window.battleData.slice().sort((a, b) => a.id - b.id);
+    for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(seededRandom(1982 + i) * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+}
+
+function getTodaysBattle() {
+    const order = battleOrder();
+    const day = Math.round((dateFromSeed(getTodaysSeed()) - BATTLE_EPOCH) / 86400000);
+    return order[((day % order.length) + order.length) % order.length];
+}
+
+// { history: { YYYYMMDD: { id, score } } }; score is null until the round is finished
+function getBattleDaily() {
+    try {
+        const d = JSON.parse(localStorage.getItem(BATTLE_DAILY_KEY));
+        if (d && d.history) return d;
+    } catch (e) { /* fall through */ }
+    return { history: {} };
+}
+
+function saveBattleDaily(d) {
+    try { localStorage.setItem(BATTLE_DAILY_KEY, JSON.stringify(d)); } catch (e) { console.warn(e); }
+}
+
+function battlePlayedToday() {
+    return !!getBattleDaily().history[getTodaysSeed()];
+}
+
+// Accuracy bands for the Battle Report, judged on distance alone (clues cost points, not the band)
+const BATTLE_BANDS = [
+    { id: 'hit',    icon: '🎯', label: 'DIRECT HIT',     name: 'Direct hit',    colour: '#ffd700', xp: 80 },
+    { id: 'zone',   icon: '🟢', label: 'IN THE WAR ZONE', name: 'In the war zone', colour: '#00ff88', xp: 60 },
+    { id: 'close',  icon: '🟡', label: 'CLOSE',          name: 'Close',         colour: '#ffe066', xp: 40, km: 500 },
+    { id: 'region', icon: '🟠', label: 'IN THE REGION',  name: 'In the region', colour: '#ffaa00', xp: 20, km: 1500 },
+    { id: 'off',    icon: '🔴', label: 'OFF TARGET',     name: 'Off target',    colour: '#ff5c5c', xp: 10 }
+];
+const BATTLE_XP = { completed: 20, unaided: 25, lightIntel: 10, streakPerDay: 5, streakCap: 50 };
+
+function battleBand(result) {
+    if (!result) return BATTLE_BANDS[BATTLE_BANDS.length - 1];
+    if (result.directHit) return BATTLE_BANDS[0];
+    if (result.locationCorrect) return BATTLE_BANDS[1];
+    return BATTLE_BANDS.find(b => b.km && result.distanceKm <= b.km) || BATTLE_BANDS[BATTLE_BANDS.length - 1];
+}
+
+// Days in a row with a finished daily battle, ending today (or yesterday, before today's is played)
+function battleStreak() {
+    const history = getBattleDaily().history;
+    let key = getTodaysSeed();
+    if (!(history[key] && history[key].score != null)) key = prevDayKey(key);
+    let streak = 0;
+    while (history[key] && history[key].score != null) { streak++; key = prevDayKey(key); }
+    return streak;
+}
+
+// Squares for the intel row: filled for each clue used
+function battleIntelSquares(used, total) {
+    return '🟦'.repeat(used) + '⬜'.repeat(Math.max(0, total - used));
+}
+
+
+// ── Battle Guesser leaderboard ───────────────────────────────
+// Its own Firestore collection (battleScores, one doc per player per game day,
+// id dateKey_uid) and its own window, so the Daily Challenge board is untouched.
+// Rows show results only (band, intel, points), never the battle or a pin.
+// Everything is sorted on the device, so no Firestore indexes are needed.
+const BATTLE_LB_FETCH = 500;
+const battleLbState = { tab: 'today', request: 0, timer: null };
+
+function battleLbUid() {
+    return (typeof auth !== 'undefined' && auth.currentUser) ? auth.currentUser.uid : null;
+}
+
+// Higher score first; then fewer clues; then closer
+function compareBattleEntries(a, b) {
+    return (b.score - a.score) || ((a.clues || 0) - (b.clues || 0)) || ((a.km || 0) - (b.km || 0));
+}
+
+// Post today's result once. Returns true when it is on the board.
+async function submitBattleScore() {
+    if (typeof db === 'undefined') return false;
+    const daily = getBattleDaily();
+    const seed = getTodaysSeed();
+    const h = daily.history[seed];
+    if (!h || h.score == null || h.posted) return !!(h && h.posted);
+    const callsign = sanitiseCallsign(localStorage.getItem('dg_callsign'));
+    if (!callsign) return false;
+    try {
+        if (typeof auth !== 'undefined' && !auth.currentUser) {
+            try { await auth.signInAnonymously(); } catch (e) { console.warn('[Battle board] Anonymous sign-in failed:', e); }
+        }
+        const uid = battleLbUid();
+        if (!uid) return false;
+        await db.collection('battleScores').doc(`${seed}_${uid}`).set({
+            playerName: callsign,
+            uid,
+            dateKey: String(seed),
+            score: Math.round(h.score),
+            clues: h.clues || 0,
+            band: h.band || 'off',
+            km: Math.round(h.km || 0),
+            xp: getCareerXp(getProfile()),
+            timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        h.posted = true;
+        saveBattleDaily(daily);
+        return true;
+    } catch (err) {
+        // Already posted (a create can't be repeated), e.g. from another device
+        if (err.code === 'permission-denied') {
+            try {
+                const own = await db.collection('battleScores').doc(`${seed}_${battleLbUid()}`).get();
+                if (own.exists) { h.posted = true; saveBattleDaily(daily); return true; }
+            } catch (e) { /* fall through */ }
+        }
+        console.warn('[Battle board] Submit failed:', err);
+        return false;
+    }
+}
+
+async function fetchBattleDay(dateKey) {
+    const snap = await db.collection('battleScores').where('dateKey', '==', String(dateKey)).limit(BATTLE_LB_FETCH).get();
+    return snap.docs.map(d => d.data()).filter(d => typeof d.score === 'number');
+}
+
+// The last seven battles, today included
+function battleWeekKeys() {
+    const keys = [getTodaysSeed()];
+    while (keys.length < 7) keys.push(prevDayKey(keys[keys.length - 1]));
+    return keys.map(String);
+}
+
+async function fetchBattleWeek() {
+    const snap = await db.collection('battleScores').where('dateKey', 'in', battleWeekKeys()).limit(BATTLE_LB_FETCH * 2).get();
+    const byPlayer = new Map();
+    snap.docs.forEach(doc => {
+        const d = doc.data();
+        if (typeof d.score !== 'number' || !d.uid) return;
+        const e = byPlayer.get(d.uid) || { uid: d.uid, playerName: d.playerName, score: 0, days: 0, xp: 0 };
+        e.score += d.score;
+        e.days++;
+        e.xp = Math.max(e.xp, d.xp || 0);
+        if (d.dateKey >= (e.lastKey || '')) { e.playerName = d.playerName; e.lastKey = d.dateKey; }
+        byPlayer.set(d.uid, e);
+    });
+    return [...byPlayer.values()].sort((a, b) => (b.score - a.score) || (b.days - a.days));
+}
+
+async function fetchBattleSquad() {
+    const uid = squadUid();
+    if (!uid) return { signedOut: true };
+    await loadSquad(true);
+    if (squadState.error) return null;
+    const key = getTodaysSeed();
+    const people = squadmates().map(l => ({ uid: squadOther(l), name: squadName(l) }));
+    people.push({ uid, name: sanitiseCallsign(localStorage.getItem('dg_callsign')) || 'YOU', isUser: true });
+    return Promise.all(people.map(async p => {
+        let d = null;
+        try {
+            const snap = await db.collection('battleScores').doc(`${key}_${p.uid}`).get();
+            if (snap.exists) d = snap.data();
+        } catch (e) { /* shown as not played */ }
+        return Object.assign({}, d || {}, p, { played: !!d, xp: d ? d.xp : (squadState.profiles[p.uid] || {}).xp });
+    }));
+}
+
+// Where today's result placed: { rank, total, beat } (beat = % of the others you outscored)
+function battlePlacing(entries, uid) {
+    const sorted = entries.slice().sort(compareBattleEntries);
+    const i = sorted.findIndex(e => e.uid === uid);
+    if (i < 0) return null;
+    const total = sorted.length;
+    const below = sorted.filter(e => compareBattleEntries(sorted[i], e) < 0).length;
+    return { rank: i + 1, total, beat: total > 1 ? Math.round((below / (total - 1)) * 100) : 100 };
+}
+
+function battleBandById(id) {
+    return BATTLE_BANDS.find(b => b.id === id) || BATTLE_BANDS[BATTLE_BANDS.length - 1];
+}
+
+function battleLbRow(e, rank, isUser, detail) {
+    const rankLabel = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+    return `<div class="lb-entry${isUser ? ' lb-user-entry' : ''}" role="button" tabindex="0" data-profile="1" data-uid="${escapeHtml(e.uid || '')}" data-device="" data-name="${escapeHtml(e.playerName || e.name || '')}">
+        <span class="lb-rank ${rank <= 3 ? 'rank-' + rank : ''}">${rankLabel}</span>
+        <span class="lb-callsign">${rankAbbrHTML(isUser ? Math.max(getCareerXp(getProfile()), e.xp || 0) : e.xp)}${escapeHtml(e.playerName || e.name || '')}${isUser ? '<span class="you-tag">YOU</span>' : ''}</span>
+        <span class="blb-detail">${detail}</span>
+        <span class="lb-score">${Number(e.score).toLocaleString()}</span>
+    </div>`;
+}
+
+function battleDayDetail(e) {
+    const band = battleBandById(e.band);
+    return `<span title="${escapeHtml(band.name)}">${band.icon}</span><span class="blb-intel" title="${e.clues || 0} clues used">${battleIntelSquares(e.clues || 0, 4)}</span>`;
+}
+
+function renderBattleBoard(tab, data) {
+    const list = document.getElementById('blb-list');
+    if (!list) return;
+    const uid = battleLbUid();
+    if (data === null) {
+        list.innerHTML = '<div class="lb-error">⚠️ Couldn\'t load scores right now.<br>Check your connection and try again.</div>';
+        return;
+    }
+    if (tab === 'squad') {
+        if (data.signedOut) {
+            list.innerHTML = `<div class="lb-empty"><span class="lb-empty-icon">🪖</span>Sign in and add squadmates to compare today's battle.<br><button type="button" class="sr-link" data-blb="signin">Sign in ›</button></div>`;
+            return;
+        }
+        if (data.length === 1) {
+            list.innerHTML = `<div class="lb-empty"><span class="lb-empty-icon">🪖</span>No squadmates yet.<br><button type="button" class="sr-link" data-blb="squad">Build your squad ›</button></div>`;
+            return;
+        }
+        const played = data.filter(e => e.played).sort(compareBattleEntries);
+        const waiting = data.filter(e => !e.played);
+        let html = played.map((e, i) => battleLbRow(e, i + 1, e.isUser, battleDayDetail(e))).join('');
+        if (waiting.length) html += '<div class="lb-separator">NOT PLAYED YET</div>' + waiting.map(e => `
+            <div class="lb-entry lb-waiting${e.isUser ? ' lb-user-entry' : ''}" role="button" tabindex="0" data-profile="1" data-uid="${escapeHtml(e.uid)}" data-device="" data-name="${escapeHtml(e.name)}">
+                <span class="lb-rank">–</span>
+                <span class="lb-callsign">${rankAbbrHTML(e.xp)}${escapeHtml(e.name)}${e.isUser ? '<span class="you-tag">YOU</span>' : ''}</span>
+                <span class="blb-detail"></span>
+                <span class="lb-score">–</span>
+            </div>`).join('');
+        list.innerHTML = html;
+        return;
+    }
+    if (!data.length) {
+        list.innerHTML = '<div class="lb-empty"><span class="lb-empty-icon">🗺️</span>No scores yet.<br>Be the first on today\'s battle board!</div>';
+        return;
+    }
+    const sorted = tab === 'week' ? data : data.slice().sort(compareBattleEntries);
+    const detail = e => tab === 'week' ? `<span class="blb-days">${e.days} battle${e.days === 1 ? '' : 's'}</span>` : battleDayDetail(e);
+    let html = sorted.slice(0, 10).map((e, i) => battleLbRow(e, i + 1, uid && e.uid === uid, detail(e))).join('');
+    const mine = uid ? sorted.findIndex(e => e.uid === uid) : -1;
+    if (mine >= 10) html += '<div class="lb-separator">· · ·</div>' + battleLbRow(sorted[mine], mine + 1, true, detail(sorted[mine])).replace(`>${mine + 1}<`, `>${ordinalSuffix(mine + 1)}<`);
+    list.innerHTML = html;
+}
+
+async function loadBattleBoard(tab) {
+    battleLbState.tab = tab;
+    document.querySelectorAll('.blb-tab').forEach(t => t.classList.toggle('active', t.dataset.blbTab === tab));
+    const list = document.getElementById('blb-list');
+    const request = ++battleLbState.request;
+    list.innerHTML = '<div class="lb-loading">' + '<div class="lb-skeleton"></div>'.repeat(5) + '</div>';
+    if (typeof db === 'undefined') { renderBattleBoard(tab, null); return; }
+    let data = null;
+    try {
+        await submitBattleScore(); // catch up on a post that failed earlier (offline, say)
+        data = tab === 'week' ? await fetchBattleWeek()
+            : tab === 'squad' ? await fetchBattleSquad()
+            : await fetchBattleDay(getTodaysSeed());
+    } catch (err) {
+        console.warn('[Battle board] Fetch failed:', err);
+    }
+    if (request === battleLbState.request) renderBattleBoard(tab, data);
+}
+
+function updateBattleLbCountdown() {
+    const el = document.getElementById('blb-countdown-timer');
+    const modal = document.getElementById('battle-leaderboard-modal');
+    if (!el || !modal || modal.classList.contains('hidden')) {
+        clearInterval(battleLbState.timer);
+        battleLbState.timer = null;
+        return;
+    }
+    el.textContent = formatCountdown(getNextPeriodReset('daily').getTime() - Date.now());
+}
+
+function openBattleLeaderboard(tab = 'today') {
+    const modal = document.getElementById('battle-leaderboard-modal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    loadBattleBoard(tab);
+    if (!battleLbState.timer) battleLbState.timer = setInterval(updateBattleLbCountdown, 1000);
+    updateBattleLbCountdown();
+}
+
+function closeBattleLeaderboard() {
+    document.getElementById('battle-leaderboard-modal')?.classList.add('hidden');
+}
+
+function setupBattleLeaderboard() {
+    const modal = document.getElementById('battle-leaderboard-modal');
+    if (!modal) return;
+    document.getElementById('blb-close-btn')?.addEventListener('click', closeBattleLeaderboard);
+    modal.addEventListener('click', e => { if (e.target === modal) closeBattleLeaderboard(); });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')
+            && document.getElementById('player-profile-modal')?.classList.contains('hidden') !== false) closeBattleLeaderboard();
+    });
+    document.querySelectorAll('.blb-tab').forEach(t => t.addEventListener('click', () => loadBattleBoard(t.dataset.blbTab)));
+    const list = document.getElementById('blb-list');
+    const openRow = target => {
+        const row = target.closest('[data-profile]');
+        if (!row) return false;
+        openPlayerProfile({ uid: row.dataset.uid, deviceId: '', name: row.dataset.name });
+        return true;
+    };
+    list.addEventListener('click', e => {
+        const link = e.target.closest('[data-blb]');
+        if (link) {
+            closeBattleLeaderboard();
+            document.getElementById('daily-options-modal')?.classList.add('hidden');
+            if (link.dataset.blb === 'signin') openSignInModal();
+            else openServiceRecord('squad', 'start');
+            return;
+        }
+        openRow(e.target);
+    });
+    list.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && openRow(e.target)) e.preventDefault();
+    });
+}
+
+// Battle Report: post the result, then show where it placed (or ask for a callsign first)
+async function renderBattleStanding() {
+    const el = document.getElementById('br-standing');
+    if (!el) return;
+    const callsign = sanitiseCallsign(localStorage.getItem('dg_callsign'));
+    if (!callsign) {
+        el.innerHTML = `<div class="br-callsign">
+            <span>Pick a callsign to join today's battle board</span>
+            <span class="br-callsign-row">
+                <input id="br-callsign-input" class="callsign-input" maxlength="16" placeholder="CALLSIGN" autocomplete="off" spellcheck="false">
+                <button type="button" class="btn primary" id="br-callsign-btn">POST</button>
+            </span></div>`;
+        const input = document.getElementById('br-callsign-input');
+        input.addEventListener('input', () => {
+            const cleaned = input.value.replace(/[^A-Za-z0-9\-_]/g, '').toUpperCase();
+            if (input.value !== cleaned) input.value = cleaned;
+        });
+        const go = () => {
+            const c = sanitiseCallsign(input.value);
+            if (!c) { input.focus(); return; }
+            localStorage.setItem('dg_callsign', c);
+            renderBattleStanding();
+        };
+        document.getElementById('br-callsign-btn').addEventListener('click', go);
+        input.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+        return;
+    }
+    el.innerHTML = '<span class="br-standing-text">Posting to the battle board…</span>';
+    const posted = await submitBattleScore();
+    if (!posted) {
+        el.innerHTML = '<span class="br-standing-text">Couldn\'t reach the battle board. It will post when you next open it.</span>';
+        return;
+    }
+    try {
+        const placing = battlePlacing(await fetchBattleDay(getTodaysSeed()), battleLbUid());
+        el.innerHTML = placing
+            ? `<span class="br-standing-text"><strong>${ordinalSuffix(placing.rank)}</strong> of ${placing.total.toLocaleString()} today${placing.total > 1 ? ` · better than ${placing.beat}% of players` : ' · first on the board'}</span>`
+            : '<span class="br-standing-text">Posted to the battle board</span>';
+    } catch (e) {
+        el.innerHTML = '<span class="br-standing-text">Posted to the battle board</span>';
+    }
+}
+
+function battleShareText() {
+    const r = state.roundResults[0] || {};
+    const band = battleBand(r);
+    const total = battleClueList(state.currentEquipment).length;
+    const date = dateFromSeed(state.battleSeed || getTodaysSeed())
+        .toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const where = band.id === 'hit' || band.id === 'zone' ? '' : ` · ${Math.round(r.distanceKm || 0).toLocaleString()} km out`;
+    const streak = state.battlePractice ? 0 : battleStreak();
+    return [
+        state.battlePractice ? `Defence Guesser · Battle Guesser · practice round` : `Defence Guesser · Battle Guesser ${date}`,
+        `${band.icon} ${band.name}${where}`,
+        `Intel ${battleIntelSquares(r.cluesUsed || 0, total)} · ${state.score.toLocaleString()} pts${streak > 1 ? ` · 🔥${streak}` : ''}`,
+        'defenceguesser.com'
+    ].join('\n');
+}
+
+// A quote about the battle, picked at random (battles.js: window.battleQuotes)
+function battleQuoteHTML(battle) {
+    const quotes = (window.battleQuotes || {})[battle.id] || [];
+    if (!quotes.length) return '';
+    const q = quotes[Math.floor(Math.random() * quotes.length)];
+    return `<blockquote class="br-quote"><p>“${escapeBattleText(q.text)}”</p><cite>${escapeBattleText(q.by)}</cite></blockquote>`;
+}
+
+// Battle Report: accuracy band, points, intel used and streak, in place of the mission assessment
+function renderBattleReport() {
+    const el = document.getElementById('battle-report');
+    if (!el) return;
+    const battle = state.currentEquipment;
+    const r = state.roundResults[0] || {};
+    const band = battleBand(r);
+    const total = battleClueList(battle).length;
+    const used = r.cluesUsed || 0;
+    const km = Math.round(r.distanceKm || 0).toLocaleString();
+    const sub = band.id === 'hit' ? 'Inside the battle area'
+        : band.id === 'zone' ? `In the war zone · ${km} km from the battle area`
+        : `${km} km from the battle area`;
+    const streak = state.battlePractice ? 0 : battleStreak();
+    el.innerHTML = `
+        <div class="br-band" style="--band:${band.colour}">
+            <span class="br-band-icon" aria-hidden="true">${band.icon}</span>
+            <span class="br-band-label">${band.label}</span>
+            <span class="br-band-battle">${escapeBattleText(battle.name)}</span>
+            <span class="br-band-sub">${escapeBattleText(sub)}</span>
+        </div>
+        <div class="br-score"><span class="br-score-value">${state.score.toLocaleString()}</span><span class="br-score-max">/ ${(BATTLE_DISTANCE_MAX + BATTLE_DIRECT_HIT_BONUS).toLocaleString()} pts</span></div>
+        ${battleQuoteHTML(battle)}
+        <div class="br-rows">
+            <div class="br-row">
+                <span class="br-row-label">INTEL USED</span>
+                <span class="br-intel" aria-label="${used} of ${total} clues used">${battleIntelSquares(used, total)}</span>
+                <span class="br-row-value">${used === 0 ? 'Unaided' : `${used} of ${total}`}</span>
+            </div>
+            ${state.battlePractice ? `<div class="br-row br-practice">Practice round · no XP and no streak</div>` : `
+            <div class="br-row">
+                <span class="br-row-label">BATTLE STREAK</span>
+                <span class="br-streak">${streak > 1 ? '🔥' : ''} ${streak} day${streak === 1 ? '' : 's'}</span>
+                <span class="br-row-value">Back tomorrow</span>
+            </div>`}
+        </div>
+        ${state.battlePractice ? '' : '<div class="br-standing" id="br-standing"></div>'}
+        <div class="br-actions">
+            <button type="button" class="btn secondary br-share-btn" id="br-share-btn">SHARE RESULT</button>
+            ${state.battlePractice ? '' : '<button type="button" class="btn secondary br-share-btn" id="br-lb-btn">🏆 LEADERBOARD</button>'}
+        </div>`;
+    document.getElementById('br-lb-btn')?.addEventListener('click', () => openBattleLeaderboard('today'));
+    if (!state.battlePractice) renderBattleStanding();
+    document.getElementById('br-share-btn')?.addEventListener('click', async e => {
+        const text = battleShareText();
+        if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+            navigator.share({ text }).catch(() => { /* closed by the player */ });
+            return;
+        }
+        try {
+            await navigator.clipboard.writeText(text);
+            e.target.textContent = 'COPIED ✓';
+            setTimeout(() => { e.target.textContent = 'SHARE RESULT'; }, 2000);
+        } catch (err) {
+            prompt('Copy your result:', text);
+        }
+    });
+}
+
+async function startBattleGuesser() {
+    try {
+        await loadBattleData();
+    } catch (e) {
+        console.warn(e);
+    }
+    if (!Array.isArray(window.battleData) || !window.battleData.length) {
+        alert('Battle data failed to load. Check your connection and try again.');
+        return;
+    }
+    const daily = getBattleDaily();
+    const seed = getTodaysSeed();
+    // Purely daily: once today's is played, the card just says when the next one arrives
+    if (daily.history[seed]) {
+        // Already played: the card opens today's battle board instead
+        updateSpecialOpsStatus();
+        openBattleLeaderboard('today');
+        return;
+    }
+    const battle = getTodaysBattle();
+    // Locked as soon as it starts, as the daily speedrun is, so quitting can't buy a second go
+    daily.history[seed] = { id: battle.id, score: null };
+    saveBattleDaily(daily);
+    startGame(false, null, null, null, { battle, battlePractice: false, battleSeed: seed });
+}
+
+// The clues in the order they are given: the second photo first (when there is one), then the written ones
+function battleClueList(b) {
+    return (b.images && b.images.length > 1 ? [{ photo: 1 }] : []).concat(b.clues);
+}
+
+function showBattlePhoto(index) {
+    const b = state.currentEquipment;
+    const src = b.images && b.images[index];
+    if (!src) return;
+    state.currentImageIndex = index;
+    dom.image.src = src;
+    dom.thumbnailImage.src = src;
+    const preview = document.getElementById('result-preview-img');
+    if (preview) preview.src = src;
+    showEquipmentPopup();
+    dom.equipmentThumbnail.classList.add('hidden');
+    renderBattleIntel();
+}
+
+// Steeper than the equipment curve: knowing the right country is not enough here
+// About GeoGuessr's world-map scale (5,000 × e^(−km/1,493)); measured to the edge of the battle area
+function battleProximityScore(distanceKm) {
+    return Math.round(BATTLE_DISTANCE_MAX * Math.exp(-distanceKm / 1500));
+}
+
+// Is the point in one of the countries the war was fought in? (GeoJSON rings are [lng, lat])
+function pointInBattleZone(p, battle) {
+    const inRing = ring => {
+        let inside = false;
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+            const [xi, yi] = ring[i], [xj, yj] = ring[j];
+            if ((yi > p.lat) !== (yj > p.lat) && p.lng < (xj - xi) * (p.lat - yi) / (yj - yi) + xi) inside = !inside;
+        }
+        return inside;
+    };
+    return battleFeatures(battle.zone).some(f => {
+        const polys = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates];
+        return polys.some(poly => inRing(poly[0]) && !poly.slice(1).some(inRing));
+    });
+}
+
+// Ray casting on [lat, lng] points
+function pointInBattleArea(p, area) {
+    let inside = false;
+    for (let i = 0, j = area.length - 1; i < area.length; j = i++) {
+        const [yi, xi] = area[i], [yj, xj] = area[j];
+        if ((yi > p.lat) !== (yj > p.lat) && p.lng < (xj - xi) * (p.lat - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+}
+
+// Closest point on the area's outline, worked out on a flat projection around the guess
+function nearestPointOnBattleArea(p, area) {
+    const k = Math.cos(deg2rad(p.lat));
+    const toXY = ([lat, lng]) => ({ x: (lng - p.lng) * k, y: lat - p.lat });
+    let best = null, bestD = Infinity;
+    for (let i = 0; i < area.length; i++) {
+        const a = toXY(area[i]), b = toXY(area[(i + 1) % area.length]);
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const t = Math.max(0, Math.min(1, -(a.x * dx + a.y * dy) / ((dx * dx + dy * dy) || 1)));
+        const x = a.x + t * dx, y = a.y + t * dy;
+        const d = x * x + y * y;
+        if (d < bestD) { bestD = d; best = { lat: p.lat + y, lng: p.lng + x / k }; }
+    }
+    return best;
+}
+
+function escapeBattleText(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// Intel panel on the map: the year range, clues so far and the request button
+function renderBattleIntel() {
+    const panel = document.getElementById('battle-intel');
+    if (!panel) return;
+    panel.classList.toggle('hidden', !state.isBattleMode);
+    if (!state.isBattleMode) return;
+    const b = state.currentEquipment;
+    const used = state.battleCluesUsed;
+    document.getElementById('battle-intel-years').textContent = b.years;
+    const clues = battleClueList(b);
+    document.getElementById('battle-clues').innerHTML = clues.slice(0, used)
+        .map((c, i) => c.photo
+            ? `<li class="clue-photo"><span class="clue-num">${i + 1}</span><span>Second photo unlocked</span>
+                <span class="clue-photo-btns">${b.images.map((_, k) => `<button type="button" class="clue-photo-btn${k === state.currentImageIndex ? ' active' : ''}" data-photo="${k}">Photo ${k + 1}</button>`).join('')}</span></li>`
+            : `<li><span class="clue-num">${i + 1}</span>${escapeBattleText(c)}</li>`).join('');
+    const btn = document.getElementById('battle-clue-btn');
+    const left = clues.length - used;
+    const nextShare = BATTLE_CLUE_SHARES[used + 1];
+    btn.disabled = left <= 0 || state.guessSubmitted;
+    btn.textContent = left <= 0 ? 'NO MORE INTEL'
+        : clues[used].photo ? `SECOND PHOTO · max ${Math.round(nextShare * 100)}%`
+        : `REQUEST INTEL · max ${Math.round(nextShare * 100)}%`;
+    document.getElementById('battle-intel-max').textContent = `Max score ${Math.round(BATTLE_CLUE_SHARES[used] * 5000).toLocaleString()}`;
+}
+
+function requestBattleClue() {
+    if (!state.isBattleMode || state.guessSubmitted) return;
+    const clues = battleClueList(state.currentEquipment);
+    if (state.battleCluesUsed >= clues.length) return;
+    const clue = clues[state.battleCluesUsed];
+    state.battleCluesUsed++;
+    if (clue.photo) showBattlePhoto(clue.photo);
+    else renderBattleIntel();
+}
+
+function submitBattleGuess() {
+    const battle = state.currentEquipment;
+    const guess = state.userGuess;
+    const inside = pointInBattleArea(guess, battle.area);
+    const edge = inside ? { lat: guess.lat, lng: guess.lng } : nearestPointOnBattleArea(guess, battle.area);
+    const distanceKm = inside ? 0 : calculateDistance(guess.lat, guess.lng, edge.lat, edge.lng);
+    const inZone = inside || pointInBattleZone(guess, battle);
+    const share = BATTLE_CLUE_SHARES[state.battleCluesUsed];
+    const points = Math.round((inside ? BATTLE_DISTANCE_MAX + BATTLE_DIRECT_HIT_BONUS : battleProximityScore(distanceKm)) * share);
+    state.score += points;
+    dom.score.textContent = state.score;
+
+    state.currentRoundResult = {
+        round: state.round,
+        equipment: battle.name,
+        battleId: battle.id,
+        locationCorrect: inZone,
+        directHit: inside,
+        locationPoints: points,
+        cluesUsed: state.battleCluesUsed,
+        distanceKm: Math.round(distanceKm),
+        bonusCorrect: false,
+        bonusPoints: 0,
+        totalPoints: points
+    };
+
+    renderBattleIntel();
+    preloadNextRoundImage();
+    renderBattleResult(battle, { inside, inZone, distanceKm, points });
+
+    const nextBtn = document.getElementById('next-btn');
+    nextBtn.textContent = state.round >= state.maxRounds ? 'RESULTS' : 'NEXT BATTLE';
+
+    playGuessReveal({
+        actual: edge,
+        isCorrect: inside,
+        close: inZone,          // in the war zone: a green pin, no shake, but still the distance line
+        answerPin: 'battle',
+        distanceKm,
+        // Every combatant first, then in close to the pin and the battle area
+        onStart: () => drawBattleLayers(battle, edge),
+        onLand: () => (inside ? playCorrectSound : playIncorrectSound)(),
+        onDone: () => {
+            switchScreen('result');
+            goToBattlePage(0, false);
+        }
+    });
+}
+
+function battleFeatures(names) {
+    const wanted = new Set(names.flatMap(mapNamesFor));
+    const found = [];
+    if (state.geoJsonLayer) state.geoJsonLayer.eachLayer(l => {
+        if (wanted.has(l.feature.properties.name.toLowerCase())) found.push(l.feature);
+    });
+    return found;
+}
+
+function ensureBattleHatch() {
+    if (document.getElementById('battle-hatch')) return;
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('width', '0');
+    svg.setAttribute('height', '0');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.style.position = 'absolute';
+    svg.innerHTML = '<defs><pattern id="battle-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+        '<line x1="0" y1="0" x2="0" y2="8" stroke="#e8eef2" stroke-width="1.6" stroke-opacity="0.55"/></pattern></defs>';
+    document.body.appendChild(svg);
+}
+
+// Sides, backers, the hatched conflict zone and the battle area, drawn when the pin lands.
+// The reveal moves the answer to the world copy nearest the guess, so the layers follow it.
+function drawBattleLayers(battle, target) {
+    const layers = state.revealLayers;
+    if (!layers) return;
+    const map = state.map;
+    const shift = Math.round((state.userGuess.lng - target.lng) / 360) * 360;
+    const renderer = L.svg({ pane: 'reveal', padding: 0.5 });
+    const toLatLng = c => L.latLng(c[1], c[0] + shift);
+    const add = (features, style) => {
+        if (!features.length) return null;
+        return L.geoJSON({ type: 'FeatureCollection', features }, { pane: 'reveal', renderer, interactive: false, coordsToLatLng: toLatLng, style }).addTo(layers);
+    };
+
+    ensureBattleHatch();
+    ['a', 'b'].forEach(side => {
+        const colour = BATTLE_SIDE_COLOURS[side];
+        add(battleFeatures(battle.backers[side] || []), { className: 'battle-backer', color: colour, weight: 1, opacity: 0.7, dashArray: '3 4', fillColor: colour, fillOpacity: 0.16 });
+        add(battleFeatures(battle.sides[side].countries), { className: 'battle-side', color: colour, weight: 1.5, opacity: 0.9, fillColor: colour, fillOpacity: 0.3 });
+    });
+    state.battleZoneLayer = add(battleFeatures(battle.zone), { className: 'battle-zone', color: '#e8eef2', weight: 1.2, opacity: 0.7, fillColor: 'url(#battle-hatch)', fillOpacity: 1 });
+    state.battleAreaLayer = L.polygon(battle.area.map(([lat, lng]) => [lat, lng + shift]), {
+        pane: 'reveal', renderer, interactive: false, className: 'battle-area', color: '#ffe066', weight: 2.5, fillColor: '#ffe066', fillOpacity: 0.3
+    }).addTo(layers);
+    showBattleLegend(battle);
+
+    // Overview: the guess, the area and every country involved. Each country counts by its
+    // largest landmass, so Alaska or Russia's far east across the 180° line don't stretch it
+    const overview = L.latLngBounds([state.userGuess, ...battle.area.map(([lat, lng]) => [lat, lng + shift])]);
+    const names = [...battle.zone, ...battle.sides.a.countries, ...battle.sides.b.countries, ...(battle.backers.a || []), ...(battle.backers.b || [])];
+    battleFeatures(names).forEach(f => {
+        const polys = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates];
+        let best = null, bestSize = -1;
+        polys.forEach(poly => {
+            const b = L.latLngBounds(poly[0].map(c => [c[1], c[0]]));
+            const size = (b.getNorth() - b.getSouth()) * (b.getEast() - b.getWest());
+            if (size > bestSize) { bestSize = size; best = b; }
+        });
+        if (best) overview.extend([[best.getSouth(), best.getWest() + shift], [best.getNorth(), best.getEast() + shift]]);
+    });
+    return overview;
+}
+
+function showBattleLegend(battle) {
+    hideRevealLegend();
+    const el = document.createElement('div');
+    el.className = 'reveal-legend battle-legend';
+    el.id = 'reveal-legend';
+    const side = s => `<span class="legend-item"><span class="legend-swatch" style="background:${BATTLE_SIDE_COLOURS[s]}"></span>${escapeBattleText(battle.sides[s].label)}</span>`;
+    el.innerHTML = '<span class="legend-item"><span class="legend-swatch battle-area-swatch"></span>Battle area (approx.)</span>' +
+        '<span class="legend-item"><span class="legend-swatch battle-zone-swatch"></span>Wider conflict</span>' + side('a') + side('b') +
+        ((battle.backers.a || []).length || (battle.backers.b || []).length
+            ? '<span class="legend-item"><span class="legend-swatch battle-backer-swatch"></span>Backers (lighter shade)</span>' : '');
+    const mapEl = state.map.getContainer();
+    mapEl.appendChild(el);
+    const zoom = mapEl.querySelector('.leaflet-control-zoom');
+    if (zoom) {
+        const m = mapEl.getBoundingClientRect(), z = zoom.getBoundingClientRect(), k = el.getBoundingClientRect();
+        if (z.width && z.left < k.right && z.right > k.left && z.top < k.bottom && z.bottom > k.top) el.style.top = Math.round(z.bottom - m.top + 8) + 'px';
+    }
+}
+
+function battleSideHTML(battle, side) {
+    const s = battle.sides[side];
+    const who = [...s.countries, ...s.groups.filter(g => !s.countries.includes(g))].filter(w => w !== s.label);
+    const backers = (battle.backers[side] || []);
+    const note = battle.backerNote && battle.backerNote[side];
+    return `<div class="battle-side-row">
+        <span class="battle-side-chip" style="background:${BATTLE_SIDE_COLOURS[side]}"></span>
+        <span class="battle-side-text"><strong>${escapeBattleText(s.label)}</strong>
+        ${who.length ? `<span class="battle-side-who">${escapeBattleText(who.join(', '))}</span>` : ''}
+        ${backers.length ? `<span class="battle-side-backers">Backed by ${escapeBattleText(backers.join(', '))}${note ? ` (${escapeBattleText(note)})` : ''}</span>` : ''}</span>
+    </div>`;
+}
+
+function renderBattleResult(battle, { inside, inZone, distanceKm, points }) {
+    // The headline is how far out the pin was, as in other location guessing games
+    const km = Math.round(distanceKm);
+    const title = document.getElementById('result-title');
+    title.textContent = inside ? 'DIRECT HIT' : km < 1 ? 'UNDER 1 KM OUT' : `${km.toLocaleString()} KM OUT`;
+    title.style.color = inZone ? '#00ff88' : km < 1000 ? '#ffd166' : '#ffaa00';
+
+    const used = state.battleCluesUsed;
+    const where = inside ? `Inside the battle area · includes the ${BATTLE_DIRECT_HIT_BONUS}-point direct hit bonus`
+        : inZone ? 'In the war zone · measured to the edge of the battle area'
+        : 'Measured to the edge of the battle area';
+    const clues = used ? ` · ${used} clue${used > 1 ? 's' : ''} used` : '';
+
+    document.getElementById('battle-page-brief').innerHTML = `
+        <div class="battle-head">
+            <span class="battle-name">${escapeBattleText(battle.name)}</span>
+            <span class="battle-dates">${escapeBattleText(battle.dates)}${battle.aka ? ` · ${escapeBattleText(battle.aka)}` : ''}</span>
+        </div>
+        <p class="battle-score-line"><span class="battle-points">+${points.toLocaleString()} pts</span> ${where}${clues}</p>
+        <h4 class="battle-section-title">THE BATTLE</h4>
+        <p class="battle-text">${escapeBattleText(battle.battle)}</p>
+        <h4 class="battle-section-title">THE WIDER CONFLICT</h4>
+        <p class="battle-text">${escapeBattleText(battle.conflict)}</p>
+        <div class="battle-sides">${battleSideHTML(battle, 'a')}${battleSideHTML(battle, 'b')}</div>
+        <details class="battle-sources"><summary>Sources</summary><ul>${battle.sources.map(s =>
+            `<li><a href="${escapeBattleText(s.url)}" target="_blank" rel="noopener">${escapeBattleText(s.title)}</a></li>`).join('')}</ul></details>`;
+
+    const items = battle.equipment
+        .map(e => ({ ...e, eq: equipmentData.find(x => x.id === e.id) }))
+        .filter(e => e.eq);
+    const sideName = s => s === 'both' ? 'Both sides' : battle.sides[s].label;
+    document.getElementById('battle-page-kit').innerHTML = `
+        <h4 class="battle-section-title">EQUIPMENT USED IN THIS CONFLICT</h4>
+        <p class="battle-kit-hint">Tap a tile to study it in the Practice Hub</p>
+        <div class="battle-tiles">${items.map(e => `
+            <button type="button" class="battle-tile side-${e.side}" data-eq-id="${e.eq.id}"
+                style="--side-colour:${e.side === 'both' ? BATTLE_SIDE_COLOURS.a : BATTLE_SIDE_COLOURS[e.side]};--side-colour-2:${e.side === 'both' ? BATTLE_SIDE_COLOURS.b : BATTLE_SIDE_COLOURS[e.side]}">
+                <img src="${escapeBattleText((e.eq.images && e.eq.images[0]) || e.eq.image)}" alt="" loading="lazy">
+                <span class="battle-tile-name">${escapeBattleText(e.eq.name)}</span>
+                <span class="battle-tile-side">${escapeBattleText(sideName(e.side))}</span>
+            </button>`).join('')}</div>`;
+
+    const hasKit = items.length >= 3;
+    document.getElementById('battle-page-kit').classList.toggle('hidden', !hasKit);
+    document.getElementById('battle-page-dots').classList.toggle('hidden', !hasKit);
+
+    const credit = battle.imageCredits && battle.imageCredits[state.currentImageIndex];
+    document.getElementById('battle-image-credit').textContent = credit || '';
+    state.battlePage = 0;
+    updateBattleDots();
+}
+
+function updateBattleDots() {
+    document.querySelectorAll('#battle-page-dots .page-dot').forEach((d, i) => d.classList.toggle('active', i === state.battlePage));
+    const prev = document.getElementById('battle-page-prev');
+    const next = document.getElementById('battle-page-next');
+    if (prev) prev.disabled = state.battlePage === 0;
+    if (next) next.disabled = state.battlePage === 1;
+}
+
+function goToBattlePage(index, smooth = true) {
+    const pages = document.getElementById('battle-pages');
+    if (!pages) return;
+    pages.scrollTo({ left: pages.offsetWidth * index, behavior: smooth ? 'smooth' : 'auto' });
+    state.battlePage = index;
+    updateBattleDots();
+    fitPagedPanel(pages, '.battle-page', index);
+}
+
+// Direct hits come from the daily battle history; the profile keeps the count
+// so it syncs and can show on other devices. Returns true if it went up.
+function syncBattleHits(p) {
+    const hist = getBattleDaily().history || {};
+    const n = Object.values(hist).filter(e => e && e.band === 'hit').length;
+    if (n <= (p.battleDirectHits || 0)) return false;
+    p.battleDirectHits = n;
+    return true;
+}
+
+function setupBattleGuesser() {
+    setupBattleLeaderboard();
+    // Back-fill for earlier play, once the rest of the script has loaded
+    setTimeout(() => { const prof = getProfile(); if (syncBattleHits(prof)) saveProfile(prof); }, 0);
+    document.getElementById('ops-battle-btn')?.addEventListener('click', () => {
+        if (!battlePlayedToday()) document.getElementById('daily-options-modal')?.classList.add('hidden');
+        startBattleGuesser();
+    });
+    document.getElementById('battle-clue-btn')?.addEventListener('click', requestBattleClue);
+    document.getElementById('battle-clues')?.addEventListener('click', e => {
+        const b = e.target.closest('[data-photo]');
+        if (b) showBattlePhoto(Number(b.dataset.photo));
+    });
+    const pages = document.getElementById('battle-pages');
+    pages?.addEventListener('scroll', () => {
+        const page = Math.round(pages.scrollLeft / (pages.offsetWidth || 1));
+        if (page !== state.battlePage) { state.battlePage = page; updateBattleDots(); fitPagedPanel(pages, '.battle-page', page); }
+    });
+    // The panel follows the height of the page on show (as the equipment profile does)
+    watchPagedPanel('battle-pages', '.battle-page', () => state.battlePage || 0);
+    document.querySelectorAll('#battle-page-dots .page-dot').forEach((d, i) => d.addEventListener('click', () => goToBattlePage(i)));
+    document.getElementById('battle-page-prev')?.addEventListener('click', () => goToBattlePage(0));
+    document.getElementById('battle-page-next')?.addEventListener('click', () => goToBattlePage(1));
+    document.getElementById('battle-page-kit')?.addEventListener('click', e => {
+        const tile = e.target.closest('.battle-tile');
+        if (!tile) return;
+        const eq = equipmentData.find(x => x.id === Number(tile.dataset.eqId));
+        if (eq) openPracticeModal(eq);
+    });
+}
+
+function endBattleGame() {
+    // Career XP, as for a Standard mission. Nothing else is recorded: no equipment
+    // stats, mistakes or leaderboard entries
+    // Practice replays of past battles give no XP and don't change today's score
+    let xpAward = null;
+    if (!state.battlePractice) {
+        const daily = getBattleDaily();
+        const entry = daily.history[state.battleSeed];
+        if (entry && entry.score == null) {
+            const r = state.roundResults[0] || {};
+            Object.assign(entry, { score: state.score, clues: r.cluesUsed || 0, band: battleBand(r).id, km: Math.round(r.distanceKm || 0) });
+            saveBattleDaily(daily);
+        }
+        ensureXpBackfill();
+        const profileBefore = getProfile();
+        withUnlockDetection(() => { const p = getProfile(); if (syncBattleHits(p)) saveProfile(p); });
+        try { xpAward = awardMissionXp(profileBefore); } catch (e) { console.error('XP:', e); }
+    }
+    renderXpPanel(xpAward);
+    document.getElementById('xp-panel')?.classList.toggle('hidden', !!state.battlePractice);
+
+    screens.gameOver.classList.add('battle-debrief');
+    screens.gameOver.classList.remove('review-debrief'); // left over from a review, it would hide the XP panel
+    document.getElementById('debrief-title').innerHTML = state.battlePractice
+        ? 'PRACTICE <span class="highlight">DEBRIEF</span>'
+        : 'BATTLE <span class="highlight">DEBRIEF</span>';
+    document.querySelector('#game-over-screen .debrief-subtitle').textContent = 'Battle Report';
+    renderBattleReport();
+    document.getElementById('final-score').textContent = state.score.toLocaleString();
+
+    const pct = state.score / (state.maxRounds * (BATTLE_DISTANCE_MAX + BATTLE_DIRECT_HIT_BONUS)) * 100;
+    const grade = MISSION_GRADES.find(g => pct >= g.minPct) || MISSION_GRADES[MISSION_GRADES.length - 1];
+    const ratingEl = document.getElementById('score-rating');
+    document.getElementById('score-headline').classList.remove('score-headline-row');
+    document.getElementById('rating-value').textContent = grade.id;
+    ratingEl.classList.remove('rating-red', 'rating-amber', 'rating-green', 'rating-gold');
+    ratingEl.classList.add(grade.colour);
+    const trophy = document.getElementById('performance-trophy');
+    if (trophy) {
+        if (grade.img) trophy.src = `PerformanceSymbols/${grade.img}`;
+        trophy.classList.toggle('hidden', !grade.img);
+    }
+    const quote = getRandomQuote(grade.id);
+    const quoteEl = document.getElementById('rating-quote');
+    if (quote) {
+        document.getElementById('quote-text').textContent = quote.text;
+        document.getElementById('quote-author').textContent = quote.author ? `— ${quote.author}` : '';
+    }
+    quoteEl.classList.toggle('hidden', !quote);
+
+    const located = state.roundResults.filter(r => r.locationCorrect).length;
+    const clues = state.roundResults.reduce((s, r) => s + (r.cluesUsed || 0), 0);
+    document.getElementById('stat-correct-locations').textContent = `${located}/${state.maxRounds}`;
+    document.getElementById('label-correct-locations').textContent = 'In The War Zone';
+    document.getElementById('stat-correct-ids').textContent = String(clues);
+    document.getElementById('label-correct-ids').textContent = 'Clues Used';
+    document.getElementById('stat-accuracy').textContent = `${Math.round(pct)}%`;
+
+    ['archetype-section', 'daily-summary-bar', 'inline-callsign-panel', 'view-daily-stats-btn', 'view-daily-leaderboard-btn', 'debrief-mistakes', 'challenge-result']
+        .forEach(id => document.getElementById(id)?.classList.add('hidden'));
+    const restartBtn = document.getElementById('restart-btn');
+    restartBtn.classList.add('hidden'); // one battle a day: nothing to replay
+    updateSpecialOpsStatus();
+    switchScreen('gameOver');
+}
+
 function startGame(isDailyMode = false, filters = null, reviewItems = null, challenge = null, opts = {}) {
     clearTimeout(state.roundTimeout);
     stopDailyTimer();
@@ -2264,6 +3198,12 @@ function startGame(isDailyMode = false, filters = null, reviewItems = null, chal
     state.duelOutgoing = null; // a duel is attached by its caller after this
     state.duelIncoming = null;
     state.isLastStand = !!opts.lastStand;
+    state.isBattleMode = !!opts.battle;
+    state.battlePractice = !!opts.battlePractice;
+    state.battleSeed = opts.battleSeed || null;
+    state.battleCluesUsed = 0;
+    screens.game.classList.toggle('battle-mode', state.isBattleMode);
+    screens.result.classList.toggle('battle-mode', state.isBattleMode);
     state.lives = LAST_STAND_LIVES;
     state.lastStandBest = null;
     state.imagesShown = [];
@@ -2275,7 +3215,11 @@ function startGame(isDailyMode = false, filters = null, reviewItems = null, chal
     state.targetsCleared = 0;
     state.speedrunScoreProgression = [];
 
-    if (state.isLastStand) {
+    if (state.isBattleMode) {
+        state.isHardMode = false;
+        state.gameData = [opts.battle];
+        state.maxRounds = 1;
+    } else if (state.isLastStand) {
         state.isHardMode = false;
         state.maxRounds = Infinity; // set to the rounds played when the run ends
         state.gameData = shuffleArray(equipmentData.slice());
@@ -2352,6 +3296,8 @@ function loadRound() {
     state.userGuess = null;
     state.selectedCountry = null;
     state.guessSubmitted = false;
+    state.battleCluesUsed = 0;
+    renderBattleIntel();
 
     dom.score.textContent = state.score;
     // Update round label and value using separate spans — never replaces innerHTML
@@ -2368,7 +3314,9 @@ function loadRound() {
     let imageSrc;
     if (state.currentEquipment.images && state.currentEquipment.images.length > 0) {
         // Use the photo that was preloaded for this round, if there is one
-        const imageIndex = state.nextImage?.equipment === state.currentEquipment
+        // A battle always opens on its first photo: the second is a clue
+        const imageIndex = state.isBattleMode ? 0
+            : state.nextImage?.equipment === state.currentEquipment
             ? state.nextImage.index
             : pickImageIndex(state.currentEquipment);
         imageSrc = state.currentEquipment.images[imageIndex];
@@ -2448,6 +3396,7 @@ function submitGuess() {
     // Prevent double-click from awarding points multiple times
     if (state.guessSubmitted) return;
     state.guessSubmitted = true;
+    if (state.isBattleMode) return submitBattleGuess();
 
     const equipment = state.currentEquipment;
     const actual = { lat: equipment.coords[0], lng: equipment.coords[1] };
@@ -2794,7 +3743,7 @@ function hideRevealLegend() {
     if (el) el.remove();
 }
 
-function playGuessReveal({ actual, isCorrect, distanceKm, quick = false, onLand, onDone }) {
+function playGuessReveal({ actual, isCorrect, close = false, answerPin = 'answer', distanceKm, quick = false, onStart, onLand, onDone }) {
     const map = state.map;
     const guess = L.latLng(state.userGuess.lat, state.userGuess.lng);
 
@@ -2816,11 +3765,13 @@ function playGuessReveal({ actual, isCorrect, distanceKm, quick = false, onLand,
     const layers = state.revealLayers = L.layerGroup().addTo(map);
     const renderer = L.svg({ pane: 'reveal', padding: 0.5 });
 
-    const names = state.currentEquipment.origin.split(/\s*\/\s*/)
+    // A battle draws its own layers (drawBattleLayers), so it has no origin or operators here
+    const battle = state.isBattleMode;
+    const names = battle ? [] : state.currentEquipment.origin.split(/\s*\/\s*/)
         .flatMap(c => COUNTRY_ALIASES[c] || [c]).map(n => n.toLowerCase());
     const originFeatures = [];
     const operatorFeatures = [];
-    const operatorNames = new Set(operatorCountries(state.currentEquipment).flatMap(mapNamesFor));
+    const operatorNames = new Set(battle ? [] : operatorCountries(state.currentEquipment).flatMap(mapNamesFor));
     if (state.geoJsonLayer) {
         state.geoJsonLayer.eachLayer(l => {
             const n = l.feature.properties.name.toLowerCase();
@@ -2838,9 +3789,11 @@ function playGuessReveal({ actual, isCorrect, distanceKm, quick = false, onLand,
             sidePanel ? Math.min(440, size.x * 0.48) + 45 : 45,
             sidePanel ? 45 : size.y * (quick ? 0.35 : 0.58) + 25
         ],
-        maxZoom: isCorrect ? 4 : 6
+        maxZoom: battle ? 8 : isCorrect ? 4 : 6
     };
     const bounds = L.latLngBounds([guess, target]);
+    // A battle frames its whole area too (a pin inside it would otherwise give an empty frame)
+    if (battle) state.currentEquipment.area.forEach(([lat, lng]) => bounds.extend([lat, lng + shift]));
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const moveCamera = !(quick && isCorrect); // a quick hit is already in view
@@ -2850,9 +3803,30 @@ function playGuessReveal({ actual, isCorrect, distanceKm, quick = false, onLand,
     // A miss turns the pin red and shakes it (style.css: 150ms delay + 450ms shake)
     // before the line sets off. Normal rounds hold the camera until the shake is
     // over; daily rounds move it during the shake to keep the pace
-    const shakeMs = still || isCorrect ? 0 : 600;
-    const cameraDelay = quick ? 0 : shakeMs;
-    const lineStart = Math.max(cameraDelay + cameraMs, shakeMs);
+    const shakeMs = still || isCorrect || close ? 0 : 600;
+    let cameraDelay = quick ? 0 : shakeMs;
+    let lineStart = Math.max(cameraDelay + cameraMs, shakeMs);
+
+    // Optional opening view (Battle Guesser: every combatant), held before the usual camera move
+    const overview = onStart ? onStart() : null;
+    if (overview && overview.isValid()) {
+        const overviewMs = still ? 0 : 1000;
+        const overviewHold = 1800;
+        const overviewView = { paddingTopLeft: [45, 105], paddingBottomRight: [45, 120], maxZoom: 6 };
+        if (overviewMs) map.flyToBounds(overview, { ...overviewView, duration: overviewMs / 1000 });
+        else map.fitBounds(overview, { ...overviewView, animate: false });
+        cameraDelay = Math.max(cameraDelay, overviewMs + overviewHold);
+        // On a wide map the close-up keeps clear of the map key, beside it. A phone has no
+        // room for that, so the key, read during the overview, fades as the camera moves in
+        const key = document.getElementById('reveal-legend');
+        if (key && size.x >= 700) {
+            const m = map.getContainer().getBoundingClientRect(), k = key.getBoundingClientRect();
+            view.paddingTopLeft = [Math.round(k.right - m.left) + 20, 60];
+        } else if (key) {
+            setTimeout(() => key.classList.add('faded'), cameraDelay);
+        }
+        lineStart = Math.max(cameraDelay + cameraMs, shakeMs);
+    }
 
     let line, label, landed = false, cameraTimer = 0;
 
@@ -2903,7 +3877,7 @@ function playGuessReveal({ actual, isCorrect, distanceKm, quick = false, onLand,
                 label.setLatLng(a.y > b.y ? guess : target);
                 label.getElement().classList.add('below');
             }
-            state.actualMarker = L.marker(target, { icon: mapPin('answer'), interactive: false, zIndexOffset: 500 }).addTo(map);
+            state.actualMarker = L.marker(target, { icon: mapPin(answerPin), interactive: false, zIndexOffset: 500 }).addTo(map);
         }
         if (onLand) onLand();
     };
@@ -2925,7 +3899,7 @@ function playGuessReveal({ actual, isCorrect, distanceKm, quick = false, onLand,
         }
     };
 
-    if (!isCorrect) state.marker.setIcon(mapPin('wrong'));
+    if (!isCorrect) state.marker.setIcon(mapPin(close ? 'close' : 'wrong'));
 
     if (moveCamera) {
         const frame = () => {
@@ -3820,6 +4794,11 @@ function getRandomQuote(rating) {
 
 function endGame() {
     playGameOverSound();
+    if (state.isBattleMode) return endBattleGame();
+    screens.gameOver.classList.remove('battle-debrief');
+    document.querySelector('#game-over-screen .debrief-subtitle').textContent = 'Intelligence Assessment Complete';
+    document.getElementById('label-correct-locations').textContent = 'Correct Locations';
+    document.getElementById('label-correct-ids').textContent = 'Correct IDs';
     // Last Stand: scored like a Standard game of however many rounds were played
     if (state.isLastStand) state.maxRounds = Math.max(1, state.roundResults.length);
 
@@ -4012,6 +4991,8 @@ function resetMapVisuals() {
     state.marker = null;
     state.actualMarker = null;
     state.revealLayers = null;
+    state.battleAreaLayer = null;
+    state.battleZoneLayer = null;
     hideRevealLegend();
     if (state.geoJsonLayer) state.geoJsonLayer.resetStyle();
 
@@ -4248,6 +5229,7 @@ function setupPracticeHub() {
     setupServiceRecordTabs();
     setupSquad();
     setupDuel();
+    setupBattleGuesser();
 
     // Tap a medal tile → open its detail bottom-sheet (delegated; survives re-render)
     const awardsGrid = document.getElementById('awards-grid');
@@ -5130,6 +6112,21 @@ function updateSpecialOpsStatus() {
         ? `${yourMove} duel${yourMove === 1 ? '' : 's'} waiting for your move`
         : 'Same targets as a squadmate, in your own time';
     document.getElementById('ops-duel-btn')?.classList.toggle('has-move', !!yourMove);
+
+    const battleStatus = document.getElementById('ops-battle-status');
+    if (battleStatus) {
+        const today = getBattleDaily().history[getTodaysSeed()];
+        // Next battle at the 07:00 UTC game-day reset
+        const next = new Date();
+        next.setUTCHours(7, 0, 0, 0);
+        if (next <= new Date()) next.setUTCDate(next.getUTCDate() + 1);
+        const mins = Math.max(1, Math.ceil((next - new Date()) / 60000));
+        const wait = mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`;
+        battleStatus.textContent = !today ? "Today's battle is ready. Where was it fought?"
+            : today.score != null ? `Done today: ${Number(today.score).toLocaleString()} · 🏆 see the board · next in ${wait}`
+            : `Played today · 🏆 see the board · next in ${wait}`;
+        document.getElementById('ops-battle-btn')?.classList.toggle('done', !!today);
+    }
 
     const lsStatus = document.getElementById('ops-laststand-status');
     if (lsStatus) {
@@ -7001,6 +7998,17 @@ function duelRecord(otherUid) {
     return rec;
 }
 
+// Duel wins live in the online duel list; the profile keeps the count for the
+// Duellist medal, so it syncs and never drops if old duels go
+function syncDuelWins() {
+    if (!duelState.loaded || !squadUid()) return;
+    const won = duelState.duels.filter(d => d.status === 'complete' && duelOutcome(d).result === 'won').length;
+    withUnlockDetection(() => {
+        const p = getProfile();
+        if (won > (p.duelWins || 0)) { p.duelWins = won; saveProfile(p); }
+    });
+}
+
 function duelRecordText(rec) {
     if (!rec.won && !rec.lost && !rec.draw) return '';
     return `${rec.won}–${rec.lost}${rec.draw ? `–${rec.draw}` : ''}`;
@@ -7020,6 +8028,7 @@ function loadDuels(force = false) {
             duelState.duels = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
             duelState.loaded = true;
             duelState.error = null;
+            syncDuelWins();
         } catch (e) {
             console.warn('[Duel] Load failed:', e);
             duelState.error = squadErrorKind(e);
@@ -7305,6 +8314,7 @@ async function handleDuelEnd() {
         });
         Object.assign(inc, { toScore: score, toRounds: rounds, status: 'complete', completedAt: Date.now() });
         el.innerHTML = `${escapeHtml(base)}<span class="duel-debrief">${duelDetailHTML(inc)}</span>`;
+        syncDuelWins();
     } catch (e) {
         console.warn('[Duel] Answer failed:', e);
         el.textContent = `${base} · Couldn't save the result${e.code === 'permission-denied' ? ' (the duel may have expired)' : ''}.`;
@@ -7374,7 +8384,7 @@ function mergeProfiles(local, cloud) {
     // both devices progressed independently, but it can never inflate a medal.
     ['standardGames', 'correctIds', 'correctLocations', 'perfectGames', 'bestStandardScore',
      'hardModeGames', 'bestHardScore', 'sharpEyeIds', 'bestDailyScore', 'longestStreak',
-     'bestDailyTargets', 'flawlessDailies', 'xp', 'lastStandRuns', 'bestLastStandRounds', 'bestLastStandScore', 'lastStandTargets'
+     'bestDailyTargets', 'flawlessDailies', 'xp', 'lastStandRuns', 'bestLastStandRounds', 'bestLastStandScore', 'lastStandTargets', 'battleDirectHits', 'duelWins'
     ].forEach(k => { m[k] = Math.max(l[k] || 0, c[k] || 0); });
 
     // Podium flags and the XP back-fill flag: true anywhere = true
@@ -7412,6 +8422,13 @@ function mergeProfiles(local, cloud) {
     for (const [name, entry] of Object.entries(l.mistakes || {})) {
         if (!m.mistakes[name] || entry.t >= m.mistakes[name].t) m.mistakes[name] = entry;
     }
+
+    // Promotion dates: the earliest known date for each rank (0 = earned before dates were kept)
+    m.rankDates = {};
+    new Set([...Object.keys(l.rankDates || {}), ...Object.keys(c.rankDates || {})]).forEach(k => {
+        const known = [(l.rankDates || {})[k], (c.rankDates || {})[k]].filter(v => typeof v === 'number' && v > 0);
+        m.rankDates[k] = known.length ? Math.min(...known) : 0;
+    });
 
     m.firstPlayed = Math.min(l.firstPlayed || Date.now(), c.firstPlayed || Date.now());
     m.lastUpdated = Date.now();
@@ -8267,6 +9284,8 @@ function getDefaultProfile() {
         bestLastStandRounds: 0,   // most targets survived in one run
         bestLastStandScore: 0,
         lastStandTargets: 0,      // targets survived across all runs (for the average)
+        battleDirectHits: 0,      // daily battles guessed inside the battle area
+        duelWins: 0,              // duels won (counted from the duel list)
         firstPlaceDaily: false,   // finished #1 on a completed daily leaderboard
         firstPlaceWeekly: false,  // finished #1 on a completed weekly leaderboard
         firstPlaceMonthly: false, // finished #1 on a completed monthly leaderboard
@@ -8279,6 +9298,7 @@ function getDefaultProfile() {
         xpDayKey: null,          // game day the first-mission bonus was last paid
         xpDailyKey: null,        // game day daily-challenge XP was last paid
         xpBackfilled: false,     // back-dated XP for pre-XP play has been applied
+        rankDates: {},           // rank name -> when it was first reached (0 = before dates were kept)
         firstPlayed: Date.now(),
         lastUpdated: Date.now()
     };
@@ -8564,7 +9584,12 @@ const MEDALS = [
     { id: 'arsenal_aircraft',  name: 'Aviator',      iconBase: 'Aircraft',      bucket: 'Arsenal', desc: 'Aircraft correctly identified', tiers: [16, 33, 50], metric: p => (p.idCategoryCounts || {})['Fighter Aircraft'] || 0 },
     { id: 'arsenal_naval',     name: 'Mariner',      iconBase: 'Naval',         bucket: 'Arsenal', desc: 'Naval vessels correctly identified', tiers: [5, 11, 16], metric: p => (p.idCategoryCounts || {})['Naval Vessel'] || 0 },
     { id: 'arsenal_coldwar',   name: 'Cold Warrior', iconBase: 'Coldwar',       bucket: 'Arsenal', desc: 'Cold War-era equipment identified', tiers: [20, 50, 100], metric: p => (p.idEraCounts || {})['Cold War'] || 0 },
-    { id: 'arsenal_modern',    name: 'Modern Arsenal',iconBase: 'Modern',       bucket: 'Arsenal', desc: 'Modern-era equipment identified', tiers: [20, 50, 100], metric: p => (p.idEraCounts || {})['Modern'] || 0 }
+    { id: 'arsenal_modern',    name: 'Modern Arsenal',iconBase: 'Modern',       bucket: 'Arsenal', desc: 'Modern-era equipment identified', tiers: [20, 50, 100], metric: p => (p.idEraCounts || {})['Modern'] || 0 },
+
+    // 6. Special Ops
+    { id: 'ops_laststand', name: 'Hold the Line', iconBase: 'Holdline', bucket: 'Special Ops', desc: 'Most targets in one Last Stand run', tiers: [10, 20, 35], metric: p => p.bestLastStandRounds || 0 },
+    { id: 'ops_battle', name: 'Ground Truth', iconBase: 'Groundtruth', bucket: 'Special Ops', desc: 'Direct hits in Battle Guesser', tiers: [1, 7, 20], metric: p => p.battleDirectHits || 0 },
+    { id: 'ops_duel', name: 'Duellist', iconBase: 'Duel', bucket: 'Special Ops', desc: 'Duels won against squadmates', tiers: [1, 10, 25], metric: p => p.duelWins || 0 }
 ];
 
 // Compute progress state for a medal given a profile
@@ -8649,6 +9674,7 @@ function openServiceRecord(page = 'medals', returnTo = 'start') {
     if (squadUid()) loadDuels(true);
     showServiceRecordPage(page, false);
     switchScreen('awards');
+    showRankTrackCurrent();
     const scroller = document.querySelector('.awards-container');
     if (scroller) scroller.scrollTop = 0;
 }
@@ -9291,6 +10317,17 @@ function awardMissionXp(profileBefore) {
             if (results.length > 0 && results.every(r => r.correct)) add('Perfect run (100% correct)', XP_CONFIG.perfectDaily);
             p.xpDailyKey = todayKey;
         }
+    } else if (state.isBattleMode) {
+        // The daily battle: completion, accuracy band, playing without intel, and the streak
+        const r = (state.roundResults || [])[0];
+        const band = battleBand(r);
+        const clues = r ? r.cluesUsed || 0 : 0;
+        const streak = battleStreak();
+        add('Battle completed', BATTLE_XP.completed);
+        add(`Accuracy: ${band.name}`, band.xp);
+        if (clues === 0) add('Unaided (no intel used)', BATTLE_XP.unaided);
+        else if (clues === 1) add('Light intel (one clue)', BATTLE_XP.lightIntel);
+        if (streak > 1) add(`Battle streak (${streak} days)`, Math.min(BATTLE_XP.streakCap, BATTLE_XP.streakPerDay * streak));
     } else {
         const perf = state.score / (state.maxRounds * 10000);
         const base = Math.round(XP_CONFIG.perRound * state.maxRounds * perf);
@@ -9421,11 +10458,163 @@ function rankAbbrHTML(xp) {
     return `<span class="lb-rank-abbr${rank.gold ? ' rank-gold-text' : ''}" title="${escapeHtml(rank.name)}">${escapeHtml(rank.abbr)}</span>`;
 }
 
+// Note the date each rank is first reached. Ranks held when dates began to be
+// kept get 0 ("Earned", no date). Written straight to storage rather than through
+// saveProfile, which calls back into updateRankDisplays.
+function syncRankDates() {
+    const p = getProfile();
+    const dates = p.rankDates || {};
+    const first = Object.keys(dates).length === 0;
+    const index = getCareerStanding(getCareerXp(p)).index;
+    let changed = false;
+    for (let i = 0; i <= index; i++) {
+        const name = CAREER_RANKS[i].name;
+        if (!(name in dates)) { dates[name] = first || i === 0 ? 0 : Date.now(); changed = true; }
+    }
+    if (changed) {
+        p.rankDates = dates;
+        try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(p)); } catch (e) { /* storage full */ }
+        scheduleProfileSync();
+    }
+    return p;
+}
+
 function updateRankDisplays() {
-    const html = rankSummaryHTML(getCareerXp(getProfile()));
-    ['rank-chip', 'awards-rank'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = html;
+    const profile = syncRankDates();
+    const xp = getCareerXp(profile);
+    const chip = document.getElementById('rank-chip');
+    if (chip) chip.innerHTML = rankSummaryHTML(xp);
+    renderRankTrack(xp, profile);
+}
+
+// ── Service Record rank track ────────────────────────────────────────
+// Every rank in a row: earned ones in colour (swipe left), the current one large,
+// the ones still to come blacked out (swipe right). God of War stays a mystery
+// until the player is a General. The centred rank's details show underneath.
+const RANK_SEEN_KEY = 'dgRankTrackSeen'; // highest rank index already shown on the track
+const rankTrackState = { selected: null };
+
+function rankIsMystery(i, standing) {
+    return !!CAREER_RANKS[i].gold && standing.index < CAREER_RANKS.length - 2;
+}
+
+function renderRankTrack(xp, profile) {
+    const el = document.getElementById('awards-rank');
+    if (!el) return;
+    const standing = getCareerStanding(xp);
+    const oldTrack = document.getElementById('rank-track');
+    const keepScroll = oldTrack ? oldTrack.scrollLeft : null;
+    const steps = CAREER_RANKS.map((r, i) => {
+        const status = i < standing.index ? 'earned' : i === standing.index ? 'current' : i === standing.index + 1 ? 'next' : 'locked';
+        const mystery = rankIsMystery(i, standing);
+        const label = mystery ? 'Unknown rank' : `${r.name}, ${status === 'earned' ? 'earned' : status === 'current' ? 'current rank' : 'not yet earned'}`;
+        return `<button type="button" class="rank-step rank-${status}${r.gold ? ' rank-step-gold' : ''}${mystery ? ' rank-mystery' : ''}" data-rank="${i}" aria-label="${escapeHtml(label)}">
+            <span class="rank-step-badge">${mystery
+                ? '<span class="rank-step-q">?</span>'
+                : `<img src="PerformanceSymbols/${r.img}" alt="" loading="lazy" decoding="async">`}
+                ${status === 'earned' ? '<span class="rank-step-mark rank-step-tick">✓</span>' : ''}
+                ${status === 'next' || status === 'locked' ? '<span class="rank-step-mark rank-step-lock">🔒</span>' : ''}
+            </span>
+        </button>`;
+    }).join('');
+    el.innerHTML = `
+        <div class="rank-track-wrap">
+            <button type="button" class="rank-track-arrow" data-dir="-1" aria-label="Earlier rank">‹</button>
+            <div class="rank-track" id="rank-track">${steps}</div>
+            <button type="button" class="rank-track-arrow" data-dir="1" aria-label="Later rank">›</button>
+        </div>
+        <div class="rank-detail" id="rank-detail" aria-live="polite"></div>`;
+    const track = document.getElementById('rank-track');
+    // The rank in the middle grows as the track scrolls
+    track.addEventListener('scroll', () => {
+        const i = centredRankStep();
+        if (i !== rankTrackState.selected) selectRankStep(i, false);
+    }, { passive: true });
+    track.addEventListener('click', e => {
+        const step = e.target.closest('.rank-step');
+        if (step) centreRankStep(Number(step.dataset.rank), true);
+    });
+    el.querySelectorAll('.rank-track-arrow').forEach(b => b.addEventListener('click', () => {
+        const i = (rankTrackState.selected ?? standing.index) + Number(b.dataset.dir);
+        if (i >= 0 && i < CAREER_RANKS.length) centreRankStep(i, true);
+    }));
+    if (keepScroll !== null) track.scrollLeft = keepScroll;
+    selectRankStep(rankTrackState.selected ?? standing.index, false);
+}
+
+// Every step is the same width, so the step in the middle follows from the scroll position
+function rankStepWidth() {
+    return document.querySelector('#rank-track .rank-step')?.offsetWidth || 1;
+}
+
+function centredRankStep() {
+    const track = document.getElementById('rank-track');
+    if (!track) return 0;
+    return Math.max(0, Math.min(CAREER_RANKS.length - 1, Math.round(track.scrollLeft / rankStepWidth())));
+}
+
+function centreRankStep(i, smooth) {
+    const track = document.getElementById('rank-track');
+    if (!track) return;
+    i = Math.max(0, Math.min(CAREER_RANKS.length - 1, i));
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollTo({ left: i * rankStepWidth(), behavior: smooth && !still ? 'smooth' : 'instant' });
+    if (!smooth || still) selectRankStep(i, false);
+    else setTimeout(() => selectRankStep(centredRankStep(), false), 900); // in case no scroll event lands on the last step
+}
+
+function selectRankStep(i, scroll) {
+    if (scroll) return centreRankStep(i, true);
+    rankTrackState.selected = i;
+    document.querySelectorAll('#rank-track .rank-step').forEach((s, k) => s.classList.toggle('focused', k === i));
+    const arrows = document.querySelectorAll('.rank-track-arrow');
+    if (arrows.length === 2) { arrows[0].disabled = i <= 0; arrows[1].disabled = i >= CAREER_RANKS.length - 1; }
+    const detail = document.getElementById('rank-detail');
+    if (detail) detail.innerHTML = rankDetailHTML(i);
+}
+
+function rankDetailHTML(i) {
+    const profile = getProfile();
+    const xp = getCareerXp(profile);
+    const standing = getCareerStanding(xp);
+    const r = CAREER_RANKS[i];
+    const gold = r.gold ? ' rank-gold-text' : '';
+    if (rankIsMystery(i, standing)) {
+        return `<span class="rank-detail-name">???</span>
+            <span class="rank-detail-sub">The highest rank of all. Reach General to see what it takes.</span>`;
+    }
+    if (i === standing.index) {
+        return `<span class="rank-detail-name${gold}">${escapeHtml(r.name)}</span>
+            <span class="xp-bar"><span class="xp-bar-fill" style="width:${(standing.fraction * 100).toFixed(1)}%"></span></span>
+            <span class="rank-detail-sub">${escapeHtml(rankProgressCaption(xp, standing))}</span>`;
+    }
+    if (i < standing.index) {
+        const t = (profile.rankDates || {})[r.name];
+        const when = t > 0 ? `Earned ${new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : 'Earned';
+        return `<span class="rank-detail-tag rank-detail-earned">✓ ${escapeHtml(when.toUpperCase())}</span>
+            <span class="rank-detail-name${gold}">${escapeHtml(r.name)}</span>
+            <span class="rank-detail-sub">${i === 0 ? 'Where every career starts' : `Reached at ${r.xp.toLocaleString()} XP`}</span>`;
+    }
+    return `<span class="rank-detail-tag rank-detail-locked">🔒 ${i === standing.index + 1 ? 'NEXT RANK' : 'LOCKED'}</span>
+        <span class="rank-detail-name${gold}">${escapeHtml(r.name)}</span>
+        <span class="rank-detail-sub">${(r.xp - xp).toLocaleString()} XP to go · needs ${r.xp.toLocaleString()} XP</span>`;
+}
+
+// Open on the current rank. After a promotion, start on the last rank shown
+// here and slide along to the new one.
+function showRankTrackCurrent() {
+    const standing = getCareerStanding(getCareerXp(getProfile()));
+    let seen = parseInt(localStorage.getItem(RANK_SEEN_KEY), 10);
+    if (isNaN(seen) || seen > standing.index) seen = standing.index;
+    try { localStorage.setItem(RANK_SEEN_KEY, String(standing.index)); } catch (e) { /* storage full */ }
+    requestAnimationFrame(() => {
+        centreRankStep(seen, false);
+        if (seen >= standing.index) return;
+        // Promotion: hold on the old rank, slide along, then light up the new one
+        const step = document.querySelectorAll('#rank-track .rank-step')[standing.index];
+        step?.classList.add('unlit');
+        setTimeout(() => centreRankStep(standing.index, true), 700);
+        setTimeout(() => { step?.classList.remove('unlit'); step?.classList.add('just-lit'); }, 1500);
     });
 }
 
@@ -9434,6 +10623,7 @@ function updateRankDisplays() {
 function renderXpPanel(award) {
     const panel = document.getElementById('xp-panel');
     if (!panel) return;
+    panel.classList.remove('hidden'); // a Battle Guesser practice round hides it
 
     const after = award ? award.after : getCareerXp(getProfile());
     const before = award ? award.before : after;

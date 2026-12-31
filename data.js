@@ -7550,5 +7550,344 @@ window.equipmentData = [
             "Photo: U.S. Naval Forces Central Command / Wikimedia Commons / Public Domain — image modified (symbols removed)",
             "Photo: Alf van Beem / Wikimedia Commons / CC0 — image modified (symbols removed)"
         ]
+    },
+    {
+        id: 387,
+        name: "M88 Recovery Vehicle",
+        type: "Armoured Recovery Vehicle",
+        origin: "United States",
+        coords: [39.9626, -76.7277],
+        images: [
+            "assets/M88.jpg",
+            "assets/M88_Bravo.jpg"
+        ],
+        specs: { speed: "48 km/h (M88A2)", armament: "12.7mm M2 heavy MG", operationalRange: "322 km (M88A2)" },
+        inService: 1961,
+        users: ["United States", "Australia", "Austria", "Bahrain", "Brazil", "Egypt", "Greece", "Iraq", "Israel", "Jordan", "Kuwait", "Lebanon", "Morocco", "Pakistan", "Poland", "Portugal", "Saudi Arabia", "Spain", "Sudan", "Taiwan", "Thailand", "Tunisia", "Turkey", "Ukraine"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Tracked, with six road wheels per side. The M88A2 has armoured skirts over the top of the tracks.",
+            hull: "Tall, slab-sided box hull with a raised crew cab at the front and a large dozer spade across the bow.",
+            armament: "A single 12.7mm machine gun on the commander's cupola.",
+            turret: "No turret. A long A-frame crane boom lies folded along the top of the hull and swings up over the front to lift engines or turrets."
+        },
+        fact: "The M88 has recovered US tanks since 1961. The current M88A2 Hercules entered service in 1997 because two older M88A1s were needed to tow a single M1 Abrams; its winch can pull 70 tons on a single line and its crane can lift 35 tons.",
+        imageCredits: [
+            "Photo: U.S. Army / Miriam Schraml / Public Domain — image modified (cropped, background vehicle removed)",
+            "Photo: U.S. Army / Spc. Francisco Torres / Public Domain — image modified (cropped)"
+        ]
+    },
+    {
+        id: 388,
+        name: "BREM-1",
+        type: "Armoured Recovery Vehicle",
+        origin: "Soviet Union",
+        coords: [57.9194, 59.965],
+        images: [
+            "assets/BREM1.jpg",
+            "assets/BREM1_Bravo.jpg"
+        ],
+        specs: { speed: "60 km/h", armament: "12.7mm NSVT heavy MG", operationalRange: "700 km" },
+        inService: 1975,
+        users: ["Russia", "Ukraine", "Belarus", "Armenia", "Azerbaijan", "Iraq", "Iran", "Syria"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Tracked, with six large road wheels and three small return rollers per side: the T-72's running gear.",
+            hull: "T-72 tank hull with the turret removed, a large dozer blade across the front and a cargo platform with big stowage boxes on the rear deck.",
+            armament: "A 12.7mm machine gun on the commander's cupola.",
+            turret: "No turret. A hydraulic crane is folded along the left side of the hull."
+        },
+        fact: "The BREM-1 is a T-72 tank converted into a recovery vehicle. Its crane can lift 12 tonnes, enough to lift out a tank's engine in the field, and its winch can pull up to 100 tonnes with pulleys, so it can drag stuck or knocked-out tanks clear, even under fire.",
+        imageCredits: [
+            "Photo: Andshel / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped, bystander removed)",
+            "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0 — image modified (cropped)"
+        ]
+    },
+    {
+        id: 389,
+        name: "UR-77 Meteorit",
+        type: "Mine-Clearing Vehicle",
+        origin: "Soviet Union",
+        coords: [49.9935, 36.2304],
+        images: [
+            "assets/UR77.jpg",
+            "assets/UR77_Bravo.jpg"
+        ],
+        specs: { speed: "60 km/h", armament: "2 rocket-propelled mine-clearing line charges", operationalRange: "500 km" },
+        inService: 1978,
+        users: ["Russia", "Ukraine", "Azerbaijan", "Syria"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Tracked, with seven road wheels per side and the drive sprocket at the front: the 2S1 Gvozdika howitzer's chassis.",
+            hull: "Low, flat, boat-shaped hull with the engine and driver at the front, and a hinged armoured box on the rear deck.",
+            armament: "A large twin-rail rocket launcher that tilts up out of the rear box to fire explosive hoses across a minefield.",
+            turret: "No turret. When ready to fire, the launcher rears up at a steep angle, topped by a large round cover."
+        },
+        fact: "The UR-77 fires a rocket that drags an explosive hose across a minefield; when it detonates, it clears a lane about 6 metres wide and up to 90 metres long. In Syria and Ukraine its line charges have also been used to flatten buildings and trench lines.",
+        imageCredits: [
+            "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0 — image modified (cropped)",
+            "Photo: Aleksandr Vasilevich / Wikimedia Commons / CC BY 4.0 — image modified (cropped)"
+        ]
+    },
+    {
+        id: 390,
+        name: "Biber",
+        type: "Armoured Vehicle Launched Bridge",
+        origin: "West Germany",
+        coords: [54.3233, 10.1228],
+        images: [
+            "assets/Biber.jpg",
+            "assets/Biber_Bravo.jpg"
+        ],
+        specs: { speed: "62 km/h", armament: "None (smoke grenade launchers only)", operationalRange: "450 km" },
+        inService: 1975,
+        users: ["Germany", "Ukraine", "Italy", "Denmark", "Chile", "Poland"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Tracked, with seven road wheels per side: the Leopard 1 tank's running gear.",
+            hull: "Turretless Leopard 1 hull with a support blade across the front for the bridge to rest on.",
+            armament: "Unarmed apart from smoke grenade launchers.",
+            turret: "No turret. Two 11-metre bridge halves are stacked flat on top of each other above the hull."
+        },
+        fact: "Unlike scissor bridges that unfold upwards, the Biber slides its two 11-metre halves out horizontally and joins them into a 22-metre bridge, which keeps it low and hard to spot. It can span a 20-metre gap in two to three minutes without the crew leaving the vehicle. Germany has sent Bibers to Ukraine.",
+        imageCredits: [
+            "Photo: Marco Dorow / Wikimedia Commons / Public Domain — image modified (symbols removed)",
+            "Photo: Bundeswehr-Fotos / Wikimedia Commons / CC BY 2.0 — image modified (cropped, symbols removed)"
+        ]
+    },
+    {
+        id: 391,
+        name: "Kodiak",
+        type: "Combat Engineer Vehicle",
+        origin: "Switzerland / Germany",
+        coords: [46.758, 7.628],
+        images: [
+            "assets/Kodiak.jpg",
+            "assets/Kodiak_Bravo.jpg"
+        ],
+        specs: { speed: "68 km/h", armament: "Remote weapon station (machine gun or 40mm grenade launcher)", operationalRange: "500 km" },
+        inService: 2009,
+        users: ["Switzerland", "Netherlands", "Sweden", "Singapore", "Germany"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Tracked, with seven road wheels per side: the Leopard 2 tank's running gear.",
+            hull: "Leopard 2 hull with a new boxy superstructure, split crew cabs at the front corners and a wide dozer blade or mine plough on the bow.",
+            armament: "Usually a remote weapon station with a machine gun, plus smoke grenade launchers.",
+            turret: "No turret. A long excavator arm with two joints sits in the middle of the front, between the crew cabs."
+        },
+        fact: "The Kodiak was developed for the Swiss Army from surplus Leopard 2 tanks. Its excavator arm can move up to 200 cubic metres of earth an hour, and the bucket can be swapped for other tools, such as a large grab, to clear obstacles while the crew stays under armour.",
+        imageCredits: [
+            "Photo: Rheinmetall Defence / Wikimedia Commons / CC BY-SA 4.0 — image modified (cropped, name lettering removed)",
+            "Photo: Rheinmetall Defence / Wikimedia Commons / CC BY-SA 4.0 — image modified (cropped)"
+        ]
+    },
+    {
+        id: 392,
+        name: "S-300 (SA-10 / SA-20)",
+        type: "Air Defense System",
+        origin: "Soviet Union",
+        coords: [55.7558, 37.6173],
+        images: [
+            "assets/S300.jpg",
+            "assets/S300_Bravo.jpg"
+        ],
+        specs: { speed: "Mach 6 (48N6 missile)", armament: "48N6 / 5V55 missiles, 4 per launcher", engagementRange: "Up to 195 km (S-300PMU-2)" },
+        inService: 1978,
+        users: ["Russia", "Ukraine", "Belarus", "China", "Algeria", "Armenia", "Azerbaijan", "Bulgaria", "Egypt", "Iran", "Kazakhstan", "Venezuela", "Vietnam"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Wheeled: either a big 8x8 truck (S-300PS) or a tractor unit pulling a semi-trailer (S-300PMU-2).",
+            hull: "Long launcher vehicle with a large cab at the front and the missile tubes on a hinged frame behind it.",
+            armament: "Four large, smooth missile tubes. They lie flat for travel and are raised to stand straight up for launch.",
+            turret: "No turret. The search and fire-control radars ride on separate vehicles."
+        },
+        fact: "First fielded in 1978, the S-300 is one of the most widely used long-range air defence systems in the world. Its missiles launch straight up out of their tubes and then turn towards the target, so the launcher never needs to rotate. Both Russia and Ukraine operate it, and the newer S-400 was developed from it.",
+        imageCredits: [
+            "Photo: Andrey Korchagin / Wikimedia Commons / CC BY-SA 2.0 — image modified (cropped, another vehicle and lettering removed)",
+            "Photo: George Chernilevsky / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped)"
+        ]
+    },
+    {
+        id: 393,
+        name: "NASAMS",
+        type: "Air Defense System",
+        origin: "Norway / United States",
+        coords: [59.6689, 9.6502],
+        images: [
+            "assets/NASAMS.jpg",
+            "assets/NASAMS_Bravo.jpg"
+        ],
+        specs: { speed: "Mach 4 (AMRAAM)", armament: "AIM-120 AMRAAM, AMRAAM-ER and AIM-9X, 6 per launcher", engagementRange: "25 km (AMRAAM); further with AMRAAM-ER" },
+        inService: 1994,
+        users: ["Norway", "United States", "Australia", "Chile", "Denmark", "Finland", "Hungary", "Indonesia", "Lithuania", "Netherlands", "Oman", "Qatar", "Spain", "Ukraine"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Usually a towed trailer or a truck-mounted launcher; some versions sit on light 4x4 vehicles.",
+            hull: "Low launcher platform that is levelled on stabiliser legs before firing.",
+            armament: "Six box-shaped missile canisters in two rows of three, tilted up at an angle to fire.",
+            turret: "No turret. The radar and the fire control centre are on separate vehicles."
+        },
+        fact: "NASAMS fires the same AMRAAM missiles that fighter jets carry, so an air force can share one stock of missiles between its aircraft and its ground launchers. It helps guard the airspace over Washington, D.C., and Ukraine has used it to shoot down Russian cruise missiles and drones.",
+        imageCredits: [
+            "Photo: Soldatnytt / Wikimedia Commons / CC BY 2.0 — image modified (cropped)",
+            "Photo: Outisnn / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped, flag, number plate and unit markings removed)"
+        ]
+    },
+    {
+        id: 394,
+        name: "Zoopark-1",
+        type: "Counter-Battery Radar",
+        origin: "Soviet Union",
+        coords: [54.1931, 37.6177],
+        images: [
+            "assets/Zoopark.jpg",
+            "assets/Zoopark_Bravo.jpg"
+        ],
+        specs: { speed: "61 km/h (MT-LBu chassis)", armament: "None (radar)", maximumRange: "Detects shells up to 30 km away, rockets up to 50 km" },
+        inService: 1989,
+        users: ["Russia"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Tracked, with seven road wheels per side: the MT-LBu armoured tractor chassis.",
+            hull: "Long, low, flat-sided armoured box hull with a wide grille across the roof.",
+            armament: "Unarmed.",
+            turret: "No turret. A large flat radar panel at the rear folds down for travel and swings up almost vertical to work, behind a boxy equipment housing."
+        },
+        fact: "Zoopark tracks incoming shells, mortar bombs and rockets and works out where they were fired from, so Russian guns can fire back within minutes. That makes it a top target: Ukrainian forces have destroyed more than a dozen Zoopark radars during the war.",
+        imageCredits: [
+            "Photo: Egor Zhuravlev / Wikimedia Commons / CC BY-SA 2.0 — image modified (cropped, signs removed)",
+            "Photo: Yevgeny Kel / Wikimedia Commons / CC BY 4.0 — image modified (number and sign removed)"
+        ]
+    },
+    {
+        id: 395,
+        name: "KC-135 Stratotanker",
+        type: "Tanker Aircraft",
+        origin: "United States",
+        coords: [47.4979, -122.2188],
+        images: [
+            "assets/KC135.jpg",
+            "assets/KC135_Bravo.jpg"
+        ],
+        specs: { speed: "933 km/h", armament: "None (flying-boom refuelling)", range: "2,400 km (carrying 68 t of fuel to give away)" },
+        inService: 1957,
+        users: ["United States", "Turkey", "Chile"],
+        status: "Active",
+        recognitionFeatures: {
+            wings: "Swept, low-mounted wings with four engines hung in separate pods underneath.",
+            engine: "Four engines; the KC-135R has large, round CFM56 turbofans.",
+            fuselage: "Slim airliner-style fuselage with very few windows, and a long refuelling boom folded under the tail.",
+            tail: "Tall swept fin, often with a thin radio probe sticking forward from its tip."
+        },
+        fact: "The KC-135 has been refuelling aircraft in mid-air since 1957, and around 375 still serve with the US Air Force, so many are now over 60 years old. A boom operator lying at the back of the plane steers a telescopic boom into a socket on the receiving aircraft.",
+        imageCredits: [
+            "Photo: Airwolfhound / Wikimedia Commons / CC BY-SA 2.0 — image modified (cropped, flag and registration removed)",
+            "Photo: Ronnie Macdonald / Wikimedia Commons / CC BY 2.0 — image modified (cropped, markings removed)"
+        ]
+    },
+    {
+        id: 396,
+        name: "Kilo-class submarine",
+        type: "Naval Vessel",
+        origin: "Soviet Union",
+        coords: [59.9175, 30.2775],
+        images: [
+            "assets/Kilo.jpg",
+            "assets/Kilo_Bravo.jpg"
+        ],
+        specs: { speed: "20 knots (submerged)", armament: "6x 533mm torpedo tubes; Kalibr cruise missiles (Improved Kilo)", endurance: "45 days" },
+        inService: 1980,
+        users: ["Russia", "China", "India", "Iran", "Algeria", "Vietnam", "Myanmar", "Poland"],
+        status: "Active",
+        recognitionFeatures: {
+            size: "Medium-sized diesel-electric attack submarine, about 73 m long.",
+            masts: "Periscopes and masts that retract into the top of the sail.",
+            armament: "Six torpedo tubes in the bow. Improved Kilos can also fire Kalibr cruise missiles through them.",
+            superstructure: "Tall, long, flat-topped sail set forward of the middle of the hull.",
+            hull: "Fat, rounded hull with a broad, blunt bow and a long flat deck."
+        },
+        fact: "About 75 Kilos have been built since 1980, making it one of the most widely exported submarines. Russia's Improved Kilos have fired Kalibr cruise missiles at targets in Syria and Ukraine, and in September 2023 a Ukrainian Storm Shadow strike badly damaged the Rostov-on-Don in dry dock in Sevastopol.",
+        imageCredits: [
+            "Photo: LA(Phot) Guy Pool / UK Ministry of Defence / OGL v1.0 — image modified (cropped)",
+            "Photo: Łukasz Golowanow / Wikimedia Commons / Attribution — image modified (cropped, flag and markings removed)"
+        ]
+    },
+    {
+        id: 397,
+        name: "Scud-B (R-17 Elbrus)",
+        type: "Tactical Ballistic Missile",
+        origin: "Soviet Union",
+        coords: [57.05, 54],
+        images: [
+            "assets/Scud.jpg",
+            "assets/Scud_Bravo.jpg"
+        ],
+        specs: { speed: "Mach 5", armament: "High-explosive, cluster, chemical or nuclear warhead", maximumRange: "300 km" },
+        inService: 1962,
+        users: ["North Korea", "Armenia", "Egypt", "Turkmenistan", "Vietnam"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Carried on a large 8x8 MAZ-543 truck with the cab split into two halves either side of the missile's nose.",
+            hull: "Long launcher truck with the missile lying along its back on a hinged frame.",
+            armament: "One long, slim, pointed missile with four small fins at the base. It is raised to stand upright before launch.",
+            turret: "No turret. The erector arm lifts the missile from horizontal to vertical."
+        },
+        fact: "Scud is the NATO name for a family of Soviet ballistic missiles, and the Scud-B was copied or adapted by North Korea, Iraq and Iran. In the 1991 Gulf War Iraq fired 88 Scud-type missiles: 46 at Saudi Arabia and 42 at Israel, and coalition aircraft spent weeks hunting the hidden launchers.",
+        imageCredits: [
+            "Photo: U.S. Navy / Petty Officer 1st Class Stephen Batiz / Public Domain",
+            "Photo: Davric / Wikimedia Commons / Public Domain — image modified (cropped, flags and markings removed)"
+        ]
+    },
+    {
+        id: 398,
+        name: "Kalibr (3M-14)",
+        type: "Cruise Missile",
+        origin: "Russia",
+        coords: [56.8389, 60.6057],
+        images: [
+            "assets/Kalibr.jpg",
+            "assets/Kalibr_Bravo.jpg"
+        ],
+        specs: { speed: "Mach 0.8", armament: "400–500 kg warhead", maximumRange: "1,500–2,500 km (estimated)" },
+        inService: 1994,
+        users: ["Russia", "India", "China", "Vietnam", "Algeria"],
+        status: "Active",
+        recognitionFeatures: {
+            body: "Long, slim, round body with a blunt rounded nose and evenly spaced bands around it.",
+            wings: "Two thin, straight wings that flip out from the middle of the body, plus small folding tail fins.",
+            seeker: "Smooth radome nose cone, often a different colour from the body.",
+            propulsion: "Small turbojet engine at the rear; a rocket booster on the back gets it out of its launch tube."
+        },
+        fact: "Kalibr can be launched from warships, submarines and even shipping containers. Russia first used the land-attack version in combat in October 2015, when ships in the Caspian Sea fired 26 missiles at targets in Syria, and it has fired many more at Ukraine since 2022.",
+        imageCredits: [
+            "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0 — image modified (cropped, another missile and lettering removed)",
+            "Photo: Allocer / Wikimedia Commons / CC BY-SA 3.0 — 1:10 scale model; image modified (cropped, lettering removed)"
+        ]
+    },
+    {
+        id: 399,
+        name: "Harpoon",
+        type: "Anti-Ship Missile",
+        origin: "United States",
+        coords: [38.627, -90.1994],
+        images: [
+            "assets/Harpoon.jpg",
+            "assets/Harpoon_Bravo.jpg"
+        ],
+        specs: { speed: "864 km/h (high subsonic)", armament: "221 kg HE warhead", maximumRange: "Over 120 km (ship-launched)" },
+        inService: 1977,
+        users: ["United States", "United Kingdom", "Australia", "Belgium", "Brazil", "Canada", "Chile", "Denmark", "Egypt", "Germany", "Greece", "India", "Indonesia", "Iran", "Israel", "Japan", "Malaysia", "Mexico", "Morocco", "Netherlands", "Pakistan", "Poland", "Portugal", "Qatar", "Saudi Arabia", "Singapore", "South Korea", "Spain", "Taiwan", "Thailand", "Turkey", "United Arab Emirates", "Ukraine"],
+        status: "Active",
+        recognitionFeatures: {
+            body: "Straight, slim cylinder with a rounded nose; ship and submarine versions have a rocket booster on the back.",
+            wings: "Four swept wings in an X shape around the middle, and four smaller control fins at the tail.",
+            seeker: "Active radar seeker under a smooth, rounded nose.",
+            propulsion: "Small turbojet with an air intake under the body; it skims just above the waves."
+        },
+        fact: "The Harpoon is the most widely used Western anti-ship missile, with more than 7,500 built. It flies just above the sea to stay under enemy radar, and in June 2022 Ukraine said it sank the Russian navy tug Spasatel Vasily Bekh, weeks after Denmark and the Netherlands sent it Harpoons.",
+        imageCredits: [
+            "Photo: U.S. Marine Corps / Sgt. Akeel Austin / Public Domain — image modified (cropped, lettering removed)",
+            "Photo: U.S. Navy / MC3 Kevin V. Cunningham / Public Domain — image modified (cropped, another ship removed)"
+        ]
     }
 ];

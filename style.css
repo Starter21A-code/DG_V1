@@ -7790,10 +7790,28 @@ body {
     box-shadow: none;
 }
 
-.btn.ops-option.ops-secondary {
-    border-color: rgba(0, 255, 136, 0.5);
-    color: var(--accent-color);
+/* Special Ops game icons: in the menu and above each game's screens */
+.ops-option .option-icon { flex-shrink: 0; }
+.ops-option .option-icon img { display: block; width: 38px; height: 38px; }
+.ops-heading-icon { display: block; width: 60px; height: 60px; margin: 0 auto 0.4rem; }
+@media (max-height: 600px) { .ops-heading-icon { display: none; } }
+
+/* A game with its leaderboard button to the right */
+.ops-row { display: flex; gap: 0.5rem; }
+.ops-row .btn.ops-option { flex: 1; min-width: 0; }
+.btn.ops-lb-btn {
+    flex: 0 0 3.4rem;
+    margin: 0;
+    padding: 0;
+    border: 1px solid rgba(0, 255, 136, 0.5);
+    border-radius: 10px;
+    background: rgba(0, 255, 136, 0.06);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
 }
+.ops-lb-btn img { width: 32px; height: 32px; }
+.btn.ops-lb-btn:hover { border-color: var(--accent-color); background: rgba(0, 255, 136, 0.15); }
 
 .btn.ops-option:disabled {
     cursor: default;
@@ -7962,7 +7980,10 @@ button.duel-row:hover, button.duel-row:focus-visible { background: rgba(0, 255, 
 .duel-ranked { margin-bottom: 1rem; text-align: center; }
 .duel-unranked-label { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.4rem; font-weight: 600; cursor: pointer; }
 .duel-unranked-label input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--accent-color); }
-.duel-ratings { display: flex; justify-content: center; gap: 1.5rem; margin: 0.5rem 0 0.25rem; color: var(--text-secondary); font-size: 0.8rem; }
+.duel-ratings { display: flex; justify-content: center; align-items: baseline; gap: 1.5rem; width: 100%; margin: 0.5rem 0 0.25rem; padding: 0.4rem 0; border: 0; background: none; color: var(--text-secondary); font: inherit; font-size: 0.8rem; cursor: pointer; }
+.pp-ratings { margin: 0 0 1rem; text-align: center; font-size: 0.85rem; color: var(--text-secondary); }
+.pp-ratings span { white-space: nowrap; }
+.pp-ratings strong { color: var(--accent-color); }
 .duel-ratings strong { color: var(--accent-color); font-size: 1rem; }
 .duel-rating-change { margin: 0.5rem 0 0; font-size: 0.85rem; text-align: center; }
 .duel-inline-detail { padding: 0 0.25rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); } .duel-inline-detail .duel-table { margin-top: 0.25rem; }
@@ -8662,6 +8683,13 @@ button.duel-row:hover, button.duel-row:focus-visible { background: rgba(0, 255, 
 .blb-intel { font-size: 0.6rem; letter-spacing: 1px; }
 .blb-days { font-size: 0.72rem; color: rgba(255, 255, 255, 0.6); }
 @media (max-width: 420px) { .blb-intel { display: none; } }
+/* Ranked Duel leaderboard rows: record between the name and the rating */
+#rlb-list .lb-entry { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr) auto 3.2rem; align-items: center; gap: 0.5rem; }
+#rlb-list .lb-callsign { min-width: 0; justify-content: flex-start; text-align: left; }
+#rlb-list .lb-score { text-align: right; }
+#rlb-list .rlb-placing .lb-score { opacity: 0.7; }
+#rlb-mine { display: block; text-align: center; font-size: 0.8rem; color: var(--text-secondary); }
+#rlb-mine strong { color: var(--accent-color); font-size: 0.95rem; }
 /* Battle Report: placing line, callsign prompt, buttons */
 .br-standing { min-height: 1.4rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.8); }
 .br-standing strong { color: #00ff88; font-size: 1rem; }

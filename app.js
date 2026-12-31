@@ -3116,6 +3116,7 @@ function setupBattleGuesser() {
     setupBattleLeaderboard();
     // Back-fill for earlier play, once the rest of the script has loaded
     setTimeout(() => { const prof = getProfile(); if (syncBattleHits(prof)) saveProfile(prof); }, 0);
+    document.getElementById('ops-battle-lb-btn').addEventListener('click', () => openBattleLeaderboard('today'));
     document.getElementById('ops-battle-btn')?.addEventListener('click', () => {
         if (!battlePlayedToday()) document.getElementById('daily-options-modal')?.classList.add('hidden');
         startBattleGuesser();
@@ -5946,6 +5947,7 @@ function setupDailyChallenge() {
     dailyBtn.addEventListener('click', (e) => {
         e.preventDefault();
         updateSpecialOpsStatus();
+        document.getElementById('ops-duel-lb-btn').classList.toggle('hidden', !RANKED_ENABLED);
         optionsModal.classList.remove('hidden');
     });
 
@@ -6181,7 +6183,7 @@ function updateSpecialOpsStatus() {
     const duelStatus = document.getElementById('ops-duel-status');
     if (duelStatus) duelStatus.textContent = yourMove
         ? `${yourMove} duel${yourMove === 1 ? '' : 's'} waiting for your move`
-        : 'Same targets as a squadmate, in your own time';
+        : 'Challenge any player, any time';
     document.getElementById('ops-duel-btn')?.classList.toggle('has-move', !!yourMove);
 
     const battleStatus = document.getElementById('ops-battle-status');
@@ -6194,8 +6196,8 @@ function updateSpecialOpsStatus() {
         const mins = Math.max(1, Math.ceil((next - new Date()) / 60000));
         const wait = mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`;
         battleStatus.textContent = !today ? "Today's battle is ready. Where was it fought?"
-            : today.score != null ? `Done today: ${Number(today.score).toLocaleString()} · 🏆 see the board · next in ${wait}`
-            : `Played today · 🏆 see the board · next in ${wait}`;
+            : today.score != null ? `Done today: ${Number(today.score).toLocaleString()} · next in ${wait}`
+            : `Played today · next in ${wait}`;
         document.getElementById('ops-battle-btn')?.classList.toggle('done', !!today);
     }
 
@@ -7382,6 +7384,8 @@ async function openPlayerProfile({ uid, deviceId, name }) {
     }
 
     // Squad control for other signed-in players (needs the squad list loaded)
+    const ratingsHTML = verified && uid ? await playerRatingsHTML(uid) : '';
+    if (request !== playerProfileRequest) return;
     let squadHTML = '';
     if (verified && uid && squadUid()) {
         await Promise.all([loadSquad(), loadDuels()]);
@@ -7389,7 +7393,7 @@ async function openPlayerProfile({ uid, deviceId, name }) {
     }
     if (verified && uid) squadHTML = playerCardSquadHTML(uid, data.callsign || name);
 
-    body.innerHTML = squadHTML + playerProfileHTML(data, verified);
+    body.innerHTML = squadHTML + ratingsHTML + playerProfileHTML(data, verified);
 }
 
 function playerProfileHTML(d, verified) {
@@ -8337,9 +8341,147 @@ function rankedProblem(uid, name) {
 
 // "1000?" until the rating has settled: 10 games, and not too long away
 function ratingText(r) {
-    if (!r) return '1000?';
+    return r ? `${Math.round(r.rating)}${ratingSettled(r) ? '' : '?'}` : '1000?';
+}
+
+// Matches isProvisional() in functions/glicko.js
+const RANKED_PLACEMENT_GAMES = 10;
+function ratingSettled(r) {
     const days = Math.max(0, Date.now() - duelMillis(r.lastAt)) / 86400000;
-    return `${Math.round(r.rating)}${r.games < 10 || Math.sqrt(r.rd ** 2 + 325.75 * days) > 120 ? '?' : ''}`;
+    return r.games >= RANKED_PLACEMENT_GAMES && Math.sqrt(r.rd ** 2 + 325.75 * days) <= 120;
+}
+
+// ── Ranked Duel leaderboard ──────────────────────────────────
+// One read serves both tabs: the highest ratings across the two modes, split here, so
+// no Firestore index is needed. Settled players are numbered; everyone else is listed
+// under them, since one lucky win would otherwise put a newcomer at the top.
+const RANKED_LB_FETCH = 400;
+const RANKED_LB_SHOWN = 100;
+const RANKED_LB_PLACING = 50;
+const rankedLbState = { tab: 'regular', request: 0, rows: null };
+
+function rankedBoard(rows, mode) {
+    const list = rows.filter(r => r.mode === mode).sort((a, b) => (b.rating - a.rating) || (b.games - a.games));
+    return { settled: list.filter(ratingSettled), placing: list.filter(r => !ratingSettled(r)) };
+}
+
+function rankedLbRow(r, rank, isUser) {
+    const record = `${r.won}–${r.lost}–${r.drawn}`;
+    const detail = rank ? record
+        : r.games < RANKED_PLACEMENT_GAMES ? `${r.games}/${RANKED_PLACEMENT_GAMES} duels`
+        : r.rd <= 120 ? 'away' : 'settling';
+    const label = !rank || r.beyond ? '–' : rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+    return `<div class="lb-entry${isUser ? ' lb-user-entry' : ''}${rank ? '' : ' rlb-placing'}" role="button" tabindex="0" data-profile="1" data-uid="${escapeHtml(r.uid)}" data-name="${escapeHtml(r.callsign || 'PLAYER')}">
+        <span class="lb-rank ${rank && rank <= 3 ? 'rank-' + rank : ''}">${label}</span>
+        <span class="lb-callsign">${escapeHtml(r.callsign || 'PLAYER')}${isUser ? '<span class="you-tag">YOU</span>' : ''}</span>
+        <span class="blb-days" title="${r.won} won, ${r.lost} lost, ${r.drawn} drawn">${detail}</span>
+        <span class="lb-score">${ratingText(r)}</span>
+    </div>`;
+}
+
+function renderRankedBoard() {
+    const { tab, rows } = rankedLbState;
+    const list = document.getElementById('rlb-list');
+    const mine = document.getElementById('rlb-mine');
+    if (!rows) {
+        mine.textContent = 'Win ranked duels to climb';
+        list.innerHTML = '<div class="lb-error">⚠️ Couldn\'t load ratings right now.<br>Check your connection and try again.</div>';
+        return;
+    }
+    const uid = squadUid();
+    const { settled, placing } = rankedBoard(rows, tab);
+    const own = uid && rows.find(r => r.uid === uid && r.mode === tab);
+    const left = own ? RANKED_PLACEMENT_GAMES - own.games : RANKED_PLACEMENT_GAMES;
+    mine.innerHTML = !uid ? 'Sign in and play a ranked duel to join'
+        : !own ? `You start at <strong>1000</strong>. Play ${RANKED_PLACEMENT_GAMES} ranked duels for a position`
+        : `<span>Your rating <strong>${ratingText(own)}</strong>${ratingSettled(own) ? (own.beyond ? '' : ` · ${ordinalSuffix(settled.indexOf(own) + 1)}`)
+            : left > 0 ? ` · ${left} more duel${left === 1 ? '' : 's'} for a position` : ' · play again for a position'}</span>`;
+    if (!settled.length && !placing.length) {
+        list.innerHTML = `<div class="lb-empty"><span class="lb-empty-icon">⚔️</span>No ranked ${tab === 'hard' ? 'Hard Mode' : 'Standard'} duels yet.<br>Be the first on the board!</div>`;
+        return;
+    }
+    const isUser = r => !!uid && r.uid === uid;
+    // Everyone up to the limit, then your own row if you're further down
+    const section = (entries, max, ranked) => {
+        const row = (r, i) => rankedLbRow(r, ranked ? i + 1 : 0, isUser(r));
+        const at = entries.findIndex(isUser);
+        return entries.slice(0, max).map(row).join('')
+            + (at >= max ? '<div class="lb-separator">· · ·</div>' + row(entries[at], at) : '');
+    };
+    list.innerHTML = section(settled, RANKED_LB_SHOWN, true)
+        + (placing.length ? `<div class="lb-separator">NOT PLACED YET</div>${section(placing, RANKED_LB_PLACING, false)}` : '');
+}
+
+function showRankedTab(tab) {
+    rankedLbState.tab = tab;
+    document.querySelectorAll('.rlb-tab').forEach(t => t.classList.toggle('active', t.dataset.rlbTab === tab));
+}
+
+async function openRankedLeaderboard(tab = rankedLbState.tab) {
+    showRankedTab(tab);
+    const request = ++rankedLbState.request;
+    document.getElementById('rlb-mine').textContent = 'Loading…';
+    document.getElementById('rlb-list').innerHTML = '<div class="lb-loading">' + '<div class="lb-skeleton"></div>'.repeat(5) + '</div>';
+    document.getElementById('ranked-leaderboard-modal').classList.remove('hidden');
+    let rows = null;
+    try {
+        const uid = squadUid();
+        const [snap, ...own] = await Promise.all([
+            db.collection('ratings').orderBy('rating', 'desc').limit(RANKED_LB_FETCH).get(),
+            ...(uid ? ['regular', 'hard'].map(mode => db.collection('ratings').doc(`${mode}_${uid}`).get()) : [])
+        ]);
+        rows = snap.docs.map(d => d.data());
+        // My own rating may be below the ones fetched
+        own.filter(d => d.exists).forEach(d => {
+            if (!rows.some(r => r.uid === uid && r.mode === d.data().mode)) rows.push(Object.assign(d.data(), { beyond: true }));
+        });
+    } catch (e) {
+        console.warn('[Ranked board] Fetch failed:', e);
+    }
+    if (request !== rankedLbState.request) return;
+    rankedLbState.rows = rows;
+    renderRankedBoard();
+}
+
+function closeRankedLeaderboard() {
+    document.getElementById('ranked-leaderboard-modal').classList.add('hidden');
+}
+
+function setupRankedLeaderboard() {
+    const modal = document.getElementById('ranked-leaderboard-modal');
+    document.getElementById('ops-duel-lb-btn').addEventListener('click', () => openRankedLeaderboard());
+    document.getElementById('rlb-close-btn').addEventListener('click', closeRankedLeaderboard);
+    modal.addEventListener('click', e => { if (e.target === modal) closeRankedLeaderboard(); });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && document.getElementById('player-profile-modal').classList.contains('hidden')) closeRankedLeaderboard();
+    });
+    document.querySelectorAll('.rlb-tab').forEach(t => t.addEventListener('click', () => {
+        showRankedTab(t.dataset.rlbTab);
+        if (rankedLbState.rows) renderRankedBoard();
+    }));
+    const openRow = e => {
+        const row = e.target.closest('[data-profile]');
+        if (!row) return;
+        e.preventDefault();
+        openPlayerProfile({ uid: row.dataset.uid, deviceId: '', name: row.dataset.name });
+    };
+    const list = document.getElementById('rlb-list');
+    list.addEventListener('click', openRow);
+    list.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openRow(e); });
+}
+
+// Both ratings on a player's card; nothing if they haven't played ranked
+async function playerRatingsHTML(uid) {
+    if (!RANKED_ENABLED) return '';
+    try {
+        const [regular, hard] = await Promise.all(['regular', 'hard'].map(mode => db.collection('ratings').doc(`${mode}_${uid}`).get()));
+        const parts = [[regular, 'Standard'], [hard, 'Hard Mode']].filter(([d]) => d.exists)
+            .map(([d, name]) => `<span>${name} <strong>${ratingText(d.data())}</strong></span>`);
+        return parts.length ? `<p class="pp-ratings">⚔️ Duel rating: ${parts.join(' · ')}</p>` : '';
+    } catch (e) {
+        console.warn('[Ranked] Card ratings failed:', e);
+        return '';
+    }
 }
 
 function ratingChangeText(change) {
@@ -8624,7 +8766,7 @@ function renderDuelModal() {
 
     body.innerHTML = `
         <button type="button" class="btn primary duel-wide" data-duel="new">⚔️ NEW DUEL</button>
-        ${rankedAvailable() ? `<p class="duel-ratings"><span>Standard <strong>${ratingText(duelState.ratings.regular)}</strong></span><span>Hard Mode <strong>${ratingText(duelState.ratings.hard)}</strong></span></p>` : ''}
+        ${rankedAvailable() ? `<button type="button" class="duel-ratings" data-duel="rankings" title="Ranked Duel leaderboard"><span>Standard <strong>${ratingText(duelState.ratings.regular)}</strong></span><span>Hard Mode <strong>${ratingText(duelState.ratings.hard)}</strong></span><span aria-hidden="true">🏆 ›</span></button>` : ''}
         ${yourMove.length ? `<h3 class="duel-heading">Your move <span class="sq-badge">${yourMove.length}</span></h3><div class="duel-list">${moveRows}</div>` : ''}
         ${waiting.length ? `<h3 class="duel-heading">Waiting for them</h3><div class="duel-list">${waitRows}</div>` : ''}
         ${finished.length ? `<h3 class="duel-heading">Results</h3><div class="duel-list">${doneRows}</div>` : ''}
@@ -8658,6 +8800,7 @@ function duelDetailHTML(d) {
 }
 
 function setupDuel() {
+    setupRankedLeaderboard();
     document.getElementById('ops-duel-btn')?.addEventListener('click', () => openDuelModal('home'));
     document.getElementById('ops-laststand-btn')?.addEventListener('click', () => {
         document.getElementById('daily-options-modal')?.classList.add('hidden');
@@ -8686,6 +8829,7 @@ function setupDuel() {
         if (action === 'squad') { closeDuelModal(); return openServiceRecord('squad', 'start'); }
         if (action === 'new') { duelView = 'pick'; return renderDuelModal(); }
         if (action === 'blocked') { duelView = 'blocked'; return renderDuelModal(); }
+        if (action === 'rankings') return openRankedLeaderboard();
         if (action === 'leaderboard') { closeDuelModal(); return openDailyLeaderboardOnGlobal(); }
         if (action === 'pick') {
             btn.disabled = true;
@@ -8741,6 +8885,8 @@ async function startDuelSetup(uid, name) {
     if (problem.unranked && (problem.ranked || !rankedAvailable())) return showAuthToast(problem.unranked);
     document.getElementById('daily-leaderboard-modal')?.classList.add('hidden');
     closeBattleLeaderboard();
+    closeRankedLeaderboard();
+    document.getElementById('daily-options-modal')?.classList.add('hidden'); // open under the boards
     duelState.pendingStart = { uid, name, rankedProblem: problem.ranked, unrankedProblem: problem.unranked && `Ranked only for now. ${problem.unranked}` };
     closeDuelModal();
     closePlayerProfile();

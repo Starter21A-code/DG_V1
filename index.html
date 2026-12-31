@@ -180,46 +180,48 @@
             </div>
         </div>
 
-        <!-- Special Ops menu: Daily Challenge, Last Stand, Duel, Leaderboard -->
+        <!-- Special Ops menu: each game, with its leaderboard (if it has one) to its right -->
         <div id="daily-options-modal" class="modal hidden">
             <div class="modal-content daily-options-content">
                 <h2>SPECIAL <span class="highlight">OPS</span></h2>
                 <div class="daily-option-buttons">
-                    <button id="daily-play-btn" class="btn ops-option ops-daily">
-                        <span class="option-icon" aria-hidden="true">📅</span>
-                        <span class="option-text">
-                            <span class="ops-title">DAILY CHALLENGE</span>
-                            <span class="ops-sub" id="ops-daily-status">60-second speedrun · same targets for everyone</span>
-                        </span>
-                    </button>
+                    <div class="ops-row">
+                        <button id="daily-play-btn" class="btn ops-option ops-daily">
+                            <span class="option-icon"><img src="assets/ops/daily.png" alt=""></span>
+                            <span class="option-text">
+                                <span class="ops-title">DAILY CHALLENGE</span>
+                                <span class="ops-sub" id="ops-daily-status">60-second speedrun · same targets for everyone</span>
+                            </span>
+                        </button>
+                        <button type="button" id="daily-global-leaderboard-btn" class="btn ops-lb-btn" title="Daily Challenge leaderboard" aria-label="Daily Challenge leaderboard"><img src="assets/ops/trophy.png" alt=""></button>
+                    </div>
                     <button id="ops-laststand-btn" class="btn ops-option">
-                        <span class="option-icon" aria-hidden="true">🛡️</span>
+                        <span class="option-icon"><img src="assets/ops/laststand.png" alt=""></span>
                         <span class="option-text">
                             <span class="ops-title">LAST STAND</span>
                             <span class="ops-sub" id="ops-laststand-status">Three lives. How far can you go?</span>
                         </span>
                     </button>
-                    <button id="ops-duel-btn" class="btn ops-option">
-                        <span class="option-icon" aria-hidden="true">⚔️</span>
-                        <span class="option-text">
-                            <span class="ops-title">DUEL</span>
-                            <span class="ops-sub" id="ops-duel-status">Same targets as a squadmate, in your own time</span>
-                        </span>
-                    </button>
-                    <button id="ops-battle-btn" class="btn ops-option">
-                        <span class="option-icon" aria-hidden="true">🗺️</span>
-                        <span class="option-text">
-                            <span class="ops-title">BATTLE GUESSER</span>
-                            <span class="ops-sub" id="ops-battle-status">One battle a day since 1982. Where was it fought?</span>
-                        </span>
-                    </button>
-                    <button id="daily-global-leaderboard-btn" class="btn ops-option ops-secondary">
-                        <span class="option-icon" aria-hidden="true">🏆</span>
-                        <span class="option-text">
-                            <span class="ops-title">LEADERBOARD</span>
-                            <span class="ops-sub">Daily, weekly, monthly and squad</span>
-                        </span>
-                    </button>
+                    <div class="ops-row">
+                        <button id="ops-duel-btn" class="btn ops-option">
+                            <span class="option-icon"><img src="assets/ops/duel.png" alt=""></span>
+                            <span class="option-text">
+                                <span class="ops-title">DUEL</span>
+                                <span class="ops-sub" id="ops-duel-status">Challenge any player, any time</span>
+                            </span>
+                        </button>
+                        <button type="button" id="ops-duel-lb-btn" class="btn ops-lb-btn" title="Ranked Duel leaderboard" aria-label="Ranked Duel leaderboard"><img src="assets/ops/trophy.png" alt=""></button>
+                    </div>
+                    <div class="ops-row">
+                        <button id="ops-battle-btn" class="btn ops-option">
+                            <span class="option-icon"><img src="assets/ops/battle.png" alt=""></span>
+                            <span class="option-text">
+                                <span class="ops-title">BATTLE GUESSER</span>
+                                <span class="ops-sub" id="ops-battle-status">One battle a day since 1982. Where was it fought?</span>
+                            </span>
+                        </button>
+                        <button type="button" id="ops-battle-lb-btn" class="btn ops-lb-btn" title="Battle Guesser leaderboard" aria-label="Battle Guesser leaderboard"><img src="assets/ops/trophy.png" alt=""></button>
+                    </div>
                 </div>
                 <button id="daily-options-cancel-btn" class="btn text-btn">← BACK</button>
             </div>
@@ -229,7 +231,8 @@
         <div id="duel-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="duel-title">
             <div class="modal-content duel-content">
                 <button id="duel-close-btn" class="close-btn" aria-label="Close">✕</button>
-                <h2 id="duel-title">⚔️ <span class="highlight">DUEL</span></h2>
+                <img class="ops-heading-icon" src="assets/ops/duel.png" alt="">
+                <h2 id="duel-title"><span class="highlight">DUEL</span></h2>
                 <div id="duel-body"></div>
                 <button id="duel-back-btn" class="btn text-btn">← SPECIAL OPS</button>
             </div>
@@ -350,6 +353,7 @@
         <div id="daily-leaderboard-modal" class="modal hidden">
             <div class="modal-content leaderboard-modal-content">
                 <button id="leaderboard-close-btn" class="close-btn">✕</button>
+                <img class="ops-heading-icon" src="assets/ops/daily.png" alt="">
                 <h2 id="lb-modal-title">DAILY <span class="highlight">CHALLENGE</span></h2>
 
                 <div class="lb-tab-panel" id="lb-panel-global">
@@ -390,6 +394,7 @@
         <div id="battle-leaderboard-modal" class="modal hidden">
             <div class="modal-content leaderboard-modal-content">
                 <button id="blb-close-btn" class="close-btn" aria-label="Close">✕</button>
+                <img class="ops-heading-icon" src="assets/ops/battle.png" alt="">
                 <h2>BATTLE <span class="highlight">LEADERBOARD</span></h2>
                 <div class="lb-period-tabs">
                     <button class="lb-period-tab blb-tab active" data-blb-tab="today">TODAY</button>
@@ -402,6 +407,23 @@
                 </div>
                 <div class="lb-list-container">
                     <div id="blb-list" class="lb-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ranked Duel leaderboard: one board per mode -->
+        <div id="ranked-leaderboard-modal" class="modal hidden">
+            <div class="modal-content leaderboard-modal-content">
+                <button id="rlb-close-btn" class="close-btn" aria-label="Close">✕</button>
+                <img class="ops-heading-icon" src="assets/ops/duel.png" alt="">
+                <h2>DUEL <span class="highlight">LEADERBOARD</span></h2>
+                <div class="lb-period-tabs">
+                    <button class="lb-period-tab rlb-tab active" data-rlb-tab="regular">STANDARD</button>
+                    <button class="lb-period-tab rlb-tab" data-rlb-tab="hard">HARD MODE</button>
+                </div>
+                <div class="lb-countdown" id="rlb-mine"></div>
+                <div class="lb-list-container">
+                    <div id="rlb-list" class="lb-list"></div>
                 </div>
             </div>
         </div>
@@ -550,7 +572,7 @@
                         <li><strong>Start Mission:</strong> Play 5 random rounds at your own pace, in Standard or Hard Mode</li>
                         <li><strong>Special Ops → Daily Challenge:</strong> A <strong>60-second speedrun</strong> — identify as many targets as possible before time runs out. The same target set is shared by all players each day</li>
                         <li><strong>Special Ops → Last Stand:</strong> Endless random targets with <strong>three lives</strong>. Every wrong country costs a life. See how many targets you can survive</li>
-                        <li><strong>Special Ops → Duel:</strong> Challenge a squadmate. You pick the equipment and mode, they play the same targets in their own time</li>
+                        <li><strong>Special Ops → Duel:</strong> Challenge any signed-in player. You both play the same 5 targets, and they have 3 days to answer. Duels are <strong>ranked</strong> unless you tick "Play unranked": you start at 1000 in Standard and in Hard Mode, and winning raises your rating. Play 10 ranked duels in a mode for a position on its leaderboard</li>
                         <li><strong>Special Ops → Battle Guesser:</strong> One battle a day, the same for everyone, from battles fought since 1982. Pin where it happened: the closer you are, the more you score, and a pin anywhere in the war zone turns green. Land inside the battle area itself for a <strong>500-point direct hit bonus</strong>. <strong>Request intel</strong> for a second photo and then up to three written clues, but each one lowers the most you can score. There's no replaying: come back tomorrow for the next battle.</li>
                         <li><strong>Practice Hub:</strong> Browse and study all available equipment to improve your
                             knowledge</li>
@@ -598,7 +620,7 @@
                 <button id="terms-close-btn" class="close-btn">✕</button>
                 <h2>TERMS & <span class="highlight">CONDITIONS</span></h2>
                 <div class="terms-content">
-                    <p class="terms-updated"><strong>Last Updated:</strong> 15th November 2026</p>
+                    <p class="terms-updated"><strong>Last Updated:</strong> 31st December 2026</p>
 
                     <h3>1. Introduction</h3>
                     <p>Welcome to Defence Guesser. By accessing or playing our game, you agree to be bound by these
@@ -745,6 +767,9 @@
                             have earned. Your full game history, Daily Challenge attempt records and account
                             details (email, name, photo) stay in your private profile and are <strong>never</strong> included.</li>
                     </ul>
+                    <p><strong>Ranked duels:</strong> if you play one, your callsign, rating, wins, losses and draws in that
+                        mode are shown on the public Duel leaderboard, and your ratings on your profile card. The player
+                        you duel sees your score for each round once you have both finished.</p>
                     <p>Your name, email address and profile photo are <strong>never</strong> shown on a profile card.
                         The card is identified only by your callsign. If you do not want a profile card, do not post
                         scores to the leaderboard. To have your public profile summary or posted scores removed, see
@@ -847,7 +872,7 @@
                     <p><strong>Cloud leaderboard and profile data (Firebase):</strong></p>
                     <ul>
                         <li><strong>Right to Access / Erasure:</strong> To request a copy of, or the deletion of, any
-                            leaderboard entries you have submitted or your public profile summary, email
+                            leaderboard entries you have submitted, your duels and ratings, or your public profile summary, email
                             <a href="mailto:defenceguesser@gmail.com">defenceguesser@gmail.com</a> with the callsign(s)
                             and approximate date(s) of submission (and, if signed in, the email address on your account). We
                             will action verified requests within 30 days. Once your posted scores are removed, a guest

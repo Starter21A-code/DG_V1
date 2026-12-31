@@ -104,6 +104,8 @@ service cloud.firestore {
         && request.resource.data.from == request.auth.uid
         && request.resource.data.to is string
         && request.resource.data.to != request.auth.uid
+        // Not to someone who has blocked them (duelBlocks, below)
+        && !exists(/databases/$(database)/documents/duelBlocks/$(request.resource.data.to + '_' + request.auth.uid))
         && request.resource.data.status == 'pending'
         && request.resource.data.members is list
         && request.resource.data.members.size() == 2
@@ -130,9 +132,80 @@ service cloud.firestore {
       return v is int && v >= 0 && v <= 50000;
     }
 
-    // One duel between two squadmates. The challenger creates it with their
-    // score; only the opponent can answer (or decline) it, and only before it
-    // expires. Only the two players can read it; either can delete it.
+    function areSquadmates(pair) {
+      return exists(/databases/$(database)/documents/squadLinks/$(pair))
+        && get(/databases/$(database)/documents/squadLinks/$(pair)).data.status == 'accepted';
+    }
+
+    // Signed-in players have a public profile (guests can't create one), and
+    // take duels from anyone unless they have chosen "Squad only"
+    function takesDuelsFromAnyone(uid) {
+      return exists(/databases/$(database)/documents/publicProfiles/$(uid))
+        && (!exists(/databases/$(database)/documents/duelSettings/$(uid))
+            || get(/databases/$(database)/documents/duelSettings/$(uid)).data.accept == 'anyone');
+    }
+
+    // The two callsigns shown on a duel, keyed by the two players' uids
+    function validDuelNames(names, from, to) {
+      return names is map
+        && names.keys().hasOnly([from, to])
+        && names.get(from, '') is string && names.get(from, '').size() <= 32
+        && names.get(to, '') is string && names.get(to, '').size() <= 32;
+    }
+
+    // Who can duel this player: 'anyone' (also when there is no doc) or 'squad'.
+    // Other players read it so they know before playing their five targets.
+    match /duelSettings/{uid} {
+      allow get: if isMember();
+      allow create, update: if isMember()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['accept', 'updatedAt'])
+        && request.resource.data.accept in ['anyone', 'squad']
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isMember() && request.auth.uid == uid;
+    }
+
+    // One doc per block, named blocker_blocked. Both can check it (so nobody
+    // plays a duel that can't be sent); only the blocker can list or change it.
+    match /duelBlocks/{blockId} {
+      allow get: if isMember() && request.auth.uid in blockId.split('_');
+      allow list: if isMember() && resource.data.by == request.auth.uid;
+      allow create: if isMember()
+        && request.resource.data.keys().hasOnly(['by', 'who', 'name', 'createdAt'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.who is string
+        && request.resource.data.who != request.auth.uid
+        && blockId == request.auth.uid + '_' + request.resource.data.who
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 32
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isMember() && resource.data.by == request.auth.uid;
+    }
+
+    // The latest duel between two players who aren't squadmates, named by their
+    // pair id. It can only move on once that duel is finished, expired or gone,
+    // which keeps it to one open duel at a time.
+    match /duelSlots/{pair} {
+      function slotIsFree(duelId) {
+        return !exists(/databases/$(database)/documents/duels/$(duelId))
+          || get(/databases/$(database)/documents/duels/$(duelId)).data.status != 'waiting'
+          || get(/databases/$(database)/documents/duels/$(duelId)).data.expiresAt < request.time;
+      }
+      allow get: if isMember() && request.auth.uid in pair.split('_');
+      allow create, update: if isMember()
+        && request.auth.uid in pair.split('_')
+        && request.resource.data.keys().hasOnly(['duel'])
+        && request.resource.data.duel is string
+        && (resource == null || slotIsFree(resource.data.duel))
+        && getAfter(/databases/$(database)/documents/duels/$(request.resource.data.duel)).data.from == request.auth.uid
+        && getAfter(/databases/$(database)/documents/duels/$(request.resource.data.duel)).data.pair == pair;
+      allow delete: if false;
+    }
+
+    // One duel between two signed-in players. The challenger creates it with
+    // their score; only the opponent can answer (or decline) it, and only before
+    // it expires. Only the two players can read it; either can delete it.
     match /duels/{duelId} {
       allow read: if isMember() && request.auth.uid in resource.data.members;
 
@@ -149,16 +222,18 @@ service cloud.firestore {
              && request.resource.data.pair == request.auth.uid + '_' + request.resource.data.to)
             || (request.resource.data.to < request.auth.uid
              && request.resource.data.pair == request.resource.data.to + '_' + request.auth.uid))
-        // Squadmates only
-        && get(/databases/$(database)/documents/squadLinks/$(request.resource.data.pair)).data.status == 'accepted'
+        && !exists(/databases/$(database)/documents/duelBlocks/$(request.resource.data.to + '_' + request.auth.uid))
+        // Squadmates, or anyone who takes duels from anyone (one open duel at a time)
+        && (areSquadmates(request.resource.data.pair)
+            || (takesDuelsFromAnyone(request.resource.data.to)
+                && getAfter(/databases/$(database)/documents/duelSlots/$(request.resource.data.pair)).data.duel == duelId))
         && request.resource.data.status == 'waiting'
         && request.resource.data.hard is bool
         && request.resource.data.targets is string
         && request.resource.data.targets.size() <= 35
         && request.resource.data.label is string
         && request.resource.data.label.size() <= 80
-        && request.resource.data.names is map
-        && request.resource.data.names.size() <= 2
+        && validDuelNames(request.resource.data.names, request.auth.uid, request.resource.data.to)
         && isDuelScore(request.resource.data.fromScore)
         && request.resource.data.fromRounds is list
         && request.resource.data.fromRounds.size() <= 5
@@ -179,8 +254,7 @@ service cloud.firestore {
             && isDuelScore(request.resource.data.toScore)
             && request.resource.data.toRounds is list
             && request.resource.data.toRounds.size() <= 5
-            && request.resource.data.names is map
-            && request.resource.data.names.size() <= 2)
+            && validDuelNames(request.resource.data.names, resource.data.from, resource.data.to))
           ||
           // Decline
           (request.resource.data.status == 'declined'
@@ -188,6 +262,21 @@ service cloud.firestore {
         );
 
       allow delete: if isMember() && request.auth.uid in resource.data.members;
+    }
+
+    // ── Ranked duels ───────────────────────────────────────
+    // Written only by the Cloud Functions, so ratings and scores can't be changed
+    // from a player's device. A duel holds no scores until both have played; the
+    // rounds themselves (its "runs") can't be read by anyone.
+    match /rankedDuels/{duelId} {
+      allow read: if isMember() && request.auth.uid in resource.data.members;
+      allow write: if false;
+    }
+
+    // Ratings are public, like the leaderboards
+    match /ratings/{ratingId} {
+      allow read: if true;
+      allow write: if false;
     }
 
     // ── Battle Guesser ─────────────────────────────────────

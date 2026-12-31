@@ -33,7 +33,7 @@
 
 <body>
     <h1>Privacy Policy & Data Deletion for Defence Guesser</h1>
-    <p><strong>Effective Date:</strong> 15 November 2026</p>
+    <p><strong>Effective Date:</strong> 31 December 2026</p>
 
     <h2>Overview</h2>
     <p>Defence Guesser ("we", "our", or "us") operates the Defence Guesser application (the "App"). This page informs
@@ -70,6 +70,23 @@
     <p>Your name, email address, profile photo and full game history are <strong>never</strong> shown on a profile
         card. If you do not want a profile card, do not post scores to the leaderboard.</p>
 
+    <h2>Duels & Squads (Signed-In Players)</h2>
+    <p>By default, any signed-in player can challenge you to a duel from your profile card. You can change this to your
+        squad only in Special Ops → Duel → Who can duel me, and you can block individual players.</p>
+    <ul>
+        <li><strong>Duels:</strong> we store both players' callsigns and account IDs, the targets, the scores for each
+            round and the dates. Only the two players can see a duel.</li>
+        <li><strong>Ranked duels:</strong> we also store your rating, wins, losses and draws for each mode with your callsign
+            and account ID. These ratings are public. Your opponent can see your result, round scores and rating change once
+            you have both finished.</li>
+        <li><strong>Squads:</strong> we store which accounts are linked and the callsigns used. Only the two linked players
+            can see each link.</li>
+        <li><strong>Who can duel you:</strong> signed-in players' apps can check this setting before sending a challenge.</li>
+        <li><strong>Blocked players:</strong> only you can see your list. A blocked player's app can check whether they are
+            blocked, so that it can stop them challenging you.</li>
+    </ul>
+    <p>Your name and email address are never shared with the players you duel or add to your squad.</p>
+
     <h2>Signing In (Google or Email Link) & Firebase Authentication</h2>
     <p>Signing in is optional. If you choose to sign in:</p>
     <ul>
@@ -89,7 +106,7 @@
             <li>Use the subject line: <strong>Account / Data Deletion Request</strong></li>
             <li>Include the email address on your account and/or your leaderboard callsign(s) and approximate date(s) of submission.</li>
         </ol>
-        <p>We will permanently delete your Firebase account, profile data (including your public profile summary), posted leaderboard scores, and any synced game progress within 30 days of receiving your request. Once your posted scores are removed, a guest profile card can no longer be built from them.</p>
+        <p>We will permanently delete your Firebase account, profile data (including your public profile summary), posted leaderboard scores, duels, ranked ratings, squad links, duel settings and blocks, and any synced game progress within 30 days of receiving your request. Once your posted scores are removed, a guest profile card can no longer be built from them.</p>
         <p>You can also ask us to delete only your leaderboard scores and public profile summary while keeping your account.</p>
         <p><strong>What's kept:</strong> nothing linked to you. Anonymous Google Analytics statistics (only collected if you accepted analytics cookies) cannot be linked to your account, so they are not deleted on request; Google keeps them for no more than 14 months.</p>
         <p>You may also revoke Defence Guesser's access to your Google account at any time via your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a> page.</p>
@@ -111,7 +128,7 @@
         <li><strong>Leaflet</strong> – Interactive map library</li>
         <li><strong>CartoDB</strong> – Map tile provider</li>
         <li><strong>Google Fonts</strong> – Typography</li>
-        <li><strong>Google Firebase (Cloud Firestore & Authentication)</strong> – Cloud database (leaderboard, player profiles) and account authentication (anonymous, Google and email link). We do not enable Firebase Analytics.</li>
+        <li><strong>Google Firebase (Cloud Firestore, Cloud Functions & Authentication)</strong> – Cloud database (leaderboard, player profiles), ranked duel scoring and account authentication (anonymous, Google and email link). We do not enable Firebase Analytics.</li>
         <li><strong>Google Analytics</strong> – Anonymous usage statistics (see "Analytics & Cookies" below)</li>
     </ul>
 

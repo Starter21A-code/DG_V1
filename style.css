@@ -7947,6 +7947,24 @@ button.duel-row:hover, button.duel-row:focus-visible { background: rgba(0, 255, 
 .btn.ops-option.has-move .ops-sub { color: #ff8a8a; opacity: 1; }
 
 .pp-squad { flex-wrap: wrap; }
+.duel-settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+.duel-settings .game-filter-select { width: auto; margin-left: auto; }
+.duel-ranked { margin-bottom: 1rem; text-align: center; }
+.duel-unranked-label { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.4rem; font-weight: 600; cursor: pointer; }
+.duel-unranked-label input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--accent-color); }
+.duel-ratings { display: flex; justify-content: center; gap: 1.5rem; margin: 0.5rem 0 0.25rem; color: var(--text-secondary); font-size: 0.8rem; }
+.duel-ratings strong { color: var(--accent-color); font-size: 1rem; }
+.duel-rating-change { margin: 0.5rem 0 0; font-size: 0.85rem; text-align: center; }
 .duel-inline-detail { padding: 0 0.25rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); } .duel-inline-detail .duel-table { margin-top: 0.25rem; }
 
 

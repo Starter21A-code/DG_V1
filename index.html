@@ -292,6 +292,12 @@
                     <p class="hard-mode-info">Frosted image - reveal less for more points</p>
                 </div>
 
+                <!-- Duels only: ranked unless this is ticked -->
+                <div class="duel-ranked hidden" id="duel-ranked">
+                    <label class="duel-unranked-label"><input type="checkbox" id="duel-unranked"> Play unranked</label>
+                    <p class="hard-mode-info" id="duel-ranked-note"></p>
+                </div>
+
                 <div class="game-options-buttons">
                     <button id="game-begin-btn" class="btn primary">BEGIN</button>
                     <button id="game-options-cancel-btn" class="btn text-btn">← BACK</button>
@@ -1212,7 +1218,7 @@
         <div id="quit-modal" class="modal quit-modal hidden">
             <div class="modal-content quit-modal-content">
                 <h2>ABORT <span class="highlight">MISSION</span>?</h2>
-                <p>Are you sure you wish to quit? All progress will be lost.</p>
+                <p id="quit-text">Are you sure you wish to quit? All progress will be lost.</p>
                 <div class="modal-buttons">
                     <button id="quit-confirm-btn" class="btn secondary quit-confirm">QUIT</button>
                     <button id="quit-cancel-btn" class="btn primary">CONTINUE PLAYING</button>
@@ -1565,6 +1571,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-functions-compat.js"></script>
     <script src="firebase-config.js"></script>
 
     <script src="assets/geo-data.js"></script>

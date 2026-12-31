@@ -803,6 +803,9 @@ function setupQuitGame() {
 function showQuitModal() {
     const quitModal = document.getElementById('quit-modal');
     if (quitModal) {
+        document.getElementById('quit-text').textContent = state.ranked
+            ? `This is a ranked duel. You have ${rankedMinutesLeft(state.ranked.deadline)} to come back from the Duel menu. After that, rounds you haven't played score 0.`
+            : 'Are you sure you wish to quit? All progress will be lost.';
         quitModal.classList.remove('hidden');
     }
 }
@@ -832,6 +835,8 @@ function quitGame() {
     state.bonusSubmitted = false;
     state.roundResults = [];
     state.currentRoundResult = null;
+
+    state.ranked = null; // still open on the server until its time runs out
 
     hideEquipmentPopup();
     dom.equipmentThumbnail.classList.add('hidden');
@@ -2027,12 +2032,17 @@ function showGameOptionsModal(opts = {}) {
         ? `vs ${opts.duelName}. They'll get the same targets and mode.`
         : 'Customize your game filters';
     if (begin) begin.textContent = opts.duelName ? 'BEGIN DUEL' : 'BEGIN';
+    const unranked = document.getElementById('duel-unranked');
+    const { rankedProblem, unrankedProblem } = (opts.duelName && duelState.pendingStart) || {};
+    unranked.checked = !!rankedProblem;
+    unranked.disabled = !!(rankedProblem || unrankedProblem);
     // Reset filters to default (all countries, all equipment-type categories on)
     document.getElementById('game-origin-filter').value = 'all';
     gameFilters.origin = 'all';
     gameFilters.categories = GAME_CATEGORIES.map(c => c.key);
     renderGameTypeChips();
     updateGameTypeState();
+    updateDuelRanked();
 
     // Reset the equipment accordion to collapsed
     const body = document.getElementById('game-type-body');
@@ -2044,6 +2054,26 @@ function showGameOptionsModal(opts = {}) {
     }
 
     modal.classList.remove('hidden');
+}
+
+// Whether the options sheet is set up for a ranked duel
+function isRankedChosen() {
+    return !!duelState.pendingStart && rankedAvailable() && !document.getElementById('duel-unranked').checked;
+}
+
+// Ranked always uses all equipment, so the filters only show for unranked
+function updateDuelRanked() {
+    const pending = duelState.pendingStart;
+    const ranked = isRankedChosen();
+    document.getElementById('duel-ranked').classList.toggle('hidden', !pending || !rankedAvailable());
+    document.querySelector('#game-options-modal .game-options-filters').classList.toggle('hidden', ranked);
+    if (!pending) return;
+    document.getElementById('duel-ranked-note').textContent = pending.rankedProblem || pending.unrankedProblem
+        || (ranked ? 'Counts towards your rating. All equipment, and 15 minutes to finish.' : "Won't change your rating. Choose any equipment.");
+    const begin = document.getElementById('game-begin-btn');
+    begin.textContent = ranked ? 'BEGIN RANKED DUEL' : 'BEGIN DUEL';
+    if (ranked) begin.disabled = false;
+    else updateGameTypeState();
 }
 
 // Render the equipment-type chips (all enabled by default)
@@ -2091,7 +2121,9 @@ function hideGameOptionsModal() {
 
 function setupGameOptionsModal() {
     // Begin button - start game with filters
+    document.getElementById('duel-unranked').addEventListener('change', updateDuelRanked);
     document.getElementById('game-begin-btn').addEventListener('click', () => {
+        if (isRankedChosen()) return beginRankedDuel();
         gameFilters.origin = document.getElementById('game-origin-filter').value;
         gameFilters.categories = getSelectedGameCategories();
 
@@ -3194,7 +3226,8 @@ function startGame(isDailyMode = false, filters = null, reviewItems = null, chal
     state.isReviewMode = !!reviewItems;
     state.missedThisGame = [];
     state.challenge = challenge;
-    state.challengeReplay = !!challenge && hasPlayedTargets(challenge.items);
+    state.challengeReplay = !!challenge && !opts.ranked && hasPlayedTargets(challenge.items);
+    state.ranked = opts.ranked || null;
     state.duelOutgoing = null; // a duel is attached by its caller after this
     state.duelIncoming = null;
     state.isLastStand = !!opts.lastStand;
@@ -3233,6 +3266,7 @@ function startGame(isDailyMode = false, filters = null, reviewItems = null, chal
         state.maxRounds = challenge.items.length;
         state.gameData = challenge.items;
         markTargetsPlayed(challenge.items);
+        if (opts.savedRounds) restoreRankedRounds(opts.savedRounds);
     } else if (isDailyMode) {
         state.isHardMode = false;
         state.maxRounds = 50;
@@ -3548,6 +3582,7 @@ function submitGuess() {
         state.currentRoundResult.lifeLost = true;
         updateLivesDisplay();
     }
+    saveRankedRound(state.currentRoundResult);
 
     showRoundResult(distanceKm, points, actual, state.selectedCountry || "Unknown Territory", isCorrectCountry);
 }
@@ -3926,6 +3961,7 @@ function playGuessReveal({ actual, isCorrect, close = false, answerPin = 'answer
 }
 
 function generateBonusChoices() {
+    const shuffle = questionShuffler('name');
     const correctName = state.currentEquipment.name;
     const currentType = state.currentEquipment.type;
 
@@ -3934,13 +3970,13 @@ function generateBonusChoices() {
     const category = categoryOfType(currentType);
     const closeness = eq => eq.type === currentType ? 0
         : category && equipmentMatchesCategory(eq, category) ? 1 : 2;
-    const wrongAnswers = shuffleArray(equipmentData.filter(eq => eq.name !== correctName))
+    const wrongAnswers = shuffle(equipmentData.filter(eq => eq.name !== correctName))
         .sort((a, b) => closeness(a) - closeness(b))
         .slice(0, 3)
         .map(eq => eq.name);
 
     // Combine and shuffle all 4 options
-    const allChoices = shuffleArray([correctName, ...wrongAnswers]);
+    const allChoices = shuffle([correctName, ...wrongAnswers]);
 
     // Clear existing choices
     dom.bonus.choices.innerHTML = '';
@@ -3997,11 +4033,13 @@ function handleBonusChoice(clickedBtn, selectedName, correctName) {
     // In Hard Mode: show trivia question next. In Normal Mode: show equipment profile.
     if (state.isHardMode) {
         // Don't save round result yet — trivia may still add points
+        saveRankedRound(state.currentRoundResult, { named: true });
         state.roundTimeout = setTimeout(() => showTriviaQuestion(), 600);
     } else {
         // Save the round result now (Normal Mode — no trivia phase)
         if (state.currentRoundResult) {
             state.roundResults.push({ ...state.currentRoundResult });
+            saveRankedRound(state.currentRoundResult, { done: true });
             state.currentRoundResult = null;
         }
         showEquipmentSummary();
@@ -4013,6 +4051,7 @@ function handleBonusChoice(clickedBtn, selectedName, correctName) {
 // Build a trivia question auto-generated from equipment data fields.
 // Returns { questionText, correctAnswer, choices: [string x4] }  or null.
 function generateTriviaQuestion(equipment) {
+    const shuffle = questionShuffler('trivia');
     const pool = [];  // candidate question-builders
 
     // 1. "Which country does NOT operate this equipment?"
@@ -4056,18 +4095,17 @@ function generateTriviaQuestion(equipment) {
                 return true;
             });
             if (namedUsers.length < 1) return null;
-            const wrongAnswers = shuffleArray([...namedUsers])
+            const wrongAnswers = shuffle([...namedUsers])
                 .slice(0, 3);
 
             // Correct answer = a genuine non-user country (compared on canonical names so a
             // variant of an actual operator is never offered as the "doesn't operate" answer).
             const allUsers = new Set(equipment.users.map(canonCountry));
             const nonUsers = equipmentData
-                .flatMap(eq => eq.users || [])
-                .map(canonCountry)
-                .filter(u => !allUsers.has(u) && isRealCountry(u));
+                .flatMap(eq => (eq.users || []).map(u => ({ name: canonCountry(u), key: `${eq.name}|${u}` })))
+                .filter(u => !allUsers.has(u.name) && isRealCountry(u.name));
             if (nonUsers.length === 0) return null;
-            const correctAnswer = nonUsers[Math.floor(Math.random() * nonUsers.length)];
+            const correctAnswer = shuffle(nonUsers, u => u.key)[0].name;
 
             // Need at least 1 wrong answer to make a valid question (correct + up to 3 wrongs)
             if (wrongAnswers.length < 1) return null;
@@ -4075,7 +4113,7 @@ function generateTriviaQuestion(equipment) {
             return {
                 questionText: 'Which of these countries does NOT operate this equipment?',
                 correctAnswer,
-                choices: shuffleArray([correctAnswer, ...wrongAnswers])
+                choices: shuffle([correctAnswer, ...wrongAnswers])
             };
         });
     }
@@ -4150,7 +4188,7 @@ function generateTriviaQuestion(equipment) {
             // Greedily collect unique speed *keys* to prevent duplicate/near-duplicate buttons.
             const seenSpeeds = new Set([speedKey(correctAnswer)]);
             const others = [];
-            const speedCandidates = shuffleArray(equipmentData
+            const speedCandidates = shuffle(equipmentData
                 .filter(eq => {
                     if (eq.name === equipment.name) return false;
                     if (!eq.specs || !eq.specs.speed) return false;
@@ -4179,7 +4217,7 @@ function generateTriviaQuestion(equipment) {
             return {
                 questionText,
                 correctAnswer,
-                choices: shuffleArray([correctAnswer, ...others])
+                choices: shuffle([correctAnswer, ...others])
             };
         });
     }
@@ -4240,7 +4278,7 @@ function generateTriviaQuestion(equipment) {
 
             // Draw candidates from ALL equipment (not just same type) so there
             // is a wide pool of visually distinct options.
-            const candidates = shuffleArray(equipmentData
+            const candidates = shuffle(equipmentData
                 .filter(eq =>
                     eq.name !== equipment.name &&
                     eq.specs && eq.specs.armament &&
@@ -4265,7 +4303,7 @@ function generateTriviaQuestion(equipment) {
             return {
                 questionText: 'What is the primary armament of this equipment?',
                 correctAnswer,
-                choices: shuffleArray([correctAnswer, ...others])
+                choices: shuffle([correctAnswer, ...others])
             };
         });
     }
@@ -4279,7 +4317,7 @@ function generateTriviaQuestion(equipment) {
             // (many equipment entries can share the same service-entry year).
             const seenYears = new Set([correctAnswer]);
             const others = [];
-            const yearCandidates = shuffleArray(equipmentData
+            const yearCandidates = shuffle(equipmentData
                 .filter(eq => eq.name !== equipment.name && eq.inService && eq.inService !== correctAnswer));
             for (const eq of yearCandidates) {
                 if (others.length >= 3) break;
@@ -4292,13 +4330,13 @@ function generateTriviaQuestion(equipment) {
             return {
                 questionText: 'When did this equipment enter service?',
                 correctAnswer,
-                choices: shuffleArray([correctAnswer, ...others])
+                choices: shuffle([correctAnswer, ...others])
             };
         });
     }
 
     // Shuffle the candidate pool and return the first one that succeeds
-    const shuffledPool = shuffleArray(pool);
+    const shuffledPool = shuffle(pool, (_, i) => i);
     for (const builder of shuffledPool) {
         const result = builder();
         if (result) return result;
@@ -4312,6 +4350,7 @@ function showTriviaQuestion() {
         // No viable question — skip straight to equipment profile
         if (state.currentRoundResult) {
             state.roundResults.push({ ...state.currentRoundResult });
+            saveRankedRound(state.currentRoundResult, { done: true });
             state.currentRoundResult = null;
         }
         showEquipmentSummary();
@@ -4391,6 +4430,7 @@ function handleTriviaChoice(clickedBtn, selectedAnswer, correctAnswer) {
     // Now save the round result and show the equipment profile
     if (state.currentRoundResult) {
         state.roundResults.push({ ...state.currentRoundResult });
+        saveRankedRound(state.currentRoundResult, { done: true });
         state.currentRoundResult = null;
     }
     showEquipmentSummary();
@@ -4681,6 +4721,7 @@ function nextRound() {
     // The ID question can be skipped: the round still counts, as a missed ID
     if (state.currentRoundResult) {
         state.roundResults.push({ ...state.currentRoundResult });
+        saveRankedRound(state.currentRoundResult, { done: true });
         state.currentRoundResult = null;
     }
 
@@ -4794,6 +4835,8 @@ function getRandomQuote(rating) {
 
 function endGame() {
     playGameOverSound();
+    // The share link holds the targets and score, which a ranked opponent mustn't see
+    document.getElementById('share-bar').classList.toggle('hidden', !!state.ranked);
     if (state.isBattleMode) return endBattleGame();
     screens.gameOver.classList.remove('battle-debrief');
     document.querySelector('#game-over-screen .debrief-subtitle').textContent = 'Intelligence Assessment Complete';
@@ -5989,6 +6032,34 @@ function shuffleArray(array) {
     return shuffled;
 }
 
+// Shuffler for a round's answer choices and trivia. When the same targets can be
+// played by someone else (duels and challenge links), the order comes from the targets
+// and round, so both players get identical questions. Each item is ranked by its own
+// hash, so adding equipment between the two games rarely changes a question.
+function questionShuffler(kind) {
+    if (state.isDailyMode || state.isReviewMode || state.isLastStand || state.isBattleMode) return shuffleArray;
+    const seed = `${state.gameData.map(eq => equipmentCode(eq.name)).join('')}.${state.round}.${kind}`;
+    let use = 0; // a fresh order each time, or the right answer's position would follow from how the wrong ones were picked
+    return (array, keyOf = item => item.name || item) => {
+        const salt = `${seed}.${use++}.`;
+        return array
+            .map((item, i) => ({ item, rank: hashText(salt + keyOf(item, i)) }))
+            .sort((a, b) => a.rank - b.rank)
+            .map(entry => entry.item);
+    };
+}
+
+// FNV-1a with a final mix, so keys that differ only at the end still spread out
+function hashText(text) {
+    let hash = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+        hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
+    }
+    hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b);
+    hash = Math.imul(hash ^ (hash >>> 13), 0xc2b2ae35);
+    return (hash ^ (hash >>> 16)) >>> 0;
+}
+
 // Seeded random number generator for consistent daily equipment
 function seededRandom(seed) {
     const x = Math.sin(seed) * 10000;
@@ -6661,7 +6732,10 @@ function setupChallenge() {
 function renderChallengeResult() {
     const el = document.getElementById('challenge-result');
     el.classList.toggle('hidden', !state.challenge);
-    if (state.challenge) {
+    if (state.ranked) {
+        el.textContent = 'Saving your result…'; // finishRankedGame() writes the outcome
+        el.classList.remove('won');
+    } else if (state.challenge) {
         const rival = state.challenge.callsign || 'your friend';
         const gap = state.score - state.challenge.score;
         const verdict = gap > 0 ? `You beat ${rival} by ${gap.toLocaleString()}`
@@ -7310,7 +7384,7 @@ async function openPlayerProfile({ uid, deviceId, name }) {
     // Squad control for other signed-in players (needs the squad list loaded)
     let squadHTML = '';
     if (verified && uid && squadUid()) {
-        await loadSquad();
+        await Promise.all([loadSquad(), loadDuels()]);
         if (request !== playerProfileRequest) return;
     }
     if (verified && uid) squadHTML = playerCardSquadHTML(uid, data.callsign || name);
@@ -7356,7 +7430,7 @@ function playerProfileHTML(d, verified) {
             : `<div class="pp-note">No medals earned yet.</div>`);
     } else {
         html += `<div class="pp-note">Guest player — stats are from scores posted to the leaderboard.
-            Medals appear for players signed in with Google.</div>`;
+            Medals and duels are for signed-in players.</div>`;
     }
     return html;
 }
@@ -7538,7 +7612,7 @@ async function sendSquadRequest(otherUid, otherName) {
     } catch (e) {
         console.warn('[Squad] Request failed:', e);
         return e.code === 'permission-denied'
-            ? "Couldn't send the request. They may have already sent you one: check your requests."
+            ? "Couldn't send that player a request. If they've sent you one, it's in your requests."
             : "Couldn't send the request. Check your connection and try again.";
     }
     squadState.links.push(Object.assign({ id }, doc));
@@ -7784,11 +7858,12 @@ function setupSquad() {
         const btn = e.target.closest('[data-pp-squad]');
         if (!btn) return;
         const { ppSquad: action, uid, name } = btn.dataset;
-        if (action === 'duel') {
-            document.getElementById('daily-leaderboard-modal')?.classList.add('hidden');
-            return startDuelSetup(uid, name);
-        }
         btn.disabled = true;
+        if (action === 'duel') {
+            await startDuelSetup(uid, name);
+            btn.disabled = false;
+            return;
+        }
         let msg = null;
         if (action === 'add') msg = await sendSquadRequest(uid, name);
         if (action === 'accept') msg = await acceptSquadRequest(squadLinkWith(uid)?.id);
@@ -7796,6 +7871,11 @@ function setupSquad() {
             if (action === 'remove' && !confirm(`Remove ${name} from your squad?`)) { btn.disabled = false; return; }
             msg = await removeSquadLink(squadLinkWith(uid)?.id) || (action === 'remove' ? `${name} left your squad.` : 'Request cancelled.');
         }
+        if (action === 'block') {
+            if (!confirmDuelBlock(uid, name)) { btn.disabled = false; return; }
+            msg = await blockDuelPlayer(uid, name);
+        }
+        if (action === 'unblock') msg = await unblockDuelPlayer(uid);
         if (msg) showAuthToast(msg);
         const slot = document.getElementById('pp-squad-slot');
         if (slot) slot.outerHTML = playerCardSquadHTML(uid, name);
@@ -7809,13 +7889,16 @@ function playerCardSquadHTML(otherUid, name) {
     const attrs = `data-uid="${escapeHtml(otherUid)}" data-name="${escapeHtml(name || 'this player')}"`;
     let inner;
     if (!me) {
-        inner = `<span class="sq-muted">Sign in to add players to your squad.</span>`;
+        inner = `<span class="sq-muted">Sign in to duel players and add them to your squad.</span>`;
     } else {
         const link = squadLinkWith(otherUid);
-        if (!link) inner = `<button type="button" class="sq-btn primary" data-pp-squad="add" ${attrs}>＋ ADD TO SQUAD</button>`;
-        else if (link.status === 'accepted') inner = `<span class="sq-tag">✓ SQUADMATE</span><button type="button" class="sq-btn primary" data-pp-squad="duel" ${attrs}>⚔️ DUEL</button><button type="button" class="sr-link sq-remove" data-pp-squad="remove" ${attrs}>Remove</button>`;
-        else if (link.to === me) inner = `<button type="button" class="sq-btn primary" data-pp-squad="accept" ${attrs}>ACCEPT SQUAD REQUEST</button>`;
-        else inner = `<span class="sq-tag muted">REQUEST SENT</span><button type="button" class="sr-link sq-remove" data-pp-squad="cancel" ${attrs}>Cancel</button>`;
+        const duel = `<button type="button" class="sq-btn primary" data-pp-squad="duel" ${attrs}>⚔️ DUEL</button>`;
+        const block = duelState.accept ? `<button type="button" class="sr-link sq-remove" data-pp-squad="block" ${attrs}>Block</button>` : '';
+        if (duelBlocked(otherUid)) inner = `<span class="sq-tag muted">BLOCKED</span><button type="button" class="sr-link sq-remove" data-pp-squad="unblock" ${attrs}>Unblock</button>`;
+        else if (!link) inner = `<button type="button" class="sq-btn primary" data-pp-squad="add" ${attrs}>＋ ADD TO SQUAD</button>${duel}${block}`;
+        else if (link.status === 'accepted') inner = `<span class="sq-tag">✓ SQUADMATE</span>${duel}<button type="button" class="sr-link sq-remove" data-pp-squad="remove" ${attrs}>Remove</button>${block}`;
+        else if (link.to === me) inner = `<button type="button" class="sq-btn primary" data-pp-squad="accept" ${attrs}>ACCEPT SQUAD REQUEST</button>${duel}${block}`;
+        else inner = `<span class="sq-tag muted">REQUEST SENT</span><button type="button" class="sr-link sq-remove" data-pp-squad="cancel" ${attrs}>Cancel</button>${duel}${block}`;
     }
     return `<div class="pp-squad" id="pp-squad-slot">${inner}</div>`;
 }
@@ -7924,24 +8007,33 @@ function renderSquadLeaderboard(entries) {
 
 
 // ── Duel ─────────────────────────────────────────────────────
-// Asynchronous head-to-head with a squadmate, like a chess.com daily game:
-// the challenger picks the options (same as Start Mission), plays 5 targets and
-// sends the duel; the squadmate then has DUEL_DAYS to play the same targets.
+// Asynchronous head-to-head with any signed-in player, like a chess.com daily
+// game: the challenger picks the options (same as Start Mission), plays 5 targets
+// and sends the duel; the opponent then has DUEL_DAYS to play the same targets.
 //   duels/{autoId}  { members:[from,to], pair, from, to, names, hard, targets,
 //                     label, fromScore, fromRounds, toScore, toRounds,
 //                     status:'waiting'|'complete'|'declined', createdAt,
 //                     expiresAt, completedAt }
 // Targets use the same codes as challenge links (name hash + photo index).
+// Duels with players outside the squad also use:
+//   duelSettings/{uid}   { accept:'anyone'|'squad' }  no doc means anyone
+//   duelBlocks/{by_who}  { by, who, name, createdAt }
+//   duelSlots/{a_b}      { duel }  the pair's latest duel: only one open at a time
 
 const DUEL_DAYS = 3;
 const DUEL_MAX_SCORE = 50000; // 5 rounds × 10,000 in either mode
+const DUEL_OPEN_MAX = 5;      // unanswered duels to players outside the squad
 
 const duelState = {
     loaded: false,
     loading: null,
     error: null,       // 'rules' | 'network' | null
     duels: [],
-    pendingStart: null // { uid, name }: options chosen, game not yet begun
+    accept: null,      // who can duel me: 'anyone' | 'squad' | null (not known)
+    blocks: [],        // duelBlocks docs made by this player
+    rankedReady: false, // the ranked collections could be read
+    ratings: {},       // my ratings docs: { regular, hard }
+    pendingStart: null // { uid, name, rankedProblem, unrankedProblem }: options chosen, game not yet begun
 };
 
 function duelMillis(ts) {
@@ -7964,7 +8056,7 @@ function duelOtherName(d) {
 
 function duelsYourMove() {
     const me = squadUid();
-    return duelState.duels.filter(d => d.status === 'waiting' && d.to === me && !duelExpired(d));
+    return duelState.duels.filter(d => d.status === 'playing' || (d.status === 'waiting' && d.to === me && !duelExpired(d)));
 }
 
 function duelsWaitingOnThem() {
@@ -7974,8 +8066,134 @@ function duelsWaitingOnThem() {
 
 function duelsFinished() {
     return duelState.duels
-        .filter(d => d.status !== 'waiting' || duelExpired(d))
+        .filter(d => d.status !== 'playing' && (d.status !== 'waiting' || duelExpired(d)))
         .sort((a, b) => (duelMillis(b.completedAt) || duelMillis(b.expiresAt)) - (duelMillis(a.completedAt) || duelMillis(a.expiresAt)));
+}
+
+function isSquadmate(uid) {
+    return squadLinkWith(uid)?.status === 'accepted';
+}
+
+function duelBlocked(uid) {
+    return duelState.blocks.some(b => b.who === uid);
+}
+
+// People played before who aren't in the squad, most recent first
+function recentDuelOpponents() {
+    const recent = new Map();
+    duelState.duels
+        .slice()
+        .sort((a, b) => duelMillis(b.createdAt) - duelMillis(a.createdAt))
+        .forEach(d => {
+            const uid = duelOther(d);
+            if (!recent.has(uid) && !isSquadmate(uid) && !duelBlocked(uid)) recent.set(uid, duelOtherName(d));
+        });
+    return [...recent].slice(0, 8).map(([uid, name]) => ({ uid, name }));
+}
+
+// Why this player can't be duelled right now: { any, ranked, unranked }, each a
+// message or null. Checked before the options open, so nobody plays five targets for
+// a duel that can't be sent. The security rules (unranked) and the server (ranked)
+// check the same things again.
+async function duelProblems(uid, name) {
+    const any = await duelProblem(uid, name);
+    if (any) return { any };
+    return { any: null, ranked: rankedProblem(uid, name), unranked: isSquadmate(uid) ? null : openDuelProblem(uid, name) };
+}
+
+// One unranked duel at a time with each player outside the squad
+function openDuelProblem(uid, name) {
+    if (duelsYourMove().some(d => !d.ranked && d.from === uid)) return `${name} has already sent you a duel. Play that one first.`;
+    const open = duelsWaitingOnThem().filter(d => !d.ranked && !isSquadmate(d.to));
+    if (open.some(d => d.to === uid)) return `You already have a duel waiting for ${name}.`;
+    if (open.length >= DUEL_OPEN_MAX) return `You have ${DUEL_OPEN_MAX} duels waiting for players outside your squad. Try again when one is answered.`;
+    return null;
+}
+
+async function duelProblem(uid, name) {
+    await Promise.all([loadSquad(), loadDuels(true)]);
+    if (duelState.error || squadState.error) return "Couldn't check your duels. Check your connection.";
+    if (isSquadmate(uid)) return null;
+    if (duelBlocked(uid)) return `You've blocked ${name}. Unblock them to duel.`;
+    try {
+        const [pub, settings, block] = await Promise.all([
+            db.collection('publicProfiles').doc(uid).get(),
+            db.collection('duelSettings').doc(uid).get(),
+            db.collection('duelBlocks').doc(`${uid}_${squadUid()}`).get()
+        ]);
+        if (!pub.exists) return `${name} can't be challenged yet. They need to sign in first.`;
+        // Same words for both, so a block isn't announced
+        if (block.exists || (settings.exists && settings.data().accept !== 'anyone')) return `${name} isn't taking duels from players outside their squad.`;
+    } catch (e) {
+        console.warn('[Duel] Check failed:', e);
+        return squadErrorKind(e) === 'rules'
+            ? "Duels outside your squad aren't switched on yet."
+            : "Couldn't check that player. Check your connection.";
+    }
+    return null;
+}
+
+async function setDuelAccept(accept) {
+    try {
+        await db.collection('duelSettings').doc(squadUid()).set({ accept, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+        duelState.accept = accept;
+        showAuthToast(accept === 'anyone' ? 'Any signed-in player can duel you.' : 'Only your squad can duel you.');
+    } catch (e) {
+        console.warn('[Duel] Setting failed:', e);
+        showAuthToast("Couldn't save that. Check your connection.");
+    }
+    renderDuelModal();
+}
+
+function confirmDuelBlock(uid, name) {
+    return confirm(`Block ${name}? They won't be able to duel you or send you squad requests.${
+        squadLinkWith(uid) ? ' They will also leave your squad.' : ''} Any duel they've sent you will be declined.`);
+}
+
+// Blocks a player, declines their open duels and drops any squad link. Returns a message.
+async function blockDuelPlayer(uid, name) {
+    const me = squadUid();
+    const block = { by: me, who: uid, name: String(name || 'PLAYER').slice(0, 32), createdAt: firebase.firestore.FieldValue.serverTimestamp() };
+    try {
+        await db.collection('duelBlocks').doc(`${me}_${uid}`).set(block);
+    } catch (e) {
+        console.warn('[Duel] Block failed:', e);
+        return "Couldn't block them. Check your connection.";
+    }
+    duelState.blocks.push(block);
+    const declined = await Promise.all(duelsYourMove().filter(d => d.from === uid && d.status === 'waiting').map(declineDuel));
+    const link = squadLinkWith(uid);
+    const linkError = link ? await removeSquadLink(link.id) : null;
+    renderDuelModal();
+    updateSpecialOpsStatus();
+    if (declined.includes(false)) return `${name} is blocked, but their open duel couldn't be declined.`;
+    if (linkError) return `${name} is blocked, but is still in your squad. Remove them there.`;
+    return `${name} is blocked.`;
+}
+
+async function unblockDuelPlayer(uid) {
+    try {
+        await db.collection('duelBlocks').doc(`${squadUid()}_${uid}`).delete();
+    } catch (e) {
+        console.warn('[Duel] Unblock failed:', e);
+        return "Couldn't unblock them. Check your connection.";
+    }
+    duelState.blocks = duelState.blocks.filter(b => b.who !== uid);
+    renderDuelModal();
+    return 'Unblocked.';
+}
+
+async function declineDuel(d) {
+    try {
+        if (d.ranked) await callRanked('declineRankedDuel', { duelId: d.id });
+        else await db.collection('duels').doc(d.id).update({ status: 'declined', completedAt: firebase.firestore.FieldValue.serverTimestamp() });
+        d.status = 'declined';
+        d.completedAt = Date.now();
+        return true;
+    } catch (err) {
+        console.warn('[Duel] Decline failed:', err);
+        return false;
+    }
 }
 
 // My score, their score, and the outcome of a finished duel
@@ -7988,7 +8206,7 @@ function duelOutcome(d) {
     return { mine, theirs, result: mine > theirs ? 'won' : mine < theirs ? 'lost' : 'draw' };
 }
 
-// Head-to-head record against one squadmate (completed duels only)
+// Head-to-head record against one player (completed duels only)
 function duelRecord(otherUid) {
     const rec = { won: 0, lost: 0, draw: 0 };
     duelState.duels.forEach(d => {
@@ -8016,31 +8234,256 @@ function duelRecordText(rec) {
 
 function loadDuels(force = false) {
     if (!squadUid()) {
-        Object.assign(duelState, { loaded: false, duels: [], error: null });
+        Object.assign(duelState, { loaded: false, duels: [], accept: null, blocks: [], rankedReady: false, ratings: {}, error: null });
         updateSpecialOpsStatus();
         return Promise.resolve();
     }
     if (duelState.loading) return duelState.loading;
     if (duelState.loaded && !force) return Promise.resolve();
     duelState.loading = (async () => {
+        const uid = squadUid();
+        // Kept apart from the duels, so squad duels still load if these can't
+        const options = Promise.all([
+            db.collection('duelSettings').doc(uid).get(),
+            db.collection('duelBlocks').where('by', '==', uid).get()
+        ]).then(([settings, blocks]) => {
+            duelState.accept = settings.exists ? settings.data().accept : 'anyone';
+            duelState.blocks = blocks.docs.map(b => b.data());
+        }).catch(e => console.warn('[Duel] Options load failed:', e));
+        const ranked = loadRankedDuels(uid);
         try {
             const snap = await db.collection('duels').where('members', 'array-contains', squadUid()).limit(300).get();
-            duelState.duels = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+            duelState.duels = snap.docs.map(d => Object.assign({ id: d.id }, d.data())).concat(await ranked);
             duelState.loaded = true;
             duelState.error = null;
             syncDuelWins();
         } catch (e) {
             console.warn('[Duel] Load failed:', e);
             duelState.error = squadErrorKind(e);
-        } finally {
-            duelState.loading = null;
         }
+        await options;
+        duelState.loading = null;
         updateSpecialOpsStatus();
         renderDuelModal();
         renderSquadPage();
         renderServiceStats();
     })();
     return duelState.loading;
+}
+
+// ── Ranked duels ─────────────────────────────────────────────
+// Refereed by the Cloud Functions in functions/ranked.js, which pick the targets,
+// keep both scores hidden until the duel is settled and work out the ratings.
+// This side plays the game and sends each answer as it is given.
+const RANKED_ENABLED = true; // the off switch: unranked duels carry on without it
+const RANKED_REGION = 'europe-west1';
+const RANKED_REPEAT_MAX = 3; // per opponent in 7 days (the server decides)
+
+function rankedAvailable() {
+    return RANKED_ENABLED && duelState.rankedReady;
+}
+
+async function callRanked(name, data) {
+    const call = firebase.app().functions(RANKED_REGION).httpsCallable(name);
+    return (await call(data)).data;
+}
+
+// The server's own explanations are written for players; anything else is a fault
+function rankedErrorText(e) {
+    return ['functions/failed-precondition', 'functions/unauthenticated', 'functions/not-found'].includes(e.code) && / /.test(e.message)
+        ? e.message : "Ranked isn't available right now. Check your connection and try again.";
+}
+
+function equipmentCodes() {
+    return equipmentData.map(eq => equipmentCode(eq.name));
+}
+
+// Ranked duels in the same shape as unranked ones, plus my ratings. Never throws,
+// so unranked duels still load if ranked can't.
+async function loadRankedDuels(uid) {
+    if (!RANKED_ENABLED) return [];
+    try {
+        const [snap, regular, hard] = await Promise.all([
+            db.collection('rankedDuels').where('members', 'array-contains', uid).limit(300).get(),
+            db.collection('ratings').doc(`regular_${uid}`).get(),
+            db.collection('ratings').doc(`hard_${uid}`).get()
+        ]);
+        duelState.ratings = { regular: regular.exists ? regular.data() : null, hard: hard.exists ? hard.data() : null };
+        duelState.rankedReady = true;
+        return snap.docs.map(doc => {
+            const d = Object.assign({ id: doc.id }, doc.data(), { ranked: true });
+            d.hard = d.mode === 'hard';
+            const player = { first_playing: d.from, second_playing: d.to }[d.status];
+            if (player === uid) d.status = 'playing';
+            else if (player === d.from) return null; // nothing to answer until they finish
+            else if (player) Object.assign(d, { status: 'waiting', expiresAt: d.closeAt });
+            return d;
+        }).filter(Boolean);
+    } catch (e) {
+        console.warn('[Ranked] Load failed:', e);
+        duelState.rankedReady = false;
+        return [];
+    }
+}
+
+// Why a ranked duel with this player would be refused, from what this device knows
+function rankedProblem(uid, name) {
+    const week = duelState.duels.filter(d => d.ranked && duelOther(d) === uid
+        && !['declined', 'expired'].includes(d.status) && !duelExpired(d) && duelMillis(d.createdAt) > Date.now() - 7 * 86400000);
+    if (week.some(d => d.status !== 'complete')) return `You already have a ranked duel open with ${name}, so this one is unranked.`;
+    if (week.length >= RANKED_REPEAT_MAX) return `You've played ${name} ranked ${RANKED_REPEAT_MAX} times in 7 days, so this one is unranked.`;
+    return null;
+}
+
+// "1000?" until the rating has settled: 10 games, and not too long away
+function ratingText(r) {
+    if (!r) return '1000?';
+    const days = Math.max(0, Date.now() - duelMillis(r.lastAt)) / 86400000;
+    return `${Math.round(r.rating)}${r.games < 10 || Math.sqrt(r.rd ** 2 + 325.75 * days) > 120 ? '?' : ''}`;
+}
+
+function ratingChangeText(change) {
+    if (!change) return '';
+    const before = Math.round(change.before), after = Math.round(change.after), gap = after - before;
+    return `${before} → ${after} (${gap > 0 ? '+' : gap < 0 ? '−' : '±'}${Math.abs(gap)})`;
+}
+
+function rankedMinutesLeft(deadline) {
+    const min = Math.max(0, Math.ceil((deadline - Date.now()) / 60000));
+    return `${min} minute${min === 1 ? '' : 's'}`;
+}
+
+// BEGIN RANKED DUEL on the options sheet: the server creates the duel and picks the targets
+async function beginRankedDuel() {
+    const pending = duelState.pendingStart;
+    const begin = document.getElementById('game-begin-btn');
+    begin.disabled = true;
+    begin.textContent = 'STARTING…';
+    let run;
+    try {
+        run = await callRanked('startRankedDuel', {
+            to: pending.uid, codes: equipmentCodes(),
+            mode: document.getElementById('hard-mode-toggle').checked ? 'hard' : 'regular'
+        });
+    } catch (e) {
+        console.warn('[Ranked] Start failed:', e);
+        showAuthToast(rankedErrorText(e));
+        updateDuelRanked();
+        return;
+    }
+    duelState.pendingStart = null;
+    hideGameOptionsModal();
+    startRankedGame(run, pending.name);
+}
+
+// Answer a ranked duel, or carry on with one that was interrupted
+async function playRankedDuel(d) {
+    let run;
+    try {
+        run = await callRanked('playRankedDuel', { duelId: d.id, codes: equipmentCodes() });
+    } catch (e) {
+        console.warn('[Ranked] Play failed:', e);
+        return showAuthToast(rankedErrorText(e));
+    }
+    if (run.over) {
+        showAuthToast(run.over.status === 'complete' ? 'That game is over. See the result below.' : `That game is over. It's now ${duelOtherName(d)}'s move.`);
+        return openDuelModal('home');
+    }
+    closeDuelModal();
+    startRankedGame(run, duelOtherName(d));
+}
+
+function startRankedGame(run, opponent) {
+    const challenge = parseChallenge(`1.${run.mode === 'hard' ? 'h' : 'n'}.0.-.${run.targets}`);
+    if (!challenge) return showAuthToast('Your game is out of date. Refresh it, then finish this duel from the Duel menu.');
+    challenge.callsign = opponent;
+    startGame(false, null, null, challenge, {
+        ranked: { duelId: run.duelId, opponent, deadline: run.deadline, unsaved: [], saving: null, result: null },
+        savedRounds: run.rounds
+    });
+}
+
+// Rounds played before an interruption. Only the points were kept, so a Hard Mode
+// location isn't counted as correct in the career stats.
+function restoreRankedRounds(rounds) {
+    state.roundResults = rounds.map((r, i) => {
+        const eq = state.gameData[i];
+        return {
+            round: i + 1, equipment: eq.name, origin: eq.origin, type: eq.type, inService: eq.inService,
+            hardMode: state.isHardMode, revealPercent: null,
+            locationCorrect: !state.isHardMode && r.location === 5000, locationPoints: r.location,
+            bonusCorrect: r.name > 0, bonusPoints: r.name,
+            triviaCorrect: r.trivia > 0, triviaPoints: r.trivia,
+            totalPoints: r.location + r.name + r.trivia
+        };
+    });
+    state.score = state.roundResults.reduce((sum, r) => sum + r.totalPoints, 0);
+    state.round = rounds.length + 1;
+}
+
+// Queue a save as each answer is given: the location shows the answer, so it has to be
+// recorded before the player could leave and try the round again.
+function saveRankedRound(r, { named = false, done = false } = {}) {
+    const game = state.ranked;
+    if (!game || !r) return;
+    game.unsaved.push({
+        round: r.round, location: r.locationPoints,
+        name: named || done ? r.bonusPoints || 0 : null,
+        trivia: done && state.isHardMode ? r.triviaPoints || 0 : null, done
+    });
+    sendRankedSaves(game);
+}
+
+// Sends queued saves in order. Resolves true when all are in.
+function sendRankedSaves(game) {
+    if (game.saving) return game.saving;
+    game.saving = (async () => {
+        let tries = 0;
+        while (game.unsaved.length) {
+            try {
+                const res = await callRanked('saveRankedRound', Object.assign({ duelId: game.duelId }, game.unsaved[0]));
+                game.unsaved.shift();
+                tries = 0;
+                if (res.score !== undefined) game.result = res;
+                if (res.late) showAuthToast('Time ran out on this ranked duel. Rounds after that score 0.');
+            } catch (e) {
+                console.warn('[Ranked] Save failed:', e);
+                if (++tries >= 3) return false;
+                await new Promise(resolve => setTimeout(resolve, 1500 * tries));
+            }
+        }
+        return true;
+    })().finally(() => { game.saving = null; });
+    return game.saving;
+}
+
+// The debrief line for a ranked duel, once every round is saved
+async function finishRankedGame(game) {
+    const el = document.getElementById('challenge-result');
+    const saved = await sendRankedSaves(game);
+    if (state.ranked !== game) return; // moved on to another game
+    if (!saved) {
+        el.innerHTML = `Couldn't save your result. You have ${rankedMinutesLeft(game.deadline)} left to try again.
+            <button type="button" class="sq-btn primary" id="ranked-retry">TRY AGAIN</button>`;
+        document.getElementById('ranked-retry').addEventListener('click', () => {
+            el.textContent = 'Saving your result…';
+            finishRankedGame(game);
+        });
+        return;
+    }
+    await loadDuels(true);
+    if (state.ranked !== game) return;
+    const d = duelState.duels.find(x => x.id === game.duelId);
+    if (d && d.status === 'complete') {
+        const { mine, theirs, result } = duelOutcome(d);
+        el.classList.toggle('won', result === 'won');
+        el.innerHTML = `${result === 'won' ? `You beat ${escapeHtml(game.opponent)} by ${fmtNum(mine - theirs)}`
+            : result === 'lost' ? `${escapeHtml(game.opponent)} wins by ${fmtNum(theirs - mine)}`
+            : `A draw with ${escapeHtml(game.opponent)}`}<span class="duel-debrief">${duelDetailHTML(d)}</span>`;
+    } else {
+        el.textContent = `⚔️ Score sent to ${game.opponent}${game.result && game.result.late ? `. Time ran out, so ${fmtNum(game.result.score)} counts` : ''}. Your rating updates when they've played.`;
+    }
+    updateSpecialOpsStatus();
 }
 
 // "Tanks, Aircraft · America & Europe" for the chosen Start Mission filters
@@ -8061,7 +8504,7 @@ function duelFilterLabel(filters) {
 }
 
 // ── The duel menu ────────────────────────────────────────────
-let duelView = 'home'; // 'home' | 'pick'
+let duelView = 'home'; // 'home' | 'pick' | 'blocked'
 
 async function openDuelModal(view = 'home') {
     duelView = view;
@@ -8082,10 +8525,10 @@ function renderDuelModal() {
     const body = document.getElementById('duel-body');
     if (!body || document.getElementById('duel-modal').classList.contains('hidden')) return;
     const back = document.getElementById('duel-back-btn');
-    if (back) back.textContent = duelView === 'pick' ? '← DUELS' : '← SPECIAL OPS';
+    if (back) back.textContent = duelView !== 'home' ? '← DUELS' : '← SPECIAL OPS';
 
     if (!squadUid()) {
-        body.innerHTML = `<p class="duel-note">Duels are played against your squadmates, so you need to be signed in.</p>
+        body.innerHTML = `<p class="duel-note">Duels are played against other signed-in players, so you need to sign in first.</p>
             <button type="button" class="btn primary duel-wide" data-duel="signin">SIGN IN</button>`;
         return;
     }
@@ -8103,20 +8546,34 @@ function renderDuelModal() {
 
     const mates = squadmates();
     if (duelView === 'pick') {
-        body.innerHTML = mates.length
-            ? `<p class="duel-note">Who are you challenging?</p>
-               <div class="duel-list">${mates.map(l => {
-                   const uid = squadOther(l);
-                   const rec = duelRecordText(duelRecord(uid));
-                   const xp = (squadState.profiles[uid] || {}).xp;
-                   return `<button type="button" class="duel-row duel-pick" data-duel="pick" data-uid="${escapeHtml(uid)}" data-name="${escapeHtml(squadName(l))}">
-                        <span class="duel-name">${rankAbbrHTML(xp)}${escapeHtml(squadName(l))}</span>
-                        <span class="duel-meta">${rec ? `You ${rec}` : 'No duels yet'}</span>
-                        <span class="duel-go">›</span>
-                    </button>`;
-               }).join('')}</div>`
-            : `<p class="duel-note">Add squadmates to duel them. Share your squad code from the Service Record.</p>
-               <button type="button" class="btn secondary duel-wide" data-duel="squad">BUILD YOUR SQUAD</button>`;
+        const pickRow = (uid, name) => {
+            const rec = duelRecordText(duelRecord(uid));
+            const xp = (squadState.profiles[uid] || {}).xp;
+            return `<button type="button" class="duel-row duel-pick" data-duel="pick" data-uid="${escapeHtml(uid)}" data-name="${escapeHtml(name)}">
+                <span class="duel-name">${rankAbbrHTML(xp)}${escapeHtml(name)}</span>
+                <span class="duel-meta">${rec ? `You ${rec}` : 'No duels yet'}</span>
+                <span class="duel-go">›</span>
+            </button>`;
+        };
+        const recent = recentDuelOpponents();
+        body.innerHTML = `
+            <p class="duel-note">Challenge a squadmate, or tap any signed-in player on the leaderboard and choose DUEL.</p>
+            <button type="button" class="btn secondary duel-wide" data-duel="leaderboard">🏆 FIND A PLAYER</button>
+            <h3 class="duel-heading">Your squad</h3>
+            ${mates.length
+                ? `<div class="duel-list">${mates.map(l => pickRow(squadOther(l), squadName(l))).join('')}</div>`
+                : `<p class="duel-note">No squadmates yet. <button type="button" class="sr-link" data-duel="squad">Build your squad ›</button></p>`}
+            ${recent.length ? `<h3 class="duel-heading">Recent opponents</h3><div class="duel-list">${recent.map(r => pickRow(r.uid, r.name)).join('')}</div>` : ''}`;
+        return;
+    }
+    if (duelView === 'blocked') {
+        body.innerHTML = duelState.blocks.length
+            ? `<h3 class="duel-heading">Blocked players</h3><div class="duel-list">${duelState.blocks.map(b => `
+                <div class="duel-row">
+                    <span class="duel-name">${escapeHtml(b.name)}</span>
+                    <span class="duel-actions"><button type="button" class="sq-btn" data-duel="unblock" data-uid="${escapeHtml(b.who)}">UNBLOCK</button></span>
+                </div>`).join('')}</div>`
+            : '<p class="duel-note">You haven\'t blocked anyone.</p>';
         return;
     }
 
@@ -8128,29 +8585,36 @@ function renderDuelModal() {
         const h = Math.max(1, Math.round(ms / 3600000));
         return h >= 24 ? `${Math.round(h / 24)}d left` : `${h}h left`;
     };
-    const mode = d => `${d.hard ? 'Hard Mode' : 'Standard'} · ${escapeHtml(d.label || 'All equipment')}`;
+    const mode = d => `${d.ranked ? '<strong>Ranked</strong> · ' : ''}${d.hard ? 'Hard Mode' : 'Standard'}${d.ranked ? '' : ` · ${escapeHtml(d.label || 'All equipment')}`}`;
+    const rated = d => d.ranked && d.fromRating ? ` · rated ${d.fromRating.rating}${d.fromRating.provisional ? '?' : ''}` : '';
 
-    const moveRows = yourMove.map(d => `
+    const moveRows = yourMove.map(d => d.status === 'playing' ? `
         <div class="duel-row">
             <span class="duel-name">${escapeHtml(duelOtherName(d))}</span>
-            <span class="duel-meta">${mode(d)} · ${timeLeft(d)}</span>
+            <span class="duel-meta">${mode(d)} · ${duelMillis(d.deadline) > Date.now() ? `${rankedMinutesLeft(duelMillis(d.deadline))} left` : 'time is up'}</span>
+            <span class="duel-actions"><button type="button" class="sq-btn primary" data-duel="play" data-id="${escapeHtml(d.id)}">${duelMillis(d.deadline) > Date.now() ? 'RESUME' : 'FINISH'}</button></span>
+        </div>` : `
+        <div class="duel-row">
+            <span class="duel-name">${escapeHtml(duelOtherName(d))}</span>
+            <span class="duel-meta">${mode(d)}${rated(d)} · ${timeLeft(d)}</span>
             <span class="duel-actions">
                 <button type="button" class="sq-btn primary" data-duel="play" data-id="${escapeHtml(d.id)}">PLAY</button>
                 <button type="button" class="sr-link duel-decline" data-duel="decline" data-id="${escapeHtml(d.id)}">Decline</button>
+                ${duelState.accept && !isSquadmate(d.from) ? `<button type="button" class="sr-link duel-decline" data-duel="block" data-uid="${escapeHtml(d.from)}" data-name="${escapeHtml(duelOtherName(d))}">Block</button>` : ''}
             </span>
         </div>`).join('');
     const waitRows = waiting.map(d => `
         <div class="duel-row">
             <span class="duel-name">${escapeHtml(duelOtherName(d))}</span>
-            <span class="duel-meta">You scored ${fmtNum(d.fromScore)} · ${timeLeft(d)}</span>
+            <span class="duel-meta">${d.ranked ? mode(d) : `You scored ${fmtNum(d.fromScore)}`} · ${timeLeft(d)}</span>
             <span class="duel-state">Their move</span>
         </div>`).join('');
     const doneRows = finished.map(d => {
         const o = duelOutcome(d);
         const label = { won: 'WON', lost: 'LOST', draw: 'DRAW', declined: 'DECLINED', expired: 'EXPIRED' }[o.result];
         const score = o.result === 'declined' || o.result === 'expired'
-            ? (typeof o.mine === 'number' ? `You ${fmtNum(o.mine)}` : 'Not played')
-            : `${fmtNum(o.mine)} – ${fmtNum(o.theirs)}`;
+            ? (typeof o.mine === 'number' ? `You ${fmtNum(o.mine)}` : d.ranked && d.from === squadUid() ? 'No rating change' : 'Not played')
+            : `${fmtNum(o.mine)} – ${fmtNum(o.theirs)}${d.ranked ? ` · ${ratingChangeText(d.ratings[squadUid()])}` : ''}`;
         return `<button type="button" class="duel-row duel-done" data-duel="detail" data-id="${escapeHtml(d.id)}">
             <span class="duel-name">${escapeHtml(duelOtherName(d))}</span>
             <span class="duel-meta">${score}</span>
@@ -8160,12 +8624,20 @@ function renderDuelModal() {
 
     body.innerHTML = `
         <button type="button" class="btn primary duel-wide" data-duel="new">⚔️ NEW DUEL</button>
+        ${rankedAvailable() ? `<p class="duel-ratings"><span>Standard <strong>${ratingText(duelState.ratings.regular)}</strong></span><span>Hard Mode <strong>${ratingText(duelState.ratings.hard)}</strong></span></p>` : ''}
         ${yourMove.length ? `<h3 class="duel-heading">Your move <span class="sq-badge">${yourMove.length}</span></h3><div class="duel-list">${moveRows}</div>` : ''}
         ${waiting.length ? `<h3 class="duel-heading">Waiting for them</h3><div class="duel-list">${waitRows}</div>` : ''}
         ${finished.length ? `<h3 class="duel-heading">Results</h3><div class="duel-list">${doneRows}</div>` : ''}
         ${!yourMove.length && !waiting.length && !finished.length
-            ? `<p class="duel-note">Challenge a squadmate: you choose the equipment and mode, play 5 targets, and they get ${DUEL_DAYS} days to beat your score on the same ones.</p>` : ''}
-`;
+            ? `<p class="duel-note">Challenge any signed-in player: you choose the equipment and mode, play 5 targets, and they get ${DUEL_DAYS} days to beat your score on the same ones.</p>` : ''}
+        ${duelState.accept ? `<div class="duel-settings">
+            <label for="duel-accept">Who can duel me</label>
+            <select id="duel-accept" class="game-filter-select">
+                <option value="anyone"${duelState.accept === 'anyone' ? ' selected' : ''}>Anyone</option>
+                <option value="squad"${duelState.accept === 'squad' ? ' selected' : ''}>Squad only</option>
+            </select>
+            ${duelState.blocks.length ? `<button type="button" class="sr-link" data-duel="blocked">Blocked players (${duelState.blocks.length}) ›</button>` : ''}
+        </div>` : ''}`;
 }
 
 // Round-by-round comparison of a finished duel
@@ -8182,7 +8654,7 @@ function duelDetailHTML(d) {
     }).join('');
     return `<table class="duel-table">
         <thead><tr><th></th><th>You</th><th>${escapeHtml(duelOtherName(d))}</th></tr></thead>
-        <tbody>${rows}</tbody></table>`;
+        <tbody>${rows}</tbody></table>${d.ranked && d.ratings ? `<p class="duel-rating-change">Your ${d.hard ? 'Hard Mode' : 'Standard'} rating: <strong>${ratingChangeText(d.ratings[me])}</strong></p>` : ''}`;
 }
 
 function setupDuel() {
@@ -8193,12 +8665,17 @@ function setupDuel() {
     });
     document.getElementById('duel-close-btn')?.addEventListener('click', closeDuelModal);
     document.getElementById('duel-back-btn')?.addEventListener('click', () => {
-        if (duelView === 'pick') { duelView = 'home'; renderDuelModal(); return; }
+        if (duelView !== 'home') { duelView = 'home'; renderDuelModal(); return; }
         closeDuelModal();
         updateSpecialOpsStatus();
         document.getElementById('daily-options-modal')?.classList.remove('hidden');
     });
     const modal = document.getElementById('duel-modal');
+    modal?.addEventListener('change', e => {
+        if (e.target.id !== 'duel-accept') return;
+        e.target.disabled = true;
+        setDuelAccept(e.target.value);
+    });
     modal?.addEventListener('click', async e => {
         if (e.target === modal) return closeDuelModal();
         const btn = e.target.closest('[data-duel]');
@@ -8208,8 +8685,29 @@ function setupDuel() {
         if (action === 'retry') return openDuelModal(duelView);
         if (action === 'squad') { closeDuelModal(); return openServiceRecord('squad', 'start'); }
         if (action === 'new') { duelView = 'pick'; return renderDuelModal(); }
-        if (action === 'pick') return startDuelSetup(btn.dataset.uid, btn.dataset.name);
-        if (action === 'play') return playDuel(btn.dataset.id);
+        if (action === 'blocked') { duelView = 'blocked'; return renderDuelModal(); }
+        if (action === 'leaderboard') { closeDuelModal(); return openDailyLeaderboardOnGlobal(); }
+        if (action === 'pick') {
+            btn.disabled = true;
+            await startDuelSetup(btn.dataset.uid, btn.dataset.name);
+            btn.disabled = false;
+            return;
+        }
+        if (action === 'block') {
+            if (!confirmDuelBlock(btn.dataset.uid, btn.dataset.name)) return;
+            btn.disabled = true;
+            return showAuthToast(await blockDuelPlayer(btn.dataset.uid, btn.dataset.name));
+        }
+        if (action === 'unblock') {
+            btn.disabled = true;
+            return showAuthToast(await unblockDuelPlayer(btn.dataset.uid));
+        }
+        if (action === 'play') {
+            btn.disabled = true;
+            await playDuel(btn.dataset.id);
+            btn.disabled = false;
+            return;
+        }
         if (action === 'detail') {
             // Round-by-round table opens under the tapped result (tap again to close)
             const d = duelState.duels.find(x => x.id === btn.dataset.id);
@@ -8228,14 +8726,7 @@ function setupDuel() {
             const d = duelState.duels.find(x => x.id === btn.dataset.id);
             if (!d || !confirm(`Decline ${duelOtherName(d)}'s duel?`)) return;
             btn.disabled = true;
-            try {
-                await db.collection('duels').doc(d.id).update({ status: 'declined', completedAt: firebase.firestore.FieldValue.serverTimestamp() });
-                d.status = 'declined';
-                d.completedAt = Date.now();
-            } catch (err) {
-                console.warn('[Duel] Decline failed:', err);
-                showAuthToast("Couldn't decline. Check your connection.");
-            }
+            if (!await declineDuel(d)) showAuthToast("Couldn't decline. Check your connection.");
             renderDuelModal();
             updateSpecialOpsStatus();
         }
@@ -8243,17 +8734,24 @@ function setupDuel() {
 }
 
 // Challenger: options first, using the Start Mission options sheet
-function startDuelSetup(uid, name) {
-    duelState.pendingStart = { uid, name };
+async function startDuelSetup(uid, name) {
+    const problem = await duelProblems(uid, name);
+    if (problem.any) return showAuthToast(problem.any);
+    // One kind being taken still leaves the other
+    if (problem.unranked && (problem.ranked || !rankedAvailable())) return showAuthToast(problem.unranked);
+    document.getElementById('daily-leaderboard-modal')?.classList.add('hidden');
+    closeBattleLeaderboard();
+    duelState.pendingStart = { uid, name, rankedProblem: problem.ranked, unrankedProblem: problem.unranked && `Ranked only for now. ${problem.unranked}` };
     closeDuelModal();
     closePlayerProfile();
     showGameOptionsModal({ duelName: name });
 }
 
-// Squadmate: play the challenger's targets
+// Opponent: play the challenger's targets
 function playDuel(id) {
     const d = duelState.duels.find(x => x.id === id);
     if (!d) return;
+    if (d.ranked) return playRankedDuel(d);
     const callsign = sanitiseCallsign(d.names && d.names[d.from]) || '-';
     const challenge = parseChallenge(`1.${d.hard ? 'h' : 'n'}.${Math.min(d.fromScore || 0, 999999)}.${callsign}.${d.targets}`);
     if (!challenge) {
@@ -8268,6 +8766,7 @@ function playDuel(id) {
 
 // Called from endGame(): send a new duel or answer one, and say so on the debrief
 async function handleDuelEnd() {
+    if (state.ranked) return finishRankedGame(state.ranked);
     const out = state.duelOutgoing, inc = state.duelIncoming;
     state.duelOutgoing = null;
     state.duelIncoming = null;
@@ -8284,7 +8783,7 @@ async function handleDuelEnd() {
         const targets = state.gameData.map((eq, i) => equipmentCode(eq.name) + (state.imagesShown[i] || 0)).join('');
         const doc = {
             members: [me, out.uid], pair, from: me, to: out.uid,
-            names: { [me]: squadCallsign(), [out.uid]: out.name },
+            names: { [me]: squadCallsign(), [out.uid]: String(out.name).slice(0, 32) },
             hard: !!state.isHardMode, targets, label: out.label || 'All equipment',
             fromScore: score, fromRounds: rounds, toScore: null, toRounds: null,
             status: 'waiting',
@@ -8292,13 +8791,16 @@ async function handleDuelEnd() {
             expiresAt: firebase.firestore.Timestamp.fromMillis(Date.now() + DUEL_DAYS * 86400000)
         };
         try {
-            const ref = await db.collection('duels').add(doc);
+            const ref = db.collection('duels').doc();
+            const batch = db.batch().set(ref, doc);
+            if (!isSquadmate(out.uid)) batch.set(db.collection('duelSlots').doc(pair), { duel: ref.id });
+            await batch.commit();
             duelState.duels.push(Object.assign({ id: ref.id }, doc, { createdAt: Date.now() }));
             el.textContent = `⚔️ Duel sent to ${out.name}. They have ${DUEL_DAYS} days to beat ${fmtNum(score)}.`;
         } catch (e) {
             console.warn('[Duel] Send failed:', e);
             el.textContent = e.code === 'permission-denied'
-                ? `Couldn't send the duel. Is ${out.name} still in your squad?`
+                ? `Couldn't send the duel. ${out.name} may have changed who can duel them.`
                 : "Couldn't send the duel. Check your connection.";
         }
         return;

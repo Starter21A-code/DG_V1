@@ -7896,7 +7896,7 @@ window.equipmentData = [
         type: "Anti-Ship Missile",
         origin: "France",
         coords: [47.081, 2.3988],
-        images: ["assets/Exocet.jpg", "assets/Exocet_Bravo.jpg"],
+        images: ["assets/Exocet.jpg", "assets/Exocet_Display.jpg"],
         specs: { speed: "Mach 0.93 (high subsonic)", armament: "165 kg HE warhead", maximumRange: "40 km (original MM38) to around 200 km (MM40 Block 3)" },
         inService: 1975,
         users: ["France", "Argentina", "Venezuela", "Georgia", "Belgium", "Brazil", "Brunei", "Bulgaria", "Cameroon", "Chile", "Colombia", "Cyprus", "Ecuador", "Egypt", "Germany", "Greece", "India", "Indonesia", "Iraq", "Kuwait", "Libya", "Malaysia", "Morocco", "Oman", "Pakistan", "Peru", "Qatar", "South Africa", "South Korea", "Thailand", "Tunisia", "Turkey", "United Arab Emirates", "United Kingdom", "Uruguay"],
@@ -7910,7 +7910,7 @@ window.equipmentData = [
         fact: "Exocet is French for flying fish, a good name for a missile that skims just above the waves. It became famous in the 1982 Falklands War, when an Exocet fired from an Argentine Super Étendard jet struck the destroyer HMS Sheffield, which later sank. It can be launched from ships, aircraft, submarines and the shore.",
         imageCredits: [
             "Photo: David Monniaux / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped, lettering removed)",
-            "Photo: Marine nationale / Licence Ouverte — image modified (cropped)"
+            "Photo: Tim Sheerman-Chase / Wikimedia Commons / CC BY 4.0 — image modified (cropped, lettering removed)"
         ]
     },
     {

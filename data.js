@@ -7889,5 +7889,236 @@ window.equipmentData = [
             "Photo: U.S. Marine Corps / Sgt. Akeel Austin / Public Domain — image modified (cropped, lettering removed)",
             "Photo: U.S. Navy / MC3 Kevin V. Cunningham / Public Domain — image modified (cropped, another ship removed)"
         ]
+    },
+    {
+        id: 400,
+        name: "Exocet",
+        type: "Anti-Ship Missile",
+        origin: "France",
+        coords: [47.081, 2.3988],
+        images: ["assets/Exocet.jpg", "assets/Exocet_Bravo.jpg"],
+        specs: { speed: "Mach 0.93 (high subsonic)", armament: "165 kg HE warhead", maximumRange: "40 km (original MM38) to around 200 km (MM40 Block 3)" },
+        inService: 1975,
+        users: ["France", "Argentina", "Venezuela", "Georgia", "Belgium", "Brazil", "Brunei", "Bulgaria", "Cameroon", "Chile", "Colombia", "Cyprus", "Ecuador", "Egypt", "Germany", "Greece", "India", "Indonesia", "Iraq", "Kuwait", "Libya", "Malaysia", "Morocco", "Oman", "Pakistan", "Peru", "Qatar", "South Africa", "South Korea", "Thailand", "Tunisia", "Turkey", "United Arab Emirates", "United Kingdom", "Uruguay"],
+        status: "Active",
+        recognitionFeatures: {
+            body: "Smooth cylinder with a pointed, rounded nose. White or grey.",
+            wings: "Four swept triangular wings around the middle, with four small fins in line behind them.",
+            seeker: "Active radar under the nose cone; no glass window or camera.",
+            propulsion: "Solid rocket motor; only the newer MM40 Block 3 has a small jet engine with air intakes."
+        },
+        fact: "Exocet is French for flying fish, a good name for a missile that skims just above the waves. It became famous in the 1982 Falklands War, when an Exocet fired from an Argentine Super Étendard jet struck the destroyer HMS Sheffield, which later sank. It can be launched from ships, aircraft, submarines and the shore.",
+        imageCredits: [
+            "Photo: David Monniaux / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped, lettering removed)",
+            "Photo: Marine nationale / Licence Ouverte — image modified (cropped)"
+        ]
+    },
+    {
+        id: 401,
+        name: "T-64",
+        type: "Main Battle Tank",
+        origin: "Soviet Union",
+        coords: [49.97, 36.29],
+        images: ["assets/T64.jpg", "assets/T64_Bravo.jpg"],
+        specs: { speed: "60 km/h", armament: "125mm 2A46 smoothbore", operationalRange: "500 km" },
+        inService: 1966,
+        users: ["Ukraine", "Russia", "Uzbekistan", "Democratic Republic of the Congo"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "Six small, thin road wheels with gaps between them. Clearly smaller than T-72 wheels.",
+            hull: "Low and compact, often covered in explosive reactive armour bricks. Exhaust at the rear.",
+            armament: "125mm smoothbore gun with a thermal sleeve. Remote-controlled machine gun on the commander's hatch.",
+            turret: "Low, rounded turret. The infrared searchlight sits to the left of the gun on most versions (to the right on a T-72)."
+        },
+        fact: "The T-64 was the tank that introduced the layout Soviet designers used for decades: composite armour, a 125mm gun and an autoloader, which cut the crew to three. It was built in Kharkiv, now in Ukraine, and unlike most Soviet tanks it was never exported while the Soviet Union existed. Around 13,000 were made, and upgraded versions were the most common tank in Ukraine's army in 2022.",
+        imageCredits: [
+            "Photo: Vitaly V. Kuzmin / vitalykuzmin.net / CC BY-SA 4.0 — image modified (cropped)",
+            "Photo: Vitalii Strutynskyi / Wikimedia Commons / CC BY-SA 2.0 — image modified (cropped)"
+        ]
+    },
+    {
+        id: 402,
+        name: "Type 45 Destroyer",
+        type: "Naval Vessel",
+        origin: "United Kingdom",
+        coords: [55.862, -4.315],
+        images: ["assets/Type45.jpg", "assets/Type45_Bravo.jpg"],
+        specs: { speed: "30+ knots", armament: "48x Sylver VLS cells (Aster 15/30), 4.5-inch gun, 2x Phalanx CIWS", operationalRange: "7,000+ nautical miles" },
+        inService: 2009,
+        users: ["United Kingdom"],
+        status: "Active",
+        recognitionFeatures: {
+            size: "Large destroyer (152m long, 21m wide), tall for its length.",
+            masts: "Very tall, tapering pyramid mast topped by a white ball, which holds the SAMPSON radar.",
+            armament: "Single 4.5-inch gun on the bow with missile cells set flush in the deck behind it.",
+            superstructure: "Smooth, slab-sided and angled to reduce its radar signature. A second large, flat black radar turns further back.",
+            hull: "Clean, sloping sides with a flight deck and hangar at the stern."
+        },
+        fact: "The Royal Navy's six Type 45s were built to defend a fleet against air attack. Their ball-topped mast holds a radar said to be able to track an object the size of a cricket ball moving at three times the speed of sound. In April 2024 HMS Diamond shot down a Houthi ballistic missile over the Gulf of Aden, the first time the Royal Navy had destroyed an enemy missile in combat since the 1991 Gulf War.",
+        imageCredits: [
+            "Photo: PO(Phot) P Punter / Royal Navy/MOD / OGL v1.0 — image modified (cropped)",
+            "Photo: LA(Phot) Dean Nixon / Royal Navy/MOD / OGL v1.0 — image modified (cropped)"
+        ]
+    },
+    {
+        id: 403,
+        name: "Eurocopter Tiger",
+        type: "Attack Helicopter",
+        origin: "France / Germany",
+        coords: [43.4393, 5.2214],
+        images: ["assets/Tiger.jpg", "assets/Tiger_Bravo.jpg"],
+        specs: { speed: "290 km/h (315 km/h without mast sight)", armament: "30mm GIAT cannon (most versions), rockets, anti-tank missiles", range: "740 km" },
+        inService: 2003,
+        users: ["France", "Germany", "Spain", "Australia"],
+        status: "Active",
+        recognitionFeatures: {
+            rotors: "Four-blade main rotor. Three-blade tail rotor. Some have a ball-shaped sight on top of the rotor mast.",
+            engine: "Two MTR390 turboshafts side by side behind the rotor mast.",
+            fuselage: "Very narrow, with two stepped cockpits and flat-paned windows. Short stub wings carry the weapons.",
+            tail: "Tail fin with a horizontal tailplane that has a small fin at each end. Fixed tail wheel."
+        },
+        fact: "The Tiger was the first all-composite helicopter developed in Europe, with a body made mostly of carbon fibre and Kevlar. France and Germany designed it to stop Soviet tanks, but it first saw combat in Afghanistan in 2009. Unusually, the pilot sits in front and the gunner behind.",
+        imageCredits: [
+            "Photo: André Gerwing / Wikimedia Commons / CC BY-SA 4.0",
+            "Photo: Uwe Brodrecht / Flickr / CC BY-SA 2.0 — image modified (cropped, symbols removed)"
+        ]
+    },
+    {
+        id: 404,
+        name: "P-8 Poseidon",
+        type: "Maritime Patrol Aircraft",
+        origin: "United States",
+        coords: [47.493, -122.205],
+        images: ["assets/P8_Poseidon.jpg", "assets/P8_Poseidon_Bravo.jpg"],
+        specs: { speed: "907 km/h", armament: "Torpedoes, Harpoon missiles, 129 sonobuoys", combatRadius: "2,222 km (with 4 hours on station)" },
+        inService: 2013,
+        users: ["United States", "India", "Australia", "United Kingdom", "Norway", "New Zealand", "South Korea", "Germany"],
+        status: "Active",
+        recognitionFeatures: {
+            wings: "Low, swept wings with raked-back tips instead of the upturned winglets seen on airliners.",
+            engine: "Two turbofans under the wings, with slightly flattened intakes.",
+            fuselage: "Airliner shape with only a few windows, small aerials along the top and a weapons bay behind the wing.",
+            tail: "Single tall fin with a fillet at its base. Tailplanes mounted on the fuselage."
+        },
+        fact: "The P-8 is a submarine hunter built from the Boeing 737 airliner. It drops floating listening devices called sonobuoys, up to 129 of them, and can attack what it finds with torpedoes carried in an internal weapons bay. P-8s also took part in the search for the missing airliner MH370 in 2014.",
+        imageCredits: [
+            "Photo: Alan Wilson / Flickr / CC BY-SA 2.0 — image modified (cropped)",
+            "Photo: MC3 Daniel J. Meshel / U.S. Navy / Public Domain — image modified (cropped, lettering removed)"
+        ]
+    },
+    {
+        id: 405,
+        name: "Tupolev Tu-22M3 'Backfire'",
+        type: "Strategic Bomber",
+        origin: "Soviet Union",
+        coords: [55.8556, 49.1367],
+        images: ["assets/Tu22M3.jpg", "assets/Tu22M3_Bravo.jpg"],
+        specs: { speed: "Mach 1.88 (about 2,000 km/h)", armament: "Kh-22 / Kh-32 missiles, up to 24,000 kg of bombs", combatRadius: "About 2,400 km" },
+        inService: 1983,
+        users: ["Russia", "Ukraine"],
+        status: "Active",
+        recognitionFeatures: {
+            wings: "Low swing wings: the outer panels sweep back for high speed, while the wide inner section stays fixed.",
+            engine: "Two very large afterburning turbofans side by side in the tail, fed by big box-shaped intakes beside the cockpit.",
+            fuselage: "Long, thin pointed nose widening into a slab-sided body.",
+            tail: "Single large swept fin with a long fillet running forward along its base."
+        },
+        fact: "The Backfire was designed to dash in at supersonic speed and fire huge Kh-22 missiles at American aircraft carriers. Despite the name it is a completely different aircraft from the older Tu-22. Nearly 500 Tu-22Ms of all versions were built in Kazan, and Russia has used the Tu-22M3 in Chechnya, Syria and Ukraine.",
+        imageCredits: [
+            "Photo: Alan Wilson / Flickr / CC BY-SA 2.0 — image modified (cropped, symbols and lettering removed)",
+            "Photo: Alex Beltyukov / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped)"
+        ]
+    },
+    {
+        id: 406,
+        name: "AW101 Merlin",
+        type: "Naval Helicopter",
+        origin: "United Kingdom / Italy",
+        coords: [50.94, -2.658],
+        images: ["assets/Merlin.jpg", "assets/Merlin_Bravo.jpg"],
+        specs: { speed: "309 km/h", armament: "Sting Ray torpedoes, depth charges, machine guns", range: "Up to 1,389 km" },
+        inService: 2000,
+        users: ["United Kingdom", "Italy", "Denmark", "Portugal", "Norway", "Japan", "Canada", "Poland", "Algeria", "Saudi Arabia", "Indonesia", "Nigeria", "Turkmenistan"],
+        status: "Active",
+        recognitionFeatures: {
+            rotors: "Five-blade main rotor with paddle-shaped blade tips. Four-blade tail rotor.",
+            engine: "Three turboshafts grouped around the rotor mast, a rare number for a helicopter.",
+            fuselage: "Large rounded body with a big glazed cockpit and side pods for the main wheels. Naval versions have a round radar dome under the nose.",
+            tail: "Tail boom ends in an angled fin with a single long tailplane on one side."
+        },
+        fact: "The Merlin was created by Britain and Italy to replace the Sea King, and it is one of very few helicopters with three engines, so it can keep flying safely if one fails far out at sea. The Royal Navy uses it to hunt submarines, lowering a sonar into the water on a cable while it hovers. Other versions carry troops or fly rescue missions.",
+        imageCredits: [
+            "Photo: PO(Phot) Russell-Stevenson / Royal Navy/MOD / OGL v1.0 — image modified (cropped)",
+            "Photo: Airwolfhound / Flickr / CC BY-SA 2.0 — image modified (cropped)"
+        ]
+    },
+    {
+        id: 407,
+        name: "L16 81mm Mortar",
+        type: "Mortar",
+        origin: "United Kingdom / Canada",
+        coords: [52.3555, -1.1743],
+        images: ["assets/L16_Mortar.jpg", "assets/L16_Mortar_Bravo.jpg"],
+        specs: { speed: "N/A (carried in three loads)", armament: "81mm HE, smoke and illumination bombs", maximumRange: "5,650 m" },
+        inService: 1965,
+        users: ["United Kingdom", "Canada", "United States", "Australia", "Austria", "Belize", "Brazil", "Guyana", "India", "Japan", "Kenya", "Malawi", "Malaysia", "Netherlands", "New Zealand", "Nigeria", "Norway", "Oman", "Portugal", "Qatar", "Saudi Arabia", "United Arab Emirates", "Yemen"],
+        status: "Active",
+        recognitionFeatures: {
+            wheels: "None. Carried by its crew or fired from inside an armoured vehicle.",
+            hull: "Round metal baseplate that spreads the recoil into the ground.",
+            armament: "Plain 81mm tube, with cooling fins around the lower half of the barrel. Bombs are dropped in from the muzzle.",
+            turret: "No turret: the barrel rests on a K-shaped bipod with the sight clamped to its left."
+        },
+        fact: "The L16 was designed jointly by Britain and Canada, and American forces use their own version of it, the M252. It breaks down into three loads of about 11 kg each, so a crew can carry it into battle. At Goose Green in 1982, the mortar teams of 2 Para fired more than 1,000 rounds.",
+        imageCredits: [
+            "Photo: Cpl Paul Jarvis / British Army/MOD / OGL v1.0 — image modified (cropped)",
+            "Photo: Cpl Gary Kendall / British Army/MOD / OGL v1.0 — image modified (cropped, badges removed)"
+        ]
+    },
+    {
+        id: 408,
+        name: "BrahMos",
+        type: "Cruise Missile",
+        origin: "India / Russia",
+        coords: [17.385, 78.4867],
+        images: ["assets/BrahMos.jpg", "assets/BrahMos_Bravo.jpg"],
+        specs: { speed: "Mach 2.8", armament: "200–300 kg warhead", maximumRange: "290 km (original and export versions)" },
+        inService: 2007,
+        users: ["India", "Philippines"],
+        status: "Active",
+        recognitionFeatures: {
+            body: "Thick, smooth cylinder over 8m long. On land it travels in large tubes, usually three to a truck.",
+            wings: "Small swept wings about halfway along, with matching tail fins behind.",
+            seeker: "Radar seeker inside the cone at the centre of the air intake.",
+            propulsion: "A rocket booster gets it up to speed, then a ramjet takes over, breathing through a round intake in the nose."
+        },
+        fact: "BrahMos is named after two rivers, the Brahmaputra in India and the Moskva in Russia. It flies at nearly three times the speed of sound, while most cruise missiles, including Tomahawk, fly slower than sound. It can be launched from trucks, ships and fighter jets, and India used it in combat against Pakistan in May 2025.",
+        imageCredits: [
+            "Photo: Hemantphoto79 / Wikimedia Commons / CC BY-SA 3.0 — image modified (cropped, lettering removed)",
+            "Photo: Vitaly V. Kuzmin / vitalykuzmin.net / CC BY-SA 4.0 — image modified (cropped, flags and lettering removed)"
+        ]
+    },
+    {
+        id: 409,
+        name: "A400M Atlas",
+        type: "Transport Aircraft",
+        origin: "France / Germany / Spain / United Kingdom",
+        coords: [37.418, -5.8931],
+        images: ["assets/A400M.jpg", "assets/A400M_Bravo.jpg"],
+        specs: { speed: "781 km/h (Mach 0.72)", armament: "Cargo/Troops (up to 37 tonnes)", range: "3,300 km (full load), 6,400 km (20 tonnes)" },
+        inService: 2013,
+        users: ["France", "Germany", "Spain", "United Kingdom", "Turkey", "Belgium", "Luxembourg", "Malaysia", "Indonesia", "Kazakhstan"],
+        status: "Active",
+        recognitionFeatures: {
+            wings: "High-mounted and gently swept, unlike the straight wings of a C-130.",
+            engine: "Four turboprops with large eight-blade, scimitar-shaped propellers.",
+            fuselage: "Very deep, wide body with bulges along the sides for the twelve main wheels. Refuelling probe often fitted above the cockpit.",
+            tail: "T-shaped tail, with the tailplane on top of a tall swept fin. Loading ramp underneath."
+        },
+        fact: "The two propellers on each wing of the A400M spin in opposite directions, which makes the aircraft more stable and efficient. Its engines are the most powerful turboprops made in the West. It can carry about twice as much as a C-130 Hercules, including armoured vehicles or a helicopter, and still land on rough airstrips. It is built by a group of European countries and assembled in Seville, Spain.",
+        imageCredits: [
+            "Photo: Kevin McGill / Flickr / CC BY-SA 2.0 — image modified (cropped)",
+            "Photo: Kevin McGill / Flickr / CC BY-SA 2.0 — image modified (cropped)"
+        ]
     }
 ];

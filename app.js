@@ -1967,6 +1967,8 @@ function equipmentMatchesCategory(eq, category) {
             return eq.type === 'Light Utility Vehicle' ||
                 eq.type === 'MRAP Vehicle' ||
                 eq.type === 'Patrol Vehicle';
+        case 'Artillery':
+            return eq.type === 'Artillery' || eq.type === 'Mortar';
         case 'Drones & Missiles':
             return eq.type === 'Combat Drone' ||
                 eq.type === 'Reconnaissance Drone' ||
@@ -2310,10 +2312,16 @@ function loadBattleData() {
     return battleDataLoading;
 }
 
-// A fixed shuffle of the battles, so every player gets the same one each day and
-// no battle comes round again until all have been used. (Adding battles reshuffles it.)
-function battleOrder() {
-    const list = window.battleData.slice().sort((a, b) => a.id - b.id);
+// Battles are added in batches, and each batch joins the rotation on a set game day,
+// so a release never changes the battle partway through a day. To add more: give them
+// the next ids and a new line here, starting at least a day after the release.
+const BATTLE_BATCHES = [
+    { upToId: 10, from: BATTLE_EPOCH },
+    { upToId: 20, from: Date.UTC(2027, 0, 2) }
+];
+
+function shuffleBattles(battles) {
+    const list = battles.slice().sort((a, b) => a.id - b.id);
     for (let i = list.length - 1; i > 0; i--) {
         const j = Math.floor(seededRandom(1982 + i) * (i + 1));
         [list[i], list[j]] = [list[j], list[i]];
@@ -2321,10 +2329,32 @@ function battleOrder() {
     return list;
 }
 
+// The same battle for every player on a given game day (a UTC date in ms). A new batch
+// plays first, then the older battles carry on from where they were, so no battle comes
+// round again until all have been used.
+function battleForDay(dayMs) {
+    let order = [];
+    let start = BATTLE_EPOCH;
+    let lastId = 0;
+    const daysSince = (to, from) => Math.round((to - from) / 86400000);
+    const at = days => ((days % order.length) + order.length) % order.length;
+    for (const batch of BATTLE_BATCHES) {
+        if (order.length && dayMs < batch.from) break;
+        const fresh = shuffleBattles(window.battleData.filter(b => b.id > lastId && b.id <= batch.upToId));
+        lastId = batch.upToId;
+        if (!fresh.length) continue;
+        if (order.length) {
+            const next = at(daysSince(batch.from, start));
+            order = order.slice(next).concat(order.slice(0, next));
+        }
+        order = fresh.concat(order);
+        start = batch.from;
+    }
+    return order[at(daysSince(dayMs, start))];
+}
+
 function getTodaysBattle() {
-    const order = battleOrder();
-    const day = Math.round((dateFromSeed(getTodaysSeed()) - BATTLE_EPOCH) / 86400000);
-    return order[((day % order.length) + order.length) % order.length];
+    return battleForDay(dateFromSeed(getTodaysSeed()).getTime());
 }
 
 // { history: { YYYYMMDD: { id, score } } }; score is null until the round is finished
@@ -6170,7 +6200,7 @@ function updateSpecialOpsStatus() {
     if (played) {
         status.textContent = today ? `Done today: ${Number(today.score).toLocaleString()}${streakText}` : `Played today${streakText}`;
     } else {
-        status.textContent = streak ? `Not played yet · keep your ${streak}-day streak` : '60-second speedrun · same targets for everyone';
+        status.textContent = streak ? `Keep your ${streak}-day streak` : '60-second speedrun';
     }
     playBtn.classList.toggle('done', played);
 
@@ -6195,7 +6225,7 @@ function updateSpecialOpsStatus() {
         if (next <= new Date()) next.setUTCDate(next.getUTCDate() + 1);
         const mins = Math.max(1, Math.ceil((next - new Date()) / 60000));
         const wait = mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`;
-        battleStatus.textContent = !today ? "Today's battle is ready. Where was it fought?"
+        battleStatus.textContent = !today ? "Today's battle is ready"
             : today.score != null ? `Done today: ${Number(today.score).toLocaleString()} · next in ${wait}`
             : `Played today · next in ${wait}`;
         document.getElementById('ops-battle-btn')?.classList.toggle('done', !!today);

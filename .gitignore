@@ -1,3 +1,8 @@
 node_modules/
 *.log
 .firebase/
+
+# Working notes and photo sheets (kept on this computer, not on the site)
+RANKED_DUEL_PLAN.md
+/*_review.md
+/*_photos_sheet*.jpg

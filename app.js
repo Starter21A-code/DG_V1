@@ -4341,7 +4341,7 @@ function generateTriviaQuestion(equipment) {
 
     // 4. "When did this equipment enter service?"
     // Estimated service dates are not firm enough to quiz on
-    if (equipment.inService && !equipment.inServiceEstimated) {
+    if (equipment.inService && !equipment.inServiceEstimated && !equipment.notInService) {
         pool.push(() => {
             const correctAnswer = equipment.inService;
             // Greedily collect unique inService years to prevent duplicate answer buttons
@@ -4485,7 +4485,7 @@ function showEquipmentSummary() {
     const summaryYear = document.getElementById('summary-year');
     const summaryStatus = document.getElementById('summary-status');
     const summaryUsers = document.getElementById('summary-users');
-    if (summaryYear) summaryYear.textContent = equipment.inService + (equipment.inServiceEstimated ? ' (estimated)' : '');
+    if (summaryYear) summaryYear.textContent = serviceText(equipment);
     if (summaryStatus) summaryStatus.textContent = equipment.status;
     renderOperators(summaryUsers, equipment.users);
 
@@ -5608,7 +5608,7 @@ function openPracticeModal(equipment) {
     const rangeInfo = getRangeInfo(equipment.specs);
     practiceDom.modalRange.textContent = rangeInfo.value;
     document.getElementById('practice-modal-range-label').textContent = rangeInfo.label + ':';
-    practiceDom.modalService.textContent = equipment.inService + (equipment.inServiceEstimated ? ' (estimated)' : '');
+    practiceDom.modalService.textContent = serviceText(equipment);
     practiceDom.modalStatus.textContent = equipment.status;
     renderOperators(practiceDom.modalUsers, equipment.users);
 
@@ -11375,13 +11375,19 @@ function pickIntelEquipment() {
     return eq;
 }
 
+// What the IN SERVICE line says. Equipment that never entered service, or hasn't yet,
+// says so in notInService; its inService year is then only used to sort it into an era.
+function serviceText(eq) {
+    return eq.notInService || eq.inService + (eq.inServiceEstimated ? ' (estimated)' : '');
+}
+
 // Fallback line for the few entries without a written fact
 function intelFallbackFact(eq) {
     const s = eq.specs || {};
     const bits = [];
     if (s.armament) bits.push(`armed with ${s.armament}`);
     if (s.speed) bits.push(`top speed ${s.speed}`);
-    return bits.length ? `${eq.name}: ${bits.join(', ')}.` : `${eq.name} — in service since ${eq.inService}.`;
+    return bits.length ? `${eq.name}: ${bits.join(', ')}.` : `${eq.name} — in service: ${serviceText(eq)}.`;
 }
 
 function showIntelBrief() {
@@ -11394,7 +11400,7 @@ function showIntelBrief() {
     imgEl.classList.toggle('hidden', !img);
 
     document.getElementById('intel-name').textContent = eq.name;
-    const year = eq.inService ? `In service ${eq.inServiceEstimated ? 'c. ' : ''}${eq.inService}` : '';
+    const year = eq.notInService || (eq.inService ? `In service ${eq.inServiceEstimated ? 'c. ' : ''}${eq.inService}` : '');
     document.getElementById('intel-meta').innerHTML = [
         `<span>${getCountryFlagHTML(eq.origin)} ${escapeHtml(eq.origin)}</span>`,
         `<span>${escapeHtml(eq.type)}</span>`,

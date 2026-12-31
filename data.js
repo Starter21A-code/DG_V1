@@ -379,6 +379,7 @@ window.equipmentData = [
         ],
         specs: { speed: "58 km/h", armament: "120mm rifled gun", operationalRange: "450 km" },
         inService: 2028,
+        notInService: "Not yet in service (expected 2028 or later)",
         inServiceEstimated: true,
         users: ["India"],
         status: "Ordered - Deliveries Delayed",
@@ -1185,6 +1186,7 @@ window.equipmentData = [
         ],
         specs: { speed: "Subsonic (unconfirmed)", armament: "Nuclear/Conventional", range: "Intercontinental (exact figure undisclosed)" },
         inService: 2027,
+        notInService: "Not yet in service (expected 2027)",
         users: ["United States"],
         status: "In Development",
         fact: "The B-21 Raider is America's sixth-generation stealth bomber, first flown in November 2023 and expected to enter service in 2027. Named after the Doolittle Raiders of WWII, it features next-generation stealth technology, an optionally crewed design, and an open systems architecture for easy upgrades. With an estimated 100 aircraft planned, it will eventually replace both the B-1 Lancer and B-2 Spirit, forming the backbone of America's strategic bomber force.",
@@ -3067,6 +3069,7 @@ window.equipmentData = [
         image: "assets/Ghost_Bat.jpg",
         specs: { speed: "Mach 0.9", armament: "Modular Bay", operationalRange: "3700 km (claimed)" },
         inService: 2028,
+        notInService: "Not yet in service (expected 2028)",
         inServiceEstimated: true,
         users: ["Australia"],
         status: "Prototype / Trials",
@@ -4016,6 +4019,7 @@ window.equipmentData = [
         image: "assets/TULPAR.jpg",
         specs: { speed: "70 km/h", armament: "30mm cannon / ATGM", operationalRange: "600 km" },
         inService: 2015,
+        notInService: "Not in service (first shown 2013)",
         inServiceEstimated: true,
         users: ["Turkey"],
         status: "Prototype / Trials",
@@ -6150,6 +6154,7 @@ window.equipmentData = [
         ],
         specs: { speed: "64 km/h", armament: "105mm M35 rifled gun", operationalRange: "560 km" },
         inService: 2024,
+        notInService: "Not in service (cancelled 2025)",
         users: ["United States"],
         status: "Cancelled",
         recognitionFeatures: {
@@ -7484,6 +7489,7 @@ window.equipmentData = [
         ],
         specs: { speed: "70 km/h", armament: "30mm 2A42 + 4 Kornet ATGMs", operationalRange: "550 km" },
         inService: 2015,
+        notInService: "Not in service (first shown 2015)",
         inServiceEstimated: true,
         users: ["Russia"],
         status: "Prototype / Trials",
@@ -7493,7 +7499,7 @@ window.equipmentData = [
             armament: "30mm cannon, a 7.62mm machine gun and four Kornet anti-tank missiles in two pairs.",
             turret: "Unmanned, remote-controlled Bumerang-BM turret, with the missile launchers on either side."
         },
-        fact: "At nearly 50 tonnes, the T-15 is one of the heaviest infantry fighting vehicles ever built, and heavier than most tanks. It was first shown in the 2015 Victory Day parade, but very few have been delivered.",
+        fact: "At nearly 50 tonnes, the T-15 is one of the heaviest infantry fighting vehicles ever built, and heavier than most tanks. It was first shown in the 2015 Victory Day parade, but only a small number have been built and it has not entered regular service.",
         imageCredits: [
             "Photo: Nickel nitride / Wikimedia Commons / CC0 — image modified (symbols removed)",
             "Photo: Vitaly V. Kuzmin / Wikimedia Commons / CC BY-SA 4.0 — image modified (symbols removed)"

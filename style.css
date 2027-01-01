@@ -7962,7 +7962,7 @@ button.duel-row:hover, button.duel-row:focus-visible { background: rgba(0, 255, 
 .duel-table tr.won td:nth-child(2) { color: var(--accent-color); font-weight: 700; }
 .duel-table tr.lost td:nth-child(3) { font-weight: 700; }
 
-.duel-debrief { display: block; max-width: 320px; margin: 0.25rem auto 0; }
+.duel-debrief { display: block; color: var(--text-primary); max-width: 320px; margin: 0.25rem auto 0; }
 
 /* A duel waiting on the Special Ops menu */
 .btn.ops-option.has-move { border-color: rgba(255, 77, 77, 0.6); }
@@ -7984,12 +7984,38 @@ button.duel-row:hover, button.duel-row:focus-visible { background: rgba(0, 255, 
 .duel-ranked { margin-bottom: 1rem; text-align: center; }
 .duel-unranked-label { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.4rem; font-weight: 600; cursor: pointer; }
 .duel-unranked-label input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--accent-color); }
-.duel-ratings { display: flex; justify-content: center; align-items: baseline; gap: 1.5rem; width: 100%; margin: 0.5rem 0 0.25rem; padding: 0.4rem 0; border: 0; background: none; color: var(--text-secondary); font: inherit; font-size: 0.8rem; cursor: pointer; }
+.duel-ratings { display: block; width: 100%; margin: 0.75rem 0 0.5rem; padding: 0; border: 0; background: none; color: var(--text-secondary); font: inherit; cursor: pointer; }
+.duel-ratings-more { display: block; margin-top: 0.4rem; font-size: 0.78rem; font-weight: 600; }
+.duel-ratings:hover .rating-card, .duel-ratings:focus-visible .rating-card { border-color: var(--accent-color); }
+/* The rating card: the headline number wherever a duel is shown */
+.rating-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.25rem; }
+.rating-card { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 0.8rem 0.5rem; border: 1px solid rgba(0, 255, 136, 0.35); border-radius: 12px; background: radial-gradient(circle at 50% 35%, rgba(0, 255, 136, 0.14), rgba(0, 255, 136, 0.03) 75%); color: var(--text-secondary); font-family: var(--font-main); font-weight: 400; text-align: center; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+.rating-card-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+.rating-card-value { color: var(--accent-color); font-size: 2.5rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 0 30px rgba(0, 255, 136, 0.45); transition: color 0.3s ease; }
+.rating-card-value small { margin-left: 0.05em; font-size: 0.5em; opacity: 0.6; }
+.rating-card.unrated .rating-card-value { color: var(--text-secondary); text-shadow: none; }
+.rating-card-note { font-size: 0.74rem; line-height: 1.3; }
+.rating-gap { padding: 0.15rem 0.6rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: var(--text-secondary); font-size: 0.9rem; font-weight: 800; letter-spacing: 0.5px; white-space: nowrap; }
+.rating-gap.up { background: rgba(0, 255, 136, 0.16); color: var(--accent-color); }
+.rating-gap.down { background: rgba(255, 107, 107, 0.16); color: #ff6b6b; }
+.rating-card.moving .rating-gap { visibility: hidden; }
+.rating-card.rising { border-color: var(--accent-color); box-shadow: 0 0 22px rgba(0, 255, 136, 0.3); }
+.rating-card.falling { border-color: #ff6b6b; box-shadow: 0 0 22px rgba(255, 107, 107, 0.25); }
+.rating-card.falling.moving .rating-card-value { color: #ff6b6b; text-shadow: none; }
+.rating-card.landed .rating-gap { animation: rating-gap-in 0.45s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes rating-gap-in { from { opacity: 0; transform: scale(0.4); } }
+@media (prefers-reduced-motion: reduce) { .rating-card.landed .rating-gap { animation: none; } }
+.challenge-result > .rating-card { max-width: 320px; margin: 0.6rem auto 0.25rem; padding: 1rem; }
+.challenge-result > .rating-card .rating-card-value { font-size: 3.6rem; }
+.challenge-result > .rating-card .rating-gap { font-size: 1.05rem; }
+.duel-inline-detail > .rating-card { margin: 0.5rem 0 0.25rem; }
+.duel-result .rating-gap { display: block; margin-bottom: 0.2rem; letter-spacing: 0; text-align: center; }
+.duel-result:has(.rating-gap) { text-align: center; }
+.sr-headline-second { margin-top: 1rem; }
+.sr-headline-second .sr-headline-value { color: var(--text-primary); font-size: 1.6rem; }
 .pp-ratings { margin: 0 0 1rem; text-align: center; font-size: 0.85rem; color: var(--text-secondary); }
 .pp-ratings span { white-space: nowrap; }
 .pp-ratings strong { color: var(--accent-color); }
-.duel-ratings strong { color: var(--accent-color); font-size: 1rem; }
-.duel-rating-change { margin: 0.5rem 0 0; font-size: 0.85rem; text-align: center; }
 .duel-inline-detail { padding: 0 0.25rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); } .duel-inline-detail .duel-table { margin-top: 0.25rem; }
 
 
@@ -8454,6 +8480,7 @@ button.duel-row:hover, button.duel-row:focus-visible { background: rgba(0, 255, 
 }
 /* The side padding lets the first and last ranks reach the middle */
 .rank-track {
+    isolation: isolate;
     --step: 172px; /* wide enough that the centred badge never touches its neighbours */
     --badge: 220px;
     display: flex;
@@ -8511,7 +8538,8 @@ button.duel-row:hover, button.duel-row:focus-visible { background: rgba(0, 255, 
     transform: scale(0.42);
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
-.rank-step.focused { z-index: 2; }
+/* Lifts the badge, not the whole step: that would bring its line in front of the last rank */
+.rank-step.focused .rank-step-badge { z-index: 2; }
 .rank-step.focused .rank-step-badge { transform: scale(1); }
 .rank-step-badge img {
     width: 100%;

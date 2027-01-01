@@ -6206,13 +6206,17 @@ function updateSpecialOpsStatus() {
 
     // Duels waiting for this player
     const yourMove = squadUid() && duelState.loaded ? duelsYourMove().length : 0;
+    const unseen = unseenDuelResults();
+    const news = Math.round(duelsRatingGap(unseen));
     if (dot) {
-        dot.hidden = played && !yourMove;
-        dot.setAttribute('aria-label', yourMove ? `${yourMove} duel${yourMove === 1 ? '' : 's'} waiting` : "Today's daily not played yet");
+        dot.hidden = played && !yourMove && !unseen.length;
+        dot.setAttribute('aria-label', played && !yourMove && unseen.length ? 'New duel result' : yourMove ? `${yourMove} duel${yourMove === 1 ? '' : 's'} waiting` : "Today's daily not played yet");
     }
     const duelStatus = document.getElementById('ops-duel-status');
     if (duelStatus) duelStatus.textContent = yourMove
         ? `${yourMove} duel${yourMove === 1 ? '' : 's'} waiting for your move`
+        : new Set(unseen.map(d => d.mode)).size > 1 ? 'New results · see your ratings'
+        : unseen.length ? `New result · rating ${news > 0 ? '+' : news < 0 ? '−' : '±'}${Math.abs(news)}`
         : 'Challenge any player, any time';
     document.getElementById('ops-duel-btn')?.classList.toggle('has-move', !!yourMove);
 
@@ -8067,6 +8071,8 @@ const duelState = {
     blocks: [],        // duelBlocks docs made by this player
     rankedReady: false, // the ranked collections could be read
     ratings: {},       // my ratings docs: { regular, hard }
+    news: {},          // rating changes to show in the Duel menu: { regular, hard }
+    newsIds: [],       // the results behind them, marked NEW
     pendingStart: null // { uid, name, rankedProblem, unrankedProblem }: options chosen, game not yet begun
 };
 
@@ -8268,7 +8274,7 @@ function duelRecordText(rec) {
 
 function loadDuels(force = false) {
     if (!squadUid()) {
-        Object.assign(duelState, { loaded: false, duels: [], accept: null, blocks: [], rankedReady: false, ratings: {}, error: null });
+        Object.assign(duelState, { loaded: false, duels: [], accept: null, blocks: [], rankedReady: false, ratings: {}, news: {}, newsIds: [], error: null });
         updateSpecialOpsStatus();
         return Promise.resolve();
     }
@@ -8290,6 +8296,8 @@ function loadDuels(force = false) {
             duelState.duels = snap.docs.map(d => Object.assign({ id: d.id }, d.data())).concat(await ranked);
             duelState.loaded = true;
             duelState.error = null;
+            // First load on this device: only results from now on are news
+            if (duelState.rankedReady && !seenDuelResults()) saveSeenDuelResults(settledRanked().map(d => d.id));
             syncDuelWins();
         } catch (e) {
             console.warn('[Duel] Load failed:', e);
@@ -8514,10 +8522,122 @@ async function playerRatingsHTML(uid) {
     }
 }
 
-function ratingChangeText(change) {
-    if (!change) return '';
-    const before = Math.round(change.before), after = Math.round(change.after), gap = after - before;
-    return `${before} → ${after} (${gap > 0 ? '+' : gap < 0 ? '−' : '±'}${Math.abs(gap)})`;
+// ── The rating card: the headline on the duel debrief, the Duel menu and the
+// Service Record ─────────────────────────────────────────────
+const ratingAnims = {}; // id → ms played, so a redraw carries on where it was
+const RATING_ANIM_DELAY = 500, RATING_ANIM_MS = 1400;
+
+const ratingGap = change => Math.round(change.after) - Math.round(change.before);
+
+function ratingGapHTML(gap) {
+    return `<span class="rating-gap ${gap > 0 ? 'up' : gap < 0 ? 'down' : ''}">${gap > 0 ? `▲ +${gap}` : gap < 0 ? `▼ −${-gap}` : 'No change'}</span>`;
+}
+
+function ratingNote(r) {
+    if (!r || !r.games) return 'No ranked duels yet';
+    const left = RANKED_PLACEMENT_GAMES - r.games;
+    if (left > 0) return `Provisional · ${left} more to settle`;
+    return `${fmtNum(r.games)} ranked · ${r.won}–${r.lost}${r.drawn ? `–${r.drawn}` : ''}`;
+}
+
+// change: { before, after }. anim: an id makes the number count from one to the other.
+function ratingCardHTML(mode, { change = null, anim = '', note = null, provisional = null } = {}) {
+    const r = duelState.ratings[mode];
+    const value = change ? Math.round(change.after) : r ? Math.round(r.rating) : 1000;
+    const unsure = provisional === null ? !r || !ratingSettled(r) : provisional;
+    const label = mode === 'hard' ? 'Hard Mode rating' : 'Standard rating';
+    const gap = change ? ratingGap(change) : 0;
+    const moving = anim && gap;
+    return `<span class="rating-card${moving ? ' moving' : ''}${r || change ? '' : ' unrated'}" ${moving ? `data-anim="${anim}" data-before="${Math.round(change.before)}" data-after="${value}"` : ''}>
+            <span class="rating-card-label">${label}</span>
+            <span class="rating-card-value"><span class="rating-num">${value}</span>${unsure ? '<small title="Provisional until 10 ranked duels">?</small>' : ''}</span>
+            ${change ? ratingGapHTML(gap) : ''}
+            <span class="rating-card-note">${note === null ? ratingNote(r) : note}</span>
+        </span>`;
+}
+
+const ratingCardsHTML = () => `<span class="rating-cards">${['regular', 'hard'].map(mode => {
+    const news = duelState.news[mode];
+    return ratingCardHTML(mode, news ? { change: news, anim: `menu-${mode}` } : {});
+}).join('')}</span>`;
+
+// Counts each moving card under root from its old rating to its new one
+function playRatingAnims(root) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const overlay = document.getElementById('rank-overlay');
+    root.querySelectorAll('.rating-card.moving').forEach(card => {
+        const id = card.dataset.anim, before = Number(card.dataset.before), after = Number(card.dataset.after);
+        const num = card.querySelector('.rating-num');
+        const total = RATING_ANIM_DELAY + RATING_ANIM_MS;
+        if (still || ratingAnims[id] >= total) { card.classList.remove('moving'); return; }
+        let last = null;
+        const draw = () => {
+            const t = Math.min(1, Math.max(0, ((ratingAnims[id] || 0) - RATING_ANIM_DELAY) / RATING_ANIM_MS));
+            num.textContent = Math.round(before + (after - before) * (1 - (1 - t) ** 3));
+            card.classList.toggle('rising', t > 0 && after > before);
+            card.classList.toggle('falling', t > 0 && after < before);
+        };
+        const step = now => {
+            if (!card.isConnected) return;
+            // Waits behind a promotion, so the change isn't missed
+            if (last !== null && overlay.classList.contains('hidden')) ratingAnims[id] = (ratingAnims[id] || 0) + Math.min(100, now - last);
+            last = now;
+            draw();
+            if (ratingAnims[id] >= total) {
+                card.classList.remove('moving');
+                card.classList.add('landed');
+            } else {
+                requestAnimationFrame(step);
+            }
+        };
+        draw();
+        requestAnimationFrame(step);
+    });
+}
+
+// Ranked results settle when the second player finishes, so the challenger hears
+// later. The results already shown are kept on this device; the rest play as
+// rating changes the next time the Duel menu opens.
+const DUEL_SEEN_KEY = 'dg_duel_results_seen';
+const settledRanked = () => duelState.duels.filter(d => d.ranked && d.status === 'complete' && d.ratings && d.ratings[squadUid()]);
+
+function seenDuelResults() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(DUEL_SEEN_KEY));
+        return saved && saved.uid === squadUid() && Array.isArray(saved.ids) ? saved.ids : null;
+    } catch (e) { return null; }
+}
+
+function saveSeenDuelResults(ids) {
+    try { localStorage.setItem(DUEL_SEEN_KEY, JSON.stringify({ uid: squadUid(), ids })); } catch (e) { /* storage full */ }
+}
+
+function unseenDuelResults() {
+    const seen = squadUid() && duelState.rankedReady ? seenDuelResults() : null;
+    return seen ? settledRanked().filter(d => !seen.includes(d.id)) : [];
+}
+
+function markDuelResultsSeen(ids) {
+    const seen = (seenDuelResults() || []).concat(ids);
+    saveSeenDuelResults(settledRanked().map(d => d.id).filter(id => seen.includes(id)));
+}
+
+const duelsRatingGap = duels => duels.reduce((sum, d) => sum + d.ratings[squadUid()].after - d.ratings[squadUid()].before, 0);
+
+// Moves unseen results into duelState.news: { regular, hard: { before, after } }
+function takeDuelNews() {
+    const unseen = unseenDuelResults();
+    if (!unseen.length) return;
+    ['regular', 'hard'].forEach(mode => {
+        const mine = unseen.filter(d => d.mode === mode);
+        if (!mine.length || !duelState.ratings[mode]) return;
+        const after = duelState.ratings[mode].rating;
+        duelState.news[mode] = { before: after - duelsRatingGap(mine), after };
+        delete ratingAnims[`menu-${mode}`];
+    });
+    duelState.newsIds = duelState.newsIds.concat(unseen.map(d => d.id));
+    markDuelResultsSeen(unseen.map(d => d.id));
+    updateSpecialOpsStatus();
 }
 
 function rankedMinutesLeft(deadline) {
@@ -8651,9 +8771,14 @@ async function finishRankedGame(game) {
         el.classList.toggle('won', result === 'won');
         el.innerHTML = `${result === 'won' ? `You beat ${escapeHtml(game.opponent)} by ${fmtNum(mine - theirs)}`
             : result === 'lost' ? `${escapeHtml(game.opponent)} wins by ${fmtNum(theirs - mine)}`
-            : `A draw with ${escapeHtml(game.opponent)}`}<span class="duel-debrief">${duelDetailHTML(d)}</span>`;
+            : `A draw with ${escapeHtml(game.opponent)}`}${ratingCardHTML(d.mode, { change: d.ratings[squadUid()], anim: `duel-${d.id}` })}
+            <span class="duel-debrief">${duelDetailHTML(d, { rating: false })}</span>`;
+        markDuelResultsSeen([d.id]);
+        playRatingAnims(el);
     } else {
-        el.textContent = `⚔️ Score sent to ${game.opponent}${game.result && game.result.late ? `. Time ran out, so ${fmtNum(game.result.score)} counts` : ''}. Your rating updates when they've played.`;
+        el.textContent = `⚔️ Score sent to ${game.opponent}${game.result && game.result.late ? `. Time ran out, so ${fmtNum(game.result.score)} counts` : ''}.`;
+        if (rankedAvailable()) el.insertAdjacentHTML('beforeend', ratingCardHTML(state.isHardMode ? 'hard' : 'regular', { note: `Updates when ${escapeHtml(game.opponent)} has played` }));
+        else el.append(" Your rating updates when they've played.");
     }
     updateSpecialOpsStatus();
 }
@@ -8680,6 +8805,8 @@ let duelView = 'home'; // 'home' | 'pick' | 'blocked'
 
 async function openDuelModal(view = 'home') {
     duelView = view;
+    duelState.news = {};
+    duelState.newsIds = [];
     document.getElementById('daily-options-modal')?.classList.add('hidden');
     document.getElementById('duel-modal').classList.remove('hidden');
     renderDuelModal();
@@ -8749,6 +8876,7 @@ function renderDuelModal() {
         return;
     }
 
+    takeDuelNews();
     const yourMove = duelsYourMove();
     const waiting = duelsWaitingOnThem();
     const finished = duelsFinished().slice(0, 10);
@@ -8786,17 +8914,18 @@ function renderDuelModal() {
         const label = { won: 'WON', lost: 'LOST', draw: 'DRAW', declined: 'DECLINED', expired: 'EXPIRED' }[o.result];
         const score = o.result === 'declined' || o.result === 'expired'
             ? (typeof o.mine === 'number' ? `You ${fmtNum(o.mine)}` : d.ranked && d.from === squadUid() ? 'No rating change' : 'Not played')
-            : `${fmtNum(o.mine)} – ${fmtNum(o.theirs)}${d.ranked ? ` · ${ratingChangeText(d.ratings[squadUid()])}` : ''}`;
+            : `${fmtNum(o.mine)} – ${fmtNum(o.theirs)}${d.ranked ? '' : ' · Unranked'}`;
+        const change = d.ranked && d.status === 'complete' && d.ratings ? d.ratings[squadUid()] : null;
         return `<button type="button" class="duel-row duel-done" data-duel="detail" data-id="${escapeHtml(d.id)}">
-            <span class="duel-name">${escapeHtml(duelOtherName(d))}</span>
+            <span class="duel-name">${escapeHtml(duelOtherName(d))}${duelState.newsIds.includes(d.id) ? ' <span class="sq-badge">NEW</span>' : ''}</span>
             <span class="duel-meta">${score}</span>
-            <span class="duel-result ${o.result}">${label}</span>
+            <span class="duel-result ${o.result}">${change ? ratingGapHTML(ratingGap(change)) : ''}${label}</span>
         </button>`;
     }).join('');
 
     body.innerHTML = `
+        ${rankedAvailable() ? `<button type="button" class="duel-ratings" data-duel="rankings" title="Ranked Duel leaderboard">${ratingCardsHTML()}<span class="duel-ratings-more">🏆 Rankings ›</span></button>` : ''}
         <button type="button" class="btn primary duel-wide" data-duel="new">⚔️ NEW DUEL</button>
-        ${rankedAvailable() ? `<button type="button" class="duel-ratings" data-duel="rankings" title="Ranked Duel leaderboard"><span>Standard <strong>${ratingText(duelState.ratings.regular)}</strong></span><span>Hard Mode <strong>${ratingText(duelState.ratings.hard)}</strong></span><span aria-hidden="true">🏆 ›</span></button>` : ''}
         ${yourMove.length ? `<h3 class="duel-heading">Your move <span class="sq-badge">${yourMove.length}</span></h3><div class="duel-list">${moveRows}</div>` : ''}
         ${waiting.length ? `<h3 class="duel-heading">Waiting for them</h3><div class="duel-list">${waitRows}</div>` : ''}
         ${finished.length ? `<h3 class="duel-heading">Results</h3><div class="duel-list">${doneRows}</div>` : ''}
@@ -8810,10 +8939,11 @@ function renderDuelModal() {
             </select>
             ${duelState.blocks.length ? `<button type="button" class="sr-link" data-duel="blocked">Blocked players (${duelState.blocks.length}) ›</button>` : ''}
         </div>` : ''}`;
+    playRatingAnims(body);
 }
 
 // Round-by-round comparison of a finished duel
-function duelDetailHTML(d) {
+function duelDetailHTML(d, { rating = true } = {}) {
     const me = squadUid();
     const mine = (d.from === me ? d.fromRounds : d.toRounds) || [];
     const theirs = (d.from === me ? d.toRounds : d.fromRounds) || [];
@@ -8824,9 +8954,10 @@ function duelDetailHTML(d) {
         const cls = typeof a === 'number' && typeof b === 'number' ? (a > b ? 'won' : a < b ? 'lost' : '') : '';
         return `<tr class="${cls}"><td>R${i + 1}</td><td>${typeof a === 'number' ? fmtNum(a) : '–'}</td><td>${typeof b === 'number' ? fmtNum(b) : '–'}</td></tr>`;
     }).join('');
-    return `<table class="duel-table">
+    const change = rating && d.ranked && d.ratings ? d.ratings[me] : null;
+    return `${change ? ratingCardHTML(d.mode, { change, provisional: change.provisional, note: `Was ${Math.round(change.before)}` }) : ''}<table class="duel-table">
         <thead><tr><th></th><th>You</th><th>${escapeHtml(duelOtherName(d))}</th></tr></thead>
-        <tbody>${rows}</tbody></table>${d.ranked && d.ratings ? `<p class="duel-rating-change">Your ${d.hard ? 'Hard Mode' : 'Standard'} rating: <strong>${ratingChangeText(d.ratings[me])}</strong></p>` : ''}`;
+        <tbody>${rows}</tbody></table>`;
 }
 
 function setupDuel() {
@@ -8940,6 +9071,11 @@ function playDuel(id) {
     state.duelIncoming = d;
 }
 
+// The rating after an unranked duel: shown, and why it hasn't moved
+function unrankedRatingHTML(hard) {
+    return rankedAvailable() ? ratingCardHTML(hard ? 'hard' : 'regular', { note: 'Unranked duel, so no change' }) : '';
+}
+
 // Called from endGame(): send a new duel or answer one, and say so on the debrief
 async function handleDuelEnd() {
     if (state.ranked) return finishRankedGame(state.ranked);
@@ -8973,6 +9109,7 @@ async function handleDuelEnd() {
             await batch.commit();
             duelState.duels.push(Object.assign({ id: ref.id }, doc, { createdAt: Date.now() }));
             el.textContent = `⚔️ Duel sent to ${out.name}. They have ${DUEL_DAYS} days to beat ${fmtNum(score)}.`;
+            el.insertAdjacentHTML('beforeend', unrankedRatingHTML(doc.hard));
         } catch (e) {
             console.warn('[Duel] Send failed:', e);
             el.textContent = e.code === 'permission-denied'
@@ -8991,7 +9128,7 @@ async function handleDuelEnd() {
             completedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
         Object.assign(inc, { toScore: score, toRounds: rounds, status: 'complete', completedAt: Date.now() });
-        el.innerHTML = `${escapeHtml(base)}<span class="duel-debrief">${duelDetailHTML(inc)}</span>`;
+        el.innerHTML = `${escapeHtml(base)}${unrankedRatingHTML(inc.hard)}<span class="duel-debrief">${duelDetailHTML(inc)}</span>`;
         syncDuelWins();
     } catch (e) {
         console.warn('[Duel] Answer failed:', e);
@@ -10554,12 +10691,14 @@ function specialOpsHTML(p) {
                 <span><strong>${yourMove}</strong> duel${yourMove === 1 ? '' : 's'} waiting for your move</span>
                 ${link('duel', 'Play now')}
             </div>` : '';
+        const ratings = rankedAvailable() ? ratingCardsHTML() : '';
         if (!r.fought) {
-            duel = `<p class="sr-empty">No duels fought yet. Wins, losses and your top rival show here once a duel is settled. ${link('duel', 'Challenge a squadmate')}</p>${moveRow}`;
+            duel = `${ratings}<p class="sr-empty">No duels fought yet. Wins, losses and your top rival show here once a duel is settled. ${link('duel', 'Challenge a squadmate')}</p>${moveRow}`;
         } else {
             const decided = r.won + r.lost;
             duel = `
-            <div class="sr-headline">
+            ${ratings}
+            <div class="sr-headline${ratings ? ' sr-headline-second' : ''}">
                 <div>
                     <span class="sr-headline-label">Duels won</span>
                     <span class="sr-headline-value">${fmtNum(r.won)}</span>
